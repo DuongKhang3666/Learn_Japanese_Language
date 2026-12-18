@@ -13,7 +13,11 @@ import { grammarCores, makeGQ } from './quiz/questions';
 import { exportBackup, importBackup } from './backup/backup';
 import { generateExam } from './exam/generate';
 import { judgeSpeech, similarity } from './speaking/speaking';
-import { earnedBadges } from './achievements/achievements';
+import { badgesOf, levelOfXp, xpForLevel, xpOf } from './achievements/achievements';
+import { completeLesson, doneIds, kanaPath, lessonItems, levelPath, nextItem } from './course/course';
+import { leeches, rateItem, retentionAdvice, undoRating } from './review/srs';
+import { charMarks } from './speaking/speaking';
+import { Rating } from 'ts-fsrs';
 import { moras, patternOf, pitchLevels } from '../lib/pitch';
 import { resample, scoreStroke, type Pt } from './writing/scoring';
 import { DEFAULT_SETTINGS } from '../store/settings';
@@ -234,14 +238,109 @@ describe('chấm nét viết', () => {
   });
 });
 
-describe('huy hiệu', () => {
+describe('huy hiệu và XP', () => {
   it('tính từ lịch sử có sẵn', () => {
     const day = 86_400_000;
     const times = Array.from({ length: 8 }, (_, i) => Date.now() - i * day);
-    const b = earnedBadges([], times, [{ level: 'n5', at: 1, durationSec: 1, sections: [] }]);
-    expect(b.has('streak-7')).toBe(true);
-    expect(b.has('streak-30')).toBe(false);
-    expect(b.has('exam-n5')).toBe(true);
+    const b = badgesOf({ cards: [], reviewTimes: times, exams: [{ level: 'n5', at: 1, durationSec: 1, sections: [{ name: 'a', correct: 7, total: 10 }] }, { level: 'n4', at: 1, durationSec: 1, sections: [{ name: 'a', correct: 5, total: 10 }] }], flags: [{ id: 'g:n5:x', at: 1 }] });
+    const got = (id: string) => b.find((x) => x.id === id)!;
+    expect(b).toHaveLength(30);
+    expect(got('streak-7').value).toBeGreaterThanOrEqual(7);
+    expect(got('exam-n5').value).toBe(1);
+    expect(got('exam-n4').value).toBe(0); // 50% < 60%
+    expect(got('grammar-10').value).toBe(1);
+  });
+  it('cấp độ XP', () => {
+    expect([xpForLevel(1), xpForLevel(2), xpForLevel(3), xpForLevel(4)]).toEqual([0, 100, 300, 600]);
+    expect(levelOfXp(99)).toBe(1);
+    expect(levelOfXp(100)).toBe(2);
+    const x = xpOf([1, 2, 3], [{ id: 'n5-v1', completedAt: 1, bestScore: 100 }], [{ id: 'r:n5-1', at: 1 }]);
+    expect(x.total).toBe(3 * 2 + 20 + 25);
+  });
+});
+
+describe('lộ trình', () => {
+  it('bảng chữ trước, mỗi bài ≤ 10 chữ, đủ 233 chữ', () => {
+    const k = kanaPath();
+    expect(k[0].id).toBe('kana-h-basic-1');
+    const all = k.flatMap((p) => (p.kind === 'kana' ? p.items : []));
+    expect(all).toHaveLength(233);
+    expect(k.every((p) => p.kind === 'kana' && p.items.length <= 10)).toBe(true);
+  });
+
+  it('cấp N5: đủ từ, kanji, ngữ pháp, bài đọc; bài từ vựng đứng đầu', async () => {
+    const p = await levelPath('n5');
+    const words = p.flatMap((x) => (x.kind === 'vocab' ? x.words : []));
+    expect(words).toHaveLength(674);
+    expect(p.filter((x) => x.kind === 'kanji').flatMap((x) => (x.kind === 'kanji' ? x.kanji : []))).toHaveLength(84);
+    expect(p.filter((x) => x.kind === 'grammar')).toHaveLength(81);
+    expect(p.filter((x) => x.kind === 'reading')).toHaveLength(3);
+    expect(p[0].kind).toBe('vocab');
+    expect(new Set(p.map((x) => x.id)).size).toBe(p.length);
+  });
+
+  it('học tiếp: bắt đầu từ bảng chữ, sau bài xong thì sang bài kế', async () => {
+    expect((await nextItem(new Set()))?.id).toBe('kana-h-basic-1');
+    const first = kanaPath()[0];
+    const results = new Map(lessonItems(first).map((item, i) => [item.cardId, { item, correct: i > 0 }]));
+    await completeLesson(first.id, results, 90, new Date(), db);
+    const done = await doneIds(db);
+    expect(done.has(first.id)).toBe(true);
+    expect((await nextItem(done))?.id).toBe(kanaPath()[1].id);
+    // Mục sai lần đầu là Quên → đến hạn sớm hơn mục đúng.
+    const ids = [...results.keys()];
+    expect((await db.cards.get(ids[0]))!.due).toBeLessThan((await db.cards.get(ids[1]))!.due);
+    // Đã sang N5 thì học tiếp ở N5.
+    expect((await nextItem(new Set(['n5-v1'])))?.id).not.toBe('n5-v1');
+  });
+});
+
+describe('ôn tập 4 mức', () => {
+  it('Dễ > Được > Khó; hoàn tác trả thẻ về như cũ', async () => {
+    const it = kanaItem(find('か'));
+    const now = new Date();
+    await recordAnswer(it, true, now, db);
+    const before = await db.cards.get(it.cardId);
+    const later = new Date(now.getTime() + 3 * 86_400_000);
+    const { after } = await rateItem(it, Rating.Easy, later, db);
+    expect(after.due).toBeGreaterThan(before!.due);
+    expect(await db.reviews.count()).toBe(2);
+    await undoRating(it.cardId, before, db);
+    expect((await db.cards.get(it.cardId))!.due).toBe(before!.due);
+    expect(await db.reviews.count()).toBe(1);
+    // Hoàn tác thẻ mới: xoá hẳn thẻ.
+    const it2 = kanaItem(find('き'));
+    const r = await rateItem(it2, Rating.Good, now, db);
+    await undoRating(it2.cardId, r.before, db);
+    expect(await db.cards.get(it2.cardId)).toBeUndefined();
+  });
+
+  it('từ hay quên và lời khuyên tỉ lệ nhớ', async () => {
+    const it = kanaItem(find('さ'));
+    let t = Date.now() - 40 * 86_400_000;
+    await rateItem(it, Rating.Good, new Date(t), db);
+    for (let i = 0; i < 3; i++) {
+      t += 5 * 86_400_000;
+      await rateItem(it, Rating.Good, new Date(t), db);
+      t += 5 * 86_400_000;
+      await rateItem(it, Rating.Again, new Date(t), db);
+    }
+    expect((await leeches(db)).map((c) => c.id)).toContain(it.cardId);
+    expect(retentionAdvice(10, 9, 90)).toContain('ít nhất 30');
+    expect(retentionAdvice(100, 70, 90)).toContain('giảm');
+    expect(retentionAdvice(100, 99, 90)).toContain('tăng');
+  });
+});
+
+describe('chấm nói từng chữ', () => {
+  it('đánh dấu chữ nghe ra', () => {
+    expect(charMarks('たべる', ['たべる']).every((m) => m.ok)).toBe(true);
+    const m = charMarks('わたしはがくせいです', ['わたしはがっこうです']);
+    // わたしは…です khớp, がくせい chỉ khớp một phần.
+    expect(m.slice(0, 4).every((x) => x.ok)).toBe(true);
+    expect(m.slice(-2).every((x) => x.ok)).toBe(true);
+    expect(m.filter((x) => !x.ok).length).toBeGreaterThan(0);
+    expect(m[0].ok && m[m.length - 1].ok).toBe(true);
   });
 });
 
@@ -251,6 +350,9 @@ describe('sao lưu', () => {
     for (const k of HIRAGANA.slice(0, 5)) await recordAnswer(kanaItem(k), true, now, db);
     await db.edits.put({ id: 'mn:あ', value: 'thử', at: 1 });
     await db.exams.add({ level: 'n5', at: 1, durationSec: 60, sections: [{ name: 'a', correct: 1, total: 2 }] });
+    await db.lessons.put({ id: 'n5-v1', completedAt: 1, bestScore: 80 });
+    await db.flags.put({ id: 'g:n5:x', at: 1 });
+    await db.custom.add({ w: '寿司', r: 'すし', meaning: 'sushi', note: '', at: 1 });
     const backup = await exportBackup(db, DEFAULT_SETTINGS);
     const other = createDb(`test-restore-${n++}`);
     await recordAnswer(kanaItem(KATAKANA[0]), true, now, other);
@@ -260,6 +362,9 @@ describe('sao lưu', () => {
     expect(again.cards).toEqual(backup.cards);
     expect(again.edits).toEqual(backup.edits);
     expect(again.exams).toEqual(backup.exams);
+    expect(again.lessons).toEqual(backup.lessons);
+    expect(again.flags).toEqual(backup.flags);
+    expect(again.custom).toEqual(backup.custom);
     expect((await other.cards.get('kana:h-a'))!.fsrs.due).toBeInstanceOf(Date);
   });
 

@@ -168,8 +168,14 @@ function DictTab({ query }: { query: string }) {
               {inner}
             </Link>
           ) : (
-            <div key={r.key} className="px-4 py-3">
-              {inner}
+            <div key={r.key} className="flex items-start gap-2 px-4 py-3">
+              <div className="min-w-0 flex-1">{inner}</div>
+              <Link
+                to={`/add?w=${encodeURIComponent(r.word)}&r=${encodeURIComponent(r.reading)}&m=${encodeURIComponent(r.meaning.split(' | ')[0])}`}
+                className="shrink-0 rounded-lg border border-line px-2 py-1 text-xs text-accent"
+              >
+                + Từ của tôi
+              </Link>
             </div>
           );
         })}

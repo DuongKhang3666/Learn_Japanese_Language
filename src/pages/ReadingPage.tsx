@@ -4,6 +4,8 @@ import { Card, SpeakButton } from '../components/ui';
 import { loadReadings, splitRuby, type Reading } from '../data/content';
 import { lookupExact, type DictResult } from '../features/dict/search';
 import { addToReview } from '../features/review/srs';
+import { readingFlag, setFlag } from '../features/course/course';
+import { speakSlow } from '../lib/speech';
 import { useSettings } from '../store/settings';
 
 export default function ReadingPage() {
@@ -49,6 +51,9 @@ export default function ReadingPage() {
             <p className="text-sm text-muted">{r.titleVi}</p>
           </div>
           <SpeakButton text={r.text} className="ml-auto" />
+          <button onClick={() => void speakSlow(r.text)} className="h-11 rounded-full border border-line px-3 text-sm" aria-label="Nghe chậm">
+            🐢
+          </button>
         </div>
         <p className="font-jp text-xl leading-[2.4]" lang="ja">
           {r.tokens.map((t, i) => (
@@ -90,7 +95,11 @@ export default function ReadingPage() {
               const done = picked !== undefined;
               const tone = !done ? 'border-line' : oi === q.answer ? 'border-good bg-good-soft text-good' : oi === picked ? 'border-accent bg-accent-soft text-accent' : 'border-line opacity-60';
               return (
-                <button key={oi} disabled={done} onClick={() => setAnswers({ ...answers, [qi]: oi })} className={`block w-full rounded-xl border px-3 py-2 text-left text-sm ${tone}`}>
+                <button key={oi} disabled={done} onClick={() => {
+                  const a = { ...answers, [qi]: oi };
+                  setAnswers(a);
+                  if (Object.keys(a).length === r.questions.length) void setFlag(readingFlag(r.id));
+                }} className={`block w-full rounded-xl border px-3 py-2 text-left text-sm ${tone}`}>
                   {o}
                 </button>
               );

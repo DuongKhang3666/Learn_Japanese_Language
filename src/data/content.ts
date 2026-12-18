@@ -140,3 +140,12 @@ export function parseFurigana(f: string): { text: string; ruby?: string }[] {
 export const stripFurigana = (f: string) => parseFurigana(f).map((s) => s.text).join('');
 
 export const LEVEL_LABEL = (lv: Level) => lv.toUpperCase();
+
+/** Bảng tra kanji gọn: chữ → [Hán Việt, nghĩa, cấp, số nét]. */
+export type KanjiIndex = Record<string, [string, string, Level, number]>;
+export const loadKanjiIndex = () => loadJson<KanjiIndex>('kanji-index.json');
+
+/** Cách đọc toàn câu bằng kana, lấy từ furigana: "{私|わたし}は" → "わたしは". */
+export const kanaOfFurigana = (f: string) => parseFurigana(f).map((s) => s.ruby ?? s.text).join('');
+
+export const isKanji = (ch: string) => /[一-鿿々]/.test(ch);

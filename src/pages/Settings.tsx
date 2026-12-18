@@ -5,8 +5,8 @@ import { downloadBackup, resetAll, restoreFromFile } from '../features/backup/ba
 import { scheduleDailyReminder } from '../features/reminders/reminders';
 import { formatDate } from '../lib/format';
 import { isNative } from '../lib/platform';
-import { hasJapaneseVoice, speak, speechSupported } from '../lib/speech';
-import { useSettings, type QuizMode, type Settings } from '../store/settings';
+import { hasJapaneseVoice, japaneseVoices, speak, speechSupported } from '../lib/speech';
+import { useSettings, type QuizMode, type ReviewDirection, type Settings, type Theme } from '../store/settings';
 
 export default function SettingsPage() {
   const s = useSettings();
@@ -15,11 +15,15 @@ export default function SettingsPage() {
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [voiceOk, setVoiceOk] = useState<boolean | null>(null);
   const [reminderMsg, setReminderMsg] = useState<string | null>(null);
+  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
 
   useEffect(() => {
     if (!speechSupported()) return setVoiceOk(false);
     // Danh sách giọng nạp không đồng bộ, đợi một chút rồi kiểm tra.
-    const t = setTimeout(() => void hasJapaneseVoice().then(setVoiceOk), 700);
+    const t = setTimeout(() => {
+      void hasJapaneseVoice().then(setVoiceOk);
+      setVoices(japaneseVoices());
+    }, 700);
     return () => clearTimeout(t);
   }, []);
 
@@ -84,6 +88,46 @@ export default function SettingsPage() {
           <span>Hiện furigana</span>
           <Toggle checked={s.furigana} onChange={(v) => s.update({ furigana: v })} label="Hiện furigana" />
         </div>
+        <Row label="Giao diện">
+          <Segmented<Theme>
+            label="Giao diện"
+            value={s.theme}
+            onChange={(v) => s.update({ theme: v })}
+            options={[
+              { value: 'system', label: 'Theo máy' },
+              { value: 'light', label: 'Sáng' },
+              { value: 'dark', label: 'Tối' },
+            ]}
+          />
+        </Row>
+      </Card>
+
+      <Card className="space-y-4">
+        <h2 className="font-semibold">Ôn tập</h2>
+        <Row label={`Mức ghi nhớ mong muốn: ${Math.round(s.retention * 100)}%`}>
+          <input type="range" min={0.8} max={0.97} step={0.01} value={s.retention} onChange={(e) => s.update({ retention: Number(e.target.value) })} className="w-full accent-[var(--accent)]" aria-label="Mức ghi nhớ" />
+          <p className="mt-1 text-xs text-muted">Cao hơn thì nhớ chắc hơn nhưng phải ôn nhiều lượt hơn. 90% là mức cân bằng.</p>
+        </Row>
+        <Row label="Chiều hỏi">
+          <Segmented<ReviewDirection>
+            label="Chiều hỏi"
+            value={s.reviewDirection}
+            onChange={(v) => s.update({ reviewDirection: v })}
+            options={[
+              { value: 'mixed', label: 'Trộn' },
+              { value: 'jp', label: 'Chữ→Nghĩa' },
+              { value: 'vi', label: 'Nghĩa→Chữ' },
+              { value: 'listen', label: 'Nghe' },
+            ]}
+          />
+        </Row>
+        <div className="flex items-center justify-between">
+          <div>
+            <div>Gõ cách đọc trước khi lật thẻ</div>
+            <div className="text-xs text-muted">Gõ romaji hoặc kana, máy chấm rồi mới lật.</div>
+          </div>
+          <Toggle checked={s.typeBeforeFlip} onChange={(v) => s.update({ typeBeforeFlip: v })} label="Gõ trước khi lật" />
+        </div>
       </Card>
 
       <Card className="space-y-4">
@@ -102,6 +146,18 @@ export default function SettingsPage() {
             </button>
           </div>
         </Row>
+        {voices.length > 1 && (
+          <Row label="Giọng đọc">
+            <select value={s.voice} onChange={(e) => s.update({ voice: e.target.value })} className="w-full rounded-xl border border-line bg-card px-3 py-2" aria-label="Giọng đọc">
+              <option value="">Tự chọn</option>
+              {voices.map((v) => (
+                <option key={v.name} value={v.name}>
+                  {v.name}
+                </option>
+              ))}
+            </select>
+          </Row>
+        )}
         {voiceOk === false && (
           <p className="rounded-xl bg-warn-soft px-3 py-2 text-sm text-warn">
             Máy chưa có giọng đọc tiếng Nhật. iPhone: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → thêm Tiếng Nhật. Android: Cài đặt → Ngôn ngữ → Chuyển văn bản thành giọng nói → cài dữ liệu giọng Nhật cho “Dịch vụ lời nói của Google”.

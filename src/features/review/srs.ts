@@ -1,8 +1,18 @@
-import { createEmptyCard, fsrs, generatorParameters, Rating, State, type Card } from 'ts-fsrs';
+import { createEmptyCard, fsrs, generatorParameters, Rating, State, type Card, type FSRS, type Grade } from 'ts-fsrs';
 import { db as defaultDb, type CardRow, type NihongoDB } from '../../db';
+import { getSettings } from '../../store/settings';
 import { DECK_BY_ID, cardTypeOf, deckItems, type LimitKey, type StudyItem } from '../decks/decks';
 
-const scheduler = fsrs(generatorParameters({ enable_fuzz: true, request_retention: 0.9 }));
+let cached: { r: number; s: FSRS } | null = null;
+/** Bộ lập lịch FSRS theo mức ghi nhớ trong Cài đặt; có độ lệch ngẫu nhiên (fuzz) như Anki. */
+export function scheduler(): FSRS {
+  const r = getSettings().retention ?? 0.9;
+  if (cached?.r !== r) cached = { r, s: fsrs(generatorParameters({ enable_fuzz: true, request_retention: r })) };
+  return cached.s;
+}
+
+/** Quên từ ngần này lần thì coi là "từ hay quên". */
+export const LEECH_LAPSES = 3;
 
 export const MAX_REVIEWS_PER_SESSION = 80;
 const DAY = 86_400_000;
@@ -23,7 +33,7 @@ const limitKeyOfDeck = (deckId: string): LimitKey => {
 export async function getDueCards(decks: string[], now = Date.now(), db: NihongoDB = defaultDb): Promise<CardRow[]> {
   const set = new Set(decks);
   const rows = await db.cards.where('due').belowOrEqual(now).toArray();
-  return rows.filter((c) => set.has(c.deck));
+  return rows.filter((c) => set.has(c.deck) && !c.suspended);
 }
 
 /** Số mục mới đã giới thiệu hôm nay, theo loại giới hạn. */
@@ -79,23 +89,106 @@ export async function buildSession(
 
 /** Ghi một câu trả lời: đúng → Good, sai → Again; FSRS tính hạn ôn mới. */
 export async function recordAnswer(item: StudyItem, correct: boolean, now = new Date(), db: NihongoDB = defaultDb): Promise<CardRow> {
-  const existing = await db.cards.get(item.cardId);
-  const card: Card = existing?.fsrs ?? createEmptyCard(now);
-  const rating = correct ? Rating.Good : Rating.Again;
-  const next = scheduler.next(card, now, rating).card;
-  const row: CardRow = {
+  return (await rateItem(item, correct ? Rating.Good : Rating.Again, now, db)).after;
+}
+
+/**
+ * Đánh giá một thẻ theo 4 mức (1 Quên, 2 Khó, 3 Được, 4 Dễ).
+ * Trả về thẻ trước (để Hoàn tác) và sau khi đánh giá.
+ */
+export async function rateItem(
+  item: Pick<StudyItem, 'cardId' | 'deck' | 'kind'>,
+  rating: Grade,
+  now = new Date(),
+  db: NihongoDB = defaultDb,
+): Promise<{ before: CardRow | undefined; after: CardRow }> {
+  const before = await db.cards.get(item.cardId);
+  const card: Card = before?.fsrs ?? createEmptyCard(now);
+  const next = scheduler().next(card, now, rating).card;
+  const after: CardRow = {
     id: item.cardId,
-    type: cardTypeOf(item),
+    type: cardTypeOf(item as StudyItem),
     deck: item.deck,
     due: new Date(next.due).getTime(),
-    introducedAt: existing?.introducedAt ?? now.getTime(),
+    introducedAt: before?.introducedAt ?? now.getTime(),
     fsrs: next,
+    ...(before?.suspended ? { suspended: true } : {}),
   };
   await db.transaction('rw', db.cards, db.reviews, async () => {
-    await db.cards.put(row);
-    await db.reviews.add({ cardId: item.cardId, correct, rating, at: now.getTime() });
+    await db.cards.put(after);
+    await db.reviews.add({ cardId: item.cardId, correct: rating > Rating.Again, rating, at: now.getTime(), stateBefore: card.state });
   });
-  return row;
+  return { before, after };
+}
+
+/** Hoàn tác lần đánh giá vừa rồi: trả thẻ về như trước và xoá lượt ôn cuối của thẻ đó. */
+export async function undoRating(cardId: string, before: CardRow | undefined, db: NihongoDB = defaultDb): Promise<void> {
+  await db.transaction('rw', db.cards, db.reviews, async () => {
+    if (before) await db.cards.put(before);
+    else await db.cards.delete(cardId);
+    const last = await db.reviews.where('cardId').equals(cardId).last();
+    if (last?.id !== undefined) await db.reviews.delete(last.id);
+  });
+}
+
+/** Khoảng ôn tiếp theo cho từng mức đánh giá (để hiện trên nút). */
+export function previewIntervals(row: CardRow | undefined, now = new Date()): Record<Grade, number> {
+  const card = row?.fsrs ?? createEmptyCard(now);
+  const out = {} as Record<Grade, number>;
+  for (const g of [Rating.Again, Rating.Hard, Rating.Good, Rating.Easy] as Grade[])
+    out[g] = new Date(scheduler().next(card, now, g).card.due).getTime() - now.getTime();
+  return out;
+}
+
+/** Mọi thẻ đến hạn (không tính thẻ tạm ẩn), xáo thứ tự để không nhớ theo vị trí. */
+export async function dueCards(now = Date.now(), db: NihongoDB = defaultDb): Promise<CardRow[]> {
+  const rows = (await db.cards.where('due').belowOrEqual(now).toArray()).filter((c) => !c.suspended);
+  for (let i = rows.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [rows[i], rows[j]] = [rows[j], rows[i]];
+  }
+  return rows;
+}
+
+/** Tìm lại nội dung học của các thẻ (theo bộ của thẻ). */
+export async function resolveItems(rows: CardRow[]): Promise<Map<string, StudyItem>> {
+  const out = new Map<string, StudyItem>();
+  for (const deck of new Set(rows.map((r) => r.deck))) {
+    const want = new Set(rows.filter((r) => r.deck === deck).map((r) => r.id));
+    for (const it of await deckItems(deck)) if (want.has(it.cardId)) out.set(it.cardId, it);
+  }
+  return out;
+}
+
+/** Từ hay quên (quên từ 3 lần) và thẻ đang tạm ẩn. */
+export async function leeches(db: NihongoDB = defaultDb): Promise<CardRow[]> {
+  return (await db.cards.toArray())
+    .filter((c) => c.fsrs.lapses >= LEECH_LAPSES || c.suspended)
+    .sort((a, b) => b.fsrs.lapses - a.fsrs.lapses);
+}
+
+export const setSuspended = (id: string, suspended: boolean, db: NihongoDB = defaultDb) => db.cards.update(id, { suspended });
+/** Đưa thẻ vào hàng ôn ngay và bỏ tạm ẩn. */
+export const reviewNow = (id: string, db: NihongoDB = defaultDb) => db.cards.update(id, { due: Date.now(), suspended: false });
+
+/** Tỉ lệ nhớ thực tế 30 ngày: lượt ôn thẻ đã ở trạng thái Ôn tập, bao nhiêu lượt không bấm "Quên". */
+export async function actualRetention(now = Date.now(), db: NihongoDB = defaultDb): Promise<{ total: number; passed: number }> {
+  const rows = (await db.reviews.where('at').aboveOrEqual(now - 30 * DAY).toArray()).filter((r) => r.stateBefore === State.Review);
+  return { total: rows.length, passed: rows.filter((r) => r.rating > Rating.Again).length };
+}
+
+/** Lời khuyên theo tỉ lệ nhớ thực tế so với mức mong muốn. */
+export function retentionAdvice(total: number, passed: number, targetPct: number): string {
+  if (total < 30) return `Cần ít nhất 30 lượt ôn thẻ đã thuộc để đánh giá (hiện có ${total}). Mục tiêu: ${targetPct}%.`;
+  const r = Math.floor((passed * 100) / total);
+  return (
+    `Tỉ lệ nhớ thực tế 30 ngày: ${r}% (mục tiêu ${targetPct}%). ` +
+    (r < targetPct - 5
+      ? 'Thấp hơn mục tiêu: nên giảm số mục mới mỗi ngày và ôn đều hơn.'
+      : r > targetPct + 4
+        ? 'Cao hơn mục tiêu: bạn có thể tăng số mục mới mỗi ngày.'
+        : 'Đúng nhịp, cứ giữ như hiện tại.')
+  );
 }
 
 /** Thêm một mục vào ôn tập ngay (từ bài đọc, từ điển, câu sai khi thi thử). Trả về false nếu đã có. */

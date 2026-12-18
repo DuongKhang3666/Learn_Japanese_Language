@@ -6,7 +6,7 @@ import { BOX, samplePath, scoreStroke, type Pt } from './scoring';
 type Mode = 'anim' | 'trace' | 'free';
 
 /** Luyện viết một chữ: xem hoạt ảnh thứ tự nét → tô theo mẫu mờ → ẩn mẫu và tự viết. */
-export function StrokePractice({ char }: { char: string }) {
+export function StrokePractice({ char, onFinish }: { char: string; onFinish?: () => void }) {
   const [paths, setPaths] = useState<string[] | null | undefined>(undefined);
   const [mode, setMode] = useState<Mode>('anim');
 
@@ -30,7 +30,7 @@ export function StrokePractice({ char }: { char: string }) {
           { value: 'free', label: 'Tự viết' },
         ]}
       />
-      {mode === 'anim' ? <Animation key={char} paths={paths} /> : <Drawing key={`${char}-${mode}`} paths={paths} guide={mode === 'trace'} />}
+      {mode === 'anim' ? <Animation key={char} paths={paths} /> : <Drawing key={`${char}-${mode}`} paths={paths} guide={mode === 'trace'} onFinish={onFinish} />}
       <p className="text-center text-xs text-muted">{paths.length} nét · Nguồn nét: KanjiVG (CC BY-SA 3.0)</p>
     </div>
   );
@@ -100,7 +100,7 @@ function Animation({ paths }: { paths: string[] }) {
   );
 }
 
-function Drawing({ paths, guide }: { paths: string[]; guide: boolean }) {
+function Drawing({ paths, guide, onFinish }: { paths: string[]; guide: boolean; onFinish?: () => void }) {
   const targets = useMemo(() => paths.map((d) => samplePath(d)), [paths]);
   const svgRef = useRef<SVGSVGElement>(null);
   const [current, setCurrent] = useState<Pt[] | null>(null);
@@ -133,6 +133,7 @@ function Drawing({ paths, guide }: { paths: string[]; guide: boolean }) {
             const res = scoreStroke(current.length > 1 ? current : [current[0], current[0]], targets[done]);
             if (res.ok) {
               setDone((d) => d + 1);
+              if (done + 1 >= paths.length) onFinish?.();
               setHint(false);
               setMsg(done + 1 >= paths.length ? null : `Nét ${done + 1} đúng`);
             } else {

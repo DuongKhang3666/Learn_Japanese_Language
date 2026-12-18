@@ -7,11 +7,18 @@ import { getSettings } from '../store/settings';
 const native = Capacitor.isNativePlatform();
 let jaVoice: SpeechSynthesisVoice | null | undefined;
 
+/** Các giọng tiếng Nhật có trên máy (bản web). */
+export function japaneseVoices(): SpeechSynthesisVoice[] {
+  if (native || typeof window === 'undefined' || !('speechSynthesis' in window)) return [];
+  return window.speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().replace('_', '-').startsWith('ja'));
+}
+
 function pickVoice(): SpeechSynthesisVoice | null {
-  if (jaVoice !== undefined) return jaVoice;
-  const voices = window.speechSynthesis?.getVoices() ?? [];
+  const want = getSettings().voice;
+  if (jaVoice !== undefined && (!want || jaVoice?.name === want)) return jaVoice;
+  const voices = japaneseVoices();
   if (!voices.length) return null; // danh sách giọng có thể chưa nạp xong
-  jaVoice = voices.find((v) => v.lang === 'ja-JP') ?? voices.find((v) => v.lang.toLowerCase().startsWith('ja')) ?? null;
+  jaVoice = (want && voices.find((v) => v.name === want)) || voices.find((v) => v.lang === 'ja-JP') || voices[0];
   return jaVoice;
 }
 
@@ -59,4 +66,16 @@ export function speak(text: string, rate = getSettings().speechRate): Promise<vo
     u.onerror = () => resolve();
     synth.speak(u);
   });
+}
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** Nghe chậm: đọc chậm hơn, tách câu theo dấu câu và nghỉ giữa các cụm. */
+export async function speakSlow(text: string): Promise<void> {
+  const rate = Math.max(0.4, getSettings().speechRate * 0.7);
+  const parts = text.split(/(?<=[、。！？!?,，])/).map((p) => p.trim()).filter(Boolean);
+  for (const [i, p] of parts.entries()) {
+    await speak(p, rate);
+    if (i < parts.length - 1) await sleep(350);
+  }
 }

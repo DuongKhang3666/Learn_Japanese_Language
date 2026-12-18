@@ -5,7 +5,8 @@ import { LEVELS, loadLevel, type Level } from '../data/content';
 import { db } from '../db';
 import { wordMeaning } from '../features/quiz/questions';
 import { shuffle } from '../features/quiz/quiz';
-import { judgeSpeech, recognitionAvailable, recognizeOnce, ShadowRecorder } from '../features/speaking/speaking';
+import { charMarks, judgeSpeech, recognitionAvailable, recognizeOnce, ShadowRecorder } from '../features/speaking/speaking';
+import { kanaOfFurigana } from '../data/content';
 import { speak } from '../lib/speech';
 
 interface Target {
@@ -42,7 +43,7 @@ export default function SpeakPage() {
       const list =
         kind === 'word'
           ? shuffle(d.vocab).slice(0, 10).map((w) => ({ text: w.w, reading: w.r, meaning: wordMeaning(w) }))
-          : shuffle(d.vocab.filter((w) => w.ex[0] && w.ex[0].ja.length <= 24)).slice(0, 10).map((w) => ({ text: w.ex[0].ja, meaning: w.ex[0].vi ?? w.ex[0].en }));
+          : shuffle(d.vocab.filter((w) => w.ex[0] && w.ex[0].ja.length <= 24)).slice(0, 10).map((w) => ({ text: w.ex[0].ja, reading: kanaOfFurigana(w.ex[0].f), meaning: w.ex[0].vi ?? w.ex[0].en }));
       setTargets(list);
       setI(0);
       reset();
@@ -94,7 +95,7 @@ export default function SpeakPage() {
   };
 
   const compare = async () => {
-    await speak(t.reading ?? t.text);
+    await speak(kind === 'word' ? (t.reading ?? t.text) : t.text);
     if (myAudio) await new Audio(myAudio).play().catch(() => {});
   };
 
@@ -146,9 +147,9 @@ export default function SpeakPage() {
             {i + 1}/{targets.length}
           </div>
           <div className={`font-jp ${kind === 'word' ? 'text-5xl' : 'text-2xl'}`}>{t.text}</div>
-          {t.reading && t.reading !== t.text && <div className="font-jp text-muted">{t.reading}</div>}
+          {kind === 'word' && t.reading && t.reading !== t.text && <div className="font-jp text-muted">{t.reading}</div>}
           <div className="text-sm text-muted">{t.meaning}</div>
-          <SpeakButton text={t.reading ?? t.text} className="mx-auto" />
+          <SpeakButton text={kind === 'word' ? (t.reading ?? t.text) : t.text} className="mx-auto" />
 
           {mode === 'recognition' ? (
             <button onClick={() => void listen()} className={primaryBtn}>
@@ -179,7 +180,19 @@ export default function SpeakPage() {
             </div>
           )}
           {status && <p className="text-sm text-muted">{status}</p>}
-          {heard && <p className="font-jp text-sm">Nghe được: {heard[0] ?? '(không có)'}</p>}
+          {heard && (
+            <div className="space-y-1">
+              <p className="font-jp text-2xl tracking-wide">
+                {charMarks(t.reading ?? t.text, heard).map((m, k) => (
+                  <span key={k} className={m.ok ? 'text-good' : 'text-accent underline decoration-dotted'}>
+                    {m.ch}
+                  </span>
+                ))}
+              </p>
+              <p className="text-xs text-muted">Xanh: máy nghe ra · Đỏ: chưa nghe ra</p>
+              <p className="font-jp text-sm text-muted">Nghe được: {heard[0] ?? '(không có)'}</p>
+            </div>
+          )}
           {passed !== null && <p className={`font-semibold ${passed ? 'text-good' : 'text-accent'}`}>{passed ? 'Đạt!' : 'Chưa đạt, thử lại nhé.'}</p>}
           <button
             onClick={() => {

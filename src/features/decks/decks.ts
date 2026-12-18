@@ -1,6 +1,6 @@
 import { HIRAGANA, KATAKANA, type Kana } from '../../data/kana';
 import { LEVELS, loadLevel, type GrammarPoint, type KanjiEntry, type Level, type Word } from '../../data/content';
-import type { CardType } from '../../db';
+import { db, type CardType, type CustomWordRow } from '../../db';
 
 export type DeckKind = 'kana' | 'vocab' | 'kanji' | 'grammar' | 'pitch';
 
@@ -33,7 +33,16 @@ export const DECKS: DeckDef[] = [
   ),
 ];
 
-export const DECK_BY_ID = new Map(DECKS.map((d) => [d.id, d]));
+/** Bộ "Từ của tôi" không nằm trong DECKS (không chọn ở danh sách bộ học) nhưng vẫn có thẻ ôn. */
+export const CUSTOM_DECK: DeckDef = { id: 'custom', kind: 'vocab', label: 'Từ của tôi', short: '★' };
+
+export const DECK_BY_ID = new Map([...DECKS, CUSTOM_DECK].map((d) => [d.id, d]));
+
+/** Từ tự thêm, dạng Word để dùng chung câu hỏi và thẻ. Cấp chỉ để điền kiểu, không có nghĩa. */
+export function customItem(row: CustomWordRow): StudyItem {
+  const word: Word = { id: `c${row.id}`, w: row.w || row.r, r: row.r || row.w, en: '', vi: row.meaning, pos: [], ex: [] };
+  return { kind: 'word', cardId: `custom:${row.id}`, deck: 'custom', level: 'n5', word };
+}
 
 interface Base {
   cardId: string;
@@ -55,6 +64,7 @@ export type LimitKey = 'kana' | 'word' | 'kanji' | 'grammar' | 'pitch';
 export async function deckItems(deckId: string): Promise<StudyItem[]> {
   const def = DECK_BY_ID.get(deckId);
   if (!def) return [];
+  if (def.id === 'custom') return (await db.custom.toArray()).map(customItem);
   if (def.kind === 'kana') {
     const list = def.id === 'kana-h' ? HIRAGANA : KATAKANA;
     return list.map((kana) => ({ kind: 'kana', cardId: `kana:${kana.id}`, deck: deckId, kana }));

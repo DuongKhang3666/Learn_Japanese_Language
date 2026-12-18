@@ -3,8 +3,10 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { Card, PageTitle } from '../components/ui';
 import { db } from '../db';
 import { DECK_BY_ID } from '../features/decks/decks';
-import { BADGES, syncAchievements } from '../features/achievements/achievements';
-import { computeStreak, longestStreak, masteryOf, startOfDay } from '../features/review/srs';
+import { syncAchievements, xpOf, type Badge } from '../features/achievements/achievements';
+import { useSettings } from '../store/settings';
+import { Link } from 'react-router-dom';
+import { actualRetention, computeStreak, longestStreak, masteryOf, retentionAdvice, startOfDay } from '../features/review/srs';
 import { formatDate } from '../lib/format';
 
 const DAY = 86_400_000;
@@ -35,9 +37,12 @@ export default function Stats() {
       else s.learning++;
       perDeck.set(c.deck, s);
     }
-    return { streak: computeStreak(allTimes, now), best: longestStreak(allTimes), acc7: acc(7), acc30: acc(30), perDay, upcoming, perDeck, total: allTimes.length };
+    const xp = xpOf(allTimes, await db.lessons.toArray(), await db.flags.toArray(), now);
+    const ret = await actualRetention(now);
+    return { streak: computeStreak(allTimes, now), best: longestStreak(allTimes), acc7: acc(7), acc30: acc(30), perDay, upcoming, perDeck, total: allTimes.length, xp, ret };
   }, []);
-  const [badges, setBadges] = useState<Map<string, number>>(new Map());
+  const target = Math.round(useSettings((st) => st.retention) * 100);
+  const [badges, setBadges] = useState<{ badges: Badge[]; earned: Map<string, number> }>({ badges: [], earned: new Map() });
   useEffect(() => {
     void syncAchievements().then(setBadges);
   }, [data?.total]);
@@ -49,6 +54,14 @@ export default function Stats() {
   return (
     <div className="space-y-4 px-5 pb-28">
       <PageTitle>Tiến độ</PageTitle>
+      <XpCard xp={data.xp} />
+      <Card className="text-sm">
+        <h2 className="mb-1 font-semibold">Tỉ lệ nhớ</h2>
+        <p className="text-muted">{retentionAdvice(data.ret.total, data.ret.passed, target)}</p>
+        <Link to="/leeches" className="mt-2 inline-block text-accent underline">
+          Xem từ hay quên →
+        </Link>
+      </Card>
       <div className="grid grid-cols-2 gap-3">
         <Big value={`🔥 ${data.streak}`} label={`ngày liên tiếp (dài nhất ${data.best})`} />
         <Big value={data.total} label="lượt ôn tổng cộng" />
@@ -95,20 +108,56 @@ export default function Stats() {
         {data.perDeck.size === 0 && <p className="text-sm text-muted">Chưa có dữ liệu.</p>}
       </Card>
 
-      <h2 className="pt-2 text-sm font-semibold tracking-wide text-muted uppercase">Huy hiệu</h2>
+      <h2 className="pt-2 text-sm font-semibold tracking-wide text-muted uppercase">
+        Huy hiệu · {badges.badges.filter((b) => b.value >= b.goal).length}/{badges.badges.length}
+      </h2>
       <div className="grid grid-cols-3 gap-2">
-        {BADGES.map((b) => {
-          const at = badges.get(b.id);
+        {badges.badges.map((b) => {
+          const done = b.value >= b.goal;
+          const at = badges.earned.get(b.id);
           return (
-            <div key={b.id} className={`rounded-2xl border p-3 text-center ${at ? 'border-accent/40 bg-accent-soft' : 'border-line bg-card opacity-45'}`} title={b.desc}>
-              <div className="font-jp text-2xl">{b.icon}</div>
+            <div key={b.id} className={`rounded-2xl border p-3 text-center ${done ? 'border-accent/40 bg-accent-soft' : 'border-line bg-card'}`}>
+              <div className={`font-jp text-2xl ${done ? '' : 'opacity-40 grayscale'}`}>{b.icon}</div>
               <div className="mt-1 text-xs font-semibold">{b.title}</div>
-              {at && <div className="text-[10px] text-muted">{formatDate(at)}</div>}
+              {done ? (
+                at && <div className="text-[10px] text-muted">{formatDate(at)}</div>
+              ) : (
+                <>
+                  <div className="mt-1 h-1 overflow-hidden rounded-full bg-line">
+                    <div className="h-full bg-accent" style={{ width: `${Math.min(100, (b.value / b.goal) * 100)}%` }} />
+                  </div>
+                  <div className="mt-0.5 text-[10px] text-muted tabular-nums">
+                    {Math.min(b.value, b.goal)}/{b.goal}
+                  </div>
+                </>
+              )}
             </div>
           );
         })}
       </div>
     </div>
+  );
+}
+
+export function XpCard({ xp }: { xp: ReturnType<typeof xpOf> }) {
+  return (
+    <Card>
+      <div className="flex items-baseline justify-between">
+        <div>
+          <div className="text-xs text-muted">Cấp {xp.level}</div>
+          <div className="font-semibold">{xp.title}</div>
+        </div>
+        <div className="text-right text-sm text-muted tabular-nums">
+          {xp.total} XP{xp.today > 0 && <span className="text-good"> · +{xp.today} hôm nay</span>}
+        </div>
+      </div>
+      <div className="mt-2 h-2 overflow-hidden rounded-full bg-line">
+        <div className="h-full bg-accent" style={{ width: `${(xp.into / xp.size) * 100}%` }} />
+      </div>
+      <div className="mt-1 text-right text-[11px] text-muted tabular-nums">
+        {xp.into}/{xp.size} XP lên cấp {xp.level + 1}
+      </div>
+    </Card>
   );
 }
 

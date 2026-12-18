@@ -140,6 +140,8 @@ async function main() {
   const report = { vocab: {}, kanji: {}, grammar: {}, pitch: 0, pitchTotal: 0, viVocab: 0, viGrammar: 0, hanviet: 0 };
   const allWords = [];
 
+  // Bảng tra kanji gọn cho mọi cấp: chữ → [Hán Việt, nghĩa, cấp, số nét].
+  const kanjiIndex = {};
   for (const lv of LEVELS) {
     const vocabVi = readTsv(`vocab-${lv}.tsv`);
     const exVi = readTsv(`examples-${lv}.tsv`);
@@ -208,6 +210,7 @@ async function main() {
     report.vocab[lv] = vocab.length;
     report.kanji[lv] = kanji.length;
     report.grammar[lv] = grammar.length;
+    for (const k of kanji) kanjiIndex[k.c] ??= [k.hv, k.vi ?? k.en, lv, k.s];
     write(`${lv}.json`, { level: lv.toUpperCase(), vocab, kanji, grammar });
     write(`strokes/${lv}.json`, kanjiStrokes);
   }
@@ -225,6 +228,7 @@ async function main() {
       .join(' | '),
   ]);
   write('dict.json', dict);
+  write('kanji-index.json', kanjiIndex);
 
   // Nội dung AI viết: mẹo nhớ; bài đọc được tách từ và gắn furigana bằng kuromoji.
   write('mnemonics.json', JSON.parse(readFileSync(join(CONTENT, 'mnemonics.json'), 'utf8')));

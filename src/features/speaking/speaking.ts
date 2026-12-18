@@ -113,3 +113,36 @@ export class ShadowRecorder {
     });
   }
 }
+
+/**
+ * Chấm từng chữ: so cách đọc mẫu với câu nghe được (đều đưa về hiragana), đánh dấu chữ nào
+ * máy nghe ra (xanh) và chữ nào chưa nghe ra (đỏ). Lấy phương án nhận dạng khớp nhất.
+ */
+export function charMarks(targetReading: string, heard: string[]): { ch: string; ok: boolean }[] {
+  const t = [...normalizeJa(targetReading)];
+  let best: boolean[] = t.map(() => false);
+  let bestN = -1;
+  for (const h of heard) {
+    const y = [...normalizeJa(h)];
+    // LCS để căn chữ.
+    const dp = Array.from({ length: t.length + 1 }, () => new Array<number>(y.length + 1).fill(0));
+    for (let i = t.length - 1; i >= 0; i--)
+      for (let j = y.length - 1; j >= 0; j--) dp[i][j] = t[i] === y[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    const marks = t.map(() => false);
+    let i = 0;
+    let j = 0;
+    while (i < t.length && j < y.length) {
+      if (t[i] === y[j]) {
+        marks[i] = true;
+        i++;
+        j++;
+      } else if (dp[i + 1][j] >= dp[i][j + 1]) i++;
+      else j++;
+    }
+    if (dp[0][0] > bestN) {
+      bestN = dp[0][0];
+      best = marks;
+    }
+  }
+  return t.map((ch, i) => ({ ch, ok: best[i] }));
+}

@@ -97,6 +97,7 @@ export default function ExamPage() {
       <div className="space-y-4 px-5 pt-8 pb-28">
         <h1 className="text-2xl font-bold">Kết quả {level.toUpperCase()}</h1>
         <div className="text-center text-5xl font-bold text-accent">{t ? Math.round((c / t) * 100) : 0}%</div>
+        <p className={`text-center font-semibold ${t && (c / t) * 100 >= 60 ? 'text-good' : 'text-accent'}`}>{t && (c / t) * 100 >= 60 ? 'Đạt (từ 60%)' : 'Chưa đạt (cần 60%)'}</p>
         <Card className="space-y-2">
           {result.map((s) => (
             <div key={s.name} className="flex justify-between">

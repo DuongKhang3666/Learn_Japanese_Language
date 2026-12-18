@@ -7,7 +7,12 @@ import { LEVELS, loadLevel, stripFurigana, type Example, type GrammarPoint, type
 import { ALL_KANA } from '../data/kana';
 import { Editable, useEdits } from '../features/edits/edits';
 import { grammarMeaning, kanjiMeaning, wordMeaning } from '../features/quiz/questions';
-import { addToReview } from '../features/review/srs';
+import { addToReview, rateItem } from '../features/review/srs';
+import { grammarFlag, setFlag } from '../features/course/course';
+import { KanjiBreakdown } from '../components/KanjiBreakdown';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { Rating, State } from 'ts-fsrs';
+import { db } from '../db';
 import { useMasteryMap } from '../features/review/useProgress';
 import { StrokePractice } from '../features/writing/StrokePractice';
 import { shuffle } from '../features/quiz/quiz';
@@ -100,6 +105,7 @@ export function WordPage() {
           EN: {word.en}
           {word.pos.length > 0 && ` · ${word.pos.join(', ')}`}
         </p>
+        <KanjiBreakdown word={word.w} className="!justify-start" />
         {word.p && (
           <Card>
             <h2 className="mb-2 text-sm font-semibold text-muted">Trọng âm (Tokyo)</h2>
@@ -233,9 +239,31 @@ export function GrammarPage() {
         <ExampleList list={g.ex} />
         <h2 className="pt-2 font-semibold">Bài tập: sắp xếp câu</h2>
         <Reorder examples={g.ex} />
+        <GrammarDone level={lv as Level} g={g} />
         <ReviewButton cardId={`grammar:${g.id}`} make={() => ({ kind: 'grammar', cardId: `grammar:${g.id}`, deck: `grammar-${lv}`, level: lv as Level, grammar: g })} />
       </div>
     </div>
+  );
+}
+
+/** Đánh dấu bài ngữ pháp đã học trên lộ trình; mẫu này vào lịch ôn tập như một thẻ mới. */
+function GrammarDone({ level, g }: { level: Level; g: GrammarPoint }) {
+  const navigate = useNavigate();
+  const id = grammarFlag(level, g.id);
+  const done = useLiveQuery(() => db.flags.get(id), [id]);
+  if (done) return <p className="text-center text-sm text-good">✓ Đã học bài ngữ pháp này</p>;
+  return (
+    <button
+      className="w-full rounded-2xl bg-accent px-5 py-3.5 font-semibold text-white active:scale-[0.98]"
+      onClick={async () => {
+        await setFlag(id);
+        const card = await db.cards.get(`grammar:${g.id}`);
+        if (!card || card.fsrs.state === State.New) await rateItem({ kind: 'grammar', cardId: `grammar:${g.id}`, deck: `grammar-${level}` }, Rating.Good);
+        navigate(-1);
+      }}
+    >
+      Đã học xong bài này
+    </button>
   );
 }
 
@@ -335,7 +363,7 @@ export function WritePage() {
             ))}
           </div>
         )}
-        <StrokePractice char={chars[i] ?? text} />
+        <StrokePractice char={chars[i] ?? text} onFinish={() => void setFlag(`wr:${chars[i] ?? text}`)} />
         <p className="text-xs text-muted">Luyện viết không tính vào lịch ôn tập.</p>
       </div>
     </div>

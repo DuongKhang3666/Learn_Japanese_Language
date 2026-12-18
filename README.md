@@ -9,17 +9,27 @@ Tiến độ lưu trên máy. Thỉnh thoảng hãy vào Cài đặt → *Xuất
 
 ## Có gì
 
-| Phần | Nội dung |
-|---|---|
-| Bảng chữ | 233 Hiragana/Katakana, mẹo nhớ tiếng Việt, luyện viết từng nét |
-| Ôn tập | FSRS (ts-fsrs), trắc nghiệm hoặc gõ romaji, phát âm |
-| Từ vựng | 7.811 từ N5–N1 kèm ví dụ (nghĩa tiếng Việt đầy đủ cho N5, N4) |
-| Kanji | 2.383 chữ, âm Hán Việt, luyện viết theo KanjiVG |
-| Ngữ pháp | 526 mẫu N5–N1, bài sắp xếp câu |
-| Trọng âm | Đồ thị cao độ cho ~93% số từ |
-| Luyện | 15 bài đọc có furigana (chạm để tra), thi thử tự sinh theo thời gian JLPT, luyện nói |
-| Tra cứu | Từ điển offline 22.682 mục (JMdict common) |
-| Tiến độ | Chuỗi ngày, độ chính xác, biểu đồ, huy hiệu mốc |
+### Học
+- **Lộ trình** đi theo thứ tự: Bảng chữ (Hiragana → Katakana) → N5 → N1. Mỗi cấp gồm bài từ vựng 10 từ, xen giữa là bài kanji 5 chữ, bài ngữ pháp, và bài đọc (đặt sau bài từ vựng đã có đủ từ). Mỗi bài: xem trước → học từng thẻ → kiểm tra cuối bài (câu sai hỏi lại). Nút **Học tiếp** đưa thẳng tới mục kế.
+- Thẻ từ có **nghĩa từng chữ Hán**, kèm âm Hán Việt (教室 = 教 GIÁO dạy + 室 THẤT phòng), câu ví dụ có furigana, phát âm.
+- 233 Hiragana/Katakana có mẹo nhớ tiếng Việt; 2.383 kanji có âm Hán Việt và nét viết; 526 mẫu ngữ pháp; trọng âm cho ~93% số từ.
+
+### Ôn tập
+- Thẻ lật, đánh giá **Quên / Khó / Được / Dễ** theo FSRS. Nút có hiện khoảng ôn tiếp theo. Mức ghi nhớ chỉnh được.
+- Chiều hỏi Chữ → Nghĩa, Nghĩa → Chữ, Nghe → Nghĩa, hoặc **Trộn**. Có tuỳ chọn **gõ cách đọc trước khi lật**, **Gợi ý** (số chữ, Hán Việt), **Hoàn tác**, **Nghe chậm**.
+- Lịch ôn lệch ngẫu nhiên và xáo thứ tự. **Từ hay quên** (quên từ 3 lần): ôn riêng hoặc tạm ẩn.
+- **Học theo bộ** (kiểu trắc nghiệm) vẫn giữ cho ai muốn tự chọn bộ kana/từ/kanji/ngữ pháp/trọng âm.
+
+### Luyện tập
+- **Trắc nghiệm** (bảng chữ, từ đã học, N5–N1), **Luyện câu** (sắp xếp câu, điền từ, nghe hiểu, đọc hiểu, nghe từ), **Viết câu** (dịch Việt → Nhật, đặt câu với từ).
+- **Luyện viết** theo nét KanjiVG, có mục lục: Hiragana, Katakana, kanji theo cấp, kanji đã học, sắp theo số nét.
+- **Luyện nói**: máy chấm từng chữ (xanh nghe ra, đỏ chưa nghe ra); iPhone dùng shadowing.
+- **Thi thử JLPT** tự sinh, tính giờ theo đề thật, đạt từ 60%, lưu điểm cao nhất. **15 bài đọc** có furigana, chạm để tra, nghe cả bài.
+
+### Công cụ
+- Từ điển offline 22.682 mục. **Từ của tôi**: thêm từ gặp ngoài đời vào ôn tập (gợi ý cách đọc, nghĩa từ từ điển).
+- **Tiến độ**: chuỗi ngày, **XP và cấp độ**, **tỉ lệ nhớ thực tế** kèm lời khuyên, biểu đồ, 30 huy hiệu.
+- Cài đặt: số mục mới, mức ghi nhớ, chiều hỏi, **chọn giọng đọc**, **giao diện sáng/tối**, nhắc học (Android), sao lưu (trang chủ nhắc sau 7 ngày).
 
 Nghĩa nào chưa có tiếng Việt sẽ hiện tiếng Anh, gắn nhãn **EN**. Bấm **Sửa** để tự ghi nghĩa của mình (được lưu trong bản sao lưu).
 

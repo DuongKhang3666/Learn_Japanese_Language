@@ -1,141 +1,217 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useLiveQuery } from 'dexie-react-hooks';
 import { Card, primaryBtn } from '../components/ui';
-import { LEVELS } from '../data/content';
-import { DECKS, DECK_BY_ID } from '../features/decks/decks';
-import { useDeckTotals, useProgress } from '../features/review/useProgress';
-import { relativeTime } from '../lib/format';
+import { db } from '../db';
+import { xpOf } from '../features/achievements/achievements';
+import { downloadBackup } from '../features/backup/backup';
+import { doneIds, itemRoute, itemTitle, nextItem, type PathItem } from '../features/course/course';
+import { computeStreak, startOfDay } from '../features/review/srs';
+import { isIOS, isNative, isStandalone } from '../lib/platform';
+import { hasJapaneseVoice, speechSupported } from '../lib/speech';
 import { useSettings } from '../store/settings';
+import { XpCard } from './Stats';
+
+function greeting() {
+  const h = new Date().getHours();
+  if (h >= 4 && h <= 10) return 'Chào buổi sáng';
+  if (h >= 11 && h <= 13) return 'Chào buổi trưa';
+  if (h >= 14 && h <= 17) return 'Chào buổi chiều';
+  return 'Chào buổi tối';
+}
+
+const TILES: { to: string; icon: string; label: string }[] = [
+  { to: '/quiz', icon: '✅', label: 'Trắc nghiệm' },
+  { to: '/write', icon: '✍️', label: 'Luyện viết' },
+  { to: '/sentences', icon: '🔀', label: 'Luyện câu' },
+  { to: '/practice', icon: '🏆', label: 'Thi thử JLPT' },
+  { to: '/speak', icon: '🎙️', label: 'Luyện nói' },
+  { to: '/sentence-writing', icon: '📝', label: 'Viết câu' },
+  { to: '/chart', icon: 'あ', label: 'Bảng chữ' },
+  { to: '/add', icon: '➕', label: 'Thêm từ mới' },
+  { to: '/mywords', icon: '★', label: 'Từ của tôi' },
+  { to: '/practice#readings', icon: '📖', label: 'Bài đọc' },
+];
 
 export default function Home() {
-  const { decks, lastBackupAt, toggleDeck } = useSettings();
-  const p = useProgress();
-  const [picking, setPicking] = useState(false);
-  const totals = useDeckTotals(decks);
+  const s = useSettings();
+  const data = useLiveQuery(async () => {
+    const now = Date.now();
+    const t0 = startOfDay(now);
+    const [times, lessons, flags, due, newToday, anyCard] = await Promise.all([
+      db.reviews.orderBy('at').keys() as Promise<number[]>,
+      db.lessons.toArray(),
+      db.flags.toArray(),
+      db.cards.where('due').belowOrEqual(now).filter((c) => !c.suspended).count(),
+      db.cards.where('introducedAt').aboveOrEqual(t0).filter((c) => c.type === 'word').count(),
+      db.cards.count(),
+    ]);
+    return {
+      streak: computeStreak(times, now),
+      reviewsToday: times.filter((t) => t >= t0).length,
+      xp: xpOf(times, lessons, flags, now),
+      due,
+      newToday,
+      anyCard,
+      done: new Set([...lessons.map((l) => l.id), ...flags.map((f) => f.id)]),
+    };
+  }, []);
+  const [next, setNext] = useState<PathItem | null | undefined>(undefined);
+  const [noVoice, setNoVoice] = useState(false);
 
-  const due = p ? decks.reduce((n, d) => n + (p.perDeck.get(d)?.due ?? 0), 0) : 0;
-  const learnedAny = p ? p.perDeck.size > 0 : false;
-  const backupOld = learnedAny && (!lastBackupAt || Date.now() - lastBackupAt > 14 * 86_400_000);
+  useEffect(() => {
+    if (data) void doneIds().then(nextItem).then(setNext);
+  }, [data?.done.size]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (!speechSupported()) return setNoVoice(true);
+    const t = setTimeout(() => void hasJapaneseVoice().then((ok) => setNoVoice(!ok)), 1200);
+    return () => clearTimeout(t);
+  }, []);
+
+  if (!data) return null;
+  const goal = Math.max(1, s.newWords);
+  const rest = data.newToday >= s.newWords && next?.kind === 'vocab';
+  const backupDays = s.lastBackupAt ? Math.floor((Date.now() - s.lastBackupAt) / 86_400_000) : null;
+  const remindBackup = data.anyCard > 0 && (backupDays === null || backupDays >= 7) && Date.now() > s.backupSnoozeUntil;
 
   return (
-    <div className="pb-28">
-      <header className="flex items-center justify-between px-5 pt-6 pb-4">
-        <div>
-          <p className="text-sm text-muted">Hôm nay</p>
-          <h1 className="text-2xl font-bold tracking-tight">Nihongo</h1>
+    <div className="space-y-4 px-5 pt-6 pb-28">
+      <header className="flex items-start gap-2">
+        <div className="min-w-0 flex-1">
+          <h1 className="text-2xl font-bold tracking-tight">{greeting()} 👋</h1>
+          <p className="font-jp text-sm text-muted">頑張って！ Ganbatte! · Cố lên!</p>
         </div>
-        <div className="flex items-center gap-2">
-          {p && p.streak > 0 && (
-            <div className="rounded-full bg-accent-soft px-3 py-1 text-sm font-semibold text-accent" title="Chuỗi ngày học liên tiếp">
-              🔥 {p.streak} ngày
-            </div>
-          )}
-          <Link to="/settings" aria-label="Cài đặt" className="flex h-10 w-10 items-center justify-center rounded-full text-muted active:bg-line">
-            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" aria-hidden>
-              <circle cx="12" cy="12" r="3" />
-              <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" />
-            </svg>
-          </Link>
+        <div className="rounded-full bg-accent-soft px-3 py-1 text-sm font-semibold text-accent" title="Chuỗi ngày học liên tiếp">
+          🔥 {data.streak}
         </div>
+        <Link to="/settings" aria-label="Cài đặt" className="flex h-9 w-9 items-center justify-center rounded-full text-xl text-muted active:bg-line">
+          ⚙︎
+        </Link>
       </header>
 
-      <div className="space-y-4 px-5">
-        <Card className="p-5">
-          <div className="grid grid-cols-2 divide-x divide-line text-center">
-            <div>
-              <div className="text-4xl font-bold tabular-nums">{p ? due : '–'}</div>
-              <div className="mt-1 text-sm text-muted">cần ôn</div>
+      {!isNative && isIOS && !isStandalone && !s.installHintDismissed && (
+        <Card className="flex gap-2 bg-accent-soft/40">
+          <div className="text-sm">
+            <div className="font-semibold">Cài app lên màn hình chính</div>
+            Trong Safari, bấm <b>Chia sẻ</b> → <b>Thêm vào MH chính</b>. App mở toàn màn hình và dùng được khi không có mạng.
+          </div>
+          <button onClick={() => s.update({ installHintDismissed: true })} className="h-8 w-8 shrink-0 text-lg text-muted" aria-label="Ẩn gợi ý">
+            ×
+          </button>
+        </Card>
+      )}
+
+      {remindBackup && (
+        <Card className="border-warn/40 bg-warn-soft text-sm">
+          <div className="font-semibold text-warn">{backupDays === null ? 'Bạn chưa sao lưu tiến độ lần nào' : `Đã ${backupDays} ngày chưa sao lưu`}</div>
+          <p className="mt-1">Tiến độ chỉ nằm trên máy này. Xoá dữ liệu trình duyệt hay gỡ app là mất hết.</p>
+          <div className="mt-2 flex gap-2">
+            <button onClick={() => void downloadBackup()} className="rounded-xl bg-accent px-4 py-2 font-semibold text-white">
+              Sao lưu ngay
+            </button>
+            <button onClick={() => s.update({ backupSnoozeUntil: Date.now() + 3 * 86_400_000 })} className="px-3 py-2 text-muted">
+              Để sau
+            </button>
+          </div>
+        </Card>
+      )}
+
+      {noVoice && (
+        <Link to="/settings" className="block rounded-2xl border border-warn/40 bg-warn-soft px-4 py-3 text-sm text-warn">
+          Máy chưa có giọng đọc tiếng Nhật nên chưa nghe được phát âm. Chạm để xem cách cài →
+        </Link>
+      )}
+
+      <XpCard xp={data.xp} />
+
+      <Card className="space-y-2">
+        <div className="font-semibold">Hôm nay</div>
+        <div className="text-sm">
+          Từ mới: {data.newToday} / {goal}
+        </div>
+        <div className="h-2 overflow-hidden rounded-full bg-line">
+          <div className="h-full bg-good" style={{ width: `${Math.min(100, (data.newToday / goal) * 100)}%` }} />
+        </div>
+        <div className="text-sm text-muted">
+          Đã ôn: {data.reviewsToday} lượt · Cần ôn: {data.due}
+        </div>
+        {data.due > 0 ? (
+          <Link to="/review" className={`mt-2 block ${primaryBtn}`}>
+            Ôn tập ({data.due})
+          </Link>
+        ) : (
+          <p className="pt-1 text-sm text-good">Không có thẻ cần ôn 🎉</p>
+        )}
+      </Card>
+
+      {next && (
+        <Link to={itemRoute(next)} className={`flex items-center gap-3 rounded-2xl border px-4 py-4 active:scale-[0.99] ${rest ? 'border-line bg-card opacity-80' : 'border-accent/50 bg-accent-soft/40'}`}>
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent font-jp text-lg text-white">
+            {{ kana: 'あ', vocab: '語', kanji: '字', grammar: '文', reading: '読' }[next.kind]}
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="text-xs font-semibold text-accent">
+              {rest ? `Đã đủ ${data.newToday} từ mới hôm nay 🎯` : next.kind === 'kana' ? 'Bước 1: Bảng chữ cái' : data.done.size === 0 ? 'Bắt đầu lộ trình' : 'Học tiếp'}
             </div>
-            <div>
-              <div className="text-4xl font-bold tabular-nums">{p?.newToday ?? '–'}</div>
-              <div className="mt-1 text-sm text-muted">mục mới hôm nay</div>
+            <div className="font-semibold">{itemTitle(next)}</div>
+            <div className="text-xs text-muted">
+              {rest
+                ? 'Nên ôn tập rồi mai học tiếp: học dồn làm số thẻ cần ôn tăng vọt.'
+                : next.kind === 'vocab'
+                  ? `${next.words.length} từ mới, kèm kiểm tra cuối bài`
+                  : next.kind === 'kana'
+                    ? next.sub
+                    : next.kind === 'kanji'
+                      ? `${next.kanji.length} chữ Hán: âm Hán Việt, nghĩa, cách viết`
+                      : next.kind === 'grammar'
+                        ? 'Giải thích, ví dụ, bài sắp xếp câu'
+                        : 'Đọc hiểu, nghe, câu hỏi'}
             </div>
           </div>
-          <Link to="/study" className={`mt-5 block ${primaryBtn}`}>
-            {due > 0 ? 'Ôn tập và học mới' : 'Học mới'}
+          <span className="rounded-xl bg-card px-3 py-1.5 text-sm font-semibold">{rest ? 'Vẫn học' : 'Học'}</span>
+        </Link>
+      )}
+
+      <h2 className="pt-2 text-sm font-semibold tracking-wide text-muted uppercase">Luyện tập</h2>
+      <div className="grid grid-cols-2 gap-2">
+        {TILES.map((t) => (
+          <Link key={t.label} to={t.to} className="flex items-center gap-3 rounded-2xl border border-line bg-card px-3 py-3 active:scale-[0.98]">
+            <span className="font-jp text-xl">{t.icon}</span>
+            <span className="text-sm font-semibold">{t.label}</span>
           </Link>
-          {p?.nextDue && due === 0 && <p className="mt-2 text-center text-xs text-muted">Lượt ôn tiếp theo: {relativeTime(p.nextDue)}</p>}
-        </Card>
-
-        {backupOld && (
-          <Link to="/settings" className="block rounded-2xl border border-warn/40 bg-warn-soft px-4 py-3 text-sm text-warn">
-            {lastBackupAt ? 'Đã hơn 14 ngày chưa sao lưu.' : 'Bạn chưa sao lưu lần nào.'} Chạm để xuất file sao lưu →
-          </Link>
-        )}
-
-        <div className="flex items-baseline justify-between pt-2">
-          <h2 className="text-sm font-semibold tracking-wide text-muted uppercase">Bộ đang học</h2>
-          <button onClick={() => setPicking((v) => !v)} className="text-sm font-medium text-accent">
-            {picking ? 'Xong' : 'Chọn bộ học'}
-          </button>
-        </div>
-
-        {picking ? (
-          <DeckPicker selected={decks} toggle={toggleDeck} />
-        ) : decks.length === 0 ? (
-          <Card className="text-center text-muted">Chưa bật bộ học nào. Chạm "Chọn bộ học".</Card>
-        ) : (
-          decks.map((id) => {
-            const def = DECK_BY_ID.get(id);
-            if (!def) return null;
-            const s = p?.perDeck.get(id);
-            const total = totals.get(id) ?? 0;
-            const known = s?.known ?? 0;
-            const learning = s?.learning ?? 0;
-            return (
-              <Card key={id} className="flex items-center gap-4">
-                <div className="font-jp flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-2xl text-accent">{def.short}</div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="font-semibold">{def.label}</span>
-                    <span className="text-sm text-muted tabular-nums">
-                      {known}/{total || '…'}
-                    </span>
-                  </div>
-                  <div className="mt-2 flex h-2 overflow-hidden rounded-full bg-line" aria-hidden>
-                    <div className="bg-good" style={{ width: total ? `${(known / total) * 100}%` : 0 }} />
-                    <div className="bg-warn/70" style={{ width: total ? `${(learning / total) * 100}%` : 0 }} />
-                  </div>
-                  <div className="mt-1 text-xs text-muted">
-                    {learning} đang học{s?.due ? ` · ${s.due} cần ôn` : ''}
-                  </div>
-                </div>
-              </Card>
-            );
-          })
-        )}
+        ))}
       </div>
     </div>
   );
 }
 
-function DeckPicker({ selected, toggle }: { selected: string[]; toggle: (id: string) => void }) {
-  const groups = [{ title: 'Bảng chữ', ids: ['kana-h', 'kana-k'] }, ...LEVELS.map((lv) => ({ title: lv.toUpperCase(), ids: DECKS.filter((d) => d.level === lv).map((d) => d.id) }))];
+/** Màn hình chào lần đầu: chọn số từ mới mỗi ngày. */
+export function Onboarding() {
+  const s = useSettings();
+  const [perDay, setPerDay] = useState(10);
   return (
-    <div className="space-y-3">
-      {groups.map((g) => (
-        <Card key={g.title}>
-          <h3 className="mb-2 text-sm font-semibold text-muted">{g.title}</h3>
-          <div className="flex flex-wrap gap-2">
-            {g.ids.map((id) => {
-              const on = selected.includes(id);
-              const def = DECK_BY_ID.get(id)!;
-              return (
-                <button
-                  key={id}
-                  onClick={() => toggle(id)}
-                  aria-pressed={on}
-                  className={`rounded-full border px-3 py-1.5 text-sm ${on ? 'border-accent bg-accent text-white' : 'border-line bg-card'}`}
-                >
-                  {def.kind === 'kana' ? def.label : def.label.replace(/ N\d$/, '')}
-                  {def.kind === 'pitch' && ' (tuỳ chọn)'}
-                </button>
-              );
-            })}
-          </div>
-        </Card>
-      ))}
-      <p className="text-xs text-muted">Học tự do, không cần học xong cấp này mới mở cấp sau. Giới hạn mục mới mỗi ngày chỉnh trong Cài đặt.</p>
+    <div className="mx-auto max-w-md space-y-5 px-6 pt-14 pb-10">
+      <div className="text-center font-jp text-6xl text-accent">日本語</div>
+      <h1 className="text-center text-2xl font-bold">Học tiếng Nhật</h1>
+      <p className="text-center text-muted">Từ bảng chữ cái tới JLPT N1: 7.800 từ, 2.400 kanji có âm Hán Việt, 526 mẫu ngữ pháp, ôn tập thông minh FSRS. Chạy offline.</p>
+      <Card>
+        <div className="mb-2 font-semibold">Cách học</div>
+        <ol className="list-decimal space-y-1 pl-5 text-sm">
+          <li>Học Hiragana, Katakana trước: nền móng để đọc.</li>
+          <li>Mỗi ngày học số từ mới bạn chọn, theo lộ trình N5 → N1.</li>
+          <li>Ôn tập mỗi ngày: app xếp lịch ôn đúng lúc bạn sắp quên.</li>
+          <li>Luyện viết theo nét, luyện câu, luyện nói, thi thử.</li>
+        </ol>
+      </Card>
+      <Card>
+        <div className="font-semibold">Số từ mới mỗi ngày: {perDay}</div>
+        <input type="range" min={5} max={30} step={5} value={perDay} onChange={(e) => setPerDay(Number(e.target.value))} className="mt-2 w-full accent-[var(--accent)]" aria-label="Số từ mới mỗi ngày" />
+        <p className="text-xs text-muted">Có thể đổi sau trong Cài đặt. 10 từ/ngày ≈ 15 phút.</p>
+      </Card>
+      <button className={primaryBtn} onClick={() => s.update({ newWords: perDay, onboarded: true })}>
+        Bắt đầu
+      </button>
     </div>
   );
 }

@@ -2,6 +2,9 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
 export type QuizMode = 'mixed' | 'choice' | 'typing';
+/** Chiều hỏi khi ôn thẻ: chữ Nhật → nghĩa, nghĩa → chữ Nhật, nghe → nghĩa, hoặc trộn. */
+export type ReviewDirection = 'jp' | 'vi' | 'listen' | 'mixed';
+export type Theme = 'system' | 'light' | 'dark';
 
 export interface Settings {
   /** Các bộ học đang bật (xem features/decks). */
@@ -18,6 +21,19 @@ export interface Settings {
   lastBackupAt: number | null;
   /** "HH:MM" hoặc null; chỉ dùng trên Android. */
   reminderTime: string | null;
+  /** Mức ghi nhớ mong muốn của FSRS (0.80–0.97). */
+  retention: number;
+  reviewDirection: ReviewDirection;
+  /** Gõ cách đọc trước khi lật thẻ. */
+  typeBeforeFlip: boolean;
+  /** Tên giọng đọc (web); rỗng = tự chọn. */
+  voice: string;
+  theme: Theme;
+  /** Đã qua màn hình chào lần đầu. */
+  onboarded: boolean;
+  /** Hoãn nhắc sao lưu tới thời điểm này. */
+  backupSnoozeUntil: number;
+  installHintDismissed: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -32,6 +48,14 @@ export const DEFAULT_SETTINGS: Settings = {
   furigana: true,
   lastBackupAt: null,
   reminderTime: null,
+  retention: 0.9,
+  reviewDirection: 'mixed',
+  typeBeforeFlip: false,
+  voice: '',
+  theme: 'system',
+  onboarded: false,
+  backupSnoozeUntil: 0,
+  installHintDismissed: false,
 };
 
 interface SettingsStore extends Settings {
@@ -51,7 +75,7 @@ export const useSettings = create<SettingsStore>()(
     }),
     {
       name: 'nihongo.settings',
-      version: 2,
+      version: 3,
       // MVP lưu bảng chữ bằng "scripts".
       migrate: (old, version) => {
         const s = { ...((old ?? {}) as Record<string, unknown>) } as Partial<Settings> & { scripts?: string };
@@ -59,6 +83,8 @@ export const useSettings = create<SettingsStore>()(
           s.decks = s.scripts === 'katakana' ? ['kana-k'] : s.scripts === 'both' ? ['kana-h', 'kana-k'] : ['kana-h'];
           delete s.scripts;
         }
+        // Người dùng bản cũ đã học rồi, không cần màn hình chào.
+        if (version < 3) s.onboarded = true;
         return { ...DEFAULT_SETTINGS, ...s } as SettingsStore;
       },
     },

@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { SpeakButton, primaryBtn, secondaryBtn } from '../components/ui';
 import { Furigana } from '../components/Furigana';
 import { PitchGraph } from '../components/PitchGraph';
+import { KanjiBreakdown } from '../components/KanjiBreakdown';
 import { GROUP_LABEL } from '../data/kana';
 import { loadMnemonics, type Mnemonics } from '../data/content';
 import { DECK_BY_ID, deckItems, type StudyItem } from '../features/decks/decks';
@@ -13,7 +14,7 @@ import { speak } from '../lib/speech';
 import { limitsOf, useSettings } from '../store/settings';
 
 type Phase = 'loading' | 'intro' | 'question' | 'feedback' | 'done';
-interface Result {
+export interface Result {
   correct: boolean;
   picked: string;
 }
@@ -218,7 +219,8 @@ export function IntroBody({ item, mn, edits }: { item: StudyItem; mn: Mnemonics 
           <div className="mt-3 text-xl font-semibold">
             <Editable editKey={`vi:word:${w.id}`} text={wordMeaning(w)} edits={edits} label="nghĩa" />
           </div>
-          {w.vi && <div className="mt-1 text-xs text-muted">EN: {w.en}</div>}
+          {w.vi && w.en && <div className="mt-1 text-xs text-muted">EN: {w.en}</div>}
+          <KanjiBreakdown word={w.w} className="mt-4" />
           {ex && (
             <div className="mt-5 max-w-sm rounded-2xl border border-line bg-card px-4 py-3 text-left">
               <Furigana f={ex.f} className="text-lg" />
@@ -282,7 +284,7 @@ export function IntroBody({ item, mn, edits }: { item: StudyItem; mn: Mnemonics 
   }
 }
 
-function QuestionView({ q, result, onAnswer, onNext }: { q: GQ; result: Result | null; onAnswer: (c: boolean, p: string) => void; onNext: () => void }) {
+export function QuestionView({ q, result, onAnswer, onNext }: { q: GQ; result: Result | null; onAnswer: (c: boolean, p: string) => void; onNext: () => void }) {
   const answered = result !== null;
   const long = q.prompt.text.length > 6;
   return (
