@@ -1,0 +1,82 @@
+# Nghĩa ngữ pháp N5 (AI dịch). id<TAB>nghĩa
+wa	thì, là (đánh dấu chủ đề của câu)
+ga-subject	đánh dấu chủ ngữ; nhấn vào thông tin mới
+o	đánh dấu tân ngữ; nơi đi qua hoặc rời khỏi
+ni-time	vào, lúc (thời điểm cụ thể)
+ni-destination	đến, vào (đích của di chuyển)
+ni-location	ở, tại (nơi người/vật tồn tại)
+ni-indirect-object	cho, với (người nhận hành động)
+ni-frequency	mỗi, trong (số lần trong một khoảng thời gian)
+e	về phía, đến (hướng di chuyển)
+de-place	ở, tại (nơi diễn ra hành động)
+de-means	bằng (phương tiện, công cụ, ngôn ngữ)
+to-and	và (liệt kê đầy đủ danh từ)
+to-with	cùng với
+ya	và… (liệt kê vài ví dụ trong nhiều thứ)
+ka-or	hoặc
+mo	cũng; (phủ định) cũng không
+no	của (sở hữu, thuộc về, mô tả)
+kara-from	từ (điểm bắt đầu thời gian, nơi chốn)
+made	đến, cho đến
+ka-question	trợ từ nghi vấn (biến câu thành câu hỏi)
+ne	nhỉ, nhé (tìm sự đồng tình)
+yo	đấy, cơ (thông báo, nhấn mạnh)
+yori	hơn (chuẩn so sánh)
+no-hou-ga-yori	X … hơn Y
+to-to-dochira-ga	X và Y, cái nào … hơn?
+no-naka-de-ga-ichiban	trong số…, … là nhất
+desu	là (lịch sự)
+da	là (thể thường)
+de-wa-arimasen-ja-nai	không phải là
+deshita	đã là (quá khứ lịch sự)
+masu	đuôi động từ lịch sự (làm; sẽ làm)
+masen	không làm (phủ định lịch sự)
+mashita	đã làm (quá khứ lịch sự)
+masen-deshita	đã không làm
+nai	không làm (phủ định thể thường)
+ta	đã làm (quá khứ thể thường)
+mashou	cùng… nào
+mashou-ka	tôi… nhé?; chúng ta… nhé?
+masen-ka	… cùng không? (mời lịch sự)
+tai	muốn làm
+ga-hoshii	muốn có (cái gì)
+o-kudasai	cho tôi…
+te-kudasai	hãy làm…
+naide-kudasai	xin đừng…
+te-mo-ii	làm… cũng được
+te-wa-ikenai	không được làm
+nakereba-naranai-nakute-wa-ikenai	phải làm
+nakute-mo-ii	không cần làm cũng được
+te-iru	đang làm; trạng thái (kết quả của thay đổi)
+te	và, rồi (nối các hành động theo thứ tự)
+te-kara	sau khi làm…
+tari-tari-suru	lúc thì A lúc thì B; làm những việc như A, B
+ta-koto-ga-aru	đã từng làm
+mae-ni	trước khi
+ato-de	sau khi
+nagara	vừa… vừa…
+ni-iku	đi (đâu) để làm
+ga-suki-ga-kirai	thích; ghét
+ga-jouzu-ga-heta	giỏi; kém
+ga-aru-ga-iru	có (ある cho đồ vật, いる cho người và động vật)
+kara-reason	vì
+ga-but	nhưng
+deshou	có lẽ; …nhỉ?
+ku-naru-ni-naru	trở nên
+ni-suru	quyết định chọn
+mada-te-inai	vẫn chưa làm
+mou-ta	đã… rồi
+amari-nai	không… lắm
+zenzen-nai	hoàn toàn không
+dake	chỉ
+kurai-gurai	khoảng (số lượng, thời gian)
+goro	khoảng (thời điểm)
+nani-mo-nai-dare-mo-nai	không có gì; không có ai
+nani-ka-dare-ka-doko-ka	cái gì đó; ai đó; đâu đó
+kore-sore-are-dore	cái này; cái đó; cái kia; cái nào
+kono-sono-ano-dono	… này; … đó; … kia; … nào
+koko-soko-asoko-doko	ở đây; ở đó; ở kia; ở đâu
+ku-nai-katta-ku-nakatta	thể phủ định và quá khứ của tính từ -i
+na-na-adjective	tính từ -na: thêm な trước danh từ
+kute-de	và (nối tính từ, danh từ)
+to-iu-named	tên là, gọi là

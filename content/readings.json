@@ -1,0 +1,197 @@
+[
+  {
+    "id": "n5-1",
+    "level": "n5",
+    "title": "私の一日",
+    "titleVi": "Một ngày của tôi",
+    "text": "私は毎朝六時に起きます。朝ごはんはパンと卵です。七時半に家を出て、駅まで歩きます。電車で学校へ行きます。学校で日本語を勉強します。昼ごはんは友達と食堂で食べます。午後五時に家へ帰ります。夜はテレビを見て、十一時に寝ます。",
+    "vi": "Tôi dậy lúc sáu giờ mỗi sáng. Bữa sáng là bánh mì và trứng. Bảy rưỡi tôi ra khỏi nhà và đi bộ đến ga. Tôi đi tàu điện đến trường. Ở trường tôi học tiếng Nhật. Bữa trưa tôi ăn ở nhà ăn với bạn. Năm giờ chiều tôi về nhà. Buổi tối tôi xem tivi và ngủ lúc mười một giờ.",
+    "questions": [
+      { "q": "Người viết dậy lúc mấy giờ?", "options": ["5 giờ", "6 giờ", "7 giờ", "7 rưỡi"], "answer": 1 },
+      { "q": "Người viết đến trường bằng gì?", "options": ["Xe buýt", "Xe đạp", "Tàu điện", "Đi bộ"], "answer": 2 },
+      { "q": "Bữa trưa ăn ở đâu?", "options": ["Ở nhà", "Ở nhà ăn", "Ở nhà hàng", "Ở ga"], "answer": 1 }
+    ]
+  },
+  {
+    "id": "n5-2",
+    "level": "n5",
+    "title": "週末",
+    "titleVi": "Cuối tuần",
+    "text": "土曜日は天気がよかったです。私は妹と公園へ行きました。公園には花がたくさんありました。とてもきれいでした。私たちは写真を撮りました。それから、喫茶店でコーヒーを飲みました。日曜日は雨でしたから、どこへも行きませんでした。家で本を読みました。",
+    "vi": "Thứ Bảy trời đẹp. Tôi đi công viên với em gái. Ở công viên có rất nhiều hoa. Rất đẹp. Chúng tôi chụp ảnh. Sau đó, chúng tôi uống cà phê ở quán. Chủ nhật trời mưa nên tôi không đi đâu cả. Tôi ở nhà đọc sách.",
+    "questions": [
+      { "q": "Thứ Bảy người viết đi đâu?", "options": ["Công viên", "Thư viện", "Trường học", "Bệnh viện"], "answer": 0 },
+      { "q": "Người viết đi với ai?", "options": ["Bạn", "Mẹ", "Em gái", "Anh trai"], "answer": 2 },
+      { "q": "Vì sao Chủ nhật không đi đâu?", "options": ["Vì bận", "Vì trời mưa", "Vì mệt", "Vì ốm"], "answer": 1 }
+    ]
+  },
+  {
+    "id": "n5-3",
+    "level": "n5",
+    "title": "私の家族",
+    "titleVi": "Gia đình tôi",
+    "text": "私の家族は四人です。父と母と兄と私です。父は会社員で、毎日忙しいです。母は料理が上手です。兄は大学生です。背が高くて、スポーツが好きです。私たちは小さい犬を一匹飼っています。名前はポチです。",
+    "vi": "Gia đình tôi có bốn người: bố, mẹ, anh trai và tôi. Bố là nhân viên công ty, ngày nào cũng bận. Mẹ nấu ăn giỏi. Anh trai là sinh viên đại học. Anh ấy cao và thích thể thao. Nhà tôi nuôi một con chó nhỏ. Tên nó là Pochi.",
+    "questions": [
+      { "q": "Gia đình người viết có mấy người?", "options": ["3 người", "4 người", "5 người", "6 người"], "answer": 1 },
+      { "q": "Ai nấu ăn giỏi?", "options": ["Bố", "Mẹ", "Anh trai", "Người viết"], "answer": 1 },
+      { "q": "Pochi là gì?", "options": ["Con mèo", "Con chó", "Con chim", "Con cá"], "answer": 1 }
+    ]
+  },
+  {
+    "id": "n4-1",
+    "level": "n4",
+    "title": "初めての日本",
+    "titleVi": "Lần đầu đến Nhật",
+    "text": "去年の春、初めて日本に来ました。空港に着いたとき、日本語の案内が全然分かりませんでした。とても不安でしたが、駅員さんが親切に道を教えてくれました。今は日本の生活に慣れて、一人で買い物もできるようになりました。来年は友達と京都を旅行するつもりです。",
+    "vi": "Mùa xuân năm ngoái, tôi lần đầu đến Nhật. Khi tới sân bay, tôi hoàn toàn không hiểu các bảng hướng dẫn tiếng Nhật. Tôi rất lo, nhưng nhân viên nhà ga đã tận tình chỉ đường cho tôi. Bây giờ tôi đã quen cuộc sống ở Nhật và có thể tự đi mua sắm. Năm sau tôi định đi du lịch Kyoto với bạn.",
+    "questions": [
+      { "q": "Người viết đến Nhật khi nào?", "options": ["Mùa xuân năm ngoái", "Mùa hè năm nay", "Mùa thu năm ngoái", "Năm sau"], "answer": 0 },
+      { "q": "Ai đã giúp người viết?", "options": ["Bạn", "Nhân viên nhà ga", "Giáo viên", "Cảnh sát"], "answer": 1 },
+      { "q": "Năm sau người viết định làm gì?", "options": ["Về nước", "Đi làm thêm", "Du lịch Kyoto", "Chuyển nhà"], "answer": 2 }
+    ]
+  },
+  {
+    "id": "n4-2",
+    "level": "n4",
+    "title": "アルバイト",
+    "titleVi": "Việc làm thêm",
+    "text": "私は週に三回、コンビニでアルバイトをしています。最初は仕事を覚えるのが大変で、よく間違えてしまいました。でも、店長が丁寧に説明してくれたので、だんだんできるようになりました。アルバイトのおかげで、日本語を話す機会が増えました。ただ、疲れて授業中に眠くなることがあるので、気をつけようと思っています。",
+    "vi": "Tôi làm thêm ở cửa hàng tiện lợi ba lần một tuần. Lúc đầu học việc rất vất vả, tôi hay nhầm lẫn. Nhưng vì cửa hàng trưởng giải thích cẩn thận nên dần dần tôi làm được. Nhờ việc làm thêm mà tôi có nhiều cơ hội nói tiếng Nhật hơn. Có điều, đôi khi mệt quá nên buồn ngủ trong giờ học, tôi định sẽ chú ý hơn.",
+    "questions": [
+      { "q": "Người viết làm thêm mấy lần một tuần?", "options": ["1 lần", "2 lần", "3 lần", "Mỗi ngày"], "answer": 2 },
+      { "q": "Nhờ đâu người viết dần làm được việc?", "options": ["Tự học", "Cửa hàng trưởng giải thích cẩn thận", "Bạn giúp", "Đọc sách"], "answer": 1 },
+      { "q": "Điều gì người viết cần chú ý?", "options": ["Đi muộn", "Buồn ngủ trong giờ học", "Tiêu nhiều tiền", "Quên đồ"], "answer": 1 }
+    ]
+  },
+  {
+    "id": "n4-3",
+    "level": "n4",
+    "title": "引っ越し",
+    "titleVi": "Chuyển nhà",
+    "text": "先月、大学の近くのアパートに引っ越しました。前の部屋は駅から遠くて不便でしたが、今の部屋は歩いて五分で駅に着きます。家賃は少し高いですが、部屋が広くて明るいので、とても気に入っています。引っ越しのとき、友達が荷物を運ぶのを手伝ってくれました。お礼に晩ご飯をごちそうしました。",
+    "vi": "Tháng trước tôi chuyển đến một căn hộ gần trường đại học. Phòng cũ xa ga nên bất tiện, còn phòng bây giờ đi bộ năm phút là tới ga. Tiền nhà hơi đắt nhưng phòng rộng và sáng nên tôi rất thích. Khi chuyển nhà, bạn tôi đã giúp chuyển đồ. Để cảm ơn, tôi đã mời bạn bữa tối.",
+    "questions": [
+      { "q": "Phòng cũ có vấn đề gì?", "options": ["Chật", "Tối", "Xa ga", "Đắt"], "answer": 2 },
+      { "q": "Từ phòng mới đi bộ đến ga mất bao lâu?", "options": ["5 phút", "10 phút", "15 phút", "30 phút"], "answer": 0 },
+      { "q": "Người viết cảm ơn bạn bằng cách nào?", "options": ["Tặng quà", "Mời bữa tối", "Trả tiền", "Viết thư"], "answer": 1 }
+    ]
+  },
+  {
+    "id": "n3-1",
+    "level": "n3",
+    "title": "スマートフォンと睡眠",
+    "titleVi": "Điện thoại thông minh và giấc ngủ",
+    "text": "最近、寝る直前までスマートフォンを使う人が増えている。画面の光は脳を刺激するため、なかなか眠れなくなるそうだ。専門家によると、寝る一時間前には使用をやめたほうがいいという。私も試しに、夜はスマートフォンを別の部屋に置くようにしてみた。最初は落ち着かなかったが、一週間ほどで朝すっきり起きられるようになった。",
+    "vi": "Gần đây, số người dùng điện thoại thông minh đến tận lúc ngay trước khi ngủ đang tăng lên. Nghe nói ánh sáng màn hình kích thích não nên khó ngủ. Theo các chuyên gia, nên ngừng dùng một tiếng trước khi ngủ. Tôi cũng thử để điện thoại ở phòng khác vào buổi tối. Lúc đầu thấy bồn chồn, nhưng khoảng một tuần sau tôi đã có thể dậy buổi sáng một cách sảng khoái.",
+    "questions": [
+      { "q": "Vì sao dùng điện thoại trước khi ngủ lại khó ngủ?", "options": ["Vì tiếng ồn", "Vì ánh sáng màn hình kích thích não", "Vì đói", "Vì lo lắng"], "answer": 1 },
+      { "q": "Chuyên gia khuyên gì?", "options": ["Ngủ sớm hơn", "Ngừng dùng một tiếng trước khi ngủ", "Giảm độ sáng", "Uống sữa"], "answer": 1 },
+      { "q": "Kết quả thử nghiệm của người viết?", "options": ["Không thay đổi", "Ngủ ít hơn", "Sáng dậy sảng khoái", "Hay thức giấc"], "answer": 2 }
+    ]
+  },
+  {
+    "id": "n3-2",
+    "level": "n3",
+    "title": "ごみの分別",
+    "titleVi": "Phân loại rác",
+    "text": "日本では、ごみを種類ごとに分けて出さなければならない。燃えるごみ、燃えないごみ、資源ごみなど、地域によってルールが少しずつ違う。決められた曜日以外に出すと、回収してもらえないこともある。来たばかりの外国人にとっては面倒に感じるかもしれないが、環境を守るための大切な習慣である。分からないときは、市役所のホームページで確認するとよい。",
+    "vi": "Ở Nhật, phải chia rác theo từng loại rồi mới đem bỏ. Rác cháy được, rác không cháy được, rác tài nguyên… quy định khác nhau đôi chút tuỳ khu vực. Nếu bỏ rác ngoài ngày quy định thì có khi sẽ không được thu gom. Với người nước ngoài mới đến, việc này có thể thấy phiền phức, nhưng đó là thói quen quan trọng để bảo vệ môi trường. Khi không biết, nên kiểm tra trên trang web của uỷ ban thành phố.",
+    "questions": [
+      { "q": "Quy định phân loại rác thế nào?", "options": ["Giống nhau toàn quốc", "Khác nhau tuỳ khu vực", "Chỉ có ở Tokyo", "Không bắt buộc"], "answer": 1 },
+      { "q": "Bỏ rác ngoài ngày quy định thì sao?", "options": ["Bị phạt tiền", "Có thể không được thu gom", "Không sao cả", "Phải trả phí"], "answer": 1 },
+      { "q": "Khi không biết nên làm gì?", "options": ["Hỏi hàng xóm", "Xem trang web uỷ ban thành phố", "Gọi cảnh sát", "Bỏ đại"], "answer": 1 }
+    ]
+  },
+  {
+    "id": "n3-3",
+    "level": "n3",
+    "title": "読書の習慣",
+    "titleVi": "Thói quen đọc sách",
+    "text": "子どものころ、私は本を読むのが嫌いだった。ところが、高校生のときに先生にすすめられた小説を読んで、考え方が大きく変わった。それ以来、毎晩寝る前に三十分だけ本を読むことにしている。忙しい日でも、少しずつ続けることが大切だと思う。読書のおかげで、言葉の使い方も前より上手になった気がする。",
+    "vi": "Hồi nhỏ tôi ghét đọc sách. Thế nhưng, khi học cấp ba, đọc cuốn tiểu thuyết mà thầy giáo giới thiệu, cách suy nghĩ của tôi đã thay đổi lớn. Từ đó, tôi đặt ra thói quen đọc sách 30 phút mỗi tối trước khi ngủ. Tôi nghĩ dù ngày bận rộn, việc duy trì từng chút một là quan trọng. Nhờ đọc sách, tôi cảm thấy cách dùng từ của mình cũng tốt hơn trước.",
+    "questions": [
+      { "q": "Hồi nhỏ người viết thế nào?", "options": ["Rất thích đọc sách", "Ghét đọc sách", "Hay viết truyện", "Hay đi thư viện"], "answer": 1 },
+      { "q": "Điều gì đã thay đổi người viết?", "options": ["Một bộ phim", "Cuốn tiểu thuyết thầy giới thiệu", "Lời khuyên của bố mẹ", "Một chuyến du lịch"], "answer": 1 },
+      { "q": "Bây giờ người viết đọc sách khi nào?", "options": ["Buổi sáng", "Trên tàu", "Mỗi tối trước khi ngủ", "Cuối tuần"], "answer": 2 }
+    ]
+  },
+  {
+    "id": "n2-1",
+    "level": "n2",
+    "title": "テレワークの広がり",
+    "titleVi": "Sự lan rộng của làm việc từ xa",
+    "text": "感染症の流行をきっかけに、自宅で働くテレワークを導入する企業が急速に増えた。通勤時間がなくなることで、家族と過ごす時間や趣味の時間が増えたと評価する声は多い。一方で、同僚と気軽に相談できない、仕事と私生活の区別がつきにくいといった問題も指摘されている。今後は、出社とテレワークを組み合わせた柔軟な働き方が主流になるのではないかと考えられている。",
+    "vi": "Nhân dịp dịch bệnh lây lan, số doanh nghiệp áp dụng hình thức làm việc tại nhà (làm việc từ xa) đã tăng nhanh. Nhiều ý kiến đánh giá rằng nhờ không phải đi lại, thời gian dành cho gia đình và sở thích tăng lên. Mặt khác, các vấn đề như không thể thoải mái trao đổi với đồng nghiệp, khó phân biệt công việc với đời tư cũng được chỉ ra. Người ta cho rằng sắp tới, cách làm việc linh hoạt kết hợp đến công ty và làm từ xa có lẽ sẽ trở thành xu hướng chính.",
+    "questions": [
+      { "q": "Điều gì khiến làm việc từ xa tăng nhanh?", "options": ["Giá xăng tăng", "Dịch bệnh lây lan", "Luật mới", "Công nghệ AI"], "answer": 1 },
+      { "q": "Vấn đề nào của làm việc từ xa được nêu?", "options": ["Lương giảm", "Khó phân biệt công việc và đời tư", "Tốn tiền điện", "Mất việc"], "answer": 1 },
+      { "q": "Xu hướng tương lai được dự đoán là gì?", "options": ["Bỏ hẳn làm từ xa", "Chỉ làm từ xa", "Kết hợp đến công ty và làm từ xa", "Làm việc 4 ngày"], "answer": 2 }
+    ]
+  },
+  {
+    "id": "n2-2",
+    "level": "n2",
+    "title": "地方の空き家問題",
+    "titleVi": "Vấn đề nhà bỏ trống ở địa phương",
+    "text": "地方では人口の減少に伴い、住む人のいない空き家が年々増加している。管理されないまま放置された建物は、倒壊の危険があるだけでなく、景観を損なう原因にもなる。こうした状況を受けて、空き家を安く貸し出し、都市から移住する若者を呼び込もうとする自治体も現れた。改修した古民家をカフェや宿泊施設として活用する例もあり、地域の活性化につながると期待されている。",
+    "vi": "Ở các địa phương, cùng với sự giảm dân số, số nhà bỏ trống không người ở tăng lên từng năm. Những ngôi nhà bị bỏ mặc không được quản lý không chỉ có nguy cơ sụp đổ mà còn là nguyên nhân làm xấu cảnh quan. Trước tình hình này, đã xuất hiện những chính quyền địa phương cho thuê nhà trống giá rẻ để thu hút người trẻ từ thành phố chuyển đến. Cũng có những ví dụ tận dụng nhà cổ đã sửa chữa làm quán cà phê hay nơi lưu trú, được kỳ vọng sẽ góp phần làm sôi động khu vực.",
+    "questions": [
+      { "q": "Vì sao nhà bỏ trống tăng?", "options": ["Giá nhà tăng", "Dân số giảm", "Động đất", "Thuế cao"], "answer": 1 },
+      { "q": "Nhà bị bỏ mặc gây ra vấn đề gì?", "options": ["Ô nhiễm nước", "Nguy cơ sụp đổ và làm xấu cảnh quan", "Tắc đường", "Mất điện"], "answer": 1 },
+      { "q": "Một số chính quyền địa phương làm gì?", "options": ["Phá bỏ hết", "Cho thuê rẻ để thu hút người trẻ", "Bán cho doanh nghiệp", "Cấm vào"], "answer": 1 }
+    ]
+  },
+  {
+    "id": "n2-3",
+    "level": "n2",
+    "title": "失敗から学ぶ",
+    "titleVi": "Học từ thất bại",
+    "text": "失敗を恐れるあまり、新しいことに挑戦できない人は少なくない。しかし、成功した人の多くは、数えきれないほどの失敗を経験している。大切なのは、失敗そのものではなく、その原因を冷静に分析し、次に生かすことだ。失敗を責めるのではなく、挑戦したこと自体を評価する環境があれば、人はもっと積極的に行動できるに違いない。",
+    "vi": "Không ít người vì quá sợ thất bại mà không dám thử thách điều mới. Tuy nhiên, phần lớn những người thành công đã trải qua vô số thất bại. Điều quan trọng không phải là bản thân thất bại, mà là bình tĩnh phân tích nguyên nhân và vận dụng cho lần sau. Nếu có một môi trường không trách móc thất bại mà đánh giá cao chính việc dám thử thách, chắc chắn con người sẽ hành động tích cực hơn.",
+    "questions": [
+      { "q": "Theo bài, điều gì quan trọng nhất?", "options": ["Không bao giờ thất bại", "Phân tích nguyên nhân và vận dụng cho lần sau", "Che giấu thất bại", "Chỉ làm việc chắc chắn"], "answer": 1 },
+      { "q": "Người thành công thường thế nào?", "options": ["Chưa từng thất bại", "Đã trải qua rất nhiều thất bại", "Rất may mắn", "Không thử thách"], "answer": 1 },
+      { "q": "Môi trường nào giúp người ta tích cực hơn?", "options": ["Trách phạt thất bại", "Đánh giá cao việc dám thử thách", "Cạnh tranh gay gắt", "Không có quy tắc"], "answer": 1 }
+    ]
+  },
+  {
+    "id": "n1-1",
+    "level": "n1",
+    "title": "言葉の変化",
+    "titleVi": "Sự biến đổi của ngôn ngữ",
+    "text": "「言葉の乱れ」を嘆く声は、いつの時代にも絶えることがない。だが、言語とは本来、使い手の必要に応じて絶えず変化していくものであり、変化そのものを否定するのは現実的とは言い難い。かつて誤用とされた表現が、やがて辞書に載り、規範として定着した例は枚挙にいとまがない。重要なのは、変化を一律に退けることではなく、場面や相手に応じて適切な言葉を選び取る感覚を養うことであろう。",
+    "vi": "Những tiếng than về \"sự lộn xộn của ngôn ngữ\" thời nào cũng không dứt. Thế nhưng, ngôn ngữ vốn dĩ là thứ không ngừng biến đổi theo nhu cầu của người dùng, và phủ nhận bản thân sự biến đổi thì khó có thể nói là thực tế. Những ví dụ về cách diễn đạt từng bị coi là dùng sai, rồi dần được đưa vào từ điển và trở thành chuẩn mực, thì nhiều không kể xiết. Điều quan trọng có lẽ không phải là bác bỏ mọi biến đổi một cách đồng loạt, mà là nuôi dưỡng cảm quan lựa chọn từ ngữ phù hợp với hoàn cảnh và người đối diện.",
+    "questions": [
+      { "q": "Theo tác giả, ngôn ngữ vốn là gì?", "options": ["Thứ bất biến", "Thứ không ngừng biến đổi theo nhu cầu người dùng", "Thứ do nhà nước quy định", "Thứ chỉ có trong từ điển"], "answer": 1 },
+      { "q": "Câu 「枚挙にいとまがない」 ý nói gì?", "options": ["Rất hiếm", "Nhiều không kể xiết", "Không có ví dụ", "Khó hiểu"], "answer": 1 },
+      { "q": "Tác giả cho rằng điều gì quan trọng?", "options": ["Bác bỏ mọi biến đổi", "Chạy theo mọi từ mới", "Nuôi dưỡng cảm quan chọn từ phù hợp hoàn cảnh", "Chỉ dùng từ trong từ điển"], "answer": 2 }
+    ]
+  },
+  {
+    "id": "n1-2",
+    "level": "n1",
+    "title": "技術と雇用",
+    "titleVi": "Công nghệ và việc làm",
+    "text": "人工知能の発達により、多くの職業が機械に取って代わられるのではないかという懸念が広がっている。確かに、定型的な作業の自動化は今後も加速するだろう。しかし歴史を振り返れば、新たな技術の登場は既存の仕事を奪う一方で、それまで想像もされなかった職業を生み出してきた。問われているのは、技術を拒むか否かではなく、変化に即応できる教育や再訓練の仕組みを社会全体でいかに整えるかという点にほかならない。",
+    "vi": "Do sự phát triển của trí tuệ nhân tạo, mối lo rằng nhiều nghề nghiệp sẽ bị máy móc thay thế đang lan rộng. Quả thật, việc tự động hoá các công việc mang tính khuôn mẫu có lẽ sẽ còn tăng tốc. Nhưng nhìn lại lịch sử, sự xuất hiện của công nghệ mới một mặt lấy đi các công việc hiện có, mặt khác lại sinh ra những nghề nghiệp mà trước đó không ai tưởng tượng được. Điều được đặt ra chẳng phải là có chối bỏ công nghệ hay không, mà chính là làm sao để toàn xã hội xây dựng được cơ chế giáo dục và đào tạo lại có thể ứng phó tức thời với thay đổi.",
+    "questions": [
+      { "q": "Mối lo được nêu ở đầu bài là gì?", "options": ["AI quá đắt", "Nhiều nghề bị máy thay thế", "Thiếu kỹ sư", "Máy hay hỏng"], "answer": 1 },
+      { "q": "Lịch sử cho thấy công nghệ mới thì sao?", "options": ["Chỉ lấy đi việc làm", "Lấy đi việc cũ nhưng sinh ra nghề mới", "Không ảnh hưởng gì", "Làm giảm dân số"], "answer": 1 },
+      { "q": "Theo tác giả, vấn đề thực sự là gì?", "options": ["Cấm AI", "Xây dựng cơ chế giáo dục và đào tạo lại", "Tăng lương", "Giảm giờ làm"], "answer": 1 }
+    ]
+  },
+  {
+    "id": "n1-3",
+    "level": "n1",
+    "title": "「間」の文化",
+    "titleVi": "Văn hoá \"khoảng lặng\"",
+    "text": "日本の芸能や会話において、「間」は単なる沈黙ではなく、意味を担う重要な要素とされてきた。落語家が絶妙な間を置くことで笑いを誘うように、言葉と言葉の間にこそ、聞き手の想像力が働く余地が生まれる。効率や即答が重んじられる現代にあって、こうした余白を慈しむ感性は失われつつあるのかもしれない。だが、あえて語り尽くさないことで相手に委ねるという姿勢には、今なお学ぶべきものがあるのではなかろうか。",
+    "vi": "Trong nghệ thuật biểu diễn và hội thoại của Nhật, \"ma\" (khoảng lặng) từ lâu được xem không đơn thuần là sự im lặng mà là yếu tố quan trọng mang ý nghĩa. Giống như nghệ sĩ rakugo gây cười bằng một khoảng ngừng tuyệt diệu, chính khoảng giữa các lời nói mới tạo ra chỗ cho trí tưởng tượng của người nghe hoạt động. Trong thời hiện đại coi trọng hiệu quả và trả lời tức thì, cảm quan trân trọng những khoảng trống như vậy có lẽ đang dần mất đi. Thế nhưng, thái độ cố ý không nói hết để giao phó cho người đối diện, chẳng phải đến nay vẫn còn điều đáng học hỏi sao?",
+    "questions": [
+      { "q": "Theo bài, 「間」 là gì?", "options": ["Sự im lặng vô nghĩa", "Yếu tố quan trọng mang ý nghĩa", "Lỗi khi nói", "Một loại nhạc cụ"], "answer": 1 },
+      { "q": "Nghệ sĩ rakugo dùng 「間」 để làm gì?", "options": ["Nghỉ ngơi", "Gây cười", "Nhớ lời", "Kết thúc"], "answer": 1 },
+      { "q": "Thái độ nào tác giả cho là đáng học?", "options": ["Nói thật nhanh", "Giải thích hết mọi thứ", "Cố ý không nói hết, giao cho người nghe", "Im lặng hoàn toàn"], "answer": 2 }
+    ]
+  }
+]

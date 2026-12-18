@@ -1,0 +1,109 @@
+import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
+import { Share } from '@capacitor/share';
+import { db as defaultDb, type AchievementRow, type CardRow, type EditRow, type ExamRow, type NihongoDB, type ReviewRow, type SpeakingRow } from '../../db';
+import { isNative } from '../../lib/platform';
+import { settingsSnapshot, useSettings, type Settings } from '../../store/settings';
+
+/**
+ * Định dạng file sao lưu:
+ *  1 (MVP): cards, reviews, edits · 2 (v1): thẻ có deck · 3 (v2): exams · 4 (v3): speaking, achievements.
+ * Bản mới luôn đọc được file cũ.
+ */
+export const BACKUP_FORMAT = 4;
+
+export interface BackupFile {
+  app: 'nihongo';
+  format: number;
+  exportedAt: string;
+  settings: Settings;
+  cards: CardRow[];
+  reviews: ReviewRow[];
+  edits: EditRow[];
+  exams?: ExamRow[];
+  speaking?: SpeakingRow[];
+  achievements?: AchievementRow[];
+}
+
+export async function exportBackup(db: NihongoDB = defaultDb, settings: Settings = settingsSnapshot()): Promise<BackupFile> {
+  return {
+    app: 'nihongo',
+    format: BACKUP_FORMAT,
+    exportedAt: new Date().toISOString(),
+    settings,
+    cards: await db.cards.toArray(),
+    reviews: await db.reviews.toArray(),
+    edits: await db.edits.toArray(),
+    exams: await db.exams.toArray(),
+    speaking: await db.speaking.toArray(),
+    achievements: await db.achievements.toArray(),
+  };
+}
+
+/** Khôi phục: kiểm tra định dạng, ghi đè toàn bộ tiến độ. Ngày tháng trong JSON được đổi lại thành Date. */
+export async function importBackup(json: string, db: NihongoDB = defaultDb): Promise<{ cards: number; reviews: number; settings?: Settings }> {
+  const data = JSON.parse(json) as Partial<BackupFile>;
+  if (data.app !== 'nihongo' || typeof data.format !== 'number' || !Array.isArray(data.cards)) {
+    throw new Error('File này không phải bản sao lưu của Nihongo.');
+  }
+  if (data.format > BACKUP_FORMAT) {
+    throw new Error('Bản sao lưu được tạo bởi phiên bản app mới hơn. Hãy cập nhật app trước.');
+  }
+  const cards: CardRow[] = data.cards.map((c) => ({
+    ...c,
+    // Định dạng 1 chưa có deck.
+    deck: c.deck ?? (c.id.startsWith('kana:k-') ? 'kana-k' : 'kana-h'),
+    fsrs: {
+      ...c.fsrs,
+      due: new Date(c.fsrs.due),
+      last_review: c.fsrs.last_review ? new Date(c.fsrs.last_review) : undefined,
+    },
+  }));
+  const tables = [db.cards, db.reviews, db.edits, db.exams, db.speaking, db.achievements];
+  await db.transaction('rw', tables, async () => {
+    await Promise.all(tables.map((t) => t.clear()));
+    await db.cards.bulkPut(cards);
+    await db.reviews.bulkPut(data.reviews ?? []);
+    await db.edits.bulkPut(data.edits ?? []);
+    await db.exams.bulkPut(data.exams ?? []);
+    await db.speaking.bulkPut(data.speaking ?? []);
+    await db.achievements.bulkPut(data.achievements ?? []);
+  });
+  return { cards: cards.length, reviews: data.reviews?.length ?? 0, settings: data.settings };
+}
+
+export async function downloadBackup(): Promise<void> {
+  const json = JSON.stringify(await exportBackup());
+  const name = `nihongo-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  if (isNative) {
+    // Android: ghi file tạm rồi mở bảng Chia sẻ (lưu vào Google Drive, gửi qua Zalo…).
+    const { uri } = await Filesystem.writeFile({ path: name, data: json, directory: Directory.Cache, encoding: Encoding.UTF8 });
+    await Share.share({ title: 'Sao lưu Nihongo', files: [uri] });
+  } else {
+    const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  useSettings.getState().update({ lastBackupAt: Date.now() });
+}
+
+export async function restoreFromFile(file: File): Promise<{ cards: number; reviews: number }> {
+  const result = await importBackup(await file.text());
+  if (result.settings) {
+    const s = { ...result.settings } as Partial<Settings> & { scripts?: string };
+    delete s.lastBackupAt;
+    if (!s.decks) s.decks = s.scripts === 'katakana' ? ['kana-k'] : s.scripts === 'both' ? ['kana-h', 'kana-k'] : ['kana-h'];
+    delete s.scripts;
+    useSettings.getState().update(s);
+  }
+  return result;
+}
+
+export async function resetAll(db: NihongoDB = defaultDb): Promise<void> {
+  const tables = [db.cards, db.reviews, db.edits, db.exams, db.speaking, db.achievements];
+  await db.transaction('rw', tables, async () => {
+    await Promise.all(tables.map((t) => t.clear()));
+  });
+}

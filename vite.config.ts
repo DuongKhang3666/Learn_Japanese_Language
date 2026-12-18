@@ -1,0 +1,51 @@
+﻿/// <reference types="vitest/config" />
+import { readFileSync } from 'node:fs';
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
+import { VitePWA } from 'vite-plugin-pwa';
+
+const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string };
+
+// Q1: base './' + HashRouter â†’ má»™t báº£n build cháº¡y Ä‘Æ°á»£c cáº£ trÃªn GitHub Pages
+// (https://duongkhang3666.github.io/Learn_Japanese_Language/) láº«n trong APK sau nÃ y.
+export default defineConfig({
+  base: './',
+  define: {
+    __APP_VERSION__: JSON.stringify(pkg.version),
+  },
+  plugins: [
+    react(),
+    tailwindcss(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      includeAssets: ['favicon.ico', 'apple-touch-icon-180x180.png', 'icon.svg'],
+      manifest: {
+        name: 'Nihongo',
+        short_name: 'Nihongo',
+        description: 'App há»c tiáº¿ng Nháº­t cÃ¡ nhÃ¢n: Hiragana, Katakana, Ã´n táº­p ngáº¯t quÃ£ng.',
+        lang: 'vi',
+        start_url: './',
+        scope: './',
+        display: 'standalone',
+        background_color: '#f6f1e7',
+        theme_color: '#c8442b',
+        icons: [
+          { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
+          { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'maskable-icon-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      },
+      workbox: {
+        // Cache cáº£ public/data/*.json Ä‘á»ƒ dÃ¹ng offline (Q9).
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,json}'],
+        maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,
+      },
+    }),
+  ],
+  test: {
+    environment: 'node',
+  },
+});
+

@@ -1,0 +1,114 @@
+@import 'tailwindcss';
+
+/* Bảng màu "giấy và mực son": nền giấy ấm, chữ mực, điểm nhấn đỏ son của con dấu. */
+:root {
+  --paper: #f6f1e7;
+  --card: #fffdf8;
+  --ink: #1f1a17;
+  --muted: #6f655c;
+  --line: #e4dccd;
+  --accent: #c8442b;
+  --accent-soft: #f5ddd3;
+  --good: #3f7d4e;
+  --good-soft: #dcebd9;
+  --warn: #a8701c;
+  --warn-soft: #f5e6c8;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #16130f;
+    --card: #221e18;
+    --ink: #f1ebe0;
+    --muted: #a59a8b;
+    --line: #3a3329;
+    --accent: #e2654a;
+    --accent-soft: #46231a;
+    --good: #82c290;
+    --good-soft: #1e3323;
+    --warn: #e0a64a;
+    --warn-soft: #3b2e17;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-jp: 'Hiragino Mincho ProN', 'Yu Mincho', 'YuMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif;
+}
+
+html,
+body {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.pop-in {
+  animation: pop-in 180ms ease-out;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.shake {
+  animation: shake 220ms ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop-in,
+  .shake {
+    animation: none;
+  }
+}

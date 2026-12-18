@@ -1,0 +1,142 @@
+// Dữ liệu theo cấp trong public/data (dựng bằng scripts/build-data.mjs), tải khi cần rồi giữ trong bộ nhớ.
+// Workbox cache các file này nên vẫn dùng được khi offline.
+
+export const LEVELS = ['n5', 'n4', 'n3', 'n2', 'n1'] as const;
+export type Level = (typeof LEVELS)[number];
+
+export interface Example {
+  ja: string;
+  /** Câu có furigana dạng {漢字|かんじ}. */
+  f: string;
+  en: string;
+  vi?: string;
+}
+
+export interface Word {
+  id: string;
+  w: string;
+  r: string;
+  en: string;
+  vi?: string;
+  pos: string[];
+  ex: Example[];
+  /** Trọng âm (Kanjium): vị trí mora hạ giọng, 0 = bằng. */
+  p?: number[];
+}
+
+export interface KanjiEntry {
+  c: string;
+  hv: string;
+  en: string;
+  vi?: string;
+  on: string[];
+  kun: string[];
+  s: number;
+  words: string[];
+}
+
+export interface GrammarPoint {
+  id: string;
+  p: string;
+  en: string;
+  vi?: string;
+  form: string;
+  note: string;
+  noteVi?: string;
+  ex: Example[];
+}
+
+export interface LevelData {
+  level: string;
+  vocab: Word[];
+  kanji: KanjiEntry[];
+  grammar: GrammarPoint[];
+}
+
+export interface Reading {
+  id: string;
+  level: Level;
+  title: string;
+  titleVi: string;
+  text: string;
+  vi: string;
+  questions: { q: string; options: string[]; answer: number }[];
+  /** Tách từ lúc build (kuromoji): s = chữ, b = thể gốc, f = cách đọc (hiragana), x = trợ từ/dấu câu. */
+  tokens: { s: string; b?: string; f?: string; x?: 1 }[];
+}
+
+/** Đặt furigana chỉ trên phần kanji: 起き + おき → [起|お]き. */
+export function splitRuby(surface: string, reading: string): { text: string; ruby?: string }[] {
+  let a = 0;
+  let b = 0;
+  while (a < surface.length && a < reading.length && surface[a] === reading[a] && !/[一-鿿々]/.test(surface[a])) a++;
+  while (b < surface.length - a && b < reading.length - a && surface[surface.length - 1 - b] === reading[reading.length - 1 - b]) b++;
+  const out: { text: string; ruby?: string }[] = [];
+  if (a) out.push({ text: surface.slice(0, a) });
+  out.push({ text: surface.slice(a, surface.length - b), ruby: reading.slice(a, reading.length - b) });
+  if (b) out.push({ text: surface.slice(surface.length - b) });
+  return out;
+}
+
+export interface Mnemonics {
+  kana: Record<string, { e: string; m: string }>;
+  rules: { e: string; t: string; m: string }[];
+}
+
+/** [các cách viết kanji, các cách đọc kana, nghĩa tiếng Anh] */
+export type DictEntry = [string[], string[], string];
+
+const cache = new Map<string, Promise<unknown>>();
+
+export function loadJson<T>(path: string): Promise<T> {
+  let p = cache.get(path);
+  if (!p) {
+    p = fetch(`./data/${path}`).then((r) => {
+      if (!r.ok) throw new Error(`Không tải được dữ liệu ${path}`);
+      return r.json();
+    });
+    p.catch(() => cache.delete(path));
+    cache.set(path, p);
+  }
+  return p as Promise<T>;
+}
+
+export const loadLevel = (lv: Level) => loadJson<LevelData>(`${lv}.json`);
+export const loadStrokes = (name: Level | 'kana') => loadJson<Record<string, string[]>>(`strokes/${name}.json`);
+export const loadMnemonics = () => loadJson<Mnemonics>('mnemonics.json');
+export const loadReadings = () => loadJson<Reading[]>('readings.json');
+export const loadDict = () => loadJson<DictEntry[]>('dict.json');
+
+export async function loadAllLevels(): Promise<Record<Level, LevelData>> {
+  const all = await Promise.all(LEVELS.map(loadLevel));
+  return Object.fromEntries(LEVELS.map((lv, i) => [lv, all[i]])) as Record<Level, LevelData>;
+}
+
+/** Tìm nét viết của một chữ (kana hoặc kanji) trong mọi file nét. */
+export async function findStrokes(ch: string): Promise<string[] | null> {
+  const kana = await loadStrokes('kana');
+  if (kana[ch]) return kana[ch];
+  for (const lv of LEVELS) {
+    const s = await loadStrokes(lv);
+    if (s[ch]) return s[ch];
+  }
+  return null;
+}
+
+/** Tách "{漢字|かんじ}です" thành các đoạn để hiện furigana bằng <ruby>. */
+export function parseFurigana(f: string): { text: string; ruby?: string }[] {
+  const out: { text: string; ruby?: string }[] = [];
+  const re = /\{([^|{}]+)\|([^{}]+)\}/g;
+  let last = 0;
+  for (const m of f.matchAll(re)) {
+    if (m.index! > last) out.push({ text: f.slice(last, m.index) });
+    out.push({ text: m[1], ruby: m[2] });
+    last = m.index! + m[0].length;
+  }
+  if (last < f.length) out.push({ text: f.slice(last) });
+  return out;
+}
+
+export const stripFurigana = (f: string) => parseFurigana(f).map((s) => s.text).join('');
+
+export const LEVEL_LABEL = (lv: Level) => lv.toUpperCase();
