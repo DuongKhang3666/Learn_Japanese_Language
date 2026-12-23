@@ -16,7 +16,7 @@ export async function scheduleDailyReminder(time: string | null): Promise<string
       {
         id: ID,
         title: 'Nihongo',
-        body: 'Đến giờ ôn tiếng Nhật rồi! 🍵',
+        body: 'Đến giờ ôn tiếng Nhật rồi!',
         schedule: { on: { hour, minute }, allowWhileIdle: true },
       },
     ],

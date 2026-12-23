@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { findStrokes } from '../../data/content';
-import { Segmented } from '../../components/ui';
+import { Segmented, smallBtn } from '../../components/ui';
 import { BOX, samplePath, scoreStroke, type Pt } from './scoring';
 
 type Mode = 'anim' | 'trace' | 'free';
@@ -15,7 +15,7 @@ export function StrokePractice({ char, onFinish }: { char: string; onFinish?: ()
     void findStrokes(char).then(setPaths);
   }, [char]);
 
-  if (paths === undefined) return <p className="py-10 text-center text-muted">Đang tải nét chữ…</p>;
+  if (paths === undefined) return <div className="skeleton mx-auto aspect-square w-full max-w-80 !rounded-2xl" role="status" aria-label="Đang tải nét chữ" />;
   if (paths === null) return <p className="py-10 text-center text-muted">Chưa có dữ liệu nét cho chữ {char}.</p>;
 
   return (
@@ -93,7 +93,7 @@ function Animation({ paths }: { paths: string[] }) {
           ) : null;
         })}
       </Frame>
-      <button onClick={() => setRun((r) => r + 1)} className="mx-auto block rounded-xl border border-line px-4 py-2 text-sm">
+      <button onClick={() => setRun((r) => r + 1)} className={`${smallBtn} mx-auto !flex`}>
         Xem lại
       </button>
     </div>
@@ -147,17 +147,17 @@ function Drawing({ paths, guide, onFinish }: { paths: string[]; guide: boolean; 
         {guide && paths.map((d, i) => <path key={`g${i}`} d={d} stroke="var(--line)" strokeWidth={3.5} {...strokeProps} />)}
         {hint && !finished && <path d={paths[done]} stroke="var(--accent)" strokeWidth={3.5} opacity={0.5} {...strokeProps} />}
         {paths.slice(0, done).map((d, i) => (
-          <path key={`d${i}`} d={d} stroke="var(--ink)" strokeWidth={3.2} {...strokeProps} />
+          <path key={`d${i}`} d={d} stroke={finished ? 'var(--good)' : 'var(--ink)'} strokeWidth={3.2} style={{ transition: 'stroke 300ms' }} {...strokeProps} />
         ))}
         {current && current.length > 1 && <polyline points={current.map((p) => p.join(',')).join(' ')} stroke="var(--accent)" strokeWidth={3.2} {...strokeProps} />}
       </Frame>
       <div className="flex items-center justify-between text-sm">
-        <span className={msg?.includes(':') ? 'text-accent' : 'text-good'}>
-          {finished ? `Xong! ${mistakes === 0 ? 'Không sai nét nào 🎉' : `Sai ${mistakes} lần`}` : msg ?? `Nét ${done + 1}/${paths.length}`}
+        <span className={msg?.includes(':') ? 'text-bad' : 'text-good'}>
+          {finished ? `Xong! ${mistakes === 0 ? 'Không sai nét nào' : `Sai ${mistakes} lần`}` : msg ?? `Nét ${done + 1}/${paths.length}`}
         </span>
         <div className="flex gap-2">
           {!finished && (
-            <button onClick={() => setHint(true)} className="rounded-xl border border-line px-3 py-1.5">
+            <button onClick={() => setHint(true)} className={smallBtn}>
               Gợi ý
             </button>
           )}
@@ -168,7 +168,7 @@ function Drawing({ paths, guide, onFinish }: { paths: string[]; guide: boolean; 
               setMsg(null);
               setHint(false);
             }}
-            className="rounded-xl border border-line px-3 py-1.5"
+            className={smallBtn}
           >
             Viết lại
           </button>

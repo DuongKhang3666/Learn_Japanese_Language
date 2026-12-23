@@ -1,56 +1,104 @@
-import { HashRouter, NavLink, Route, Routes, useLocation } from 'react-router-dom';
+import { lazy, Suspense, useRef } from 'react';
+import { HashRouter, Navigate, NavLink, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
+import { Icon, type IconName } from './components/Icon';
+import { OverlayHost } from './components/overlay';
+import { ScrollManager } from './components/ScrollManager';
 import { db } from './db';
 import Home, { Onboarding } from './pages/Home';
-import Study from './pages/Study';
-import Decks from './pages/Decks';
-import Chart from './pages/Chart';
-import SettingsPage, { ReminderGuide } from './pages/Settings';
-import Lookup from './pages/Lookup';
-import { GrammarPage, KanjiPage, WordPage, WritePage } from './pages/Details';
-import Practice from './pages/Practice';
-import ReadingPage from './pages/ReadingPage';
-import ExamPage from './pages/ExamPage';
-import SpeakPage from './pages/SpeakPage';
-import Stats from './pages/Stats';
 import Course, { LessonPage } from './pages/Course';
 import Review from './pages/Review';
-import Quiz from './pages/Quiz';
-import { SentencePractice, SentenceWriting } from './pages/Sentences';
-import { AddWord, Leeches, More, MyWords, WritingIndex } from './pages/Tools';
+import { useLeave } from './lib/leave';
 import { useSettings } from './store/settings';
 
-const icon = (d: string) => <path d={d} />;
-const TABS = [
-  { to: '/', label: 'Trang chủ', icon: icon('M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z') },
-  { to: '/course', label: 'Lộ trình', icon: icon('M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20') },
-  { to: '/review', label: 'Ôn tập', icon: icon('M4 7h13v13H4zM7 4h13v13') },
-  { to: '/lookup', label: 'Tra cứu', icon: icon('M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13ZM20 20l-4.8-4.8') },
-  { to: '/more', label: 'Thêm', icon: icon('M5 12h.01M12 12h.01M19 12h.01') },
+// Các trang ít mở hơn được tách riêng để app khởi động nhanh. Service worker vẫn lưu sẵn mọi phần nên chạy offline được.
+const Study = lazy(() => import('./pages/Study'));
+const Decks = lazy(() => import('./pages/Decks'));
+const Chart = lazy(() => import('./pages/Chart'));
+const Lookup = lazy(() => import('./pages/Lookup'));
+const More = lazy(() => import('./pages/More'));
+const ExamList = lazy(() => import('./pages/ExamList'));
+const ReadingPage = lazy(() => import('./pages/ReadingPage'));
+const ReadingList = lazy(() => import('./pages/Library').then((m) => ({ default: m.ReadingList })));
+const DialogueList = lazy(() => import('./pages/Library').then((m) => ({ default: m.DialogueList })));
+const DialoguePage = lazy(() => import('./pages/DialoguePage'));
+const ExamPage = lazy(() => import('./pages/ExamPage'));
+const SpeakPage = lazy(() => import('./pages/SpeakPage'));
+const Stats = lazy(() => import('./pages/Stats'));
+const Quiz = lazy(() => import('./pages/Quiz'));
+const SettingsPage = lazy(() => import('./pages/Settings'));
+const ReminderGuide = lazy(() => import('./pages/Settings').then((m) => ({ default: m.ReminderGuide })));
+const WordPage = lazy(() => import('./pages/Details').then((m) => ({ default: m.WordPage })));
+const KanjiPage = lazy(() => import('./pages/Details').then((m) => ({ default: m.KanjiPage })));
+const GrammarPage = lazy(() => import('./pages/Details').then((m) => ({ default: m.GrammarPage })));
+const WritePage = lazy(() => import('./pages/Details').then((m) => ({ default: m.WritePage })));
+const SentencePractice = lazy(() => import('./pages/Sentences').then((m) => ({ default: m.SentencePractice })));
+const SentenceWriting = lazy(() => import('./pages/Sentences').then((m) => ({ default: m.SentenceWriting })));
+const WritingIndex = lazy(() => import('./pages/Tools').then((m) => ({ default: m.WritingIndex })));
+const MyWords = lazy(() => import('./pages/Tools').then((m) => ({ default: m.MyWords })));
+const AddWord = lazy(() => import('./pages/Tools').then((m) => ({ default: m.AddWord })));
+const Leeches = lazy(() => import('./pages/Tools').then((m) => ({ default: m.Leeches })));
+
+const TABS: { to: string; label: string; icon: IconName }[] = [
+  { to: '/', label: 'Trang chủ', icon: 'home' },
+  { to: '/course', label: 'Lộ trình', icon: 'path' },
+  { to: '/review', label: 'Ôn tập', icon: 'cards' },
+  { to: '/lookup', label: 'Tra cứu', icon: 'search' },
+  { to: '/more', label: 'Thêm', icon: 'more' },
 ];
 
 function TabBar() {
   const { pathname } = useLocation();
   const due = useLiveQuery(() => db.cards.where('due').belowOrEqual(Date.now()).filter((c) => !c.suspended).count(), [pathname]);
-  if (/^\/(study|exam|lesson)/.test(pathname)) return null;
+  const at = TABS.findIndex((t) => t.to === pathname);
+  // Trang con có nút quay lại riêng, nên thanh này trượt đi.
+  return at < 0 ? null : <Tabs at={at} due={due ?? 0} />;
+}
+
+function Tabs({ at, due }: { at: number; due: number }) {
+  const box = useRef<HTMLElement>(null);
+  useLeave(box, 'down', 20);
   return (
-    <nav className="pb-safe fixed inset-x-0 bottom-0 z-20 border-t border-line bg-card/95 backdrop-blur" aria-label="Điều hướng chính">
-      <div className="mx-auto flex max-w-md">
+    <nav ref={box} className="tabbar pb-safe fixed inset-x-0 bottom-0 z-20 border-t border-line bg-card" aria-label="Điều hướng chính">
+      <div className="relative mx-auto flex max-w-md">
+        <span aria-hidden className="absolute top-1.5 left-0 flex w-1/5 justify-center transition-transform duration-[260ms] ease-(--ease-spring)" style={{ transform: `translateX(${at * 100}%)` }}>
+          <span className="h-8 w-14 rounded-full bg-accent-soft" />
+        </span>
         {TABS.map((t) => (
-          <NavLink key={t.to} to={t.to} end={t.to === '/'} className={({ isActive }) => `flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px] ${isActive ? 'text-accent' : 'text-muted'}`}>
-            <span className="relative">
-              <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={t.to === '/more' ? 3 : 1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                {t.icon}
-              </svg>
-              {t.to === '/review' && !!due && (
-                <span className="absolute -top-1.5 -right-3 min-w-5 rounded-full bg-accent px-1 text-center text-[10px] leading-4 font-bold text-white">{due > 99 ? '99+' : due}</span>
-              )}
-            </span>
-            {t.label}
+          <NavLink key={t.to} to={t.to} end={t.to === '/'} className={({ isActive }) => `tap relative flex flex-1 flex-col items-center gap-0.5 pt-1.5 pb-2 text-[11px] ${isActive ? 'font-semibold text-accent' : 'font-medium text-muted'}`}>
+            {({ isActive }) => (
+              <>
+                <span className="relative flex h-8 w-14 items-center justify-center">
+                  <Icon name={t.icon} className="h-[22px] w-[22px]" width={t.icon === 'more' ? 3 : isActive ? 2.1 : 1.7} />
+                  {t.to === '/review' && !!due && (
+                    <span className="bump absolute -top-1 left-[calc(50%+3px)] min-w-5 rounded-full bg-chalk px-1 text-center text-[10px] leading-[18px] font-bold text-[#2b2408]" key={due}>{due > 99 ? '99+' : due}</span>
+                  )}
+                </span>
+                {t.label}
+              </>
+            )}
           </NavLink>
         ))}
       </div>
     </nav>
+  );
+}
+
+/** Chuyển trang: đi tới, quay lại và đổi tab có hướng trượt khác nhau. */
+function View({ children }: { children: React.ReactNode }) {
+  const { pathname } = useLocation();
+  const type = useNavigationType();
+  const prev = useRef(pathname);
+  const mode = useRef('view-tab');
+  if (prev.current !== pathname) {
+    const isTab = (p: string) => TABS.some((t) => t.to === p);
+    mode.current = isTab(prev.current) && isTab(pathname) ? 'view-tab' : type === 'POP' ? 'view-back' : type === 'PUSH' ? 'view-forward' : 'view-tab';
+    prev.current = pathname;
+  }
+  return (
+    <div key={pathname} className={mode.current}>
+      {children}
+    </div>
   );
 }
 
@@ -59,39 +107,48 @@ export default function App() {
   if (!onboarded) return <Onboarding />;
   return (
     <HashRouter>
-      <div className="pt-safe mx-auto min-h-dvh max-w-md">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/course" element={<Course />} />
-          <Route path="/lesson/:id" element={<LessonPage />} />
-          <Route path="/review" element={<Review />} />
-          <Route path="/study" element={<Study />} />
-          <Route path="/decks" element={<Decks />} />
-          <Route path="/chart" element={<Chart />} />
-          <Route path="/lookup" element={<Lookup />} />
-          <Route path="/word/:lv/:id" element={<WordPage />} />
-          <Route path="/kanji/:c" element={<KanjiPage />} />
-          <Route path="/grammar/:lv/:id" element={<GrammarPage />} />
-          <Route path="/write" element={<WritingIndex />} />
-          <Route path="/write/:c" element={<WritePage />} />
-          <Route path="/practice" element={<Practice />} />
-          <Route path="/quiz" element={<Quiz />} />
-          <Route path="/sentences" element={<SentencePractice />} />
-          <Route path="/sentence-writing" element={<SentenceWriting />} />
-          <Route path="/reading/:id" element={<ReadingPage />} />
-          <Route path="/exam/:lv" element={<ExamPage />} />
-          <Route path="/speak" element={<SpeakPage />} />
-          <Route path="/stats" element={<Stats />} />
-          <Route path="/mywords" element={<MyWords />} />
-          <Route path="/add" element={<AddWord />} />
-          <Route path="/leeches" element={<Leeches />} />
-          <Route path="/more" element={<More />} />
-          <Route path="/settings" element={<SettingsPage />} />
-          <Route path="/reminder" element={<ReminderGuide />} />
-          <Route path="*" element={<Home />} />
-        </Routes>
+      <ScrollManager />
+      <div className="pt-safe mx-auto min-h-dvh max-w-md overflow-x-clip">
+        <Suspense fallback={<div className="min-h-dvh" />}>
+          <View>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/course" element={<Course />} />
+            <Route path="/lesson/:id" element={<LessonPage />} />
+            <Route path="/review" element={<Review />} />
+            <Route path="/study" element={<Study />} />
+            <Route path="/decks" element={<Decks />} />
+            <Route path="/chart" element={<Chart />} />
+            <Route path="/lookup" element={<Lookup />} />
+            <Route path="/word/:lv/:id" element={<WordPage />} />
+            <Route path="/kanji/:c" element={<KanjiPage />} />
+            <Route path="/grammar/:lv/:id" element={<GrammarPage />} />
+            <Route path="/write" element={<WritingIndex />} />
+            <Route path="/write/:c" element={<WritePage />} />
+            <Route path="/more" element={<More />} />
+            <Route path="/exam" element={<ExamList />} />
+            <Route path="/readings" element={<ReadingList />} />
+            <Route path="/dialogues" element={<DialogueList />} />
+            <Route path="/dialogue/:id" element={<DialoguePage />} />
+            <Route path="/quiz" element={<Quiz />} />
+            <Route path="/sentences" element={<SentencePractice />} />
+            <Route path="/sentence-writing" element={<SentenceWriting />} />
+            <Route path="/reading/:id" element={<ReadingPage />} />
+            <Route path="/exam/:lv" element={<ExamPage />} />
+            <Route path="/speak" element={<SpeakPage />} />
+            <Route path="/stats" element={<Stats />} />
+            <Route path="/mywords" element={<MyWords />} />
+            <Route path="/add" element={<AddWord />} />
+            <Route path="/leeches" element={<Leeches />} />
+            <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/reminder" element={<ReminderGuide />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+          </View>
+        </Suspense>
       </div>
       <TabBar />
+      <OverlayHost />
     </HashRouter>
   );
 }

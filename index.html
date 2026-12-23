@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#c8442b" />
+    <meta name="theme-color" content="#f1f6f1" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Nihongo" />
@@ -11,6 +11,18 @@
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon-180x180.png" />
     <title>Nihongo</title>
+    <script>
+      // Chọn sáng/tối trước khi vẽ, để mở app ở nền tối không loé trắng. Phần còn lại: src/lib/theme.ts
+      (function () {
+        var s = {};
+        try {
+          s = JSON.parse(localStorage.getItem('nihongo.settings')).state || {};
+        } catch (e) {}
+        var dark = s.theme === 'dark' || (s.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.dark = s.darkStyle || 'board';
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -4,15 +4,9 @@ import { registerSW } from 'virtual:pwa-register';
 import App from './App';
 import { requestPersistentStorage } from './db';
 import './index.css';
-import { useSettings } from './store/settings';
+import { startTheme } from './lib/theme';
 
-// Giao diện sáng/tối: "system" theo máy, còn lại ép theo lựa chọn.
-const applyTheme = (t: string) => {
-  if (t === 'system') delete document.documentElement.dataset.theme;
-  else document.documentElement.dataset.theme = t;
-};
-applyTheme(useSettings.getState().theme);
-useSettings.subscribe((s) => applyTheme(s.theme));
+startTheme();
 
 registerSW({ immediate: true });
 void requestPersistentStorage();

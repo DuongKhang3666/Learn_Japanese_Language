@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Card, Segmented, SpeakButton, primaryBtn } from '../components/ui';
+import { Step } from '../components/Step';
+import { BackButton, Card, LevelTabs, Segmented, SpeakButton, primaryBtn, secondaryBtn } from '../components/ui';
 import { LEVELS, loadLevel, type Level } from '../data/content';
 import { db } from '../db';
 import { wordMeaning } from '../features/quiz/questions';
@@ -102,21 +103,13 @@ export default function SpeakPage() {
   return (
     <div className="space-y-4 px-5 pt-4 pb-28">
       <div className="flex items-center gap-2">
-        <button onClick={() => navigate(-1)} className="flex h-10 w-10 items-center justify-center rounded-full text-2xl text-muted" aria-label="Quay lại">
-          ‹
-        </button>
+        <BackButton onClick={() => navigate(-1)} />
         <h1 className="text-xl font-bold">Luyện nói</h1>
         <span className="ml-auto text-sm text-muted tabular-nums">
           Đạt {score.pass}/{score.total}
         </span>
       </div>
-      <div className="flex gap-1.5">
-        {LEVELS.map((lv) => (
-          <button key={lv} onClick={() => setLevel(lv)} className={`flex-1 rounded-lg border py-1.5 text-sm font-semibold ${lv === level ? 'border-accent bg-accent text-white' : 'border-line bg-card text-muted'}`}>
-            {lv.toUpperCase()}
-          </button>
-        ))}
-      </div>
+      <LevelTabs<Level> value={level} options={LEVELS.map((lv) => ({ value: lv, label: lv.toUpperCase() }))} onChange={setLevel} />
       <Segmented
         label="Nội dung"
         value={kind}
@@ -142,6 +135,7 @@ export default function SpeakPage() {
       )}
 
       {t && (
+        <Step order={0} id={`${kind}-${i}`}>
         <Card className="space-y-4 py-6 text-center">
           <div className="text-xs text-muted">
             {i + 1}/{targets.length}
@@ -153,24 +147,34 @@ export default function SpeakPage() {
 
           {mode === 'recognition' ? (
             <button onClick={() => void listen()} className={primaryBtn}>
-              🎙️ Nói
+              Nói
             </button>
           ) : (
             <div className="space-y-2">
-              <button onClick={() => void toggleRecord()} className={`${primaryBtn} ${recording ? 'animate-pulse' : ''}`}>
-                {recording ? '⏹ Dừng ghi' : '🎙️ Ghi âm giọng mình'}
+              <button onClick={() => void toggleRecord()} className={`${primaryBtn} relative`}>
+                {recording ? (
+                  <span className="inline-flex items-center gap-3">
+                    <span className="relative flex h-3 w-3">
+                      <span className="ring-out absolute inset-0 rounded-full bg-on-accent" />
+                      <span className="h-3 w-3 rounded-full bg-on-accent" />
+                    </span>
+                    Dừng ghi
+                  </span>
+                ) : (
+                  'Ghi âm giọng mình'
+                )}
               </button>
               {myAudio && (
                 <>
-                  <button onClick={() => void compare()} className="w-full rounded-2xl border border-line py-3">
-                    ▶ Nghe mẫu rồi nghe mình
+                  <button onClick={() => void compare()} className="btn btn-plain">
+                    Nghe mẫu rồi nghe mình
                   </button>
                   {passed === null && (
                     <div className="flex gap-2">
-                      <button onClick={() => record(true)} className="flex-1 rounded-2xl bg-good-soft py-3 font-semibold text-good">
+                      <button onClick={() => record(true)} className="tap flex-1 rounded-2xl bg-good-soft py-3 font-semibold text-good">
                         Giống
                       </button>
-                      <button onClick={() => record(false)} className="flex-1 rounded-2xl bg-accent-soft py-3 font-semibold text-accent">
+                      <button onClick={() => record(false)} className="tap flex-1 rounded-2xl bg-bad-soft py-3 font-semibold text-bad">
                         Chưa giống
                       </button>
                     </div>
@@ -184,7 +188,7 @@ export default function SpeakPage() {
             <div className="space-y-1">
               <p className="font-jp text-2xl tracking-wide">
                 {charMarks(t.reading ?? t.text, heard).map((m, k) => (
-                  <span key={k} className={m.ok ? 'text-good' : 'text-accent underline decoration-dotted'}>
+                  <span key={k} className={m.ok ? 'text-good' : 'text-bad underline decoration-dotted'}>
                     {m.ch}
                   </span>
                 ))}
@@ -193,17 +197,18 @@ export default function SpeakPage() {
               <p className="font-jp text-sm text-muted">Nghe được: {heard[0] ?? '(không có)'}</p>
             </div>
           )}
-          {passed !== null && <p className={`font-semibold ${passed ? 'text-good' : 'text-accent'}`}>{passed ? 'Đạt!' : 'Chưa đạt, thử lại nhé.'}</p>}
+          {passed !== null && <p className={`bump font-semibold ${passed ? 'text-good' : 'text-bad'}`}>{passed ? 'Đạt!' : 'Chưa đạt, thử lại nhé.'}</p>}
           <button
             onClick={() => {
               setI((n) => (n + 1) % Math.max(1, targets.length));
               reset();
             }}
-            className="text-sm text-accent underline"
+            className={secondaryBtn}
           >
-            Tiếp →
+            {kind === 'word' ? 'Từ tiếp theo' : 'Câu tiếp theo'}
           </button>
         </Card>
+        </Step>
       )}
       <p className="text-xs text-muted">Không lưu file ghi âm. Kết quả luyện nói không ảnh hưởng lịch ôn tập.</p>
     </div>

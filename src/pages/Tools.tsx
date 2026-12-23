@@ -2,7 +2,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { toHiragana } from 'wanakana';
-import { Card, PageTitle, SpeakButton, primaryBtn } from '../components/ui';
+import { Card, Header, LevelTabs, SpeakButton, primaryBtn, smallBtn } from '../components/ui';
+import { askConfirm, toast } from '../components/overlay';
+import { Icon } from '../components/Icon';
 import { useKanjiIndex } from '../components/KanjiBreakdown';
 import { LEVELS, isKanji, type Level } from '../data/content';
 import { HIRAGANA, KATAKANA } from '../data/kana';
@@ -11,7 +13,6 @@ import { customItem, type StudyItem } from '../features/decks/decks';
 import { addToReview, leeches, LEECH_LAPSES, resolveItems, reviewNow, setSuspended } from '../features/review/srs';
 import { wordMeaning } from '../features/quiz/questions';
 import { lookupExact } from '../features/dict/search';
-import { Header } from './Quiz';
 
 type WTab = 'h' | 'k' | Level | 'learned';
 
@@ -47,20 +48,18 @@ export function WritingIndex() {
   return (
     <div className="space-y-4 px-5 pt-4 pb-28">
       <Header title="Luyện viết" onBack={() => navigate(-1)} />
-      <div className="flex gap-1.5 overflow-x-auto">
-        {(['h', 'k', ...LEVELS, 'learned'] as WTab[]).map((t) => (
-          <button key={t} onClick={() => setTab(t)} className={`shrink-0 rounded-lg border px-3 py-1.5 text-sm font-semibold ${t === tab ? 'border-accent bg-accent text-white' : 'border-line bg-card text-muted'}`}>
-            {t === 'h' ? 'あ Hiragana' : t === 'k' ? 'ア Katakana' : t === 'learned' ? 'Đã học' : `Kanji ${t.toUpperCase()}`}
-          </button>
-        ))}
-      </div>
+      <LevelTabs<WTab>
+        value={tab}
+        onChange={setTab}
+        options={(['h', 'k', ...LEVELS, 'learned'] as WTab[]).map((t) => ({ value: t, label: t === 'h' ? 'Hiragana' : t === 'k' ? 'Katakana' : t === 'learned' ? 'Đã học' : t.toUpperCase() }))}
+      />
       <div className="flex items-center justify-between text-sm text-muted">
         <span>
           Đã luyện {done}/{chars.length}
         </span>
         {tab !== 'h' && tab !== 'k' && (
           <label className="flex items-center gap-2">
-            <input type="checkbox" checked={byStrokes} onChange={(e) => setByStrokes(e.target.checked)} className="accent-[var(--accent)]" />
+            <input type="checkbox" checked={byStrokes} onChange={(e) => setByStrokes(e.target.checked)} />
             Sắp theo số nét
           </label>
         )}
@@ -68,9 +67,9 @@ export function WritingIndex() {
       {tab === 'learned' && chars.length === 0 && <p className="py-6 text-center text-muted">Chưa có kanji nào trong các từ đã học.</p>}
       <div className="grid grid-cols-5 gap-2">
         {chars.map((c) => (
-          <Link key={c} to={`/write/${encodeURIComponent(c)}`} className={`relative flex aspect-square flex-col items-center justify-center rounded-xl border font-jp text-3xl active:scale-95 ${practiced?.has(c) ? 'border-good/50 bg-good-soft' : 'border-line bg-card'}`}>
+          <Link key={c} to={`/write/${encodeURIComponent(c)}`} className={`relative flex aspect-square flex-col items-center justify-center rounded-xl border-[1.5px] font-jp text-3xl tap ${practiced?.has(c) ? 'border-good/50 bg-good-soft' : 'border-line bg-card'}`}>
             {c}
-            {idx?.[c] && <span className="absolute right-1 bottom-0.5 font-sans text-[9px] text-muted">{idx[c][3]}</span>}
+            {idx?.[c] && <span className="absolute right-1 bottom-0.5 font-sans text-[10px] font-medium text-muted">{idx[c][3]}</span>}
           </Link>
         ))}
       </div>
@@ -87,10 +86,10 @@ export function MyWords() {
     <div className="space-y-4 px-5 pt-4 pb-28">
       <Header title="Từ của tôi" onBack={() => navigate(-1)} />
       <Link to="/add" className={`block ${primaryBtn}`}>
-        + Thêm từ mới
+        Thêm từ mới
       </Link>
       {list?.length === 0 && <p className="py-6 text-center text-sm text-muted">Chưa có từ nào. Gặp từ lạ ngoài đời thì thêm vào đây để ôn.</p>}
-      <Card className="divide-y divide-line p-0">
+      <Card className="divide-y divide-line overflow-hidden !p-0">
         {list?.map((w) => (
           <div key={w.id} className="flex items-center gap-3 px-4 py-3">
             <div className="min-w-0 flex-1">
@@ -103,23 +102,23 @@ export function MyWords() {
             {inReview?.has(`custom:${w.id}`) ? (
               <span className="text-xs text-good">đang ôn</span>
             ) : (
-              <button onClick={() => void addToReview(customItem(w))} className="rounded-lg border border-line px-2 py-1 text-xs">
-                + Ôn
+              <button onClick={() => void addToReview(customItem(w)).then(() => toast('Đã thêm vào ôn tập'))} className={smallBtn}>
+                Ôn
               </button>
             )}
-            <SpeakButton text={w.r || w.w} className="h-9 w-9" />
+            <SpeakButton text={w.r || w.w}  />
             <button
               onClick={async () => {
-                if (!confirm(`Xoá từ「${w.w || w.r}」?`)) return;
+                if (!(await askConfirm({ title: `Xoá từ「${w.w || w.r}」?`, text: 'Lịch ôn của từ này cũng bị xoá.', ok: 'Xoá', danger: true }))) return;
                 await db.transaction('rw', db.custom, db.cards, async () => {
                   await db.custom.delete(w.id!);
                   await db.cards.delete(`custom:${w.id}`);
                 });
               }}
-              className="h-9 w-9 text-lg text-muted"
+              className="flex h-11 w-9 items-center justify-center text-muted"
               aria-label="Xoá"
             >
-              🗑
+              <Icon name="trash" />
             </button>
           </div>
         ))}
@@ -155,7 +154,7 @@ export function AddWord() {
     navigate('/mywords', { replace: true });
   };
 
-  const field = 'w-full rounded-xl border-2 border-line bg-card px-3 py-2.5 outline-none focus:border-accent';
+  const field = 'field';
   return (
     <div className="space-y-4 px-5 pt-4 pb-28">
       <Header title="Thêm từ mới" onBack={() => navigate(-1)} />
@@ -169,7 +168,7 @@ export function AddWord() {
             setR(suggest.reading);
             if (!meaning) setMeaning(suggest.meaning);
           }}
-          className="w-full rounded-xl bg-accent-soft/60 px-3 py-2 text-left text-sm"
+          className="w-full rounded-xl tap pop-in bg-accent-soft px-3.5 py-2.5 text-left text-sm"
         >
           Gợi ý từ điển: <span className="font-jp">{suggest.reading}</span> · {suggest.meaning} <span className="text-accent">(dùng)</span>
         </button>
@@ -187,7 +186,7 @@ export function AddWord() {
         <input value={note} onChange={(e) => setNote(e.target.value)} className={field} />
       </label>
       <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" checked={review} onChange={(e) => setReview(e.target.checked)} className="accent-[var(--accent)]" />
+        <input type="checkbox" checked={review} onChange={(e) => setReview(e.target.checked)} />
         Thêm vào ôn tập
       </label>
       <button className={primaryBtn} disabled={!(w.trim() || r.trim()) || !meaning.trim()} onClick={() => void save()}>
@@ -210,7 +209,7 @@ export function Leeches() {
       <Header title="Từ hay quên" onBack={() => navigate(-1)} />
       <p className="text-sm text-muted">Các mục đã quên từ {LEECH_LAPSES} lần. Nên xem lại kỹ (mẹo nhớ, câu ví dụ) rồi ôn riêng, hoặc tạm ẩn khỏi lịch ôn.</p>
       {data?.length === 0 && <p className="py-6 text-center text-muted">Chưa có mục nào hay quên. Tốt lắm!</p>}
-      <Card className="divide-y divide-line p-0">
+      <Card className="divide-y divide-line overflow-hidden !p-0">
         {data?.map(({ row, item }) => (
           <LeechRow key={row.id} row={row} item={item} />
         ))}
@@ -227,45 +226,16 @@ function LeechRow({ row, item }: { row: CardRow; item: StudyItem }) {
       <div className="min-w-0 flex-1">
         <div className="font-jp text-xl">{text}</div>
         <div className="truncate text-sm text-muted">{sub}</div>
-        <div className="text-xs text-accent">
+        <div className="text-xs text-bad">
           Quên {row.fsrs.lapses} lần{row.suspended ? ' · đang tạm ẩn' : ''}
         </div>
       </div>
-      <button onClick={() => void reviewNow(row.id)} className="rounded-lg border border-line px-2 py-1 text-xs">
+      <button onClick={() => void reviewNow(row.id)} className={smallBtn}>
         Ôn ngay
       </button>
-      <button onClick={() => void setSuspended(row.id, !row.suspended)} className="rounded-lg border border-line px-2 py-1 text-xs">
+      <button onClick={() => void setSuspended(row.id, !row.suspended)} className={smallBtn}>
         {row.suspended ? 'Bỏ ẩn' : 'Tạm ẩn'}
       </button>
-    </div>
-  );
-}
-
-const MORE: { to: string; icon: string; label: string; sub: string }[] = [
-  { to: '/chart', icon: 'あ', label: 'Bảng chữ cái', sub: 'Hiragana, Katakana, mẹo nhớ' },
-  { to: '/practice', icon: '🎯', label: 'Luyện tập', sub: 'Trắc nghiệm, luyện câu, thi thử, bài đọc…' },
-  { to: '/decks', icon: '🗂', label: 'Học theo bộ', sub: 'Chọn bộ kana/từ/kanji/ngữ pháp/trọng âm để học' },
-  { to: '/stats', icon: '📊', label: 'Tiến độ', sub: 'Chuỗi ngày, XP, tỉ lệ nhớ, huy hiệu' },
-  { to: '/mywords', icon: '★', label: 'Từ của tôi', sub: 'Từ tự thêm' },
-  { to: '/leeches', icon: '🧩', label: 'Từ hay quên', sub: 'Ôn riêng hoặc tạm ẩn' },
-  { to: '/settings', icon: '⚙️', label: 'Cài đặt', sub: 'Số mục mới, ghi nhớ, giọng đọc, giao diện, sao lưu' },
-];
-
-export function More() {
-  return (
-    <div className="pb-28">
-      <PageTitle>Thêm</PageTitle>
-      <div className="space-y-2 px-5">
-        {MORE.map((m) => (
-          <Link key={m.to} to={m.to} className="flex items-center gap-3 rounded-2xl border border-line bg-card px-4 py-3 active:scale-[0.99]">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent-soft font-jp text-lg">{m.icon}</span>
-            <div>
-              <div className="font-semibold">{m.label}</div>
-              <div className="text-sm text-muted">{m.sub}</div>
-            </div>
-          </Link>
-        ))}
-      </div>
     </div>
   );
 }

@@ -1,17 +1,27 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { Card, primaryBtn, secondaryBtn } from '../components/ui';
-import { LEVELS, loadLevel, loadReadings, type Level } from '../data/content';
+import { Card, CloseButton, CountUp, Header, Loading, Progress, Segmented, SpeakButton, primaryBtn, secondaryBtn } from '../components/ui';
+import { Hanamaru } from '../components/Hanamaru';
+import { Step } from '../components/Step';
+import { askConfirm, toast } from '../components/overlay';
+import { LEVELS, loadDialogues, loadLevel, loadReadings, type Level } from '../data/content';
 import { db } from '../db';
-import { generateExam, type Exam } from '../features/exam/generate';
+import { generateExam, type Exam, type ExamSize } from '../features/exam/generate';
 import { addToReview } from '../features/review/srs';
-import { speak } from '../lib/speech';
+import { speak, speakParts, stopSpeaking } from '../lib/speech';
 
+/** Mỗi cấp một lượt thi riêng: đổi cấp thì bắt đầu lại từ màn hình chọn đề. */
 export default function ExamPage() {
+  const { lv } = useParams();
+  return <ExamRun key={lv} />;
+}
+
+function ExamRun() {
   const { lv } = useParams();
   const level = (LEVELS.includes(lv as Level) ? lv : 'n5') as Level;
   const navigate = useNavigate();
   const [exam, setExam] = useState<Exam | null>(null);
+  const [size, setSize] = useState<ExamSize>('short');
   const [started, setStarted] = useState(false);
   const [i, setI] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
@@ -20,8 +30,8 @@ export default function ExamPage() {
   const startAt = useRef(0);
 
   useEffect(() => {
-    void Promise.all([loadLevel(level), loadReadings()]).then(([d, r]) => setExam(generateExam(level, d, r)));
-  }, [level]);
+    void Promise.all([loadLevel(level), loadReadings(level), loadDialogues()]).then(([d, r, t]) => setExam(generateExam(level, d, r, t, size)));
+  }, [level, size]);
 
   const total = exam ? exam.sections.reduce((n, s) => n + s.minutes, 0) * 60 : 0;
 
@@ -36,9 +46,19 @@ export default function ExamPage() {
   }, [started, finished, total]);
 
   const q = exam?.questions[i];
+  const talk = q?.dialogueId ? exam?.dialogues.find((d) => d.id === q.dialogueId) : undefined;
+  const playTalk = () => {
+    if (!talk) return;
+    const names = [...new Set(talk.lines.map((l) => l.s))];
+    void speakParts(talk.lines.map((l) => ({ text: l.ja, speaker: Math.min(1, names.indexOf(l.s)) })));
+  };
+  // Hội thoại chỉ tự phát ở câu hỏi đầu tiên của nó.
   useEffect(() => {
-    if (started && q?.audio) void speak(q.audio);
-  }, [started, q]);
+    if (!started || finished) return stopSpeaking();
+    if (q?.audio) void speak(q.audio);
+    else if (talk && exam?.questions[i - 1]?.dialogueId !== talk.id) playTalk();
+    else if (!talk) stopSpeaking();
+  }, [started, finished, q]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const result = useMemo(() => {
     if (!exam || !finished) return null;
@@ -56,23 +76,37 @@ export default function ExamPage() {
     void db.exams.add({ level, at: Date.now(), durationSec: Math.round((Date.now() - startAt.current) / 1000), sections: result });
   }, [result, level]);
 
-  if (!exam) return <p className="p-10 text-center text-muted">Đang soạn đề…</p>;
+  if (!exam)
+    return (
+      <div className="px-5 pt-16">
+        <Loading rows={3} />
+      </div>
+    );
 
   if (!started)
     return (
-      <div className="space-y-4 px-5 pt-8 pb-28">
-        <h1 className="text-2xl font-bold">Thi thử {level.toUpperCase()}</h1>
+      <div className="space-y-4 px-5 pt-3 pb-10">
+        <Header title={`Thi thử ${level.toUpperCase()}`} onBack={() => navigate(-1)} />
+        <Segmented<ExamSize>
+          label="Độ dài đề"
+          value={size}
+          onChange={setSize}
+          options={[
+            { value: 'short', label: 'Rút gọn' },
+            { value: 'full', label: 'Đầy đủ' },
+          ]}
+        />
         <Card className="space-y-2">
           {exam.sections.map((s, si) => (
-            <div key={si} className="flex justify-between">
+            <div key={si} className="flex justify-between gap-3">
               <span>{s.name}</span>
-              <span className="text-muted">
+              <span className="shrink-0 text-muted">
                 {exam.questions.filter((x) => x.section === si).length} câu · {s.minutes} phút
               </span>
             </div>
           ))}
         </Card>
-        <p className="text-sm text-muted">Đề được sinh ngẫu nhiên từ từ vựng, ngữ pháp, bài đọc trong app. Thời gian rút gọn theo tỉ lệ đề JLPT thật. Phần nghe cần bật âm thanh.</p>
+        <p className="text-sm text-muted">Đề do app tự soạn, mỗi lần một khác. {size === 'full' ? 'Thời gian bằng đề JLPT thật.' : 'Thời gian rút gọn theo tỉ lệ đề JLPT thật.'} Phần nghe cần bật âm thanh.</p>
         <button
           className={primaryBtn}
           onClick={() => {
@@ -83,9 +117,6 @@ export default function ExamPage() {
         >
           Bắt đầu
         </button>
-        <button className={secondaryBtn} onClick={() => navigate(-1)}>
-          Quay lại
-        </button>
       </div>
     );
 
@@ -94,10 +125,13 @@ export default function ExamPage() {
     const t = result.reduce((n, s) => n + s.total, 0);
     const wrong = exam.questions.map((x, n) => ({ x, n })).filter(({ x, n }) => answers[n] !== x.answer);
     return (
-      <div className="space-y-4 px-5 pt-8 pb-28">
+      <div className="page-in space-y-4 px-5 pt-8 pb-10">
         <h1 className="text-2xl font-bold">Kết quả {level.toUpperCase()}</h1>
-        <div className="text-center text-5xl font-bold text-accent">{t ? Math.round((c / t) * 100) : 0}%</div>
-        <p className={`text-center font-semibold ${t && (c / t) * 100 >= 60 ? 'text-good' : 'text-accent'}`}>{t && (c / t) * 100 >= 60 ? 'Đạt (từ 60%)' : 'Chưa đạt (cần 60%)'}</p>
+        {t > 0 && c / t >= 0.6 && <Hanamaru />}
+        <div className="text-center text-5xl font-bold">
+          <CountUp value={t ? Math.round((c / t) * 100) : 0} />%
+        </div>
+        <p className={`text-center font-semibold ${t && (c / t) * 100 >= 60 ? 'text-good' : 'text-bad'}`}>{t && (c / t) * 100 >= 60 ? 'Đạt (từ 60%)' : 'Chưa đạt (cần 60%)'}</p>
         <Card className="space-y-2">
           {result.map((s) => (
             <div key={s.name} className="flex justify-between">
@@ -112,9 +146,9 @@ export default function ExamPage() {
           <>
             <button
               className={secondaryBtn}
-              onClick={(e) => {
+              onClick={() => {
                 const items = wrong.flatMap(({ x }) => (x.item ? [x.item] : []));
-                void Promise.all(items.map((it) => addToReview(it))).then(() => ((e.target as HTMLButtonElement).textContent = `Đã thêm ${items.length} mục vào ôn tập`));
+                void Promise.all(items.map((it) => addToReview(it))).then(() => toast(`Đã thêm ${items.length} mục vào ôn tập`));
               }}
             >
               Thêm các câu sai vào ôn tập
@@ -127,13 +161,13 @@ export default function ExamPage() {
                 <div className="text-good">
                   Đáp án: <span className={x.optionsJp ? 'font-jp' : ''}>{x.options[x.answer]}</span>
                 </div>
-                {answers[n] !== undefined && <div className="text-accent">Bạn chọn: {x.options[answers[n]]}</div>}
+                {answers[n] !== undefined && <div className="text-bad">Bạn chọn: {x.options[answers[n]]}</div>}
                 <div className="text-muted">{x.explain}</div>
               </Card>
             ))}
           </>
         )}
-        <button className={primaryBtn} onClick={() => navigate('/practice')}>
+        <button className={primaryBtn} onClick={() => navigate(-1)}>
           Xong
         </button>
       </div>
@@ -144,34 +178,37 @@ export default function ExamPage() {
   const mm = Math.max(0, Math.floor(left / 60));
   const ss = Math.max(0, left % 60);
   return (
-    <div className="flex min-h-dvh flex-col px-5 pt-4 pb-8">
-      <div className="flex items-center justify-between text-sm">
-        <span className="text-muted">
+    <div className="flex min-h-dvh flex-col px-5 pt-3 pb-8">
+      <div className="flex items-center gap-2">
+        <CloseButton
+          label="Bỏ dở bài thi"
+          onClick={() => void askConfirm({ title: 'Bỏ dở bài thi?', text: 'Các câu đã làm sẽ không được lưu.', ok: 'Bỏ dở', danger: true }).then((ok) => ok && navigate(-1))}
+        />
+        <Progress value={i / exam.questions.length} className="h-3" />
+      </div>
+      <div className="mt-1 flex items-center justify-between text-sm">
+        <span className="shrink-0 text-muted">
           {exam.sections[q!.section].name} · {i + 1}/{exam.questions.length}
         </span>
-        <span className={`font-semibold tabular-nums ${left < 60 ? 'text-accent' : ''}`}>
-          ⏱ {mm}:{String(ss).padStart(2, '0')}
+        <span className={`font-semibold tabular-nums ${left < 60 ? 'text-bad' : ''}`}>
+          {mm}:{String(ss).padStart(2, '0')}
         </span>
       </div>
-      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line">
-        <div className="h-full bg-accent" style={{ width: `${(i / exam.questions.length) * 100}%` }} />
-      </div>
       {passage && (
-        <Card className="font-jp mt-4 max-h-64 overflow-auto text-base leading-relaxed">
-          <div className="mb-1 font-bold">{passage.title}</div>
+        <Card className="mt-4 max-h-64 overflow-auto font-jp !text-lg leading-loose !font-normal">
+          <div className="mb-1 !font-semibold">{passage.title}</div>
           {passage.text}
         </Card>
       )}
+      <Step order={i}>
       <div className="my-6 text-center">
         <p className="text-xs text-muted">{q!.kind}</p>
-        {q!.audio ? (
-          <button onClick={() => void speak(q!.audio!)} className="mx-auto mt-3 flex h-24 w-24 items-center justify-center rounded-full bg-accent-soft text-4xl" aria-label="Nghe lại">
-            🔊
-          </button>
+        {q!.audio || talk ? (
+          <SpeakButton big text={q!.audio ?? ''} className="mt-3" play={async () => (talk ? playTalk() : speak(q!.audio!))} />
         ) : null}
         <p className={`mt-3 ${q!.jp ? 'font-jp text-2xl' : 'text-lg font-medium'}`}>{q!.prompt}</p>
       </div>
-      <div className="space-y-2">
+      <div className="space-y-2.5">
         {q!.options.map((o, oi) => (
           <button
             key={oi}
@@ -182,14 +219,15 @@ export default function ExamPage() {
               if (i + 1 >= exam.questions.length) setFinished(true);
               else setI(i + 1);
             }}
-            className={`block w-full rounded-2xl border-2 border-line bg-card px-4 py-3 text-left active:scale-[0.98] ${q!.optionsJp ? 'font-jp text-xl' : ''}`}
+            className={`option block w-full px-4 py-3 text-left ${q!.optionsJp ? 'font-jp text-xl' : ''}`}
           >
             <span className="mr-2 text-muted">{oi + 1}.</span>
             {o}
           </button>
         ))}
       </div>
-      <button onClick={() => confirm('Nộp bài ngay?') && setFinished(true)} className="mt-auto pt-6 text-sm text-muted underline">
+      </Step>
+      <button onClick={() => void askConfirm({ title: 'Nộp bài ngay?', text: `Còn ${exam.questions.length - i} câu chưa làm sẽ tính là sai.`, ok: 'Nộp bài' }).then((ok) => ok && setFinished(true))} className="mx-auto mt-auto min-h-11 px-4 pt-6 text-sm font-medium text-muted">
         Nộp bài
       </button>
     </div>

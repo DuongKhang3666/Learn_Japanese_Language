@@ -1,11 +1,12 @@
+import { Icon } from '../components/Icon';
 import { useEffect, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Card, PageTitle } from '../components/ui';
+import { Card, CountUp, Header, Progress } from '../components/ui';
 import { db } from '../db';
 import { DECK_BY_ID } from '../features/decks/decks';
 import { syncAchievements, xpOf, type Badge } from '../features/achievements/achievements';
 import { useSettings } from '../store/settings';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { actualRetention, computeStreak, longestStreak, masteryOf, retentionAdvice, startOfDay } from '../features/review/srs';
 import { formatDate } from '../lib/format';
 
@@ -41,6 +42,7 @@ export default function Stats() {
     const ret = await actualRetention(now);
     return { streak: computeStreak(allTimes, now), best: longestStreak(allTimes), acc7: acc(7), acc30: acc(30), perDay, upcoming, perDeck, total: allTimes.length, xp, ret };
   }, []);
+  const navigate = useNavigate();
   const target = Math.round(useSettings((st) => st.retention) * 100);
   const [badges, setBadges] = useState<{ badges: Badge[]; earned: Map<string, number> }>({ badges: [], earned: new Map() });
   useEffect(() => {
@@ -53,17 +55,19 @@ export default function Stats() {
 
   return (
     <div className="space-y-4 px-5 pb-28">
-      <PageTitle>Tiến độ</PageTitle>
+      <div className="pt-3">
+        <Header title="Tiến độ" onBack={() => navigate(-1)} />
+      </div>
       <XpCard xp={data.xp} />
       <Card className="text-sm">
         <h2 className="mb-1 font-semibold">Tỉ lệ nhớ</h2>
         <p className="text-muted">{retentionAdvice(data.ret.total, data.ret.passed, target)}</p>
-        <Link to="/leeches" className="mt-2 inline-block text-accent underline">
-          Xem từ hay quên →
+        <Link to="/leeches" className="mt-1 inline-flex min-h-11 items-center font-medium text-accent">
+          Xem từ hay quên
         </Link>
       </Card>
       <div className="grid grid-cols-2 gap-3">
-        <Big value={`🔥 ${data.streak}`} label={`ngày liên tiếp (dài nhất ${data.best})`} />
+        <Big value={data.streak} label={`ngày liên tiếp (dài nhất ${data.best})`} />
         <Big value={data.total} label="lượt ôn tổng cộng" />
         <Big value={data.acc7 === null ? '–' : `${data.acc7}%`} label="đúng 7 ngày qua" />
         <Big value={data.acc30 === null ? '–' : `${data.acc30}%`} label="đúng 30 ngày qua" />
@@ -73,10 +77,10 @@ export default function Stats() {
         <h2 className="mb-3 text-sm font-semibold text-muted">Số lượt ôn 30 ngày qua</h2>
         <div className="flex h-28 items-end gap-[3px]" role="img" aria-label="Biểu đồ số lượt ôn mỗi ngày">
           {data.perDay.map((n, i) => (
-            <div key={i} className="flex-1 rounded-t bg-accent/80" style={{ height: `${(n / maxDay) * 100}%`, minHeight: n ? 3 : 1, opacity: n ? 1 : 0.25 }} title={`${n} lượt`} />
+            <div key={i} className="grow-y flex-1 rounded-t bg-accent" style={{ animationDelay: `${i * 8}ms`, height: `${(n / maxDay) * 100}%`, minHeight: n ? 3 : 1, opacity: n ? 1 : 0.25 }} title={`${n} lượt`} />
           ))}
         </div>
-        <div className="mt-1 flex justify-between text-[10px] text-muted">
+        <div className="mt-1 flex justify-between text-[11px] text-muted">
           <span>30 ngày trước</span>
           <span>hôm nay</span>
         </div>
@@ -87,9 +91,9 @@ export default function Stats() {
         <div className="flex h-24 items-end gap-2">
           {data.upcoming.map((n, i) => (
             <div key={i} className="flex flex-1 flex-col items-center gap-1">
-              <span className="text-[10px] text-muted tabular-nums">{n}</span>
-              <div className="w-full rounded-t bg-warn/70" style={{ height: `${(n / maxUp) * 64}px`, minHeight: 2 }} />
-              <span className="text-[10px] text-muted">{i === 0 ? 'Nay' : `+${i}`}</span>
+              <span className="text-[11px] text-muted tabular-nums">{n}</span>
+              <div className="grow-y w-full rounded-t-md bg-accent" style={{ animationDelay: `${i * 25}ms`, height: `${(n / maxUp) * 64}px`, minHeight: 2 }} />
+              <span className="text-[11px] text-muted">{i === 0 ? 'Nay' : `+${i}`}</span>
             </div>
           ))}
         </div>
@@ -108,7 +112,7 @@ export default function Stats() {
         {data.perDeck.size === 0 && <p className="text-sm text-muted">Chưa có dữ liệu.</p>}
       </Card>
 
-      <h2 className="pt-2 text-sm font-semibold tracking-wide text-muted uppercase">
+      <h2 className="pt-2 text-[1.05rem] font-semibold">
         Huy hiệu · {badges.badges.filter((b) => b.value >= b.goal).length}/{badges.badges.length}
       </h2>
       <div className="grid grid-cols-3 gap-2">
@@ -116,17 +120,15 @@ export default function Stats() {
           const done = b.value >= b.goal;
           const at = badges.earned.get(b.id);
           return (
-            <div key={b.id} className={`rounded-2xl border p-3 text-center ${done ? 'border-accent/40 bg-accent-soft' : 'border-line bg-card'}`}>
-              <div className={`font-jp text-2xl ${done ? '' : 'opacity-40 grayscale'}`}>{b.icon}</div>
+            <div key={b.id} className={`rounded-2xl border p-3 text-center ${done ? 'border-warn/40 bg-warn-soft' : 'border-line bg-card'}`}>
+              <Icon name={b.icon} className={`mx-auto h-7 w-7 ${done ? 'bump text-warn' : 'text-muted opacity-50'}`} />
               <div className="mt-1 text-xs font-semibold">{b.title}</div>
               {done ? (
-                at && <div className="text-[10px] text-muted">{formatDate(at)}</div>
+                at && <div className="text-[11px] text-muted">{formatDate(at)}</div>
               ) : (
                 <>
-                  <div className="mt-1 h-1 overflow-hidden rounded-full bg-line">
-                    <div className="h-full bg-accent" style={{ width: `${Math.min(100, (b.value / b.goal) * 100)}%` }} />
-                  </div>
-                  <div className="mt-0.5 text-[10px] text-muted tabular-nums">
+                  <Progress value={b.value / b.goal} label={b.title} className="mt-1.5 h-1.5" />
+                  <div className="mt-0.5 text-[11px] text-muted tabular-nums">
                     {Math.min(b.value, b.goal)}/{b.goal}
                   </div>
                 </>
@@ -148,12 +150,10 @@ export function XpCard({ xp }: { xp: ReturnType<typeof xpOf> }) {
           <div className="font-semibold">{xp.title}</div>
         </div>
         <div className="text-right text-sm text-muted tabular-nums">
-          {xp.total} XP{xp.today > 0 && <span className="text-good"> · +{xp.today} hôm nay</span>}
+          <CountUp value={xp.total} /> XP{xp.today > 0 && <span className="text-good"> · +{xp.today} hôm nay</span>}
         </div>
       </div>
-      <div className="mt-2 h-2 overflow-hidden rounded-full bg-line">
-        <div className="h-full bg-accent" style={{ width: `${(xp.into / xp.size) * 100}%` }} />
-      </div>
+      <Progress value={xp.into / xp.size} label="Điểm kinh nghiệm của cấp này" className="mt-2 h-2.5" />
       <div className="mt-1 text-right text-[11px] text-muted tabular-nums">
         {xp.into}/{xp.size} XP lên cấp {xp.level + 1}
       </div>
@@ -164,7 +164,7 @@ export function XpCard({ xp }: { xp: ReturnType<typeof xpOf> }) {
 function Big({ value, label }: { value: string | number; label: string }) {
   return (
     <Card className="text-center">
-      <div className="text-2xl font-bold tabular-nums">{value}</div>
+      <div className="text-2xl font-bold tabular-nums">{typeof value === 'number' ? <CountUp value={value} /> : value}</div>
       <div className="text-xs text-muted">{label}</div>
     </Card>
   );

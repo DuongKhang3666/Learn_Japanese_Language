@@ -1,67 +1,231 @@
 @import 'tailwindcss';
 
-/* Bảng màu "giấy và mực son": nền giấy ấm, chữ mực, điểm nhấn đỏ son của con dấu. */
-:root {
-  --paper: #f6f1e7;
-  --card: #fffdf8;
-  --ink: #1f1a17;
-  --muted: #6f655c;
-  --line: #e4dccd;
-  --accent: #c8442b;
-  --accent-soft: #f5ddd3;
-  --good: #3f7d4e;
-  --good-soft: #dcebd9;
-  --warn: #a8701c;
-  --warn-soft: #f5e6c8;
+/* Chữ Nhật: Klee One, nét kiểu sách giáo khoa, đóng gói sẵn để máy nào cũng hiện đúng mặt chữ Nhật.
+   Chữ Việt: Be Vietnam Pro. Cả hai theo giấy phép OFL. */
+@font-face {
+  font-family: 'Klee One';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../node_modules/@fontsource/klee-one/files/klee-one-japanese-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Klee One';
+  font-weight: 600;
+  font-display: swap;
+  src: url('../node_modules/@fontsource/klee-one/files/klee-one-japanese-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-400-normal.woff2') format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0100-0101,U+0104-010F,U+0112-0127,U+012A-0130,U+0132-0151,U+0154-0167,U+016A-01A0,U+1E00-1E9F,U+2113,U+2C60-2C7F;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2020-2022,U+2026,U+2039-203A,U+20AC,U+2122,U+2191,U+2193,U+2212;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-weight: 500;
+  font-display: swap;
+  src: url('../node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-500-normal.woff2') format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-weight: 500;
+  font-display: swap;
+  src: url('../node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-ext-500-normal.woff2') format('woff2');
+  unicode-range: U+0100-0101,U+0104-010F,U+0112-0127,U+012A-0130,U+0132-0151,U+0154-0167,U+016A-01A0,U+1E00-1E9F,U+2113,U+2C60-2C7F;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-weight: 500;
+  font-display: swap;
+  src: url('../node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-500-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2020-2022,U+2026,U+2039-203A,U+20AC,U+2122,U+2191,U+2193,U+2212;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-weight: 600;
+  font-display: swap;
+  src: url('../node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-600-normal.woff2') format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-weight: 600;
+  font-display: swap;
+  src: url('../node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-ext-600-normal.woff2') format('woff2');
+  unicode-range: U+0100-0101,U+0104-010F,U+0112-0127,U+012A-0130,U+0132-0151,U+0154-0167,U+016A-01A0,U+1E00-1E9F,U+2113,U+2C60-2C7F;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-weight: 600;
+  font-display: swap;
+  src: url('../node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2020-2022,U+2026,U+2039-203A,U+20AC,U+2122,U+2191,U+2193,U+2212;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-weight: 700;
+  font-display: swap;
+  src: url('../node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-700-normal.woff2') format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-weight: 700;
+  font-display: swap;
+  src: url('../node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-ext-700-normal.woff2') format('woff2');
+  unicode-range: U+0100-0101,U+0104-010F,U+0112-0127,U+012A-0130,U+0132-0151,U+0154-0167,U+016A-01A0,U+1E00-1E9F,U+2113,U+2C60-2C7F;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-weight: 700;
+  font-display: swap;
+  src: url('../node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2020-2022,U+2026,U+2039-203A,U+20AC,U+2122,U+2191,U+2193,U+2212;
+}
+
+/*
+ * "Bảng đen và vở học sinh": nền giấy trắng ngả xanh lá rất nhạt; chế độ tối là bảng đen xanh lục, chữ màu phấn.
+ * Ở nền tối, lớp nào nổi hơn thì sáng hơn (paper → card → raised), không dùng bóng đổ.
+ * data-theme / data-dark do theme.ts đặt trên <html>; đặt lên thẻ con thì chỉ khối đó đổi màu (hình xem trước trong Cài đặt).
+ * Mỗi màu một việc: accent = bấm được / đang chọn, good = đúng / đã xong, bad = sai / xoá, warn = cần chú ý.
+ * Ô biểu tượng và lộ trình tô theo kỹ năng: accent = chữ và từ, warn = ngữ pháp và câu, plum = đọc và nghe.
+ * seal (mực đỏ của giáo viên) chỉ dùng cho hoa 花丸 khi học xong.
+ */
+:root,
+[data-theme='light'] {
+  --paper: #f1f6f1;
+  --card: #ffffff;
+  --raised: #ffffff; /* tấm trượt, mục đang chọn: nổi trên card */
+  --ink: #1b2621;
+  --muted: #53625a;
+  --line: #d3ded6;
+  --accent: #1d5fb8;
+  --accent-edge: #15478c;
+  --accent-soft: #e1ebfa;
+  --on-accent: #ffffff;
+  --good: #1d7340;
+  --good-soft: #dbf1e1;
+  --bad: #b23425;
+  --bad-soft: #fce5e0;
+  --warn: #825400;
+  --warn-soft: #fceec7;
+  --plum: #75449a;
+  --plum-soft: #f1e6f8;
+  --cell-line: #b4c9bb;
+  --seal: #d9432f;
+  --board: #24483b;
+  --board-ink: #f5f8f2;
+  --board-muted: #bfd2c7;
+  --board-line: #3d6354;
+  --chalk: #f8dd7c;
+  --chalk-edge: #c9a93f;
+  --ledge: #b0814f;
+  --scrim: rgb(0 0 0 / 0.45);
+  --toast: #1b2621;
+  --toast-ink: #f1f6f1;
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --paper: #16130f;
-    --card: #221e18;
-    --ink: #f1ebe0;
-    --muted: #a59a8b;
-    --line: #3a3329;
-    --accent: #e2654a;
-    --accent-soft: #46231a;
-    --good: #82c290;
-    --good-soft: #1e3323;
-    --warn: #e0a64a;
-    --warn-soft: #3b2e17;
-    color-scheme: dark;
-  }
+[data-theme='dark'] {
+  --paper: #101a16;
+  --card: #1a2823;
+  --raised: #24352e;
+  --ink: #e9f0ea;
+  --muted: #a3b6ab;
+  --line: #31453c;
+  --accent: #94c0f6;
+  --accent-edge: #5b88c2;
+  --accent-soft: #1f3652;
+  --on-accent: #0b2140;
+  --good: #86d6a0;
+  --good-soft: #1b4030;
+  --bad: #ffa496;
+  --bad-soft: #4a2621;
+  --warn: #f0cd72;
+  --warn-soft: #3f3418;
+  --plum: #d9b3f2;
+  --plum-soft: #402b53;
+  --cell-line: #4c685b;
+  --seal: #ff7d67;
+  --board: #264e3d;
+  --board-ink: #f2f6ef;
+  --board-muted: #bcd1c5;
+  --board-line: #3f6c57;
+  --chalk: #f0d06b;
+  --chalk-edge: #a98a35;
+  --ledge: #8a6540;
+  --scrim: rgb(0 0 0 / 0.6);
+  --toast: #38524a;
+  --toast-ink: #f2f6ef;
+  color-scheme: dark;
 }
 
-:root[data-theme='dark'] {
-  --paper: #16130f;
-  --card: #221e18;
-  --ink: #f1ebe0;
-  --muted: #a59a8b;
-  --line: #3a3329;
-  --accent: #e2654a;
-  --accent-soft: #46231a;
-  --good: #82c290;
-  --good-soft: #1e3323;
-  --warn: #e0a64a;
-  --warn-soft: #3b2e17;
-  color-scheme: dark;
+/* Nền tối thứ hai: đen tuyền cho màn hình OLED. Chỉ ghi các màu khác với bảng đen. */
+[data-theme='dark'][data-dark='black'] {
+  --paper: #000000;
+  --card: #111815;
+  --raised: #1b2521;
+  --ink: #e3eae4;
+  --muted: #9bada2;
+  --line: #2a3832;
+  --accent-soft: #172c45;
+  --good-soft: #13321f;
+  --bad-soft: #3d1d18;
+  --warn-soft: #332a10;
+  --plum-soft: #331f45;
+  --cell-line: #3f554a;
+  --board: #17382b;
+  --board-line: #305847;
+  --ledge: #73532f;
+  --scrim: rgb(0 0 0 / 0.7);
+  --toast: #2c3d36;
 }
 
 @theme inline {
   --color-paper: var(--paper);
   --color-card: var(--card);
+  --color-raised: var(--raised);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
   --color-good: var(--good);
   --color-good-soft: var(--good-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-  --font-jp: 'Hiragino Mincho ProN', 'Yu Mincho', 'YuMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif;
+  --color-plum: var(--plum);
+  --color-plum-soft: var(--plum-soft);
+  --color-seal: var(--seal);
+  --color-board: var(--board);
+  --color-board-ink: var(--board-ink);
+  --color-board-muted: var(--board-muted);
+  --color-board-line: var(--board-line);
+  --color-chalk: var(--chalk);
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-jp: 'Be Vietnam Pro', 'Klee One', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', 'Noto Sans CJK JP', sans-serif;
+  /* Chuyển động: phản hồi 100–150 ms, đổi màn hình 200–280 ms, vào chậm hơn ra, luôn ease-out. */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: linear(0, 0.32 11%, 0.77 24%, 1.02 36%, 1.07 45%, 1.05 56%, 1 75%, 0.995 86%, 1);
 }
 
 html,
@@ -74,11 +238,24 @@ body {
 
 body {
   font-family: var(--font-sans);
+  line-height: 1.55;
 }
 
 button {
   cursor: pointer;
   touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+input[type='range'] {
+  height: 2.75rem; /* đủ cao để kéo bằng ngón tay */
+  accent-color: var(--accent);
+}
+.field:focus-visible {
+  outline: none; /* đã có viền và quầng sáng riêng */
 }
 
 .pb-safe {
@@ -89,41 +266,495 @@ button {
   padding-top: env(safe-area-inset-top);
 }
 
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@layer components {
+  .font-jp {
+    font-weight: 600;
+  }
+
+  /* Nút chính: có gờ dưới, bấm là lún xuống. */
+  .btn {
+    display: block;
+    width: 100%;
+    border-radius: 16px;
+    padding: 14px 20px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    user-select: none;
+    transition:
+      transform 110ms var(--ease-out),
+      box-shadow 110ms var(--ease-out),
+      background-color 160ms,
+      opacity 160ms;
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(3px);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--on-accent);
+    box-shadow: 0 3px 0 var(--accent-edge);
+  }
+  .btn-chalk {
+    background: var(--chalk);
+    color: #2b2408;
+    box-shadow: 0 3px 0 var(--chalk-edge);
+  }
+  .btn-plain {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    color: var(--ink);
+    padding-block: 11px;
+    font-weight: 500;
+    font-size: 1rem;
+    box-shadow: 0 3px 0 var(--line);
+  }
+  .btn-primary:active:not(:disabled),
+  .btn-chalk:active:not(:disabled),
+  .btn-plain:active:not(:disabled) {
+    box-shadow: 0 0 0 transparent;
+  }
+
+  /* Nút nhỏ và thẻ bấm được: co nhẹ khi chạm. */
+  .tap {
+    transition:
+      transform 120ms var(--ease-out),
+      background-color 160ms,
+      border-color 160ms,
+      color 160ms,
+      opacity 160ms;
+  }
+  .tap:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+  .row-tap {
+    transition: background-color 160ms;
+  }
+  .row-tap:active {
+    background: color-mix(in oklab, var(--line) 45%, transparent);
+    transition-duration: 0ms;
+  }
+
+  /* Phương án trả lời. */
+  .option {
+    position: relative;
+    border-radius: 16px;
+    border: 2px solid var(--line);
+    background: var(--card);
+    box-shadow: 0 2px 0 var(--line);
+    transition:
+      transform 110ms var(--ease-out),
+      box-shadow 110ms,
+      border-color 140ms,
+      background-color 140ms,
+      opacity 200ms;
+  }
+  .option:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: none;
+  }
+  .option-right {
+    border-color: var(--good);
+    background: var(--good-soft);
+    color: var(--good);
+    box-shadow: 0 2px 0 var(--good);
+    animation: bump 320ms var(--ease-spring);
+  }
+  .option-wrong {
+    border-color: var(--bad);
+    background: var(--bad-soft);
+    color: var(--bad);
+    box-shadow: 0 2px 0 var(--bad);
+    animation: shake 280ms ease-in-out;
+  }
+  .option-dim {
+    opacity: 0.45;
+    box-shadow: none;
+  }
+
+  .field {
+    width: 100%;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background: var(--card);
+    padding: 11px 14px;
+    outline: none;
+    transition:
+      border-color 140ms,
+      box-shadow 140ms;
+  }
+  .field:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+
+  /* Bảng đen có gờ gỗ: khối nổi bật duy nhất của trang chủ và lộ trình. */
+  .board {
+    /* Vệt bụi phấn rất nhạt ở góc trên. */
+    background: radial-gradient(130% 100% at 15% 0%, rgb(255 255 255 / 0.07), transparent 65%) var(--board);
+    color: var(--board-ink);
+    border-radius: 20px 20px 12px 12px;
+    border-bottom: 6px solid var(--ledge);
+  }
+
+  /* Ô chữ như giấy tập viết của học sinh Nhật: các ô liền nhau, có đường kẻ đứt chia bốn. */
+  .cells {
+    display: inline-flex;
+    max-width: 100%;
+  }
+  .cell {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: var(--cell, 76px);
+    height: var(--cell, 76px);
+    border: 1.5px solid var(--cell-line);
+    background:
+      repeating-linear-gradient(90deg, var(--cell-line) 0 4px, transparent 4px 8px) center / 100% 1px no-repeat,
+      repeating-linear-gradient(0deg, var(--cell-line) 0 4px, transparent 4px 8px) center / 1px 100% no-repeat;
+    font-size: calc(var(--cell, 76px) * 0.74);
+    line-height: 1;
+  }
+  .cell + .cell {
+    margin-left: -1.5px;
+  }
+  .cell:first-child {
+    border-radius: 10px 0 0 10px;
+  }
+  .cell:last-child {
+    border-radius: 0 10px 10px 0;
+  }
+  .cell:only-child {
+    border-radius: 10px;
+  }
+  .board .cell {
+    --cell-line: rgb(255 255 255 / 0.38);
+  }
+
+  /* Chồng thẻ ôn: hai mép thẻ ló ra bên dưới. */
+  .deck {
+    box-shadow:
+      0 7px 0 -5px var(--card),
+      0 7px 0 -4px var(--line),
+      0 14px 0 -10px var(--card),
+      0 14px 0 -9px var(--line);
+  }
+
+  /* Bốn nút tự đánh giá, có gờ dưới như nút chính. */
+  .rate {
+    border-radius: 16px;
+    box-shadow: 0 3px 0 color-mix(in srgb, currentColor 32%, var(--card));
+    transition:
+      transform 110ms var(--ease-out),
+      box-shadow 110ms var(--ease-out);
+  }
+  .rate:active {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 transparent;
+  }
+
+  /* Đường nối các bài trong một chương; đoạn đã đi qua đổi màu xanh lá. */
+  .trail + .trail::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 28px;
+    width: 3px;
+    height: 24px;
+    border-radius: 2px;
+    background: var(--line);
+  }
+  .trail[data-done='true'] + .trail::before {
+    background: color-mix(in srgb, var(--good) 60%, var(--card));
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: var(--card);
+    padding-inline: 14px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .chip[aria-pressed='true'] {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+}
+
+/* Bật/tắt: ô vuông và thanh kéo theo màu chính. */
+input[type='checkbox'],
+input[type='range'] {
+  accent-color: var(--accent);
+}
+input[type='checkbox'] {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+/* ---- Chuyển động ---- */
+
+/* Đổi trang: đi tới trượt từ phải, quay lại trượt từ trái, đổi tab chỉ hiện dần. */
+.view-forward {
+  animation: slide-from-right 240ms var(--ease-out);
+}
+.view-back {
+  animation: slide-from-left 200ms var(--ease-out);
+}
+.view-tab {
+  animation: fade 180ms ease-out;
+}
+/* Sang câu / thẻ kế trong bài: đợi câu cũ mờ gần hết rồi mới hiện, để hai lớp chữ không chồng nhau. */
+.step-in {
+  animation: slide-from-right 200ms var(--ease-out) 70ms backwards;
+}
+.step-back {
+  animation: slide-from-left 200ms var(--ease-out) 70ms backwards;
+}
+/* Bản sao của khối vừa rời đi (lib/leave.ts): đứng yên, chỉ trượt theo hiệu ứng rời. */
+.leaving {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.leaving *,
+.leaving *::before,
+.leaving *::after {
+  animation: none !important;
+  transition: none !important;
+}
+.tabbar {
+  animation: sheet-in 220ms var(--ease-out);
+}
+.pop-in {
+  animation: pop-in 220ms var(--ease-out);
+}
+.page-in {
+  animation: fade 180ms ease-out;
+}
+.sheet-in {
+  animation: sheet-in 260ms var(--ease-out);
+}
+.scrim-in {
+  animation: fade 200ms ease-out;
+}
+.flip-in {
+  animation: flip-in 280ms var(--ease-out);
+  backface-visibility: hidden;
+}
+.bump {
+  animation: bump 320ms var(--ease-spring);
+}
+.shake {
+  animation: shake 280ms ease-in-out;
+}
+.leave-left {
+  animation: leave-left 150ms ease-in forwards;
+}
+.leave-right {
+  animation: leave-right 150ms ease-in forwards;
+}
+.grow-x {
+  transform-origin: left;
+  animation: grow-x 420ms var(--ease-out);
+}
+.grow-y {
+  transform-origin: bottom;
+  animation: grow-y 360ms var(--ease-out) backwards;
+}
+.draw {
+  stroke-dasharray: 1;
+  animation: draw 260ms ease-out backwards;
+}
+.draw-slow {
+  stroke-dasharray: 1;
+  animation: draw 1100ms cubic-bezier(0.45, 0.05, 0.4, 1) 120ms backwards;
+}
+.ring-out {
+  animation: ring-out 1100ms ease-out infinite;
+}
+.skeleton {
+  border-radius: 10px;
+  background: var(--line);
+  animation: breathe 1300ms ease-in-out infinite;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes slide-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+@keyframes slide-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+}
 @keyframes pop-in {
   from {
     opacity: 0;
-    transform: translateY(6px) scale(0.98);
+    transform: translateY(8px) scale(0.97);
+  }
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes flip-in {
+  from {
+    opacity: 0.2;
+    transform: perspective(1100px) rotateY(-80deg);
+  }
+}
+@keyframes bump {
+  from {
+    transform: scale(0.94);
+  }
+}
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+@keyframes leave-left {
+  to {
+    opacity: 0;
+    transform: translateX(-70px) rotate(-4deg);
+  }
+}
+@keyframes leave-right {
+  to {
+    opacity: 0;
+    transform: translateX(70px) rotate(4deg);
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
   }
   to {
-    opacity: 1;
-    transform: none;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ring-out {
+  from {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.45;
   }
 }
 
-.pop-in {
-  animation: pop-in 180ms ease-out;
+/* Đóng/mở theo chiều cao thật của nội dung. */
+.collapse-box {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms var(--ease-out);
+}
+.collapse-box[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+.collapse-box > * {
+  min-height: 0;
+  overflow: hidden;
 }
 
-@keyframes shake {
-  0%,
-  100% {
-    transform: none;
-  }
-  25% {
-    transform: translateX(-5px);
-  }
-  75% {
-    transform: translateX(5px);
+/* Đổi sáng/tối. Ưu tiên: màu mới lan từ nút bấm (theme.ts vẽ vòng tròn); máy cũ thì mờ dần. */
+.theme-spread::view-transition-old(root),
+.theme-spread::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.theme-spread *,
+.theme-spread *::before,
+.theme-spread *::after {
+  transition: none !important; /* nếu không, màu cũ còn vương bên trong vòng tròn */
+}
+.theme-fade,
+.theme-fade *,
+.theme-fade *::before,
+.theme-fade *::after {
+  transition:
+    background-color 300ms ease-out,
+    border-color 300ms ease-out,
+    color 300ms ease-out,
+    fill 300ms ease-out,
+    stroke 300ms ease-out,
+    box-shadow 300ms ease-out !important;
+}
+.orbit-in {
+  display: block;
+  animation: orbit-in 420ms var(--ease-out);
+}
+@keyframes orbit-in {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
   }
 }
 
-.shake {
-  animation: shake 220ms ease-in-out;
-}
-
+/* Giảm chuyển động: theo cài đặt của máy hoặc của app. */
 @media (prefers-reduced-motion: reduce) {
-  .pop-in,
-  .shake {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
   }
+}
+[data-motion='reduced'] *,
+[data-motion='reduced'] *::before,
+[data-motion='reduced'] *::after {
+  animation-duration: 1ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
 }

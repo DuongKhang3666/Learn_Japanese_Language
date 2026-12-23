@@ -1,0 +1,361 @@
+// Ngữ pháp N2 bổ sung (AI viết).
+#x2-to-sareru|〜とされている|được cho là, được coi là|câu thể thường + とされている
+Quan niệm hoặc quy định chung, văn viết khách quan.
+この寺は日本で最も古いとされている。|Ngôi chùa này được cho là cổ nhất Nhật Bản.
+適度な運動は健康に良いとされています。|Vận động vừa phải được coi là tốt cho sức khoẻ.
+#x2-to-kangaerareru|〜と考えられる / 〜とみられる|được cho rằng, có thể thấy là|câu thể thường + と考えられる / とみられる
+Suy đoán có căn cứ trong tin tức, báo cáo.
+火事の原因はたばこの火とみられている。|Nguyên nhân vụ cháy được cho là do tàn thuốc.
+この傾向は今後も続くと考えられる。|Có thể thấy xu hướng này sẽ còn tiếp tục.
+#x2-to-iwarete-iru|〜と言われている|người ta nói rằng|câu thể thường + と言われている
+Lời truyền hoặc nhận định phổ biến.
+ここは昔、海だったと言われている。|Người ta nói nơi đây xưa là biển.
+笑うことは体にいいと言われています。|Người ta nói cười có lợi cho cơ thể.
+#x2-naide-wa-irarenai|〜ないではいられない|không thể không…|V-ない + ではいられない
+Giống 〜ずにはいられない, văn nói hơn.
+この曲を聞くと、踊らないではいられない。|Nghe bài này là không thể không nhảy.
+彼の話には笑わないではいられなかった。|Chuyện của anh ấy làm tôi không nhịn được cười.
+#x2-te-wa-repeat|〜ては〜|cứ… rồi lại… (lặp lại)|V-て + は + V (lặp cặp động từ)
+Hai hành động lặp đi lặp lại.
+書いては消し、書いては消した。|Tôi viết rồi xoá, viết rồi lại xoá.
+食べては寝る生活をしていたら太った。|Sống kiểu ăn rồi lại ngủ nên tôi béo lên.
+#x2-te-made|〜てまで / 〜までして|đến mức phải… (để)|V-て + まで / N + までして
+Dùng cách cực đoan để đạt mục đích, thường hàm ý phê phán.
+借金をしてまで旅行に行きたくない。|Tôi không muốn đi du lịch đến mức phải vay nợ.
+徹夜までして作ったのに、使われなかった。|Thức trắng đêm để làm vậy mà không được dùng.
+#x2-te-touzen|〜て当然だ / 〜のも当然だ|… là đương nhiên|V-て / câu + のも + 当然だ
+Kết quả hợp lẽ.
+あれだけ練習したのだから、勝って当然だ。|Luyện tập ngần ấy thì thắng là đương nhiên.
+彼が怒るのも当然だ。|Anh ấy giận cũng phải.
+#x2-mo-douzen|〜も同然だ|chẳng khác gì…|N / V-た + も同然だ
+Thực tế chưa phải nhưng coi như vậy.
+この車は新品も同然だ。|Chiếc xe này chẳng khác gì xe mới.
+ここまで来れば、終わったも同然だ。|Đến đây rồi thì coi như xong.
+#x2-to-douyou-ni|〜と同様に|cũng giống như…|N + と同様 (に / の)
+Trang trọng hơn 〜と同じように.
+昨年と同様に、今年も大会を行う。|Cũng như năm ngoái, năm nay vẫn tổ chức đại hội.
+彼は私にとって家族と同様の存在だ。|Với tôi anh ấy cũng như người nhà.
+#x2-to-iu-ka|〜というか〜というか|nên nói là… hay là…|N / A / câu + というか (lặp)
+Tìm từ thích hợp để mô tả.
+親切というか、おせっかいというか、彼女はいつも声をかけてくる。|Nên nói là tốt bụng hay nhiều chuyện nhỉ, cô ấy lúc nào cũng bắt chuyện.
+彼は大胆というか無茶というか、とにかく行動が早い。|Anh ấy táo bạo hay liều lĩnh không biết, nói chung hành động nhanh.
+#x2-nishitemo-nishitemo|〜にしても〜にしても|dù là… hay…|N / V-る + にしても (lặp)
+Trường hợp nào cũng vậy.
+行くにしても行かないにしても、連絡はしてください。|Đi hay không thì cũng hãy báo.
+肉にしても魚にしても、新鮮なのが一番だ。|Thịt hay cá thì tươi vẫn là nhất.
+#x2-mo-nara-mo|〜も〜なら、〜も〜だ|… thế nào thì … thế ấy (đều không ra gì)|N1 + も + N1 + なら + N2 + も + N2 + だ
+Chê cả hai bên.
+親も親なら、子も子だ。|Cha mẹ nào con nấy, chẳng ra sao cả.
+約束を破る彼も彼なら、許す彼女も彼女だ。|Người thất hứa đã vậy, người tha thứ cũng vậy.
+#x2-yara-wakaranai|〜やら|không biết là… (nghi vấn)|từ hỏi + câu + やら
+Thể hiện sự mơ hồ, không rõ.
+{何|なに}が{何|なに}やらさっぱり分からない。|Tôi chẳng hiểu cái gì ra cái gì.
+彼はどこへ行ったのやら。|Không biết anh ấy đi đâu mất rồi.
+#x2-to-suru-to|〜とすると / 〜とすれば|nếu đúng là… thì|câu thể thường + とすると
+Suy luận từ giả định hoặc thông tin mới.
+彼が犯人でないとすると、誰がやったのだろう。|Nếu anh ta không phải thủ phạm thì ai đã làm?
+この話が本当だとすれば大変だ。|Nếu chuyện này là thật thì nguy to.
+#x2-to-naru-to|〜となると / 〜となれば|nếu đến mức…, hễ là… thì|câu thể thường / N + となると
+Khi tình huống thành như thế thì phát sinh điều khác thường ngày.
+引っ越すとなると、お金がかかる。|Nếu phải chuyển nhà thì tốn tiền.
+結婚となれば、親にも話さなければならない。|Đã là chuyện cưới xin thì phải thưa với bố mẹ.
+#x2-to-natte-wa|〜となっては|đến nước này thì|câu thể thường / N + となっては
+Tình thế không thể thay đổi nữa.
+今となっては、もう遅い。|Đến nước này thì đã muộn.
+社長が反対となっては、計画は進められない。|Giám đốc đã phản đối thì kế hoạch không tiến hành được.
+#x2-you-to-omoeba|〜ようと思えば|nếu muốn thì (có thể)|V ý chí + と思えば + V khả năng
+Có khả năng nhưng chưa làm.
+行こうと思えば、いつでも行ける。|Muốn đi thì lúc nào cũng đi được.
+やろうと思えばできたはずだ。|Nếu muốn thì đáng lẽ đã làm được.
+#x2-you-to-shinai|〜ようとしない|không chịu…|V ý chí + としない
+Người khác không có ý làm. Không dùng cho bản thân.
+子供が薬を飲もうとしない。|Đứa bé không chịu uống thuốc.
+彼は自分の間違いを認めようとしない。|Anh ta không chịu nhận lỗi.
+#x2-no-dewa-nai-ka|〜のではないか / 〜のではないだろうか|chẳng phải là… hay sao|câu thể thường (N / A-な + な) + のではないか
+Nêu ý kiến dè dặt, hay gặp trong bài luận.
+この方法には問題があるのではないか。|Chẳng phải cách này có vấn đề hay sao?
+もっと話し合うべきなのではないだろうか。|Phải chăng nên bàn bạc thêm?
+#x2-wake-demo-nai|〜わけでもない|cũng không hẳn là…|câu thể thường + わけでもない
+Phủ nhận nhẹ hơn 〜わけではない.
+お金がないわけでもないが、買う気になれない。|Cũng không hẳn là không có tiền, nhưng tôi không muốn mua.
+特に用があるわけでもない。|Cũng chẳng có việc gì đặc biệt.
+#x2-nai-wake-ni-wa-ikanai|〜ないわけにはいかない|không thể không…|V-ない + わけにはいかない
+Bị ràng buộc bởi nghĩa vụ, xã hội.
+上司の頼みだから、行かないわけにはいかない。|Sếp nhờ nên không thể không đi.
+約束したのだから、守らないわけにはいかない。|Đã hứa thì không thể không giữ.
+#x2-nai-hazu-ga-nai|〜ないはずがない / 〜ないわけがない|không lý nào lại không…|V-ない + はずがない / わけがない
+Hai lần phủ định: chắc chắn có.
+彼が知らないはずがない。|Không lý nào anh ấy lại không biết.
+こんなに練習したのだから、できないわけがない。|Luyện tập nhiều thế này không lý nào lại không làm được.
+#x2-sobireru|〜そびれる / 〜損ねる|lỡ dịp làm…|V-ます (bỏ ます) + そびれる / 損ねる
+Muốn làm mà bỏ lỡ cơ hội.
+お礼を言いそびれてしまった。|Tôi lỡ dịp nói lời cảm ơn.
+寝坊して朝ご飯を食べ損ねた。|Ngủ quên nên lỡ bữa sáng.
+#x2-tsukusu|〜尽くす|… hết sạch, … toàn bộ|V-ます (bỏ ます) + 尽くす
+Làm đến khi không còn gì.
+火は町を焼き尽くした。|Lửa thiêu rụi cả thị trấn.
+言いたいことは言い尽くした。|Điều muốn nói tôi đã nói hết.
+#x2-konasu|〜こなす|làm thành thạo, làm chủ|V-ます (bỏ ます) + こなす
+Sử dụng hoặc thực hiện thuần thục.
+この機械を使いこなすのは難しい。|Dùng thành thạo máy này rất khó.
+彼女はどんな服も着こなす。|Cô ấy mặc gì cũng đẹp.
+#x2-kaesu|〜返す|làm lại; đáp lại|V-ます (bỏ ます) + 返す
+Lặp lại hoặc làm ngược lại với đối phương.
+同じ本を何度も読み返した。|Tôi đọc đi đọc lại một quyển sách.
+彼女は私をにらみ返した。|Cô ấy lườm lại tôi.
+#x2-makuru|〜まくる|… lia lịa, … liên tục|V-ます (bỏ ます) + まくる
+Làm nhiều, không kiểm soát. Văn nói.
+昨日は一日中食べまくった。|Hôm qua tôi ăn lia lịa cả ngày.
+彼は電話をかけまくって人を集めた。|Anh ấy gọi điện liên tục để gom người.
+#x2-gakari|〜がかりで|phải mất … (người, thời gian)|số người / thời gian + がかりで
+Cần đến chừng đó sức người hoặc thời gian.
+三人がかりで机を運んだ。|Phải ba người mới khiêng được cái bàn.
+二日がかりで掃除を終えた。|Mất hai ngày mới dọn xong.
+#x2-nami|〜並み|ngang tầm…, như…|N + {並|な}み
+Cùng mức với N.
+今日は真夏並みの暑さだ。|Hôm nay nóng như giữa hè.
+彼の料理はプロ並みだ。|Tay nghề nấu ăn của anh ấy ngang dân chuyên.
+#x2-atari|〜当たり|tính trên mỗi…|N + 当たり
+Trung bình trên một đơn vị.
+一人当たり三千円かかります。|Mỗi người hết 3.000 yên.
+一日当たり百人の客が来る。|Trung bình mỗi ngày có 100 khách.
+#x2-goshi|〜越し|qua (vật chắn); suốt (thời gian)|N + 越し + に / の
+Qua một vật ở giữa, hoặc trải qua thời gian dài.
+窓越しに外を眺めた。|Tôi ngắm bên ngoài qua cửa sổ.
+三年越しの計画がやっと実現した。|Kế hoạch suốt ba năm cuối cùng thành hiện thực.
+#x2-zoi|〜沿い|dọc theo…|N + 沿い + に / の
+Nằm dọc đường, sông, biển.
+川沿いの道を散歩した。|Tôi đi dạo trên con đường ven sông.
+線路沿いに店が並んでいる。|Cửa hàng san sát dọc đường ray.
+#x2-dankai-de|〜段階で / 〜時点で|ở giai đoạn / tại thời điểm…|N の / V + 段階で / 時点で
+Xác định mốc trong tiến trình.
+現在の段階では{何|なに}も言えません。|Ở giai đoạn hiện tại tôi chưa nói được gì.
+申し込んだ時点で料金がかかります。|Phí được tính từ thời điểm đăng ký.
+#x2-ori-ni|〜折に|nhân dịp, khi…|N の / V-る / V-た + 折に
+Trang trọng hơn 〜時に, dùng trong thư từ.
+京都へお越しの折には、ぜひお寄りください。|Khi nào đến Kyoto xin ghé chơi ạ.
+先日お会いした折に、その話が出ました。|Khi gặp hôm trước, chuyện đó đã được nhắc đến.
+#x2-hyoushi-ni|〜拍子に / 〜はずみに|đúng lúc… thì vô tình|V-た + 拍子に / はずみに
+Do đà của hành động trước mà việc ngoài ý xảy ra.
+転んだ拍子に眼鏡が壊れた。|Đúng lúc ngã thì vỡ kính.
+立ち上がったはずみに、コップを倒した。|Đứng bật dậy nên làm đổ cốc.
+#x2-shidai-dewa|〜次第では|tuỳ vào… mà có khi|N + 次第では
+Nêu một khả năng trong số các khả năng.
+天気次第では中止になるかもしれない。|Tuỳ thời tiết mà có khi phải huỷ.
+結果次第では、計画を変える必要がある。|Tuỳ kết quả mà có khi cần đổi kế hoạch.
+#x2-ni-tsuke|〜につけ|mỗi khi… (lại thấy)|V-る / N + につけ
+Đi với 見る, 聞く, 思う và cảm xúc tự nhiên. 何かにつけ: hễ có dịp.
+この写真を見るにつけ、昔を思い出す。|Mỗi lần nhìn ảnh này tôi lại nhớ ngày xưa.
+彼は何かにつけ文句を言う。|Anh ta hễ có dịp là phàn nàn.
+#x2-nado-to|〜などと|(nói) kiểu như là…|câu + などと + 言う / 思う
+Nêu nội dung với ý xem nhẹ hoặc không tán thành.
+もうやめるなどと言わないでください。|Xin đừng nói kiểu như là bỏ cuộc.
+自分だけが正しいなどと思ってはいけない。|Không được nghĩ rằng chỉ mình đúng.
+#x2-kurai-de|〜くらいで / 〜ぐらいで|chỉ vì… (chút xíu) mà|câu / N + くらいで
+Việc nhỏ không đáng phản ứng như thế.
+一度失敗したくらいで、あきらめるな。|Mới thất bại một lần thì đừng bỏ cuộc.
+雨が降ったぐらいで休むなんて。|Mới mưa có chút mà đã nghỉ.
+#x2-dake-mashi|〜だけましだ|còn may là, còn đỡ hơn là…|câu thể thường (A-な + な) + だけましだ
+Hoàn cảnh xấu nhưng vẫn có điểm đỡ.
+財布は盗まれたが、けががなかっただけましだ。|Bị trộm ví nhưng còn may là không bị thương.
+給料は安いが、仕事があるだけましだ。|Lương thấp nhưng còn may là có việc.
+#x2-bakari-no|〜ばかりの|chỉ còn chờ…; cứ như sắp…|V-る + ばかり + の / だ
+Chuẩn bị xong hết, chỉ còn làm.
+荷物をまとめて、あとは出発するばかりだ。|Đóng gói xong rồi, chỉ còn chờ xuất phát.
+会場の準備は整い、客を待つばかりだった。|Hội trường đã sẵn sàng, chỉ còn chờ khách.
+#x2-nomi|〜のみ|chỉ…|N / V-る + のみ
+Dạng viết của 〜だけ.
+会員のみ入場できます。|Chỉ hội viên được vào.
+今はただ結果を待つのみだ。|Giờ chỉ còn biết chờ kết quả.
+#x2-kagiri-no|〜限りの|hết…, tất cả… có được|V-る / N の + 限り + の / 〜限りでは
+できる限り: hết sức. 〜限りでは: trong phạm vi biết được.
+できる限りのことはした。|Tôi đã làm mọi điều có thể.
+私の知る限りでは、彼は独身だ。|Theo như tôi biết thì anh ấy độc thân.
+#x2-ni-kagitta-koto-dewa-nai|〜に限ったことではない|không chỉ riêng…|N + に限ったことではない
+Vấn đề không chỉ có ở N.
+人手不足はこの会社に限ったことではない。|Thiếu người không chỉ riêng công ty này.
+彼が遅刻するのは今日に限ったことではない。|Anh ấy đi muộn không chỉ riêng hôm nay.
+#x2-wo-keiki-ni|〜を契機に|nhân dịp, từ sau khi|N + を契機に(して) / を契機として
+Trang trọng hơn 〜をきっかけに, nói về bước ngoặt.
+入院を契機に、酒をやめた。|Từ sau lần nằm viện tôi bỏ rượu.
+オリンピックを契機として町が発展した。|Nhân Olympic mà thành phố phát triển.
+#x2-wo-mae-ni|〜を前に / 〜を控えて|trước thềm…, sắp đến…|N + を前に(して) / を控えて
+Sự kiện lớn đang đến gần.
+試験を前に、学生たちは緊張している。|Trước kỳ thi, học sinh đang căng thẳng.
+結婚式を控えて、二人は忙しい。|Sắp đến lễ cưới nên hai người rất bận.
+#x2-wo-tayori-ni|〜を頼りに|nhờ vào, dựa vào…|N + を頼りに(して)
+Lấy N làm chỗ dựa để làm.
+地図を頼りに、店を探した。|Tôi dựa vào bản đồ để tìm cửa hàng.
+わずかな記憶を頼りに、その家へ行った。|Tôi tìm đến ngôi nhà nhờ chút ký ức ít ỏi.
+#x2-wo-nuki-ni-shite|〜を抜きにして(は)|nếu không có… thì không|N + を抜きにして(は) + câu phủ định
+N là yếu tố không thể thiếu.
+彼を抜きにしては、この計画は成功しない。|Không có anh ấy thì kế hoạch này không thành công.
+冗談は抜きにして、本題に入ろう。|Gác chuyện đùa lại, vào chủ đề chính nào.
+#x2-ni-itaru-made|〜に至るまで|cho đến tận…|N + から + N + に至るまで
+Nhấn mạnh phạm vi rộng, chi tiết.
+頭からつま先に至るまで、びしょぬれだ。|Ướt sũng từ đầu đến chân.
+社長から新入社員に至るまで、全員が参加した。|Từ giám đốc đến nhân viên mới, tất cả đều tham gia.
+#x2-kara-naru|〜からなる|gồm có, được tạo thành từ…|N + からなる / からなっている
+Nói về cấu thành.
+この委員会は十人のメンバーからなる。|Uỷ ban này gồm 10 thành viên.
+水は水素と酸素からなっている。|Nước được tạo thành từ hydro và oxy.
+#x2-tokoro-wo-miru-to|〜ところを見ると|xét việc… thì (có lẽ)|câu thể thường + ところを見ると
+Căn cứ quan sát trực tiếp để suy đoán.
+電気がついているところを見ると、もう帰っているようだ。|Thấy đèn sáng thì chắc đã về rồi.
+うれしそうなところを見ると、合格したのだろう。|Trông vui thế thì chắc là đỗ rồi.
+#x2-koto-ni-suru-pretend|〜ことにする（coi như）|coi như là…|V-た / V-なかった / N という + ことにする
+Quyết định coi như thật dù không phải.
+その話は聞かなかったことにします。|Tôi sẽ coi như chưa nghe chuyện đó.
+病気だということにして、会社を休んだ。|Tôi lấy cớ ốm để nghỉ làm.
+#x2-mono-to-suru|〜ものとする|được quy định là, coi là|V-る / V-ない + ものとする
+Văn bản quy định, hợp đồng.
+期限は三月末までとするものとする。|Thời hạn được quy định là đến cuối tháng 3.
+返事がない場合は、欠席するものとする。|Không trả lời thì coi như vắng mặt.
+#x2-mono-to-omou|〜ものと思う|cứ tưởng là, tin chắc là|câu thể thường + ものと思っていた
+Tin tưởng điều gì đó là đương nhiên.
+彼も来るものと思っていた。|Tôi cứ đinh ninh anh ấy cũng đến.
+合格したものと思い込んでいた。|Tôi cứ tưởng chắc là đã đỗ.
+#x2-beki-datta|〜べきだった|đáng lẽ nên…|V-る + べきだった / べきではなかった
+Hối tiếc hoặc phê phán việc quá khứ.
+もっと早く相談するべきだった。|Đáng lẽ nên bàn sớm hơn.
+あんなことを言うべきではなかった。|Đáng lẽ không nên nói như thế.
+#x2-ki-ga-nai|〜気はない / 〜つもりはない|không có ý định…|V-る + 気はない / つもりはない
+Khẳng định mạnh việc không muốn làm.
+今の会社を辞める気はない。|Tôi không có ý định bỏ công ty hiện tại.
+あなたを傷つけるつもりはなかった。|Tôi không có ý làm bạn tổn thương.
+#x2-mikomi|〜見込みだ / 〜見通しだ|dự kiến, theo dự báo|V-る / N の + 見込みだ / 見通しだ
+Dự đoán có căn cứ, dùng trong tin tức.
+工事は来月終わる見込みだ。|Công trình dự kiến xong tháng sau.
+景気は回復する見通しだ。|Kinh tế được dự báo sẽ phục hồi.
+#x2-moyou|〜模様だ|có vẻ như, theo tin báo|câu thể thường / N の + 模様だ
+Văn phong tin tức.
+台風は明日上陸する模様だ。|Có vẻ bão sẽ đổ bộ ngày mai.
+けが人はいない模様です。|Theo tin ban đầu thì không có ai bị thương.
+#x2-ittan-ba|いったん〜ば / 〜と|một khi đã… thì|いったん + V-ば / V-たら / V-ると
+Đã xảy ra thì khó quay lại.
+いったん始めたら、最後までやりなさい。|Một khi đã bắt đầu thì hãy làm đến cùng.
+彼はいったん怒ると止まらない。|Anh ấy một khi đã giận thì không dừng.
+#x2-semete|せめて〜|ít ra cũng, tối thiểu|せめて + N / số lượng + だけでも / くらい(は)
+Mong muốn tối thiểu.
+せめて一日だけでも休みたい。|Ít ra cũng muốn nghỉ một ngày.
+せめて名前ぐらい教えてください。|Ít nhất cũng cho tôi biết tên.
+#x2-izure-ni-shitemo|いずれにしても / いずれにせよ|dù thế nào đi nữa|いずれにしても、câu
+Kết luận không đổi trong mọi trường hợp.
+いずれにしても、早く決めたほうがいい。|Dù thế nào cũng nên quyết định sớm.
+いずれにせよ、もう一度会って話しましょう。|Dù sao đi nữa hãy gặp nói chuyện lần nữa.
+#x2-you-suru-ni|要するに|tóm lại|要するに、câu
+Rút gọn điều đã nói.
+要するに、お金が足りないのだ。|Tóm lại là thiếu tiền.
+要するに、君は反対なんだね。|Tóm lại là cậu phản đối nhỉ.
+#x2-shikashi-nagara|しかしながら|tuy nhiên (trang trọng)|Câu 1。しかしながら、câu 2
+Dạng trang trọng của しかし.
+計画は立派だ。しかしながら、予算がない。|Kế hoạch rất hay. Tuy nhiên không có ngân sách.
+結果は良かった。しかしながら、課題も残った。|Kết quả tốt. Tuy nhiên vẫn còn vấn đề.
+#x2-mottomo|もっとも|có điều, dù vậy thì|Câu 1。もっとも、câu 2
+Bổ sung hạn chế cho điều vừa nói.
+明日は休みだ。もっとも、宿題はあるが。|Mai được nghỉ. Có điều vẫn có bài tập.
+彼は成功した。もっとも、運も良かった。|Anh ấy thành công. Dù vậy cũng là nhờ may mắn.
+#x2-nao|なお|ngoài ra, lưu ý thêm|Câu 1。なお、câu 2
+Thêm thông tin phụ trong thông báo.
+会議は三時からです。なお、資料は当日配ります。|Họp từ 3 giờ. Ngoài ra tài liệu sẽ phát trong ngày.
+参加は自由です。なお、雨の場合は中止します。|Tham gia tự do. Lưu ý trời mưa thì huỷ.
+#x2-chinamini|ちなみに|nhân tiện nói thêm|ちなみに、câu
+Thông tin liên quan nhưng không chính.
+私は京都出身です。ちなみに、妻も京都です。|Tôi quê Kyoto. Nhân tiện, vợ tôi cũng Kyoto.
+ちなみに、この店は昼しか開いていません。|Nói thêm, quán này chỉ mở buổi trưa.
+#x2-iwayuru|いわゆる|cái gọi là|いわゆる + N
+Đưa ra từ hay được dùng.
+彼はいわゆる天才だ。|Anh ấy là cái mà người ta gọi là thiên tài.
+これがいわゆる「お花見」です。|Đây chính là cái gọi là "ngắm hoa".
+#x2-iwaba|いわば|có thể ví như|いわば + N のようなものだ
+So sánh ví von.
+この町は、いわば私の第二の故郷だ。|Thị trấn này có thể ví như quê hương thứ hai của tôi.
+読書はいわば心の旅だ。|Đọc sách có thể ví như chuyến du hành của tâm hồn.
+#x2-mushiro|むしろ|đúng hơn là, thà… còn hơn|N1 + より、むしろ + N2
+So hai mặt, chọn cái sau.
+彼は先生というより、むしろ友達だ。|Nói thầy thì không bằng nói là bạn.
+夏より、むしろ冬のほうが好きだ。|Hơn mùa hè, tôi thích mùa đông hơn.
+#x2-kaette|かえって|ngược lại còn|かえって + câu
+Kết quả trái với ý định.
+薬を飲んだら、かえって具合が悪くなった。|Uống thuốc xong ngược lại còn thấy tệ hơn.
+近道をしたら、かえって時間がかかった。|Đi đường tắt ngược lại còn lâu hơn.
+#x2-sasuga|さすが(に)|quả đúng là; dù thế cũng phải|さすが + N / さすがに + câu
+Khen xứng danh, hoặc thừa nhận đến mức ấy thì cũng.
+さすがプロだ。仕事が速い。|Quả đúng là dân chuyên. Làm nhanh thật.
+三日も寝ていないと、さすがに疲れる。|Ba ngày không ngủ thì dù sao cũng mệt.
+#x2-toutei|とうてい〜ない|không cách nào|とうてい + V khả năng phủ định
+Trang trọng, khẳng định bất khả thi.
+この量は、一人ではとうてい終わらない。|Lượng này một mình không cách nào xong.
+彼の行動はとうてい理解できない。|Hành động của anh ta không cách nào hiểu nổi.
+#x2-issai|一切〜ない|hoàn toàn không, tuyệt đối không|一切 + phủ định
+Trang trọng, phủ định toàn bộ.
+お酒は一切飲みません。|Tôi tuyệt đối không uống rượu.
+その件とは一切関係ありません。|Tôi hoàn toàn không liên quan đến việc đó.
+#x2-sappari|さっぱり〜ない|chẳng… tí nào|さっぱり + phủ định
+Kết quả kém hoặc không hiểu gì.
+説明を聞いても、さっぱり分からない。|Nghe giải thích mà chẳng hiểu tí nào.
+最近、商売がさっぱりだ。|Dạo này buôn bán chẳng ra sao.
+#x2-kanarazushimo|必ずしも〜ない|không nhất thiết|必ずしも + 〜とは限らない / わけではない
+Phủ định một phần.
+高い物が必ずしも良いとは限らない。|Đồ đắt không nhất thiết là tốt.
+必ずしも全員が賛成しているわけではない。|Không hẳn mọi người đều tán thành.
+#x2-sunawachi|すなわち|tức là, nghĩa là|N1、すなわち + N2
+Trang trọng hơn つまり.
+日本の首都、すなわち東京は人口が多い。|Thủ đô Nhật Bản, tức Tokyo, có dân số đông.
+沈黙は、すなわち同意を意味する。|Im lặng tức là đồng ý.
+#x2-to-iu-yori-mono|〜というと語弊があるが|nói là… thì hơi quá, nhưng|câu / N + というと語弊があるが
+Rào trước vì cách nói chưa thật chính xác.
+嫌いというと語弊があるが、少し苦手だ。|Nói ghét thì hơi quá, nhưng tôi hơi ngại.
+失敗というと語弊があるが、成功とも言えない。|Nói thất bại thì hơi quá, nhưng cũng không thể gọi là thành công.
+#x2-kashou|〜か何か|… hay cái gì đó|N + か何か
+Không xác định rõ, chỉ nêu ví dụ.
+コーヒーか{何|なに}か飲みませんか。|Bạn uống cà phê hay gì đó không?
+彼は病気か{何|なに}かで休んでいる。|Anh ấy nghỉ vì ốm hay gì đó.
+#x2-kawaru-gawaru|〜かわりに（trao đổi）|đổi lại thì…|câu thể thường + かわりに
+Hai mặt bù trừ hoặc trao đổi qua lại.
+日本語を教えるかわりに、英語を教えてもらう。|Tôi dạy tiếng Nhật, đổi lại được dạy tiếng Anh.
+この部屋は駅から遠いかわりに、家賃が安い。|Phòng này xa ga nhưng bù lại tiền thuê rẻ.
+#x2-dake-atte-mo|〜だけでなく〜も（〜のみか）|không những… mà còn|N / câu + のみか + N + も
+のみか, のみでなく là văn viết của だけでなく.
+彼は国内のみか海外でも有名だ。|Ông không những nổi tiếng trong nước mà cả nước ngoài.
+台風で家のみか畑も被害を受けた。|Bão làm hại không chỉ nhà mà cả ruộng.
+#x2-ta-ue-ni|〜ばかりでなしに|không chỉ có…|N / V-る + ばかりでなしに
+Biến thể của ばかりでなく, dùng trong văn viết.
+聞くばかりでなしに、話す練習もしよう。|Không chỉ nghe, hãy luyện nói nữa.
+味ばかりでなしに、見た目も大切だ。|Không chỉ hương vị, hình thức cũng quan trọng.
+#x2-ni-kuwashii|〜を伴う|kéo theo, đi kèm…|N + を + 伴う
+Có thêm việc khác xảy ra cùng.
+この仕事は危険を伴う。|Việc này kèm theo nguy hiểm.
+台風は強い風を伴って近づいている。|Bão đang đến gần kèm gió mạnh.
+#x2-kakugo-de|〜覚悟で|chấp nhận, liều…|N / V-る + 覚悟で
+Sẵn sàng chịu hậu quả xấu.
+失敗を覚悟で挑戦した。|Tôi thử thách, chấp nhận cả thất bại.
+怒られるのを覚悟で本当のことを話した。|Tôi nói thật dù biết sẽ bị mắng.
+#x2-ni-shitagai|〜に従い / 〜に伴い|theo đà…, cùng với…|V-る / N + に従い / に伴い
+Dạng viết của に従って, に伴って.
+高く登るに従い、気温が下がる。|Càng lên cao nhiệt độ càng giảm.
+人口の増加に伴い、住宅が不足している。|Cùng với dân số tăng, nhà ở đang thiếu.
+#x2-ue-dewa|〜上では|xét về mặt…|N の + 上では
+Phạm vi nhận định: 計算の上では, 法律の上では.
+計算の上では、間に合うはずだ。|Tính trên lý thuyết thì kịp.
+法律の上では問題がない。|Về mặt pháp luật thì không có vấn đề.
+#x2-nani-ka-to|何かと / 何かにつけて|chuyện này chuyện nọ, đủ thứ|何かと + câu
+Nhiều mặt, nhiều dịp.
+年末は{何|なに}かと忙しい。|Cuối năm bận đủ thứ chuyện.
+近所の人が{何|なに}かと親切にしてくれる。|Hàng xóm giúp đỡ tôi đủ điều.
+#x2-na-mono-desu|〜たいものだ / 〜てほしいものだ|thật mong là…|V-たい / V-て + ほしい + ものだ
+Nhấn mạnh ước muốn đã có từ lâu.
+一度は富士山に登ってみたいものだ。|Tôi thật muốn một lần leo núi Phú Sĩ.
+早く平和になってほしいものです。|Thật mong hoà bình sớm đến.
+#x2-ta-mono-da|〜たものだ|ngày trước hay…|V-た + ものだ
+Hồi tưởng thói quen xưa với cảm xúc.
+子供の頃はよく川で泳いだものだ。|Hồi nhỏ tôi hay bơi ở sông.
+昔はよく二人で映画を見たものだ。|Ngày xưa hai đứa hay xem phim cùng nhau.
+#x2-tokoro-kara|〜ところから|xuất phát từ việc…|câu thể thường + ところから
+Nguồn gốc tên gọi hoặc căn cứ phán đoán.
+富士山が見えるところから、富士見町と呼ばれている。|Vì nhìn thấy núi Phú Sĩ nên gọi là phố Fujimi.
+足跡が大きいところから、男の犯行だと考えられた。|Từ dấu chân lớn, người ta cho là do đàn ông gây ra.
+#x2-sae-nakereba|〜さえなければ|giá mà không có…|N + さえなければ
+Chỉ vì một trở ngại duy nhất.
+雨さえなければ、楽しい旅行だったのに。|Giá mà không mưa thì chuyến đi đã vui.
+仕事さえなければ、一緒に行けるのだが。|Giá mà không có việc thì tôi đi cùng được.

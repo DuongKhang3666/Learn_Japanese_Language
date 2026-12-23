@@ -1,0 +1,217 @@
+// Ngữ pháp N5 bổ sung (AI viết). Dạng: #id|mẫu|nghĩa|cấu trúc, giải thích, rồi "câu Nhật|câu Việt".
+#x5-nani|何（なに・なん）|cái gì, gì|何 + を / が; 何 + です / の / で
+Đọc なに trước を, が, も; đọc なん trước です, の, で và trước từ đếm.
+これは{何|なん}ですか。|Đây là cái gì?
+朝ご飯に{何|なに}を食べましたか。|Bữa sáng bạn đã ăn gì?
+#x5-itsu|いつ|khi nào, bao giờ|いつ + V / N + は + いつですか
+Từ hỏi chung về thời điểm, không cần thêm に phía sau (khác với 何時に, 何曜日に).
+誕生日はいつですか。|Sinh nhật bạn khi nào?
+いつ日本へ来ましたか。|Bạn đến Nhật khi nào?
+#x5-dare|だれ / どなた|ai|だれ + が / を / に / の
+だれ dùng thông thường, どなた lịch sự hơn. だれ làm chủ ngữ luôn đi với が, không đi với は.
+だれが窓を開けましたか。|Ai đã mở cửa sổ?
+あの方はどなたですか。|Vị kia là ai ạ?
+#x5-ikura|いくら|bao nhiêu tiền|N + は + いくらですか
+Chỉ dùng hỏi giá tiền. Hỏi số lượng dùng いくつ hoặc 何 + từ đếm.
+このりんごはいくらですか。|Quả táo này bao nhiêu tiền?
+駅までタクシーでいくらかかりますか。|Đi taxi ra ga hết bao nhiêu tiền?
+#x5-ikutsu|いくつ|mấy cái; mấy tuổi|いくつ + V / おいくつですか
+Đếm đồ vật nói chung (ひとつ, ふたつ…). おいくつですか là cách hỏi tuổi lịch sự.
+卵はいくつありますか。|Có mấy quả trứng?
+お子さんはおいくつですか。|Con anh chị mấy tuổi ạ?
+#x5-dou|どう / いかが|thế nào, ra sao|N + は + どうですか / いかがですか
+Dùng hỏi cảm nhận, tình trạng hoặc mời. いかが là dạng lịch sự.
+日本の生活はどうですか。|Cuộc sống ở Nhật thế nào?
+お茶はいかがですか。|Anh chị dùng trà không ạ?
+#x5-donna|どんな|như thế nào, loại nào|どんな + N
+Luôn đứng trước danh từ, hỏi về tính chất hoặc loại.
+どんな音楽が好きですか。|Bạn thích loại nhạc nào?
+田中さんはどんな人ですか。|Tanaka là người như thế nào?
+#x5-doushite|どうして / なぜ|tại sao|どうして + câu + か
+Câu trả lời thường kết thúc bằng から. なぜ trang trọng hơn, なんで thân mật hơn.
+どうして昨日休みましたか。|Tại sao hôm qua bạn nghỉ?
+どうして食べないんですか。|Sao bạn không ăn vậy?
+#x5-douyatte|どうやって|bằng cách nào|どうやって + V
+Hỏi cách làm hoặc cách đi lại. Trả lời thường có で hoặc 〜て.
+ここまでどうやって来ましたか。|Bạn đến đây bằng cách nào?
+この漢字はどうやって書きますか。|Chữ kanji này viết như thế nào?
+#x5-nan-counter|何〜（何人・何時・何回）|mấy…, bao nhiêu… (hỏi số)|何 + từ đếm
+Ghép 何 với từ đếm để hỏi số. Có thể đổi âm: {何本|なんぼん}, {何杯|なんばい}.
+今、{何時|なんじ}ですか。|Bây giờ là mấy giờ?
+クラスに学生が{何人|なんにん}いますか。|Lớp có bao nhiêu sinh viên?
+#x5-kara-made|〜から〜まで|từ… đến…|N + から + N + まで
+Nối điểm đầu và điểm cuối của thời gian hoặc nơi chốn; hai nửa cũng dùng riêng được.
+銀行は九時から三時までです。|Ngân hàng làm việc từ 9 giờ đến 3 giờ.
+家から学校まで歩きます。|Tôi đi bộ từ nhà đến trường.
+#x5-mo-mo|〜も〜も|cả… lẫn…|N + も + N + も
+Câu khẳng định: cả hai đều có. Câu phủ định: cả hai đều không.
+兄も姉も東京に住んでいます。|Cả anh lẫn chị tôi đều sống ở Tokyo.
+今日は肉も魚も食べませんでした。|Hôm nay tôi không ăn cả thịt lẫn cá.
+#x5-to-iimasu|〜といいます|tên là…|N + と + いいます
+Dùng giới thiệu tên. Dạng khiêm nhường là 〜と申します.
+私はミンといいます。|Tôi tên là Minh.
+この花は日本語で桜といいます。|Hoa này tiếng Nhật gọi là "sakura".
+#x5-konna|こんな / そんな / あんな|như thế này / thế đó / thế kia|こんな / そんな / あんな + N
+Đứng trước danh từ, chỉ loại hoặc mức độ. そんな đôi khi mang sắc thái ngạc nhiên hoặc xem nhẹ.
+こんな辞書がほしいです。|Tôi muốn một quyển từ điển như thế này.
+そんな話は知りません。|Tôi không biết chuyện như thế.
+#x5-kochira|こちら / そちら / あちら / どちら|phía này / phía đó / phía kia / phía nào|こちら + は / へ / です
+Cách nói lịch sự của ここ, そこ, あそこ, どこ; còn dùng giới thiệu người và chọn một trong hai.
+こちらは山田さんです。|Đây là anh Yamada.
+お国はどちらですか。|Anh chị là người nước nào?
+#x5-ichi|〜の上 / 下 / 中 / 前 / 後ろ|ở trên / dưới / trong / trước / sau…|N + の + 上 / 下 / 中 / 前 / 後ろ / 隣 + に
+Từ chỉ vị trí là danh từ nên cần の. Đi với に khi nói sự tồn tại, với で khi nói hành động.
+机の上に本があります。|Trên bàn có quyển sách.
+銀行は駅の前にあります。|Ngân hàng ở trước nhà ga.
+#x5-n-ga-dekiru|〜ができる|biết làm, có thể làm…|N + が + できる
+N là kỹ năng, môn thể thao, ngôn ngữ hoặc việc có thể làm. Dùng が, không dùng を.
+妹はピアノができます。|Em gái tôi biết chơi piano.
+私は料理ができません。|Tôi không biết nấu ăn.
+#x5-wakaru|〜がわかる|hiểu, biết…|N + が + わかる
+Vật được hiểu đi với が. Khác với {知|し}る (biết thông tin).
+日本語が少しわかります。|Tôi hiểu một chút tiếng Nhật.
+この言葉の意味がわかりません。|Tôi không hiểu nghĩa của từ này.
+#x5-no-ga-suki|〜のが好き|thích làm việc gì|V-る + の + が + 好き / 嫌い
+の biến động từ thành danh từ để nói sở thích.
+本を読むのが好きです。|Tôi thích đọc sách.
+朝早く起きるのは好きじゃありません。|Tôi không thích dậy sớm.
+#x5-no-ga-jouzu|〜のが上手 / 下手|giỏi / kém việc gì|V-る + の + が + 上手 / 下手
+Dùng khen người khác. Nói về bản thân nên dùng {得意|とくい} hoặc {苦手|にがて}.
+母は料理を作るのが上手です。|Mẹ tôi nấu ăn giỏi.
+私は歌を歌うのが下手です。|Tôi hát dở.
+#x5-demo-conj|でも|nhưng, tuy nhiên (đầu câu)|Câu 1。でも、câu 2
+Đứng đầu câu mới, văn nói. Để nối trong cùng một câu thì dùng が hoặc けど.
+この店はおいしいです。でも、少し高いです。|Quán này ngon. Nhưng hơi đắt.
+行きたいです。でも、時間がありません。|Tôi muốn đi. Nhưng không có thời gian.
+#x5-sorekara|それから|sau đó; và thêm nữa|Câu 1。それから、câu 2
+Nối hai việc theo thứ tự, hoặc thêm một thứ nữa vào danh sách.
+顔を洗います。それから、ご飯を食べます。|Tôi rửa mặt. Sau đó ăn cơm.
+パンと牛乳をください。それから、卵もお願いします。|Cho tôi bánh mì và sữa. Thêm cả trứng nữa.
+#x5-soshite|そして|và, rồi|Câu 1。そして、câu 2
+Nối hai câu ngang hàng, thường ở câu cuối của một chuỗi.
+この部屋は広いです。そして、とても明るいです。|Phòng này rộng. Và rất sáng.
+買い物をしました。そして、家に帰りました。|Tôi đi mua sắm. Rồi về nhà.
+#x5-dakara|だから / ですから|vì vậy, cho nên|Câu nguyên nhân。だから、câu kết quả
+Đứng đầu câu kết quả. ですから lịch sự hơn.
+今日は雨です。だから、出かけません。|Hôm nay mưa. Vì vậy tôi không ra ngoài.
+明日はテストです。ですから、今晩勉強します。|Mai có bài kiểm tra. Cho nên tối nay tôi học.
+#x5-dewa-conj|じゃ / では|vậy thì, thế thì|じゃ、câu / では、câu
+Dùng chuyển sang việc mới hoặc kết luận từ điều vừa nghe. では trang trọng hơn.
+もう八時ですね。じゃ、行きましょう。|Đã 8 giờ rồi nhỉ. Vậy thì đi thôi.
+では、授業を始めます。|Vậy chúng ta bắt đầu giờ học.
+#x5-totemo|とても|rất|とても + A-い / A-な
+Nhấn mạnh mức độ trong câu khẳng định. Phủ định dùng あまり hoặc 全然.
+この映画はとても面白いです。|Phim này rất hay.
+祖母はとても元気です。|Bà tôi rất khoẻ.
+#x5-chotto|ちょっと|một chút, hơi|ちょっと + A / V
+Ngoài nghĩa "một chút", 「ちょっと…」 bỏ lửng là cách từ chối nhẹ nhàng.
+ちょっと待ってください。|Xin đợi một chút.
+すみません、日曜日はちょっと…。|Xin lỗi, chủ nhật thì hơi khó…
+#x5-hindo|いつも / よく / 時々|luôn luôn / hay / thỉnh thoảng|いつも / よく / 時々 + V
+Xếp theo tần suất giảm dần: いつも, よく, 時々, あまり〜ない, 全然〜ない.
+私は時々映画を見ます。|Thỉnh thoảng tôi xem phim.
+父はよく魚を食べます。|Bố tôi hay ăn cá.
+#x5-issho-ni|〜と一緒に|cùng với…|N + と + 一緒に + V
+Nhấn mạnh làm cùng nhau. Có thể bỏ 〜と khi đã rõ là ai.
+友達と一緒に勉強しました。|Tôi học cùng với bạn.
+一緒に昼ご飯を食べませんか。|Cùng ăn trưa không?
+#x5-mou-ichido|もう + số lượng|thêm … nữa|もう + 一度 / 一つ / 少し
+もう đọc thấp, đứng trước số lượng nghĩa là "thêm". Khác với もう〜た (đã… rồi).
+もう一度言ってください。|Xin nói lại một lần nữa.
+コーヒーをもう一杯いかがですか。|Anh chị dùng thêm một tách cà phê không?
+#x5-mada-teiru|まだ〜ている|vẫn còn đang…|まだ + V-て + いる
+Trạng thái tiếp tục đến bây giờ. So với まだ〜ていない (vẫn chưa).
+弟はまだ寝ています。|Em trai tôi vẫn đang ngủ.
+外はまだ雨が降っています。|Bên ngoài trời vẫn đang mưa.
+#x5-mou-nai|もう〜ない|không còn… nữa|もう + V-ない / N + じゃない
+Việc trước đây có nay không còn.
+もうお金がありません。|Tôi không còn tiền nữa.
+彼はもうここに住んでいません。|Anh ấy không còn sống ở đây nữa.
+#x5-jikoku|〜時〜分 / 〜半|mấy giờ mấy phút / rưỡi|số + 時 + số + 分 / 半
+Đọc đặc biệt: 四時 (よじ), 七時 (しちじ), 九時 (くじ). Phút: 一分 (いっぷん), 三分 (さんぷん).
+今、{四時|よじ}半です。|Bây giờ là 4 rưỡi.
+電車は{七時|しちじ}{十分|じゅっぷん}に出ます。|Tàu chạy lúc 7 giờ 10.
+#x5-tsu|ひとつ / ふたつ / みっつ…|một / hai / ba cái (đếm chung)|N + を + ひとつ + V
+Đếm đồ vật khi không cần từ đếm riêng, chỉ đến とお (10). Số lượng đứng sau trợ từ.
+りんごを{三つ|みっつ}ください。|Cho tôi ba quả táo.
+部屋に椅子が{二つ|ふたつ}あります。|Trong phòng có hai cái ghế.
+#x5-josuushi|〜人 / 〜枚 / 〜本 / 〜冊|người / tờ / cái dài / quyển|số + từ đếm
+Mỗi loại vật có từ đếm riêng: 枚 cho vật mỏng, 本 cho vật dài, 冊 cho sách. 1 và 2 người đọc là ひとり, ふたり.
+切手を五枚買いました。|Tôi mua năm con tem.
+傘が{二本|にほん}あります。|Có hai cái ô.
+#x5-ku-adv|〜く + động từ|làm một cách… (tính từ い)|A-い (bỏ い) + く + V
+Biến tính từ đuôi い thành trạng từ. いい thành よく.
+今日は早く帰ります。|Hôm nay tôi về sớm.
+名前を大きく書いてください。|Xin viết tên to lên.
+#x5-ni-adv|〜に + động từ|làm một cách… (tính từ な)|A-な (bỏ な) + に + V
+Biến tính từ đuôi な thành trạng từ.
+静かに話してください。|Xin nói chuyện nhỏ nhẹ.
+漢字をきれいに書きます。|Tôi viết kanji sạch đẹp.
+#x5-ja-nakatta|〜じゃなかった / 〜ではありませんでした|đã không phải là…|N / A-な + じゃなかった
+Quá khứ phủ định của danh từ và tính từ な.
+昨日は休みじゃなかったです。|Hôm qua không phải ngày nghỉ.
+その町は静かではありませんでした。|Thị trấn đó đã không yên tĩnh.
+#x5-no-pronoun|〜の（đại từ）|cái… (thay danh từ)|A-い / A-な + な / N + の
+の thay cho danh từ đã rõ, tránh lặp lại.
+もっと小さいのはありますか。|Có cái nào nhỏ hơn không?
+その傘は私のです。|Cái ô đó là của tôi.
+#x5-wa-ga|〜は〜が〜|(ai/cái gì) thì có … như thế nào|N1 + は + N2 + が + A
+N1 là chủ đề, N2 là bộ phận hoặc đặc điểm của N1.
+象は鼻が長いです。|Con voi thì vòi dài.
+この町は水がきれいです。|Thị trấn này nước sạch.
+#x5-suru|〜をする / 〜する|làm…|N + を + する / N + する
+Danh từ chỉ hành động ghép với する. Có を hay không nghĩa như nhau.
+毎晩、日本語の勉強をします。|Mỗi tối tôi học tiếng Nhật.
+昨日、部屋を掃除しました。|Hôm qua tôi dọn phòng.
+#x5-ni-verbs|〜に会う / 〜に乗る / 〜に入る|gặp… / lên (xe)… / vào…|N + に + 会う / 乗る / 入る / 座る
+Những động từ này đi với に, dễ nhầm với を vì tiếng Việt không có giới từ.
+駅で先生に会いました。|Tôi gặp thầy ở nhà ga.
+毎朝バスに乗ります。|Mỗi sáng tôi đi xe buýt.
+#x5-wo-leave|〜を出る / 〜を降りる|rời khỏi… / xuống (xe)…|N (nơi chốn, xe) + を + 出る / 降りる
+を ở đây chỉ nơi mình rời đi, không phải tân ngữ.
+七時に家を出ます。|Tôi ra khỏi nhà lúc 7 giờ.
+次の駅で電車を降ります。|Tôi xuống tàu ở ga tiếp theo.
+#x5-wo-pass|〜を歩く / 〜を渡る|đi trên… / băng qua…|N (nơi chốn) + を + 歩く / 渡る / 散歩する
+を chỉ nơi đi qua trong lúc di chuyển.
+公園を散歩します。|Tôi đi dạo trong công viên.
+あの橋を渡ってください。|Xin đi qua cây cầu kia.
+#x5-te-kudasaimasenka|〜てくださいませんか|làm giúp tôi được không ạ?|V-て + くださいませんか
+Lịch sự hơn 〜てください nhiều, hợp khi nhờ người lạ hoặc người trên.
+すみません、写真を撮ってくださいませんか。|Xin lỗi, anh chị chụp ảnh giúp tôi được không ạ?
+もう少しゆっくり話してくださいませんか。|Anh chị nói chậm hơn một chút được không ạ?
+#x5-ni-sundeiru|〜に住んでいる|đang sống ở…|N (nơi chốn) + に + 住んでいる
+住む đi với に và gần như luôn ở dạng 〜ている khi nói về hiện tại.
+私はハノイに住んでいます。|Tôi sống ở Hà Nội.
+姉は一人で東京に住んでいます。|Chị tôi sống một mình ở Tokyo.
+#x5-deshou-confirm|〜でしょう？|…đúng không?|câu thể thường + でしょう？
+Lên giọng cuối câu để tìm sự đồng ý. Thân mật là 〜だろう, 〜でしょ.
+この料理、おいしいでしょう？|Món này ngon đúng không?
+あなたも行くでしょう？|Bạn cũng đi đúng không?
+#x5-kikan|〜時間 / 〜日 / 〜週間 / 〜か月|… tiếng / ngày / tuần / tháng|số + 時間 / 日 / 週間 / か月 + V
+Chỉ khoảng thời gian, không thêm に khi nói làm trong bao lâu.
+毎日二時間勉強します。|Mỗi ngày tôi học 2 tiếng.
+日本に三週間いました。|Tôi đã ở Nhật 3 tuần.
+#x5-onegai|〜をお願いします|cho tôi xin…, nhờ anh chị…|N + を + お願いします
+Dùng khi gọi món, xin nối máy, nhờ dịch vụ. Mềm hơn 〜をください.
+コーヒーを二つお願いします。|Cho tôi hai cà phê.
+お名前をお願いします。|Xin cho biết quý danh.
+#x5-tachi|〜たち|các…, những… (người)|N (người) + たち
+Chỉ nhóm người (hoặc con vật được nhân hoá). Dạng kính trọng là 〜{方|がた}.
+子供たちが公園で遊んでいます。|Bọn trẻ đang chơi ở công viên.
+私たちは同じクラスです。|Chúng tôi học cùng lớp.
+#x5-go-jin|〜人 / 〜語|người nước… / tiếng…|tên nước + 人 / 語
+Ghép sau tên nước. Tiếng Anh là 英語, không phải "Anh + 語" theo tên nước.
+あの人は中国人です。|Người kia là người Trung Quốc.
+ベトナム語を教えています。|Tôi dạy tiếng Việt.
+#x5-ya|〜屋|cửa hàng…, người bán…|N + 屋
+Gọi cửa hàng theo mặt hàng. Thêm さん cho thân thiện: 花屋さん.
+駅前の本屋で会いましょう。|Gặp nhau ở hiệu sách trước ga nhé.
+パン屋の隣に薬屋があります。|Cạnh hiệu bánh mì có hiệu thuốc.
+#x5-o-go|お〜 / ご〜|tiếp đầu ngữ lịch sự|お + từ thuần Nhật / ご + từ Hán Nhật
+Làm lời nói lịch sự hoặc nhẹ nhàng. Không dùng cho đồ của chính mình khi cần trang trọng.
+お仕事は{何|なん}ですか。|Anh chị làm nghề gì ạ?
+ご家族はお元気ですか。|Gia đình anh chị có khoẻ không ạ?
+#x5-mae-sugi|〜前 / 〜過ぎ|trước / quá (giờ)|số + 時 + số + 分 + 前 / 過ぎ
+前 nghĩa là "kém", 過ぎ nghĩa là "hơn, quá".
+今、九時五分前です。|Bây giờ là 9 giờ kém 5.
+十時過ぎに電話してください。|Xin gọi cho tôi sau 10 giờ một chút.

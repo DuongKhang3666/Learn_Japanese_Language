@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toHiragana } from 'wanakana';
-import { Card, SpeakButton, primaryBtn } from '../components/ui';
+import { Card, DrawnIcon, Header, LevelTabs, Loading, SpeakButton, primaryBtn } from '../components/ui';
+import { Step } from '../components/Step';
 import { Furigana } from '../components/Furigana';
 import { LEVELS, kanaOfFurigana } from '../data/content';
 import { fillerWords, sentenceRows, SOURCE_LABEL, type SentenceRow, type Source } from '../features/practice/pool';
@@ -10,21 +11,12 @@ import { shuffle } from '../features/quiz/quiz';
 import { normalizeJa, similarity } from '../features/speaking/speaking';
 import { speak, speakSlow } from '../lib/speech';
 import { chunkSentence } from './Details';
-import { Header } from './Quiz';
 
 type Mode = 'order' | 'fill' | 'listen' | 'read' | 'word';
 const MODE_LABEL: Record<Mode, string> = { order: 'Sắp xếp câu', fill: 'Điền từ', listen: 'Nghe hiểu', read: 'Đọc hiểu', word: 'Nghe từ' };
 
 function SourcePicker({ value, onChange }: { value: Source; onChange: (s: Source) => void }) {
-  return (
-    <div className="flex gap-1.5 overflow-x-auto">
-      {(['learned', ...LEVELS] as Source[]).map((s) => (
-        <button key={s} onClick={() => onChange(s)} className={`shrink-0 rounded-lg border px-3 py-1.5 text-sm font-semibold ${s === value ? 'border-accent bg-accent text-white' : 'border-line bg-card text-muted'}`}>
-          {SOURCE_LABEL(s)}
-        </button>
-      ))}
-    </div>
-  );
+  return <LevelTabs<Source> value={value} options={(['learned', ...LEVELS] as Source[]).map((v) => ({ value: v, label: SOURCE_LABEL(v) }))} onChange={onChange} />;
 }
 
 function useRows(src: Source) {
@@ -92,22 +84,19 @@ export function SentencePractice() {
     <div className="space-y-4 px-5 pt-4 pb-28">
       <Header title="Luyện câu" onBack={() => navigate(-1)} right={stats.done ? `${stats.good}/${stats.done}` : undefined} />
       <SourcePicker value={src} onChange={(s) => (setSrc(s), setN(0))} />
-      <div className="flex flex-wrap gap-1.5">
+      <div className="no-scrollbar -mx-5 flex gap-1.5 overflow-x-auto px-5 whitespace-nowrap">
         {(['mixed', 'order', 'fill', 'listen', 'read', 'word'] as const).map((m) => (
-          <button key={m} onClick={() => setMode(m)} className={`rounded-full border px-3 py-1 text-sm ${m === mode ? 'border-accent bg-accent-soft text-accent' : 'border-line text-muted'}`}>
+          <button key={m} onClick={() => setMode(m)} aria-pressed={m === mode} className="chip tap">
             {m === 'mixed' ? 'Trộn' : MODE_LABEL[m]}
           </button>
         ))}
       </div>
-      {!rows && <p className="py-10 text-center text-muted">Đang tải…</p>}
+      {!rows && <Loading rows={2} />}
       {rows && !q && <p className="py-10 text-center text-muted">{src === 'learned' ? 'Chưa có câu nào: hãy học vài bài từ vựng trước.' : 'Không tạo được câu hỏi.'}</p>}
       {q && (
-        <QuestionCard
-          key={`${n}-${q.mode}`}
-          q={q}
-          onDone={(ok) => setStats((s) => ({ done: s.done + 1, good: s.good + (ok ? 1 : 0) }))}
-          onNext={() => setN((x) => x + 1)}
-        />
+        <Step order={n} id={`${src}-${n}-${q.mode}`}>
+          <QuestionCard q={q} onDone={(ok) => setStats((s) => ({ done: s.done + 1, good: s.good + (ok ? 1 : 0) }))} onNext={() => setN((x) => x + 1)} />
+        </Step>
       )}
     </div>
   );
@@ -143,21 +132,21 @@ function QuestionCard({ q, onDone, onNext }: { q: Q; onDone: (ok: boolean) => vo
 
   return (
     <Card className="space-y-4">
-      <div className="text-xs font-semibold text-accent">{MODE_LABEL[q.mode]}</div>
+      <div className="text-sm font-semibold text-accent">{MODE_LABEL[q.mode]}</div>
       {q.mode === 'order' && (
         <>
           <Translation row={q.row} show />
           <div className="min-h-14 rounded-xl border-2 border-dashed border-line p-2 font-jp text-xl">
             {built.map((b, k) => (
-              <button key={k} disabled={checked !== null} onClick={() => setBuilt(built.filter((_, j) => j !== k))} className="m-0.5 rounded-lg bg-accent-soft px-2 py-1">
+              <button key={k} disabled={checked !== null} onClick={() => setBuilt(built.filter((_, j) => j !== k))} className="tap pop-in m-0.5 min-h-11 rounded-xl bg-accent-soft px-3 text-accent">
                 {shuffled[b].c}
               </button>
             ))}
           </div>
-          <div className="flex flex-wrap gap-1.5 font-jp text-xl">
+          <div className="flex flex-wrap gap-2 font-jp text-xl">
             {shuffled.map((s, k) =>
               built.includes(k) ? null : (
-                <button key={k} onClick={() => setBuilt([...built, k])} className="rounded-lg border border-line bg-card px-2 py-1 active:scale-95">
+                <button key={k} onClick={() => setBuilt([...built, k])} className="option min-h-11 !rounded-xl px-3">
                   {s.c}
                 </button>
               ),
@@ -186,8 +175,8 @@ function QuestionCard({ q, onDone, onNext }: { q: Q; onDone: (ok: boolean) => vo
       {q.mode === 'listen' && (
         <div className="flex justify-center gap-2">
           <SpeakButton text={q.row.ex.ja} className="h-16 w-16" />
-          <button onClick={() => void speakSlow(q.row.ex.ja)} className="rounded-full border border-line px-4 text-sm">
-            🐢 Nghe chậm
+          <button onClick={() => void speakSlow(q.row.ex.ja)} className="tap rounded-full bg-accent-soft px-5 text-sm font-medium text-accent">
+            Nghe chậm
           </button>
         </div>
       )}
@@ -201,11 +190,12 @@ function QuestionCard({ q, onDone, onNext }: { q: Q; onDone: (ok: boolean) => vo
       {q.options && (
         <div className="space-y-2">
           {q.options.map((o, i) => {
-            const tone = !answered ? 'border-line' : i === q.answer ? 'border-good bg-good-soft text-good' : i === picked ? 'border-accent bg-accent-soft text-accent' : 'border-line opacity-50';
+            const tone = !answered ? '' : i === q.answer ? 'option-right' : i === picked ? 'option-wrong' : 'option-dim';
             const jp = q.mode === 'fill' || q.mode === 'word';
             return (
-              <button key={i} disabled={answered} onClick={() => choose(i)} className={`block w-full rounded-xl border-2 px-3 py-2.5 text-left ${jp ? 'font-jp text-xl' : 'text-sm'} ${tone}`}>
-                {o}
+              <button key={i} disabled={answered} onClick={() => choose(i)} className={`option flex min-h-12 w-full items-center gap-2 !rounded-xl px-3.5 py-2.5 text-left ${jp ? 'font-jp text-xl' : 'text-[15px]'} ${tone}`}>
+                <span className="flex-1">{o}</span>
+                {answered && (i === q.answer || i === picked) && <DrawnIcon kind={i === q.answer ? 'check' : 'cross'} />}
               </button>
             );
           })}
@@ -213,8 +203,8 @@ function QuestionCard({ q, onDone, onNext }: { q: Q; onDone: (ok: boolean) => vo
       )}
 
       {answered && (
-        <div className="space-y-2 rounded-xl bg-paper p-3">
-          <p className={`font-semibold ${(checked ?? picked === q.answer) ? 'text-good' : 'text-accent'}`}>{(checked ?? picked === q.answer) ? 'Đúng rồi!' : 'Chưa đúng'}</p>
+        <div className={`pop-in space-y-2 rounded-2xl p-4 ${(checked ?? picked === q.answer) ? 'bg-good-soft' : 'bg-bad-soft'}`} role="status">
+          <p className={`font-semibold ${(checked ?? picked === q.answer) ? 'text-good' : 'text-bad'}`}>{(checked ?? picked === q.answer) ? 'Đúng rồi!' : 'Chưa đúng'}</p>
           <Furigana f={q.row.ex.f} className="text-lg" />
           <Translation row={q.row} show />
           <p className="text-sm">
@@ -275,13 +265,14 @@ export function SentenceWriting() {
       <SourcePicker value={src} onChange={(s) => (setSrc(s), next())} />
       <div className="flex gap-1.5">
         {(['translate', 'make'] as const).map((m) => (
-          <button key={m} onClick={() => (setMode(m), next())} className={`rounded-full border px-3 py-1 text-sm ${m === mode ? 'border-accent bg-accent-soft text-accent' : 'border-line text-muted'}`}>
+          <button key={m} onClick={() => (setMode(m), next())} aria-pressed={m === mode} className="chip tap">
             {m === 'translate' ? 'Dịch Việt → Nhật' : 'Đặt câu với từ'}
           </button>
         ))}
       </div>
-      {!row && <p className="py-10 text-center text-muted">{rows ? 'Chưa có câu nào.' : 'Đang tải…'}</p>}
+      {!row && (rows ? <p className="py-10 text-center text-muted">Chưa có câu nào.</p> : <Loading rows={2} />)}
       {row && (
+        <Step order={n}>
         <Card className="space-y-3">
           {mode === 'translate' ? (
             <>
@@ -310,15 +301,15 @@ export function SentenceWriting() {
             autoCorrect="off"
             spellCheck={false}
             aria-label="Câu trả lời"
-            className="w-full rounded-xl border-2 border-line bg-card px-3 py-2 font-jp text-lg outline-none focus:border-accent"
+            className="field font-jp text-lg"
           />
           {!result ? (
             <button className={primaryBtn} disabled={!input.trim()} onClick={check}>
               Kiểm tra
             </button>
           ) : (
-            <div className="space-y-2 rounded-xl bg-paper p-3">
-              <p className={`font-semibold ${result.ok ? 'text-good' : 'text-accent'}`}>
+            <div className={`pop-in space-y-2 rounded-2xl p-4 ${result.ok ? 'bg-good-soft' : 'bg-bad-soft'}`} role="status">
+              <p className={`font-semibold ${result.ok ? 'text-good' : 'text-bad'}`}>
                 {mode === 'translate'
                   ? `${result.ok ? 'Đạt' : 'Chưa đạt'} · giống câu mẫu ${result.pct}%`
                   : result.ok
@@ -329,7 +320,7 @@ export function SentenceWriting() {
               <Furigana f={row.ex.f} className="text-lg" />
               <div className="flex gap-2">
                 <SpeakButton text={row.ex.ja} />
-                <button onClick={next} className={`${primaryBtn} flex-1 py-2.5`}>
+                <button onClick={next} className={`${primaryBtn} flex-1`}>
                   Câu tiếp
                 </button>
               </div>
@@ -337,6 +328,7 @@ export function SentenceWriting() {
           )}
           <p className="text-[11px] text-muted">Máy chấm theo độ giống câu mẫu nên cách dịch khác mà đúng vẫn có thể bị chấm thấp. Hãy tự so với câu mẫu.</p>
         </Card>
+        </Step>
       )}
     </div>
   );

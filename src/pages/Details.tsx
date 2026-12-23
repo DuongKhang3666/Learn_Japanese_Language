@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { Card, SpeakButton, secondaryBtn } from '../components/ui';
+import { BackButton, Card, Cells, SpeakButton, secondaryBtn, smallBtn } from '../components/ui';
 import { Furigana } from '../components/Furigana';
 import { PitchGraph } from '../components/PitchGraph';
 import { LEVELS, loadLevel, stripFurigana, type Example, type GrammarPoint, type KanjiEntry, type Level, type Word } from '../data/content';
@@ -9,7 +9,7 @@ import { Editable, useEdits } from '../features/edits/edits';
 import { grammarMeaning, kanjiMeaning, wordMeaning } from '../features/quiz/questions';
 import { addToReview, rateItem } from '../features/review/srs';
 import { grammarFlag, setFlag } from '../features/course/course';
-import { KanjiBreakdown } from '../components/KanjiBreakdown';
+import { HanViet, KanjiBreakdown } from '../components/KanjiBreakdown';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Rating, State } from 'ts-fsrs';
 import { db } from '../db';
@@ -22,9 +22,7 @@ function Back({ title }: { title?: string }) {
   const navigate = useNavigate();
   return (
     <div className="flex items-center gap-2 px-3 pt-4">
-      <button onClick={() => navigate(-1)} className="flex h-10 w-10 items-center justify-center rounded-full text-2xl text-muted active:bg-line" aria-label="Quay lại">
-        ‹
-      </button>
+      <BackButton onClick={() => navigate(-1)} />
       {title && <span className="text-sm text-muted">{title}</span>}
     </div>
   );
@@ -61,9 +59,9 @@ function ExampleList({ list }: { list: Example[] }) {
           <div className="min-w-0 flex-1">
             <Furigana f={e.f} className="text-lg" />
             <div className="mt-1 text-sm text-muted">{e.vi ?? e.en}</div>
-            {e.vi && e.en && <div className="text-xs text-muted/70">EN: {e.en}</div>}
+            {e.vi && e.en && <div className="text-xs text-muted">EN: {e.en}</div>}
           </div>
-          <SpeakButton text={e.ja} className="h-9 w-9" />
+          <SpeakButton text={e.ja}  />
         </Card>
       ))}
     </div>
@@ -86,18 +84,18 @@ export function WordPage() {
   const edits = useEdits();
   if (word === undefined) return <Back />;
   if (word === null) return <NotFound />;
-  const kanji = [...word.w].filter((c) => /[一-鿿]/.test(c));
   return (
     <div className="pb-28">
       <Back title={`Từ vựng ${lv!.toUpperCase()}`} />
       <div className="space-y-4 px-5">
         <div className="flex items-end gap-4 pt-2">
           <div className="min-w-0 flex-1">
-            {word.w !== word.r && <div className="font-jp text-muted">{word.r}</div>}
-            <div className="font-jp text-5xl leading-tight">{word.w}</div>
+            {word.w !== word.r && <div lang="ja" className="mb-1 font-jp text-xl text-accent">{word.r}</div>}
+            <Cells text={word.w} max={72} room={104} />
           </div>
           <SpeakButton text={word.r} />
         </div>
+        <HanViet word={word.w} />
         <div className="text-xl font-semibold">
           <Editable editKey={`vi:word:${word.id}`} text={wordMeaning(word)} edits={edits} label="nghĩa" />
         </div>
@@ -114,15 +112,6 @@ export function WordPage() {
           </Card>
         )}
         {word.ex.length > 0 && <ExampleList list={word.ex} />}
-        {kanji.length > 0 && (
-          <div className="flex flex-wrap gap-2">
-            {kanji.map((c) => (
-              <Link key={c} to={`/kanji/${encodeURIComponent(c)}`} className="font-jp rounded-xl border border-line bg-card px-4 py-2 text-2xl">
-                {c}
-              </Link>
-            ))}
-          </div>
-        )}
         <ReviewButton cardId={`word:${word.id}`} make={() => ({ kind: 'word', cardId: `word:${word.id}`, deck: `vocab-${lv}`, level: lv as Level, word })} />
       </div>
     </div>
@@ -155,9 +144,9 @@ export function KanjiPage() {
       <Back title={`Kanji ${level.toUpperCase()}`} />
       <div className="space-y-4 px-5">
         <div className="flex items-center gap-5 pt-2">
-          <div className="font-jp text-8xl leading-none">{k.c}</div>
+          <Cells text={k.c} max={112} />
           <div>
-            <div className="text-2xl font-bold tracking-wide text-accent">{k.hv || '—'}</div>
+            <div className="text-2xl font-bold text-warn">{k.hv || '—'}</div>
             <div className="text-lg">
               <Editable editKey={`vi:kanji:${k.c}`} text={kanjiMeaning(k)} edits={edits} label="nghĩa" />
             </div>
@@ -177,7 +166,7 @@ export function KanjiPage() {
           </div>
         </Card>
         {words.length > 0 && (
-          <Card className="divide-y divide-line p-0">
+          <Card className="divide-y divide-line overflow-hidden !p-0">
             <WordLinks words={words} edits={edits} />
           </Card>
         )}
@@ -197,8 +186,8 @@ function WordLinks({ words, edits }: { words: Word[]; edits?: Map<string, string
   return (
     <>
       {words.map((w) => (
-        <Link key={w.id} to={`/word/${levels.get(w.id) ?? 'n5'}/${w.id}`} className="flex items-baseline gap-3 px-4 py-2.5">
-          <span className="font-jp text-lg">{w.w}</span>
+        <Link key={w.id} to={`/word/${levels.get(w.id) ?? 'n5'}/${w.id}`} className="row-tap flex min-h-12 items-baseline gap-3 px-4 py-3">
+          <span className="shrink-0 font-jp text-lg whitespace-nowrap">{w.w}</span>
           <span className="font-jp text-xs text-muted">{w.r}</span>
           <span className="ml-auto truncate text-sm">{wordMeaning(w, edits)}</span>
         </Link>
@@ -251,10 +240,10 @@ function GrammarDone({ level, g }: { level: Level; g: GrammarPoint }) {
   const navigate = useNavigate();
   const id = grammarFlag(level, g.id);
   const done = useLiveQuery(() => db.flags.get(id), [id]);
-  if (done) return <p className="text-center text-sm text-good">✓ Đã học bài ngữ pháp này</p>;
+  if (done) return <p className="text-center text-sm text-good">Đã học bài ngữ pháp này</p>;
   return (
     <button
-      className="w-full rounded-2xl bg-accent px-5 py-3.5 font-semibold text-white active:scale-[0.98]"
+      className="btn btn-primary"
       onClick={async () => {
         await setFlag(id);
         const card = await db.cards.get(`grammar:${g.id}`);
@@ -306,9 +295,9 @@ function Reorder({ examples }: { examples: Example[] }) {
   return (
     <Card className="space-y-3">
       <p className="text-sm text-muted">{ex.vi ?? ex.en}</p>
-      <div className={`font-jp flex min-h-12 flex-wrap gap-1.5 rounded-xl border-2 border-dashed p-2 ${done ? (correct ? 'border-good' : 'border-accent') : 'border-line'}`}>
+      <div className={`font-jp flex min-h-12 flex-wrap gap-1.5 rounded-xl border-2 border-dashed p-2 ${done ? (correct ? 'bump border-good bg-good-soft' : 'shake border-bad bg-bad-soft') : 'border-line'}`}>
         {picked.map((i, n) => (
-          <button key={n} onClick={() => !done && setPicked(picked.filter((_, k) => k !== n))} className="rounded-lg bg-accent-soft px-2.5 py-1.5 text-lg">
+          <button key={n} onClick={() => !done && setPicked(picked.filter((_, k) => k !== n))} className="tap pop-in min-h-11 rounded-xl bg-accent-soft px-3 text-lg text-accent">
             {chunks[i]}
           </button>
         ))}
@@ -317,21 +306,21 @@ function Reorder({ examples }: { examples: Example[] }) {
         {pool
           .filter((i) => !picked.includes(i))
           .map((i) => (
-            <button key={i} onClick={() => setPicked([...picked, i])} className="rounded-lg border border-line bg-card px-2.5 py-1.5 text-lg">
+            <button key={i} onClick={() => setPicked([...picked, i])} className="option min-h-11 !rounded-xl px-3 text-lg">
               {chunks[i]}
             </button>
           ))}
       </div>
       {done && (
-        <div className={`text-sm ${correct ? 'text-good' : 'text-accent'}`}>
+        <div className={`text-sm ${correct ? 'text-good' : 'text-bad'}`}>
           {correct ? 'Đúng rồi!' : <>Chưa đúng. Đáp án: <span className="font-jp">{stripFurigana(ex.f)}</span></>}
         </div>
       )}
       <div className="flex gap-2">
-        <button onClick={() => setPicked([])} className="flex-1 rounded-xl border border-line py-2 text-sm">
+        <button onClick={() => setPicked([])} className={`${smallBtn} flex-1`}>
           Làm lại
         </button>
-        <button onClick={() => setIdx((i) => i + 1)} className="flex-1 rounded-xl border border-line py-2 text-sm">
+        <button onClick={() => setIdx((i) => i + 1)} className={`${smallBtn} flex-1`}>
           Câu khác
         </button>
       </div>
@@ -357,7 +346,7 @@ export function WritePage() {
         {chars.length > 1 && (
           <div className="flex gap-2">
             {chars.map((ch, n) => (
-              <button key={n} onClick={() => setI(n)} className={`font-jp rounded-xl border px-4 py-2 text-2xl ${n === i ? 'border-accent bg-accent-soft' : 'border-line'}`}>
+              <button key={n} onClick={() => setI(n)} className={`tap font-jp rounded-xl border-[1.5px] px-4 py-2 text-2xl ${n === i ? 'border-accent bg-accent-soft text-accent' : 'border-line bg-card'}`}>
                 {ch}
               </button>
             ))}

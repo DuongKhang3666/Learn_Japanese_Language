@@ -1,15 +1,20 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useNavigate } from 'react-router-dom';
-import { SpeakButton, primaryBtn, secondaryBtn } from '../components/ui';
+import { Card, Cells, CloseButton, DrawnIcon, Progress, SpeakButton, primaryBtn, secondaryBtn } from '../components/ui';
+import { Hanamaru } from '../components/Hanamaru';
 import { Furigana } from '../components/Furigana';
+import { Icon } from '../components/Icon';
 import { PitchGraph } from '../components/PitchGraph';
-import { KanjiBreakdown } from '../components/KanjiBreakdown';
+import { Step } from '../components/Step';
+import { HanViet, KanjiBreakdown } from '../components/KanjiBreakdown';
 import { GROUP_LABEL } from '../data/kana';
-import { loadMnemonics, type Mnemonics } from '../data/content';
+import { isKanji, loadMnemonics, type Example, type Mnemonics } from '../data/content';
 import { DECK_BY_ID, deckItems, type StudyItem } from '../features/decks/decks';
 import { Editable, loadEdits } from '../features/edits/edits';
 import { grammarMeaning, kanjiMeaning, makeGQ, wordMeaning, type Edits, type GQ } from '../features/quiz/questions';
 import { buildSession, recordAnswer, type SessionItem } from '../features/review/srs';
+import { useLeave } from '../lib/leave';
 import { speak } from '../lib/speech';
 import { limitsOf, useSettings } from '../store/settings';
 
@@ -133,12 +138,8 @@ export default function Study() {
   return (
     <div className="flex min-h-dvh flex-col">
       <div className="flex items-center gap-3 px-4 pt-4">
-        <button onClick={() => navigate('/')} aria-label="Thoát phiên học" className="flex h-10 w-10 items-center justify-center rounded-full text-2xl text-muted active:bg-line">
-          ×
-        </button>
-        <div className="h-2 flex-1 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuenow={Math.round(progress * 100)} aria-valuemin={0} aria-valuemax={100}>
-          <div className="h-full rounded-full bg-accent transition-all duration-300" style={{ width: `${progress * 100}%` }} />
-        </div>
+        <CloseButton onClick={() => navigate('/')} label="Thoát phiên học" />
+        <Progress value={progress} className="h-3" />
         <span className="w-14 text-right text-sm text-muted tabular-nums">
           {Math.min(pos + (phase === 'done' ? 0 : 1), queue.length)}/{queue.length}
         </span>
@@ -149,8 +150,11 @@ export default function Study() {
 
       <main className="flex flex-1 flex-col px-5 pt-4 pb-8">
         {phase === 'loading' && <p className="m-auto text-muted">Đang chuẩn bị…</p>}
-        {phase === 'intro' && current && <Intro item={current.item} mn={mn} edits={edits.current} onContinue={startQuiz} />}
-        {(phase === 'question' || phase === 'feedback') && q && <QuestionView key={pos} q={q} result={result} onAnswer={answer} onNext={next} />}
+        {current && (phase === 'intro' || phase === 'question' || phase === 'feedback') && (
+          <Step order={pos * 2 + (phase === 'intro' ? 0 : 1)} className="flex-1">
+            {phase === 'intro' ? <Intro item={current.item} mn={mn} edits={edits.current} onContinue={startQuiz} /> : q && <QuestionView q={q} result={result} onAnswer={answer} onNext={next} />}
+          </Step>
+        )}
         {phase === 'done' && <Summary tally={tally} empty={queue.length === 0} onHome={() => navigate('/')} />}
       </main>
     </div>
@@ -173,60 +177,93 @@ export function speakTextOf(item: StudyItem): string {
 
 function Intro({ item, mn, edits, onContinue }: { item: StudyItem; mn: Mnemonics | null; edits: Edits; onContinue: () => void }) {
   return (
-    <div className="pop-in flex flex-1 flex-col">
-      <p className="text-center text-sm font-semibold tracking-wide text-accent uppercase">Mới</p>
-      <div className="flex flex-1 flex-col items-center justify-center text-center">
+    <div className="flex flex-1 flex-col">
+      <p className="text-center text-sm font-semibold text-accent">Mới</p>
+      <Card className="mt-3 flex flex-col items-center text-center">
         <IntroBody item={item} mn={mn} edits={edits} />
-        <SpeakButton text={speakTextOf(item)} className="mt-5" />
+      </Card>
+      <div className="sticky bottom-0 -mx-5 mt-auto bg-linear-to-t from-paper from-80% to-transparent px-5 pt-4 pb-4">
+        <button onClick={onContinue} className={primaryBtn} autoFocus>
+          Đã nhớ, hỏi thử
+        </button>
       </div>
-      <button onClick={onContinue} className={`mt-6 ${primaryBtn}`} autoFocus>
-        Đã nhớ, hỏi thử
-      </button>
     </div>
   );
 }
 
+/** Nút vào trang luyện viết của một chữ. */
+const WriteLink = ({ c }: { c: string }) => (
+  <Link to={`/write/${encodeURIComponent(c)}`} className="tap mt-4 inline-flex min-h-11 items-center gap-2 rounded-[14px] border-[1.5px] border-line px-4 text-sm font-semibold">
+    <Icon name="pen" className="h-5 w-5 text-accent" />
+    Luyện viết
+  </Link>
+);
+
+function Examples({ list }: { list: Example[] }) {
+  if (!list.length) return null;
+  return (
+    <div className="mt-5 w-full space-y-4 border-t border-line pt-4 text-left">
+      {list.map((e, i) => (
+        <div key={i} className="flex items-start gap-3">
+          <div className="min-w-0 flex-1">
+            <Furigana f={e.f} className="text-lg" />
+            <div className="mt-0.5 text-sm text-muted">{e.vi ?? e.en}</div>
+          </div>
+          <SpeakButton text={e.ja} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Mặt sau của thẻ, dùng chung cho học bài mới và ôn tập: chữ trong ô tập viết, cách đọc, Hán Việt, nghĩa, ví dụ. */
 export function IntroBody({ item, mn, edits }: { item: StudyItem; mn: Mnemonics | null; edits?: Edits }) {
+  const say = <SpeakButton text={speakTextOf(item)} />;
   switch (item.kind) {
     case 'kana': {
       const k = item.kana;
       const tip = mn?.kana[k.char];
       return (
         <>
-          <div className="font-jp text-[8rem] leading-none">{k.char}</div>
-          <div className="mt-3 text-3xl font-semibold">{k.romaji}</div>
+          <Cells text={k.char} max={132} />
+          <div className="mt-3 flex items-center gap-3">
+            <span className="text-3xl font-semibold">{k.romaji}</span>
+            {say}
+          </div>
           {k.alt.length > 0 && <div className="mt-1 text-sm text-muted">cũng gõ được: {k.alt.join(', ')}</div>}
           <div className="mt-1 text-xs text-muted">{GROUP_LABEL[k.group]}</div>
           {tip && (
-            <div className="mt-5 max-w-sm rounded-2xl bg-accent-soft/60 px-4 py-3 text-left text-sm">
+            <div className="mt-4 w-full rounded-2xl bg-warn-soft px-4 py-3 text-left text-sm">
               <span className="mr-1 text-lg">{tip.e}</span>
               <Editable editKey={`mn:${k.char}`} text={tip.m} edits={edits} label="mẹo nhớ" />
             </div>
           )}
-          <Link to={`/write/${encodeURIComponent(k.char)}`} className="mt-3 text-sm text-accent underline">
-            Luyện viết chữ này
-          </Link>
+          <WriteLink c={k.char} />
         </>
       );
     }
     case 'word': {
       const w = item.word;
-      const ex = w.ex[0];
+      const first = [...w.w].find(isKanji);
       return (
         <>
-          <div className="text-sm text-muted font-jp">{w.w !== w.r ? w.r : ''}</div>
-          <div className="font-jp text-6xl leading-tight">{w.w}</div>
-          <div className="mt-3 text-xl font-semibold">
+          <Cells text={w.w} />
+          <div className="mt-3 flex items-center gap-3">
+            {w.w !== w.r && (
+              <span lang="ja" className="font-jp text-2xl text-accent">
+                {w.r}
+              </span>
+            )}
+            {say}
+          </div>
+          <HanViet word={w.w} className="mt-2" />
+          <div className="mt-2 text-xl font-semibold">
             <Editable editKey={`vi:word:${w.id}`} text={wordMeaning(w)} edits={edits} label="nghĩa" />
           </div>
           {w.vi && w.en && <div className="mt-1 text-xs text-muted">EN: {w.en}</div>}
           <KanjiBreakdown word={w.w} className="mt-4" />
-          {ex && (
-            <div className="mt-5 max-w-sm rounded-2xl border border-line bg-card px-4 py-3 text-left">
-              <Furigana f={ex.f} className="text-lg" />
-              <div className="mt-1 text-sm text-muted">{ex.vi ?? ex.en}</div>
-            </div>
-          )}
+          {first && <WriteLink c={first} />}
+          <Examples list={w.ex.slice(0, 2)} />
         </>
       );
     }
@@ -234,18 +271,28 @@ export function IntroBody({ item, mn, edits }: { item: StudyItem; mn: Mnemonics 
       const k = item.kanji;
       return (
         <>
-          <div className="font-jp text-[7rem] leading-none">{k.c}</div>
-          <div className="mt-3 text-2xl font-bold tracking-wide text-accent">{k.hv || '—'}</div>
-          <div className="mt-1 text-lg">
+          <Cells text={k.c} max={132} />
+          <div className="mt-3 flex items-center gap-3">
+            <span className="text-2xl font-bold text-warn">{k.hv || '—'}</span>
+            {say}
+          </div>
+          <div className="mt-1 text-xl font-semibold">
             <Editable editKey={`vi:kanji:${k.c}`} text={kanjiMeaning(k)} edits={edits} label="nghĩa" />
           </div>
-          <div className="mt-3 text-sm text-muted font-jp">
-            On: {k.on.join('、') || '–'} · Kun: {k.kun.join('、') || '–'} · {k.s} nét
-          </div>
-          {k.words.length > 0 && <div className="mt-2 font-jp text-sm">{k.words.slice(0, 5).join('・')}</div>}
-          <Link to={`/write/${encodeURIComponent(k.c)}`} className="mt-3 text-sm text-accent underline">
-            Luyện viết chữ này
-          </Link>
+          <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-left text-sm">
+            <dt className="text-muted">Âm On</dt>
+            <dd lang="ja" className="font-jp">{k.on.join('、') || '–'}</dd>
+            <dt className="text-muted">Âm Kun</dt>
+            <dd lang="ja" className="font-jp">{k.kun.join('、') || '–'}</dd>
+            <dt className="text-muted">Số nét</dt>
+            <dd>{k.s}</dd>
+          </dl>
+          {k.words.length > 0 && (
+            <div lang="ja" className="mt-3 font-jp">
+              {k.words.slice(0, 5).join('・')}
+            </div>
+          )}
+          <WriteLink c={k.c} />
         </>
       );
     }
@@ -253,19 +300,14 @@ export function IntroBody({ item, mn, edits }: { item: StudyItem; mn: Mnemonics 
       const g = item.grammar;
       return (
         <>
-          <div className="font-jp text-4xl leading-tight">{g.p}</div>
+          <div lang="ja" className="font-jp text-4xl leading-tight">
+            {g.p}
+          </div>
           <div className="mt-3 text-xl font-semibold">
             <Editable editKey={`vi:grammar:${g.id}`} text={grammarMeaning(g)} edits={edits} label="nghĩa" />
           </div>
-          {g.form && <div className="mt-2 text-sm text-muted font-jp">{g.form}</div>}
-          <div className="mt-4 w-full max-w-sm space-y-2 text-left">
-            {g.ex.slice(0, 2).map((e, i) => (
-              <div key={i} className="rounded-2xl border border-line bg-card px-4 py-2.5">
-                <Furigana f={e.f} />
-                <div className="text-sm text-muted">{e.vi ?? e.en}</div>
-              </div>
-            ))}
-          </div>
+          {g.form && <div className="mt-2 font-jp text-sm text-muted">{g.form}</div>}
+          <Examples list={g.ex.slice(0, 2)} />
         </>
       );
     }
@@ -273,8 +315,11 @@ export function IntroBody({ item, mn, edits }: { item: StudyItem; mn: Mnemonics 
       const w = item.word;
       return (
         <>
-          <div className="font-jp text-5xl">{w.w}</div>
-          <div className="mt-2 text-muted">{wordMeaning(w, edits)}</div>
+          <Cells text={w.w} />
+          <div className="mt-3 flex items-center gap-3">
+            <span className="text-muted">{wordMeaning(w, edits)}</span>
+            {say}
+          </div>
           <div className="mt-5">
             <PitchGraph reading={w.r} accents={w.p!} />
           </div>
@@ -288,15 +333,19 @@ export function QuestionView({ q, result, onAnswer, onNext }: { q: GQ; result: R
   const answered = result !== null;
   const long = q.prompt.text.length > 6;
   return (
-    <div className="pop-in flex flex-1 flex-col">
+    <div className="flex flex-1 flex-col">
       <p className="text-center text-sm text-muted">{q.instruction}</p>
-      <div className={`flex flex-1 flex-col items-center justify-center py-6 text-center ${result && !result.correct ? 'shake' : ''}`}>
+      <div className="flex flex-1 flex-col items-center justify-center py-6 text-center">
         {q.prompt.audio ? (
-          <button onClick={() => void speak(q.prompt.audio!)} className="flex h-28 w-28 items-center justify-center rounded-full bg-accent-soft text-5xl" aria-label="Nghe lại">
-            🔊
-          </button>
+          <SpeakButton big text={q.prompt.audio} />
         ) : q.prompt.jp ? (
-          <div className={`font-jp leading-tight ${long ? 'text-3xl' : q.prompt.text.length > 2 ? 'text-6xl' : 'text-[7rem] leading-none'}`}>{q.prompt.text}</div>
+          long ? (
+            <div lang="ja" className="font-jp text-3xl leading-tight">
+              {q.prompt.text}
+            </div>
+          ) : (
+            <Cells text={q.prompt.text} max={q.prompt.text.length > 1 ? 96 : 132} />
+          )
         ) : (
           <div className={`font-semibold ${long ? 'text-2xl' : 'text-5xl'}`}>{q.prompt.text}</div>
         )}
@@ -310,27 +359,32 @@ export function QuestionView({ q, result, onAnswer, onNext }: { q: GQ; result: R
           {q.options.map((o, i) => {
             const isRight = o.id === q.answerId;
             const isPicked = result?.picked === o.id;
-            let tone = 'border-line bg-card';
-            if (answered && isRight) tone = 'border-good bg-good-soft text-good';
-            else if (answered && isPicked) tone = 'border-accent bg-accent-soft text-accent';
-            else if (answered) tone = 'border-line bg-card opacity-50';
-            const size = o.jp ? (o.label.length > 3 ? 'text-2xl' : 'text-4xl') : o.label.length > 14 ? 'text-sm' : 'text-xl';
+            const tone = !answered ? '' : isRight ? 'option-right' : isPicked ? 'option-wrong' : 'option-dim';
+            const size = o.jp ? (o.label.length > 6 ? 'text-lg' : o.label.length > 4 ? 'text-xl' : o.label.length > 2 ? 'text-2xl' : 'text-4xl') : o.label.length > 14 ? 'text-sm' : 'text-lg';
             return (
               <button
                 key={o.id}
                 disabled={answered}
-                onClick={() => onAnswer(isRight, o.id)}
-                className={`relative min-h-20 rounded-2xl border-2 px-3 py-3 text-center transition active:scale-[0.97] ${tone}`}
+                onClick={() => {
+                  navigator.vibrate?.(isRight ? 12 : [25, 40, 25]);
+                  onAnswer(isRight, o.id);
+                }}
+                className={`option min-h-[5.25rem] px-3 py-3 text-center ${tone}`}
               >
                 <span className="absolute top-1.5 left-2.5 hidden text-xs text-muted sm:inline">{i + 1}</span>
-                <span className={`${o.jp ? 'font-jp' : 'font-semibold'} ${size}`}>{o.label}</span>
+                {answered && (isRight || isPicked) && <DrawnIcon kind={isRight ? 'check' : 'cross'} className="absolute top-1.5 right-1.5 h-4 w-4" width={3.4} />}
+                <span lang={o.jp ? 'ja' : undefined} className={`${o.jp ? 'font-jp' : 'leading-snug font-semibold'} ${size}`}>
+                  {o.label}
+                </span>
               </button>
             );
           })}
         </div>
       )}
 
-      <div className="mt-4 min-h-28">{result && <Feedback q={q} correct={result.correct} onNext={onNext} />}</div>
+      {/* Chừa chỗ cho tấm kết quả trượt lên, để đáp án không bị che. */}
+      <div className={`shrink-0 ${q.typing ? 'h-40' : 'h-[calc(10.75rem+env(safe-area-inset-bottom))]'}`} />
+      {result && <Feedback q={q} correct={result.correct} onNext={onNext} />}
     </div>
   );
 }
@@ -362,12 +416,12 @@ function TypingAnswer({ q, result, onAnswer }: { q: GQ; result: Result | null; o
         enterKeyHint="done"
         placeholder={q.typing!.placeholder}
         aria-label="Câu trả lời"
-        className={`min-w-0 flex-1 rounded-2xl border-2 bg-card px-4 py-3 text-2xl outline-none focus:border-accent ${
-          answered ? (result.correct ? 'border-good text-good' : 'border-accent text-accent line-through') : 'border-line'
+        className={`field min-w-0 flex-1 text-2xl ${
+          answered ? (result.correct ? 'border-good text-good' : 'border-bad text-bad line-through') : ''
         }`}
       />
       {!answered && (
-        <button type="submit" className="rounded-2xl bg-accent px-5 font-semibold text-white disabled:opacity-40" disabled={!value.trim()}>
+        <button type="submit" className="btn btn-primary !w-auto shrink-0" disabled={!value.trim()}>
           Kiểm tra
         </button>
       )}
@@ -375,21 +429,32 @@ function TypingAnswer({ q, result, onAnswer }: { q: GQ; result: Result | null; o
   );
 }
 
+/** Tấm kết quả trượt lên từ đáy, nút Tiếp nằm ngay tầm ngón cái. */
 function Feedback({ q, correct, onNext }: { q: GQ; correct: boolean; onNext: () => void }) {
-  return (
-    <div className={`pop-in flex items-center gap-3 rounded-2xl px-4 py-3 ${correct ? 'bg-good-soft text-good' : 'bg-accent-soft text-accent'}`} role="status">
-      <div className="min-w-0 flex-1">
-        <div className="font-semibold">{correct ? 'Đúng rồi!' : 'Chưa đúng, mục này sẽ được hỏi lại.'}</div>
-        <div className={`mt-0.5 text-ink ${q.reveal.jp ? 'font-jp text-lg' : ''}`}>{q.reveal.main}</div>
-        {q.reveal.detail && <div className="text-sm text-muted">{q.reveal.detail}</div>}
+  const box = useRef<HTMLDivElement>(null);
+  useLeave(box, 'down', 20);
+  return createPortal(
+    <div ref={box} className={`sheet-in pb-safe fixed inset-x-0 bottom-0 z-20 rounded-t-3xl ${correct ? 'bg-good-soft' : 'bg-bad-soft'}`} role="status">
+      <div className="mx-auto max-w-md space-y-3 px-5 pt-4 pb-5">
+        <div className="flex items-center gap-3">
+          <span className={`flex h-10 w-10 shrink-0 items-center justify-center self-start rounded-full text-card ${correct ? 'bg-good' : 'bg-bad'}`}>
+            <DrawnIcon kind={correct ? 'check' : 'cross'} className="h-6 w-6" width={3} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className={`font-semibold ${correct ? 'text-good' : 'text-bad'}`}>{correct ? 'Đúng rồi!' : 'Chưa đúng, sẽ hỏi lại sau'}</div>
+            <div lang={q.reveal.jp ? 'ja' : undefined} className={`mt-0.5 ${q.reveal.jp ? 'font-jp text-lg' : ''}`}>{q.reveal.main}</div>
+            {q.reveal.detail && <div className="text-sm text-muted">{q.reveal.detail}</div>}
+          </div>
+          {q.speak && <SpeakButton text={q.speak} className="!bg-card" />}
+        </div>
+        {!correct && (
+          <button onClick={onNext} autoFocus className={primaryBtn}>
+            Tiếp
+          </button>
+        )}
       </div>
-      {q.speak && <SpeakButton text={q.speak} />}
-      {!correct && (
-        <button onClick={onNext} autoFocus className="rounded-xl bg-accent px-4 py-2.5 font-semibold text-white">
-          Tiếp
-        </button>
-      )}
-    </div>
+    </div>,
+    document.body,
   );
 }
 
@@ -399,14 +464,19 @@ function Summary({ tally, empty, onHome }: { tally: { correct: number; wrong: nu
     <div className="pop-in m-auto w-full text-center">
       {empty ? (
         <>
-          <div className="text-5xl">🍵</div>
+          <div className="font-jp text-4xl" lang="ja">
+            ひと休み
+          </div>
           <h2 className="mt-4 text-xl font-bold">Không có gì cần học lúc này</h2>
           <p className="mt-1 text-muted">Bật thêm bộ học ở trang chủ, hoặc quay lại khi có thẻ đến hạn.</p>
         </>
       ) : (
         <>
-          <div className="font-jp text-6xl text-accent">お疲れ様</div>
-          <p className="mt-2 text-muted">Xong phiên học!</p>
+          <Hanamaru kind={total && tally.correct / total >= 0.8 ? 'flower' : 'circle'} />
+          <div className="mt-4 font-jp text-3xl" lang="ja">
+            お疲れ様
+          </div>
+          <p className="mt-1 text-muted">Xong phiên học!</p>
           <div className="mt-6 grid grid-cols-3 gap-2">
             <Stat value={tally.fresh} label="mục mới" />
             <Stat value={tally.correct} label="đúng" />

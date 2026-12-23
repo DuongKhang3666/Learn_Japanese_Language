@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { primaryBtn, secondaryBtn } from '../components/ui';
+import { CloseButton, CountUp, Header, Progress, primaryBtn, secondaryBtn } from '../components/ui';
+import { Hanamaru } from '../components/Hanamaru';
+import { Step } from '../components/Step';
 import { LEVELS } from '../data/content';
 import type { StudyItem } from '../features/decks/decks';
 import { loadEdits } from '../features/edits/edits';
@@ -76,22 +78,24 @@ export default function Quiz() {
       <div className="space-y-4 px-5 pt-4 pb-28">
         <Header title="Trắc nghiệm" onBack={() => navigate(-1)} />
         <p className="text-sm text-muted">10 câu nghĩa, cách đọc, nghe. Câu sai được hỏi lại ở cuối. Không tính vào lịch ôn.</p>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 gap-3">
           {(['kana', 'learned', ...LEVELS] as QuizSource[]).map((s) => (
-            <button key={s} onClick={() => void start(s)} className="rounded-2xl border border-line bg-card py-4 font-semibold active:scale-95">
+            <button key={s} onClick={() => void start(s)} className="btn btn-plain !py-4 !font-semibold">
               {s === 'kana' ? 'Bảng chữ' : SOURCE_LABEL(s)}
             </button>
           ))}
         </div>
-        {msg && <p className="text-sm text-accent">{msg}</p>}
+        {msg && <p className="page-in rounded-xl bg-warn-soft px-3 py-2 text-sm text-warn">{msg}</p>}
       </div>
     );
 
   if (finished)
     return (
-      <div className="space-y-4 px-5 pt-10 pb-28 text-center">
-        <div className="text-5xl font-bold tabular-nums text-accent">
-          {score.first}/{score.total}
+      <div className="page-in space-y-4 px-5 pt-8 pb-28 text-center">
+        {score.first / score.total >= 0.5 && <Hanamaru kind={score.first / score.total >= 0.8 ? 'flower' : 'circle'} />}
+        <div className="text-5xl font-bold tabular-nums">
+          <CountUp value={score.first} />
+          <span className="text-2xl text-muted">/{score.total}</span>
         </div>
         <p className="text-muted">Đúng ngay lần đầu</p>
         <button className={primaryBtn} onClick={() => void start(src)}>
@@ -104,21 +108,17 @@ export default function Quiz() {
     );
 
   return (
-    <div className="flex min-h-dvh flex-col px-5 pt-4 pb-6">
-      <Header title={`Trắc nghiệm · ${src === 'kana' ? 'Bảng chữ' : SOURCE_LABEL(src)}`} onBack={() => setSrc(null)} right={`${i + 1}/${qs.length}`} />
-      <QuestionView key={i} q={qs[i].q} result={result} onAnswer={onAnswer} onNext={next} />
-    </div>
-  );
-}
-
-export function Header({ title, onBack, right }: { title: string; onBack: () => void; right?: string }) {
-  return (
-    <div className="flex items-center gap-2">
-      <button onClick={onBack} className="flex h-10 w-10 items-center justify-center rounded-full text-2xl text-muted" aria-label="Quay lại">
-        ‹
-      </button>
-      <h1 className="min-w-0 flex-1 truncate text-xl font-bold">{title}</h1>
-      {right && <span className="text-sm text-muted tabular-nums">{right}</span>}
+    <div className="flex min-h-dvh flex-col px-5 pt-3 pb-6">
+      <div className="mb-2 flex items-center gap-2">
+        <CloseButton onClick={() => setSrc(null)} label="Dừng trắc nghiệm" />
+        <Progress value={(i + (result ? 1 : 0)) / qs.length} className="h-3" />
+        <span className="w-12 shrink-0 text-right text-sm text-muted tabular-nums">
+          {i + 1}/{qs.length}
+        </span>
+      </div>
+      <Step order={i} className="flex-1">
+        <QuestionView q={qs[i].q} result={result} onAnswer={onAnswer} onNext={next} />
+      </Step>
     </div>
   );
 }

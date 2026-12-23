@@ -1,7 +1,7 @@
 {
   "name": "nihongo",
   "private": true,
-  "version": "4.0.0",
+  "version": "5.3.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -29,6 +29,8 @@
   },
   "devDependencies": {
     "@capacitor/cli": "^9.2.0",
+    "@fontsource/be-vietnam-pro": "^5.3.1",
+    "@fontsource/klee-one": "^5.3.2",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",

@@ -22,11 +22,12 @@ export function KanjiBreakdown({ word, className = '' }: { word: string; classNa
       {chars.map((c) => {
         const k = idx[c];
         return (
-          <Link key={c} to={`/kanji/${encodeURIComponent(c)}`} className="rounded-xl border border-line bg-card px-3 py-1.5 text-left text-sm active:scale-95">
-            <span className="font-jp text-lg">{c}</span>{' '}
+          <Link key={c} to={`/kanji/${encodeURIComponent(c)}`} className="tap flex max-w-28 min-w-16 flex-col items-center rounded-2xl bg-line/45 px-3 py-2 text-center text-xs">
+            <span lang="ja" className="font-jp text-2xl leading-tight">{c}</span>
             {k ? (
               <>
-                <b className="text-accent">{k[0] || '—'}</b> <span className="text-muted">{k[1].split(/[;,]/)[0]}</span>
+                <b className="text-warn">{k[0] || '—'}</b>
+                <span className="text-muted">{k[1].split(/[;,]/)[0]}</span>
               </>
             ) : (
               <span className="text-muted">ngoài JLPT</span>
@@ -36,6 +37,14 @@ export function KanjiBreakdown({ word, className = '' }: { word: string; classNa
       })}
     </div>
   );
+}
+
+/** Âm Hán Việt của cả từ: 教室 → GIÁO THẤT. */
+export function HanViet({ word, className = '' }: { word: string; className?: string }) {
+  const idx = useKanjiIndex();
+  const hv = [...word].filter(isKanji).map((c) => idx?.[c]?.[0]);
+  if (!hv.length || hv.some((x) => !x)) return null;
+  return <div className={`text-sm font-semibold text-warn ${className}`}>Hán Việt: {hv.join(' ')}</div>;
 }
 
 /** Gợi ý chiều Nghĩa → chữ Nhật: số chữ và âm Hán Việt. */

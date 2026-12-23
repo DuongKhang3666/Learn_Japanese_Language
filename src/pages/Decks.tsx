@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Card, primaryBtn } from '../components/ui';
+import { Link, useNavigate } from 'react-router-dom';
+import { BackButton, Card, primaryBtn } from '../components/ui';
 import { LEVELS } from '../data/content';
 import { DECKS, DECK_BY_ID } from '../features/decks/decks';
 import { useDeckTotals, useProgress } from '../features/review/useProgress';
@@ -9,6 +9,7 @@ import { useSettings } from '../store/settings';
 
 /** Học theo bộ: tự chọn bộ kana/từ/kanji/ngữ pháp/trọng âm, học kiểu trắc nghiệm. */
 export default function Decks() {
+  const navigate = useNavigate();
   const { decks, toggleDeck } = useSettings();
   const p = useProgress();
   const [picking, setPicking] = useState(false);
@@ -19,9 +20,7 @@ export default function Decks() {
   return (
     <div className="pb-28">
       <header className="flex items-center gap-2 px-3 pt-4 pb-2">
-        <Link to="/more" className="flex h-10 w-10 items-center justify-center rounded-full text-2xl text-muted" aria-label="Quay lại">
-          ‹
-        </Link>
+        <BackButton onClick={() => navigate(-1)} />
         <h1 className="text-xl font-bold">Học theo bộ</h1>
       </header>
       <p className="px-5 pb-3 text-sm text-muted">Ngoài lộ trình, bạn có thể bật các bộ học tự do rồi học/ôn kiểu trắc nghiệm.</p>
@@ -45,8 +44,8 @@ export default function Decks() {
         </Card>
 
         <div className="flex items-baseline justify-between pt-2">
-          <h2 className="text-sm font-semibold tracking-wide text-muted uppercase">Bộ đang học</h2>
-          <button onClick={() => setPicking((v) => !v)} className="text-sm font-medium text-accent">
+          <h2 className="text-[1.05rem] font-semibold">Bộ đang học</h2>
+          <button onClick={() => setPicking((v) => !v)} className="tap -my-2 -mr-2 min-h-11 rounded-xl px-2 text-sm font-medium text-accent">
             {picking ? 'Xong' : 'Chọn bộ học'}
           </button>
         </div>
@@ -74,7 +73,7 @@ export default function Decks() {
                     </span>
                   </div>
                   <div className="mt-2 flex h-2 overflow-hidden rounded-full bg-line" aria-hidden>
-                    <div className="bg-good" style={{ width: total ? `${(known / total) * 100}%` : 0 }} />
+                    <div className="grow-x bg-good" style={{ width: total ? `${(known / total) * 100}%` : 0 }} />
                     <div className="bg-warn/70" style={{ width: total ? `${(learning / total) * 100}%` : 0 }} />
                   </div>
                   <div className="mt-1 text-xs text-muted">
@@ -106,7 +105,7 @@ function DeckPicker({ selected, toggle }: { selected: string[]; toggle: (id: str
                   key={id}
                   onClick={() => toggle(id)}
                   aria-pressed={on}
-                  className={`rounded-full border px-3 py-1.5 text-sm ${on ? 'border-accent bg-accent text-white' : 'border-line bg-card'}`}
+                  className={'chip tap'}
                 >
                   {def.kind === 'kana' ? def.label : def.label.replace(/ N\d$/, '')}
                   {def.kind === 'pitch' && ' (tuỳ chọn)'}

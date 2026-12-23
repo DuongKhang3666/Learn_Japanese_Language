@@ -140,14 +140,18 @@ export function previewIntervals(row: CardRow | undefined, now = new Date()): Re
   return out;
 }
 
-/** Mọi thẻ đến hạn (không tính thẻ tạm ẩn), xáo thứ tự để không nhớ theo vị trí. */
-export async function dueCards(now = Date.now(), db: NihongoDB = defaultDb): Promise<CardRow[]> {
-  const rows = (await db.cards.where('due').belowOrEqual(now).toArray()).filter((c) => !c.suspended);
+/**
+ * Một phiên ôn: lấy các thẻ đến hạn lâu nhất trước, rồi xáo thứ tự để không nhớ theo vị trí.
+ * total là số thẻ đến hạn tất cả, để báo còn bao nhiêu sau phiên này.
+ */
+export async function dueCards(now = Date.now(), db: NihongoDB = defaultDb, limit = Infinity): Promise<{ rows: CardRow[]; total: number }> {
+  const all = (await db.cards.where('due').belowOrEqual(now).toArray()).filter((c) => !c.suspended).sort((a, b) => a.due - b.due);
+  const rows = all.slice(0, limit);
   for (let i = rows.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [rows[i], rows[j]] = [rows[j], rows[i]];
   }
-  return rows;
+  return { rows, total: all.length };
 }
 
 /** Tìm lại nội dung học của các thẻ (theo bộ của thẻ). */

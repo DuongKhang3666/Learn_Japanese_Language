@@ -1,0 +1,217 @@
+// Ngữ pháp N4 bổ sung (AI viết).
+#x4-sashiageru|差し上げる / くださる / いただく|biếu / cho (người trên) / nhận (khiêm nhường)|N + に + N + を + 差し上げる / いただく
+Dạng kính ngữ của あげる, くれる, もらう dùng khi có người bề trên.
+先生にお土産を差し上げました。|Tôi biếu thầy món quà.
+これは社長にいただいた時計です。|Đây là chiếc đồng hồ tôi được giám đốc tặng.
+#x4-te-sashiageru|〜て差し上げる|làm giúp (người trên)|V-て + 差し上げる
+Khiêm nhường của 〜てあげる. Nói trực tiếp với người trên dễ nghe như ban ơn, nên dùng お〜する.
+お年寄りの荷物を持って差し上げました。|Tôi xách đồ giúp cụ già.
+先生の奥様を駅まで送って差し上げた。|Tôi đưa vợ thầy ra ga.
+#x4-te-yaru|〜てやる / やる|làm cho (con cháu, vật nuôi)|V-て + やる / N + に + やる
+Dùng với người dưới, động vật, cây cối. Với người ngoài sẽ thô.
+毎朝、花に水をやります。|Mỗi sáng tôi tưới hoa.
+弟に自転車を直してやった。|Tôi sửa xe đạp cho em trai.
+#x4-koto-ga-dekinai|〜ことができない|không thể…|V-る + こと + が + できない
+Phủ định của 〜ことができる, trang trọng hơn thể khả năng.
+ここでは写真を撮ることができません。|Ở đây không được chụp ảnh.
+一人で全部やることができなかった。|Tôi đã không thể làm hết một mình.
+#x4-mieru|〜が見える / 〜が聞こえる|nhìn thấy… / nghe thấy…|N + が + 見える / 聞こえる
+Tự lọt vào mắt, tai mà không cần cố. Khác với 見られる, 聞ける (có điều kiện để xem, nghe).
+窓から海が見えます。|Từ cửa sổ nhìn thấy biển.
+隣の部屋から音楽が聞こえる。|Nghe thấy nhạc từ phòng bên.
+#x4-mieru-look|〜に見える / 〜く見える|trông có vẻ…|N + に / A-い (bỏ い) + く / A-な + に + 見える
+Ấn tượng từ vẻ ngoài, thực tế có thể khác.
+彼は学生に見えます。|Anh ấy trông như sinh viên.
+この服を着ると若く見える。|Mặc bộ này trông trẻ hơn.
+#x4-hitsuyou|〜必要がある|cần phải…|V-る + 必要がある / N + が + 必要だ
+Trang trọng, khách quan hơn 〜なければならない. Phủ định: 〜必要はない (không cần).
+もっと練習する必要があります。|Cần luyện tập thêm.
+心配する必要はありません。|Không cần lo lắng.
+#x4-kawari|〜の代わりに|thay cho…|N + の + 代わりに
+Người hoặc vật này thay cho người, vật khác.
+母の代わりに買い物に行きました。|Tôi đi chợ thay mẹ.
+砂糖の代わりに蜂蜜を使います。|Tôi dùng mật ong thay đường.
+#x4-dake-de-naku|〜だけじゃなくて|không chỉ… mà còn|N / câu thể thường + だけじゃなくて + N + も
+Dạng nói của 〜だけでなく.
+彼は英語だけじゃなくて中国語も話せる。|Anh ấy không chỉ nói được tiếng Anh mà cả tiếng Trung.
+この店は安いだけじゃなくておいしいです。|Quán này không chỉ rẻ mà còn ngon.
+#x4-dake-potential|できるだけ|hết mức có thể|できるだけ + A / V
+Giống なるべく. Dùng với cả yêu cầu lẫn ý định.
+できるだけ早く来てください。|Xin đến sớm hết mức có thể.
+できるだけ野菜を食べるようにしています。|Tôi cố ăn nhiều rau hết mức có thể.
+#x4-narubeku|なるべく|cố gắng, hết sức có thể|なるべく + V / A
+Nhẹ hơn できるだけ một chút.
+なるべく日本語で話しましょう。|Cố gắng nói bằng tiếng Nhật nhé.
+なるべく安いのを買いたい。|Tôi muốn mua cái càng rẻ càng tốt.
+#x4-zutto|ずっと|suốt; (hơn) nhiều|ずっと + V / N + より + ずっと + A
+Với động từ là "suốt, mãi"; với so sánh là "hơn hẳn".
+昨日はずっと家にいました。|Hôm qua tôi ở nhà suốt.
+電車のほうがずっと速いです。|Tàu nhanh hơn nhiều.
+#x4-yatto|やっと|cuối cùng cũng, mãi mới|やっと + V-た
+Đạt được điều mong chờ sau thời gian dài hoặc vất vả.
+やっと宿題が終わった。|Cuối cùng cũng xong bài tập.
+一時間待って、やっとバスが来た。|Đợi một tiếng mãi xe buýt mới đến.
+#x4-kitto|きっと / たぶん|chắc chắn / có lẽ|きっと + câu / たぶん + câu + でしょう
+Mức chắc chắn: きっと > たぶん > もしかしたら.
+彼はきっと来ます。|Anh ấy chắc chắn sẽ đến.
+明日はたぶん雨でしょう。|Mai có lẽ mưa.
+#x4-moshika|もしかしたら〜かもしれない|biết đâu…|もしかしたら + câu + かもしれない
+Khả năng thấp hơn たぶん. もしかすると dùng tương tự.
+もしかしたら電車が遅れるかもしれません。|Biết đâu tàu sẽ trễ.
+もしかしたら彼は知らないのかもしれない。|Có khi anh ấy không biết.
+#x4-tatoeba|例えば|ví dụ|例えば、N / câu
+Đưa ví dụ cụ thể, hay đi cùng 〜とか hoặc など.
+和食、例えばすしが好きです。|Tôi thích món Nhật, ví dụ như sushi.
+趣味は色々あります。例えば、旅行や写真です。|Tôi có nhiều sở thích. Ví dụ du lịch, chụp ảnh.
+#x4-sorede|それで|vì thế, do đó|Câu 1。それで、câu 2
+Nêu kết quả tự nhiên của câu trước. Không dùng khi câu sau là lời nhờ, mệnh lệnh.
+朝寝坊しました。それで、遅刻しました。|Tôi ngủ dậy muộn. Vì thế bị trễ.
+道が混んでいた。それで、時間がかかった。|Đường đông. Do đó mất thời gian.
+#x4-shikamo|しかも|hơn nữa, lại còn|Câu 1。しかも、câu 2
+Thêm một điểm cùng hướng khen hoặc chê.
+この部屋は広い。しかも、家賃が安い。|Phòng này rộng. Hơn nữa tiền thuê lại rẻ.
+道に迷った。しかも、雨まで降ってきた。|Tôi bị lạc. Lại còn mưa nữa.
+#x4-sorenara|それなら|nếu vậy thì|それなら、câu
+Đáp lại điều vừa nghe bằng đề xuất hoặc quyết định.
+時間がない？それなら、タクシーで行こう。|Không có thời gian à? Vậy thì đi taxi.
+それなら、私が手伝いましょう。|Nếu vậy để tôi giúp.
+#x4-suru-to|すると|thế là, liền sau đó|Câu 1。すると、câu 2
+Việc sau xảy ra ngay hoặc được phát hiện sau việc trước, không do người nói chủ ý.
+窓を開けた。すると、鳥が入ってきた。|Tôi mở cửa sổ. Thế là con chim bay vào.
+ボタンを押しました。すると、ドアが開きました。|Tôi bấm nút. Cửa liền mở ra.
+#x4-tokoro-de|ところで|à này, nhân tiện (đổi chủ đề)|ところで、câu
+Chuyển sang chuyện khác không liên quan.
+ところで、夏休みはどこかへ行きますか。|À này, nghỉ hè bạn có đi đâu không?
+いい天気ですね。ところで、お母さんはお元気ですか。|Trời đẹp nhỉ. Nhân tiện, mẹ bạn khoẻ không?
+#x4-tokoro-ni-iru|〜ているところだ|đang trong lúc…|V-て + いる + ところだ
+Nhấn mạnh đúng lúc này đang làm dở.
+今、晩ご飯を作っているところです。|Giờ tôi đang nấu bữa tối.
+電話したとき、彼は勉強しているところだった。|Lúc tôi gọi, anh ấy đang học dở.
+#x4-ta-tokoro|〜たところだ|vừa mới… xong|V-た + ところだ
+Ngay sau khi việc kết thúc, thời gian ngắn hơn 〜たばかり.
+今、駅に着いたところです。|Tôi vừa đến ga.
+会議が終わったところだ。|Cuộc họp vừa xong.
+#x4-njanai|〜んじゃない？|chẳng phải… sao, tôi nghĩ là…|câu thể thường (N / A-な + な) + んじゃない？
+Nêu ý kiến một cách mềm, chờ người nghe đồng ý. Lên giọng cuối câu.
+もう遅いから、帰ったほうがいいんじゃない？|Muộn rồi, chẳng phải nên về sao?
+彼、疲れているんじゃない？|Chắc anh ấy đang mệt đấy nhỉ?
+#x4-dake-de|〜だけで|chỉ cần… là, chỉ… thôi cũng|V-る / N + だけで
+Điều nhỏ cũng đủ dẫn đến kết quả.
+ボタンを押すだけで使えます。|Chỉ cần bấm nút là dùng được.
+考えるだけで怖いです。|Chỉ nghĩ thôi đã thấy sợ.
+#x4-demo-any|〜でも（nghi vấn từ）|bất cứ… cũng|いつ / どこ / だれ / 何 + でも
+Khẳng định tất cả. いつでも (lúc nào cũng), どこでも (đâu cũng), 何でも (gì cũng).
+分からないことは{何|なん}でも聞いてください。|Có gì không hiểu xin cứ hỏi.
+この本はどこでも買えます。|Sách này mua ở đâu cũng được.
+#x4-temo-gimon|いくら〜ても / どんなに〜ても|dù… bao nhiêu cũng|いくら / どんなに + V-て / A-くて + も
+Nhấn mạnh kết quả không đổi dù mức độ cao đến đâu.
+いくら食べても太らない。|Ăn bao nhiêu cũng không béo.
+どんなに忙しくても毎日勉強します。|Dù bận mấy tôi vẫn học mỗi ngày.
+#x4-gimon-temo|何を〜ても / どこへ〜ても|dù làm gì / đi đâu cũng|từ hỏi + trợ từ + V-て + も
+Trong mọi trường hợp đều như nhau.
+{何|なに}を食べてもおいしいです。|Ăn gì cũng ngon.
+どこへ行っても人が多い。|Đi đâu cũng đông người.
+#x4-nakutemo-ii-desuka|〜なくてもいいですか|không… có được không?|V-ない (bỏ い) + くてもいいですか
+Xin phép không làm.
+明日、来なくてもいいですか。|Mai tôi không đến có được không?
+全部食べなくてもいいですか。|Không ăn hết có được không?
+#x4-youka|〜ようか|để tôi… nhé? / mình… nhé?|V ý chí + か
+Dạng thân mật của 〜ましょうか.
+荷物、持とうか。|Để tớ xách đồ cho nhé?
+そろそろ帰ろうか。|Mình về nhé?
+#x4-you-ni-naranai|〜なくなる|không còn… nữa (thay đổi)|V-ない (bỏ い) + くなる
+Thay đổi từ có sang không. Đối lập với 〜ようになる.
+最近、テレビを見なくなりました。|Gần đây tôi không còn xem tivi nữa.
+目が悪くて、字が読めなくなった。|Mắt kém nên tôi không đọc được chữ nữa.
+#x4-you-ni-inoru|〜ように（言ってください）|(nhắn) rằng hãy…|V-る / V-ない + ように + 言う / 伝える
+Truyền đạt gián tiếp lời nhờ, mệnh lệnh.
+明日来るように伝えてください。|Xin nhắn rằng ngày mai hãy đến.
+医者にお酒を飲まないように言われた。|Bác sĩ bảo tôi đừng uống rượu.
+#x4-ukemi-meiwaku|〜られる（bị phiền）|bị (ai làm phiền)|N (người gây) + に + V bị động
+Bị động gián tiếp: người nói chịu phiền vì hành động của người khác. Động từ tự động từ cũng dùng được.
+電車で隣の人に足を踏まれた。|Trên tàu tôi bị người bên cạnh giẫm chân.
+雨に降られて、服がぬれました。|Tôi bị mưa nên quần áo ướt.
+#x4-ukemi-official|〜られる（câu bị động khách quan）|được…|N + が / は + V bị động
+Nói về sự kiện mà không cần nêu người làm, hay gặp trong tin tức.
+この寺は千年前に建てられました。|Ngôi chùa này được xây nghìn năm trước.
+この本は世界中で読まれている。|Sách này được đọc khắp thế giới.
+#x4-ni-yotte-ukemi|〜によって（bị động）|được… bởi|N (tác giả) + によって + V bị động
+Dùng với động từ sáng tạo như 書く, 作る, {発明|はつめい}する thay cho に.
+この絵は有名な画家によって描かれた。|Bức tranh này do hoạ sĩ nổi tiếng vẽ.
+電話はベルによって発明されました。|Điện thoại được Bell phát minh.
+#x4-saseru-permission|〜させる（cho phép）|cho phép, để cho…|N + に / を + V sai khiến
+Thể sai khiến còn có nghĩa cho phép.
+子供に好きなことをさせています。|Tôi để con làm điều nó thích.
+母は私を留学させてくれた。|Mẹ đã cho tôi đi du học.
+#x4-sasete-itadaku|〜させていただけませんか|cho phép tôi… được không ạ?|V sai khiến (て) + いただけませんか
+Xin phép rất lịch sự.
+今日は早く帰らせていただけませんか。|Hôm nay cho phép tôi về sớm được không ạ?
+この写真を使わせていただけませんか。|Cho phép tôi dùng ảnh này được không ạ?
+#x4-irassharu|いらっしゃる / 召し上がる / なさる|(kính ngữ) đi, đến, ở / ăn, uống / làm|chủ ngữ là người trên + động từ kính ngữ
+Động từ kính ngữ đặc biệt thay cho お〜になる.
+社長は今、会議室にいらっしゃいます。|Giám đốc đang ở phòng họp ạ.
+{何|なに}を召し上がりますか。|Anh chị dùng gì ạ?
+#x4-mairu|参る / いただく / 申す / いたす|(khiêm nhường) đi, đến / ăn, nhận / nói / làm|chủ ngữ là mình + động từ khiêm nhường
+Hạ mình xuống khi nói với khách hoặc người trên.
+明日三時に参ります。|Ngày mai 3 giờ tôi sẽ đến ạ.
+私がご案内いたします。|Tôi xin được hướng dẫn ạ.
+#x4-o-kudasai|お〜ください|xin mời…, xin vui lòng…|お + V-ます (bỏ ます) + ください / ご + N + ください
+Yêu cầu lịch sự, hay thấy ở biển báo và cửa hàng.
+こちらにお座りください。|Xin mời ngồi đây ạ.
+少々お待ちください。|Xin vui lòng đợi một chút ạ.
+#x4-jidoushi|自動詞 / 他動詞|tự động từ / tha động từ|N + が + tự động từ / N + を + tha động từ
+Tự động từ: vật tự thay đổi (ドアが開く). Tha động từ: có người tác động (ドアを開ける).
+風で窓が閉まった。|Cửa sổ đóng lại vì gió.
+寒いので窓を閉めた。|Lạnh nên tôi đóng cửa sổ.
+#x4-te-iru-state|〜ている（tự động từ, trạng thái）|đang ở trạng thái…|tự động từ て + いる
+Kết quả còn lại nhìn thấy trước mắt. So với 〜てある (có người cố ý làm).
+電気がついています。|Đèn đang bật.
+財布が落ちていますよ。|Có cái ví rơi kìa.
+#x4-kata-ga-wakaranai|〜方がわからない|không biết cách…|V-ます (bỏ ます) + 方 + が + わからない
+方 (かた) biến động từ thành "cách làm".
+この機械の使い方がわかりません。|Tôi không biết cách dùng máy này.
+切符の買い方を教えてください。|Xin chỉ tôi cách mua vé.
+#x4-tte-iu|〜って（gọi là）|cái gọi là; rằng|N + って / câu + って
+Dạng nói của という, とは, と.
+田中さんって{方|かた}、知ってる？|Cậu biết người tên Tanaka không?
+彼は来ないって言ってたよ。|Anh ấy bảo không đến đâu.
+#x4-toki-ta|〜る時 / 〜た時|khi sắp… / khi đã…|V-る + 時 / V-た + 時
+V-る時: việc ở mệnh đề 時 chưa xong. V-た時: việc đó đã xong.
+日本へ行く時、このかばんを買いました。|Trước khi đi Nhật tôi đã mua cái túi này.
+日本へ行った時、このかばんを買いました。|Lúc ở Nhật tôi đã mua cái túi này.
+#x4-to-to-choice|〜か〜か|hoặc… hoặc|N + か + N + か / V-る + か + V-る + か
+Nêu hai khả năng để chọn.
+バスか電車かで行きます。|Tôi sẽ đi bằng xe buýt hoặc tàu.
+行くか行かないか、早く決めてください。|Đi hay không, hãy quyết định nhanh.
+#x4-youna-ki|〜ような気がする|có cảm giác như…|câu thể thường + ような気がする
+Cảm giác mơ hồ không có căn cứ rõ.
+前にここへ来たような気がします。|Tôi có cảm giác đã từng đến đây.
+誰かに見られているような気がする。|Tôi có cảm giác bị ai nhìn.
+#x4-noni-zannen|〜といい（ですね）|mong là…, giá mà…|V-る / A-い / N だ + といい
+Mong ước cho mình hoặc cho người nghe. Thêm な hoặc ね cho mềm.
+明日、晴れるといいですね。|Mong mai trời nắng nhỉ.
+試験に合格できるといいな。|Mong là mình đỗ kỳ thi.
+#x4-to-ii-advice|〜といいですよ|nên… đấy (khuyên)|V-る + といいですよ
+Lời khuyên nhẹ, giới thiệu cách tốt.
+風邪の時は、ゆっくり寝るといいですよ。|Khi bị cảm thì nên ngủ nhiều đấy.
+駅員に聞くといいですよ。|Nên hỏi nhân viên nhà ga đấy.
+#x4-nakereba-yokatta|〜なければよかった|giá mà đừng…|V-ない (bỏ い) + ければよかった
+Hối tiếc việc đã làm.
+あんなに食べなければよかった。|Giá mà tôi đừng ăn nhiều thế.
+言わなければよかったと思う。|Tôi nghĩ giá mà mình đừng nói.
+#x4-hodo-amount|〜ほど（khoảng）|khoảng chừng|số lượng + ほど
+Trang trọng hơn くらい khi nói số ước chừng.
+駅まで十分ほどかかります。|Ra ga mất khoảng 10 phút.
+会場には百人ほどの人がいた。|Ở hội trường có khoảng trăm người.
+#x4-kyuuni|急に / 突然|đột ngột, bất ngờ|急に / 突然 + V
+急に: thay đổi nhanh; 突然: bất ngờ hoàn toàn.
+急に雨が降り出した。|Trời đột ngột đổ mưa.
+突然、電気が消えました。|Đột nhiên điện tắt.
+#x4-hazu-datta|〜はずだった|đáng lẽ phải…|V-る / A / N の + はずだった
+Dự định hoặc dự đoán đã không thành.
+今日会うはずだったが、彼は来なかった。|Đáng lẽ hôm nay gặp nhau nhưng anh ấy không đến.
+電車は九時に着くはずでした。|Đáng lẽ tàu phải đến lúc 9 giờ.
+#x4-te-yokatta|〜てよかった|may mà đã…, thật tốt vì…|V-て / V-なくて + よかった
+Vui mừng, nhẹ nhõm về việc đã xảy ra.
+傘を持ってきてよかった。|May mà tôi mang ô theo.
+事故がなくてよかったですね。|Thật may là không có tai nạn.

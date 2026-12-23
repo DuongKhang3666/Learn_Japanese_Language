@@ -1,0 +1,346 @@
+// Bài đọc N2 (AI viết).
+#n2-4|選択肢の多さ|Quá nhiều lựa chọn
+選択肢は多いほどよいと考えられがちである。しかし、ジャムの試食販売を比べたある実験では、二十四種類を並べた場合より、六種類に絞った場合のほうが、実際に買った客の割合がはるかに高かった。種類が多すぎると、比べることに疲れ、選んだ後も「別のほうがよかったのでは」と後悔しやすくなるのだという。豊かさとは、選べるものの数ではなく、自分に必要なものを知っていることではないだろうか。
+Người ta hay nghĩ lựa chọn càng nhiều càng tốt. Nhưng trong một thí nghiệm so sánh việc bán mứt cho nếm thử, so với bày hai mươi bốn loại thì khi rút còn sáu loại, tỉ lệ khách thực sự mua cao hơn nhiều. Quá nhiều loại thì mệt vì so sánh, chọn xong cũng dễ hối hận "biết đâu cái khác tốt hơn". Phải chăng sự giàu có không phải số thứ chọn được mà là biết điều mình cần?
+?Trường hợp nào bán được nhiều hơn?|Bày 6 loại|Bày 24 loại|Như nhau|Bày 1 loại
+?Theo tác giả, giàu có là gì?|Biết điều mình cần|Có nhiều lựa chọn|Mua được nhiều|Không bao giờ hối hận
+#n2-5|残業文化の背景|Đằng sau văn hoá làm thêm giờ
+日本の長時間労働は、単に仕事の量が多いから生じるとは限らない。上司が残っているうちは帰りにくい、早く帰ると意欲がないと思われる、といった職場の雰囲気が影響していることも多い。ある企業では、評価の基準を労働時間から成果へと改めたところ、残業が三割減ったにもかかわらず売り上げは変わらなかった。制度を変えるだけでなく、「残っている人が頑張っている」という見方そのものを変えない限り、問題の解決は難しい。
+Việc làm nhiều giờ ở Nhật không hẳn chỉ vì khối lượng công việc lớn. Nhiều khi do không khí nơi làm việc như sếp còn ở lại thì khó về, về sớm bị nghĩ là thiếu nhiệt huyết. Ở một doanh nghiệp, sau khi đổi tiêu chí đánh giá từ thời gian sang kết quả, dù làm thêm giảm ba mươi phần trăm mà doanh thu không đổi. Không chỉ đổi chế độ, nếu không đổi chính cách nhìn "ai ở lại là người cố gắng" thì khó giải quyết vấn đề.
+?Doanh nghiệp đã thay đổi điều gì?|Đánh giá theo kết quả thay vì thời gian|Giảm nhân viên|Tăng lương|Đóng cửa sớm
+?Tác giả cho rằng cần thay đổi gì nữa?|Cách nhìn về người ở lại muộn|Số lượng công việc|Giờ mở cửa|Lương của sếp
+#n2-6|地図から消える書店|Hiệu sách biến mất
+この二十年で、全国の書店の数はほぼ半分になった。インターネットで注文すれば翌日には届くのだから、無理もない。だが、書店の価値は本を買うことだけにあるのではない。目的の本を探すうちに、まったく関心のなかった分野の本が目に留まる。そうした偶然の出会いは、過去の購入履歴に基づいて薦められる画面の中では起こりにくい。書店がなくなるということは、知らなかった自分に出会う場所を失うことでもある。
+Trong hai mươi năm qua, số hiệu sách trên toàn quốc giảm gần một nửa. Đặt trên mạng hôm sau là đến nên cũng dễ hiểu. Nhưng giá trị của hiệu sách không chỉ ở việc mua sách. Trong lúc tìm quyển cần, ta để ý đến sách thuộc lĩnh vực mình chưa từng quan tâm. Những cuộc gặp gỡ tình cờ ấy khó xảy ra trên màn hình gợi ý dựa trên lịch sử mua hàng. Mất hiệu sách cũng là mất nơi gặp gỡ một con người mình chưa biết trong chính mình.
+?Giá trị đặc biệt của hiệu sách là gì?|Cuộc gặp tình cờ với sách ngoài sở thích|Giá rẻ|Giao nhanh|Nhiều sách mới
+?Vì sao màn hình khó tạo ra điều đó?|Vì gợi ý theo lịch sử mua|Vì chậm|Vì ít sách|Vì đắt
+#n2-7|睡眠負債|Món nợ giấc ngủ
+毎日の睡眠不足は、借金のように少しずつ積み重なっていくことから、「睡眠負債」と呼ばれる。厄介なのは、本人に自覚がないまま判断力が低下していく点だ。ある研究によると、六時間睡眠を二週間続けた人の注意力は、二晩徹夜した人と同じ程度まで落ちていたが、本人たちは「少し眠いだけだ」と答えたという。週末にまとめて寝ても、完全に取り戻せるわけではない。毎日の就寝時間を三十分早めることから始めるのが、遠回りのようで近道である。
+Thiếu ngủ mỗi ngày tích dần như một khoản vay nên gọi là "nợ giấc ngủ". Phiền ở chỗ khả năng phán đoán giảm mà bản thân không nhận ra. Theo một nghiên cứu, người ngủ sáu tiếng suốt hai tuần thì sức chú ý giảm ngang người thức trắng hai đêm, vậy mà chính họ trả lời "chỉ hơi buồn ngủ". Cuối tuần ngủ bù cũng không lấy lại hoàn toàn. Bắt đầu từ việc ngủ sớm hơn ba mươi phút mỗi ngày tưởng là đường vòng mà lại là đường tắt.
+?Điểm phiền phức của nợ giấc ngủ là gì?|Người trong cuộc không tự nhận ra|Không chữa được|Chỉ xảy ra với người già|Gây đau đầu
+?Tác giả khuyên gì?|Ngủ sớm hơn 30 phút mỗi ngày|Ngủ bù cuối tuần|Thức trắng ít hơn|Uống cà phê
+#n2-8|空気を読む|Đọc bầu không khí
+「空気を読む」という表現は、その場の雰囲気から言葉にされない期待を察することを指す。円滑な人間関係に役立つ一方、行きすぎると、誰も反対意見を言えなくなる恐れがある。実際、重大な事故の調査で、「おかしいと思ったが言い出せなかった」という証言が出ることは少なくない。察する力は確かに美徳だが、あえて空気を破る勇気もまた、組織には欠かせないのである。
+Cụm "đọc bầu không khí" chỉ việc đoán ra kỳ vọng không nói thành lời từ không khí nơi đó. Trong khi có ích cho quan hệ trôi chảy, nếu quá đà thì có nguy cơ không ai nói được ý kiến phản đối. Thực tế, khi điều tra tai nạn nghiêm trọng không hiếm lời khai "tôi thấy lạ nhưng không dám nói". Khả năng đoán ý đúng là một đức tính, nhưng can đảm dám phá vỡ bầu không khí cũng không thể thiếu với tổ chức.
+?Nguy cơ khi "đọc không khí" quá đà là gì?|Không ai dám phản đối|Mọi người cãi nhau|Công việc chậm|Hiểu nhầm
+?Tác giả cho rằng tổ chức cần thêm gì?|Can đảm phá vỡ không khí|Nhiều quy định|Ít họp hơn|Người lãnh đạo nghiêm
+#n2-9|ネットの口コミ|Đánh giá trên mạng
+店を選ぶとき、インターネットの評価を参考にする人は多い。ところが、評価の点数には偏りがあると指摘されている。極端に満足した人か、極端に不満だった人ほど投稿しやすく、「普通だった」という大多数の声は表に出にくいからだ。さらに、店側が報酬を払って高い評価を書かせる例も報告されている。点数の平均を見るだけでなく、具体的に{何|なに}がどうだったのかを書いた文章を読み比べることが、失敗を減らすこつだろう。
+Khi chọn cửa hàng, nhiều người tham khảo đánh giá trên mạng. Thế nhưng người ta chỉ ra rằng điểm đánh giá có độ lệch. Vì người cực kỳ hài lòng hoặc cực kỳ bất mãn dễ đăng bài hơn, tiếng nói của số đông "bình thường" khó lộ ra. Hơn nữa có trường hợp cửa hàng trả tiền để người ta viết đánh giá cao. Không chỉ nhìn điểm trung bình mà đọc so sánh những bài viết cụ thể cái gì ra sao, đó có lẽ là bí quyết giảm thất bại.
+?Vì sao điểm đánh giá bị lệch?|Người cực kỳ hài lòng hoặc bất mãn hay viết hơn|Máy tính lỗi|Ít người đọc|Cửa hàng xoá bài
+?Nên đọc đánh giá thế nào?|Đọc so sánh nội dung cụ thể|Chỉ nhìn điểm trung bình|Tin điểm cao nhất|Bỏ qua hết
+#n2-10|失われる手仕事|Nghề thủ công mai một
+漆器や織物などの伝統工芸は、後継者不足に悩まされている。一人前になるまでに十年以上かかるうえ、安い輸入品に押されて収入も安定しないからだ。そうした中、ある産地では、職人が動画配信を通じて制作の過程を公開し、海外からの注文を大きく伸ばした。「完成品だけでは値段の理由が伝わらない。時間を見せることで、価値がわかってもらえる」と職人は言う。伝統を守るには、伝え方を変える柔軟さも必要なのだ。
+Các nghề thủ công truyền thống như sơn mài, dệt đang khốn khổ vì thiếu người nối nghiệp. Mất hơn mười năm mới thành nghề, lại bị hàng nhập rẻ chèn ép nên thu nhập không ổn định. Giữa hoàn cảnh ấy, ở một vùng sản xuất, nghệ nhân công khai quá trình làm qua phát video và tăng mạnh đơn hàng từ nước ngoài. "Chỉ thành phẩm thì không truyền đạt được lý do của giá. Cho thấy thời gian thì người ta mới hiểu giá trị", người thợ nói. Giữ truyền thống cũng cần sự linh hoạt đổi cách truyền đạt.
+?Người thợ tăng đơn hàng nhờ gì?|Phát video quá trình làm|Giảm giá|Dùng máy móc|Nhập nguyên liệu rẻ
+?Vì sao thiếu người nối nghiệp?|Học lâu và thu nhập không ổn định|Không có trường|Thiếu nguyên liệu|Bị cấm
+#n2-11|高齢ドライバー|Người lái xe cao tuổi
+高齢者による交通事故が報じられるたびに、免許を返納すべきだという声が高まる。しかし、公共交通の乏しい地方では、車がなければ病院にも買い物にも行けない人が多い。返納を促すだけでは、生活の足を奪うことになりかねないのだ。ある町は、返納した住民に乗り合いタクシーを低料金で提供し始めた。安全と暮らしのどちらかを選ばせるのではなく、両立させる仕組みを整えることこそ、行政に求められている。
+Mỗi khi có tin tai nạn do người cao tuổi gây ra, tiếng nói đòi trả lại bằng lái lại dâng lên. Nhưng ở vùng quê ít giao thông công cộng, nhiều người không có xe thì không đi viện, đi chợ được. Chỉ thúc giục trả bằng có thể thành tước mất phương tiện sống. Một thị trấn bắt đầu cung cấp taxi đi chung giá rẻ cho cư dân đã trả bằng. Không phải bắt chọn giữa an toàn và cuộc sống mà là xây dựng cơ chế dung hoà cả hai, đó mới là điều đòi hỏi ở chính quyền.
+?Vấn đề khi chỉ thúc giục trả bằng là gì?|Mất phương tiện sinh hoạt ở vùng quê|Tai nạn tăng|Tốn tiền|Taxi quá tải
+?Thị trấn đã làm gì?|Cung cấp taxi đi chung giá rẻ|Cấm người già lái xe|Xây đường mới|Tặng xe đạp
+#n2-12|完璧主義の落とし穴|Cái bẫy của chủ nghĩa hoàn hảo
+完璧を目指すことは、一見すると優れた姿勢に思える。だが、完璧でなければ意味がないと思い込むと、失敗を恐れるあまり、始めること自体ができなくなる。締め切り直前まで提出をためらい、結局質を落としてしまう人もいる。経験豊かな編集者は、「六十点の原稿を早く見せてくれる作家のほうが、最後には九十点になる」と語る。人の目に触れさせて初めて、直すべき点が見えてくるからだろう。
+Hướng đến hoàn hảo thoạt nhìn là thái độ ưu tú. Nhưng nếu tin rằng không hoàn hảo thì vô nghĩa, vì quá sợ thất bại mà ngay cả bắt đầu cũng không làm được. Có người chần chừ nộp cho đến sát hạn và rốt cuộc làm giảm chất lượng. Một biên tập viên dày dạn nói: "Nhà văn cho tôi xem sớm bản thảo sáu mươi điểm thì cuối cùng sẽ thành chín mươi điểm." Có lẽ vì chỉ khi để người khác nhìn vào ta mới thấy điểm cần sửa.
+?Tác hại của chủ nghĩa hoàn hảo là gì?|Không dám bắt đầu|Làm quá nhanh|Coi thường người khác|Kiệt sức
+?Biên tập viên thích nhà văn thế nào?|Cho xem sớm bản 60 điểm|Nộp bản hoàn hảo đúng hạn|Viết rất nhiều|Không cần sửa
+#n2-13|自然災害と記憶|Thiên tai và ký ức
+東北地方の海岸には、「ここより下に家を建てるな」と刻まれた石碑がある。過去の津波で大きな被害を受けた人々が、後の世代への警告として残したものだ。その教えを守った集落は、二〇一一年の津波でも被害を免れた。一方で、石碑の存在自体が忘れられていた地域もあったという。記憶は、記録しただけでは受け継がれない。語り継ぎ、訓練し、日常の中で思い出す機会を作り続けることが不可欠である。
+Ở bờ biển vùng Tohoku có những bia đá khắc "Đừng xây nhà thấp hơn chỗ này". Đó là lời cảnh báo cho thế hệ sau của những người từng chịu thiệt hại lớn vì sóng thần. Làng nào giữ lời dạy ấy đã tránh được thiệt hại trong sóng thần năm 2011. Mặt khác, có vùng ngay cả sự tồn tại của bia cũng đã bị quên. Ký ức không được kế thừa chỉ bằng ghi chép. Kể lại, diễn tập, tiếp tục tạo cơ hội nhớ đến trong đời thường là không thể thiếu.
+?Bia đá viết điều gì?|Đừng xây nhà thấp hơn chỗ này|Hãy chạy lên núi|Tên người mất|Ngày xảy ra sóng thần
+?Theo tác giả, để ký ức được kế thừa cần gì?|Kể lại và diễn tập thường xuyên|Chỉ cần ghi chép|Xây thêm bia|Xây tường cao
+#n2-14|無料の代償|Cái giá của miễn phí
+検索も地図も動画も、多くのサービスが無料で使える時代である。しかし、本当に{何|なに}も払っていないのだろうか。運営する企業は、利用者が{何|なに}を見て、どこへ行き、{何|なに}に興味を持ったかという情報を集め、広告に利用することで利益を上げている。つまり、私たちは金銭の代わりに自分の情報を差し出しているのだ。便利さを手放す必要はないが、{何|なに}と引き換えに利用しているのかは、意識しておくべきだろう。
+Tìm kiếm, bản đồ, video, đây là thời đại nhiều dịch vụ dùng miễn phí. Nhưng có thật ta không trả gì không? Doanh nghiệp vận hành thu thập thông tin người dùng xem gì, đi đâu, quan tâm gì rồi dùng cho quảng cáo để kiếm lợi. Nghĩa là thay vì tiền, ta đưa ra thông tin của mình. Không cần từ bỏ sự tiện lợi, nhưng nên ý thức mình đang đổi lấy nó bằng cái gì.
+?Người dùng "trả" bằng gì?|Thông tin cá nhân|Tiền hằng tháng|Thời gian|Không trả gì
+?Tác giả khuyên điều gì?|Ý thức mình đang đổi bằng cái gì|Bỏ hết dịch vụ miễn phí|Trả tiền cho mọi dịch vụ|Tắt quảng cáo
+#n2-15|褒めることの難しさ|Khen thế nào cho đúng
+子供は褒めて育てるのがよいと言われる。だが、「頭がいいね」と能力を褒められた子供は、次に難しい課題を避ける傾向があるという研究がある。失敗して「頭が悪い」と思われるのを恐れるからだ。反対に、「よく工夫したね」と過程を褒められた子供は、難しい問題にも進んで取り組んだ。褒め言葉は、相手を喜ばせるだけでなく、その人が自分をどう見るかまで左右する。だからこそ、{何|なに}を褒めるかを慎重に選びたい。
+Người ta nói nên khen để nuôi dạy trẻ. Nhưng có nghiên cứu cho rằng trẻ được khen năng lực "con thông minh quá" có xu hướng tránh bài khó sau đó. Vì sợ thất bại sẽ bị nghĩ là "kém thông minh". Ngược lại trẻ được khen quá trình "con khéo nghĩ cách thật" thì chủ động làm cả bài khó. Lời khen không chỉ làm vui người nghe mà còn chi phối cách người đó nhìn chính mình. Chính vì thế cần cẩn thận chọn khen điều gì.
+?Trẻ được khen thông minh có xu hướng gì?|Tránh bài khó|Thích bài khó|Lười học|Tự tin hơn
+?Nên khen điều gì?|Quá trình và nỗ lực|Điểm số|Ngoại hình|Trí thông minh
+#n2-16|観光公害|Quá tải du lịch
+観光客の増加は地域経済を潤す一方で、住民の生活に深刻な影響を及ぼすことがある。バスに乗れない、夜遅くまで騒がしい、私有地で写真を撮られる、といった苦情が各地で相次いでいる。対策として、入場を予約制にしたり、時間帯によって料金を変えたりする動きが広がってきた。客を拒むのではなく分散させようという考え方だ。住んでよい町でなければ、訪れてよい町であり続けることもできないのである。
+Khách du lịch tăng làm giàu kinh tế địa phương nhưng cũng có khi gây ảnh hưởng nghiêm trọng đến đời sống cư dân. Khắp nơi liên tục có phàn nàn: không lên được xe buýt, ồn ào đến khuya, bị chụp ảnh trong đất tư. Để đối phó, ngày càng nhiều nơi áp dụng đặt trước mới được vào hay đổi giá theo khung giờ. Đó là cách nghĩ phân tán khách chứ không từ chối. Không phải thị trấn đáng sống thì cũng không thể mãi là thị trấn đáng ghé thăm.
+?Biện pháp được nêu có mục đích gì?|Phân tán khách|Cấm khách|Tăng khách|Tăng giá để kiếm lời
+?Câu cuối có nghĩa gì?|Du lịch bền vững cần cuộc sống tốt cho dân|Nên ưu tiên khách|Dân nên chuyển đi|Phố cổ nên đóng cửa
+#n2-17|数字にだまされない|Đừng để con số đánh lừa
+「この薬を飲んだ人の九割が効果を実感」という広告を見れば、効き目がありそうだと思うだろう。しかし、調査の対象が十人だったとしたらどうか。あるいは、薬を飲まなくても九割の人が自然に治る病気だったとしたら。数字は客観的に見えるため、かえって疑われにくい。誰が、誰に、どのように調べたのか。割合だけでなく、元の数と比較の対象を確かめる習慣を持つだけで、だまされる機会はずいぶん減るはずである。
+Nhìn quảng cáo "90% người uống thuốc này cảm nhận hiệu quả", chắc ta nghĩ có tác dụng. Nhưng nếu đối tượng khảo sát là mười người thì sao? Hoặc nếu là bệnh mà không uống thuốc chín mươi phần trăm cũng tự khỏi? Con số trông khách quan nên ngược lại khó bị nghi ngờ. Ai khảo sát, khảo sát ai, bằng cách nào? Chỉ cần có thói quen kiểm tra không chỉ tỉ lệ mà cả số gốc và đối tượng so sánh, cơ hội bị lừa sẽ giảm hẳn.
+?Vì sao con số khó bị nghi ngờ?|Vì trông khách quan|Vì luôn đúng|Vì khó hiểu|Vì do bác sĩ đưa ra
+?Nên kiểm tra điều gì?|Số gốc và đối tượng so sánh|Màu của quảng cáo|Giá thuốc|Tên công ty
+#n2-18|テレワークと孤独|Làm từ xa và sự cô đơn
+在宅勤務が定着して、通勤の負担が減ったと喜ぶ声が多い反面、孤独を感じる社員も増えている。特に入社して間もない人は、ちょっとした疑問を隣の先輩に尋ねることもできず、一人で抱え込みやすい。ある会社では、業務とは関係のない雑談の時間を週に一度、十五分だけ設けた。無駄に見えるこの時間のおかげで、相談の件数が倍増したという。効率を追い求めるうちに削られたものの中に、仕事を支える土台があったのだ。
+Làm việc tại nhà trở nên phổ biến, trong khi nhiều người vui vì bớt gánh nặng đi lại thì cũng tăng nhân viên cảm thấy cô đơn. Đặc biệt người mới vào không hỏi được chút thắc mắc nhỏ với đàn anh bên cạnh nên dễ ôm một mình. Một công ty đặt mười lăm phút mỗi tuần để tán gẫu không liên quan công việc. Nhờ khoảng thời gian trông có vẻ lãng phí này, số lần hỏi ý kiến tăng gấp đôi. Trong những thứ bị cắt bỏ khi chạy theo hiệu quả có cả nền móng nâng đỡ công việc.
+?Ai dễ gặp khó khăn nhất khi làm từ xa?|Người mới vào|Quản lý|Người nhà xa|Người lớn tuổi
+?Mười lăm phút tán gẫu mang lại điều gì?|Số lần hỏi ý kiến tăng gấp đôi|Doanh thu tăng|Nhân viên nghỉ việc|Không gì cả
+#n2-19|言葉の賞味期限|Hạn dùng của từ ngữ
+流行語は、毎年のように生まれては消えていく。数年前に誰もが口にしていた言葉を今使えば、かえって古くさく聞こえることさえある。面白いのは、すっかり定着して流行語だったことが忘れられた言葉も存在する点だ。「真逆」や「ぶっちゃけ」がそうだと言われる。言葉の乱れを嘆く人は多いが、かつて乱れとされた表現が、今では辞書に載っていることも珍しくない。正しい日本語とは、案外その時代の多数決で決まるのかもしれない。
+Từ thịnh hành gần như năm nào cũng sinh ra rồi biến mất. Dùng bây giờ một từ vài năm trước ai cũng nói thì thậm chí nghe lại quê. Thú vị là có cả những từ đã bám rễ hẳn đến mức người ta quên rằng nó từng là từ thịnh hành. "Magyaku" hay "bucchake" được cho là như vậy. Nhiều người than ngôn ngữ xuống cấp, nhưng cách nói từng bị coi là sai nay có trong từ điển cũng không hiếm. Tiếng Nhật đúng có khi được quyết bằng đa số của thời đại đó.
+?Dùng từ thịnh hành cũ thì thế nào?|Nghe quê, lỗi thời|Nghe hay|Không ai hiểu|Nghe lịch sự
+?Tác giả nghĩ tiếng Nhật đúng được quyết bởi gì?|Đa số của thời đại|Từ điển|Nhà nước|Trường học
+#n2-20|動物実験の是非|Có nên thí nghiệm trên động vật
+新しい薬の安全性を確かめるために、動物を用いた実験が長年行われてきた。人の命を救うためにはやむを得ないという意見がある一方、苦痛を与えることは許されないとする批判も根強い。近年は、人の細胞を培養した組織や、コンピューターによる予測を代わりに用いる技術が進み、化粧品の分野では動物実験を禁止する国も増えている。すぐに全廃することは難しいにせよ、減らす努力を怠ってよい理由にはならないだろう。
+Để xác nhận độ an toàn của thuốc mới, thí nghiệm trên động vật đã được thực hiện nhiều năm. Có ý kiến cho là bất đắc dĩ để cứu mạng người, mặt khác phê phán rằng gây đau đớn là không thể chấp nhận cũng rất dai dẳng. Gần đây kỹ thuật thay thế bằng mô nuôi từ tế bào người hay dự đoán bằng máy tính tiến bộ, và trong mỹ phẩm ngày càng nhiều nước cấm thí nghiệm động vật. Dù khó xoá bỏ hoàn toàn ngay, đó không phải lý do để lơ là nỗ lực giảm bớt.
+?Kỹ thuật nào có thể thay thế?|Mô nuôi từ tế bào người và dự đoán máy tính|Thử trên thực vật|Thử trên người ngay|Không có cách nào
+?Lập trường của tác giả là gì?|Nên nỗ lực giảm dù chưa bỏ được hết|Phải cấm ngay|Nên tiếp tục như cũ|Không có ý kiến
+#n2-21|成長は直線ではない|Trưởng thành không phải đường thẳng
+外国語を学んでいると、いくら努力しても上達を感じられない時期が必ず訪れる。このとき多くの人が、才能がないと思い込んでやめてしまう。だが、学習の専門家によれば、これは知識が頭の中で整理されている段階であり、ある日突然、聞き取れるようになったり話せるようになったりするという。成長は坂道ではなく階段に近い。次の段に上がる直前がいちばん長く感じられるのだと知っていれば、もう少し続けてみようと思えるのではないか。
+Học ngoại ngữ thì nhất định sẽ đến lúc nỗ lực bao nhiêu cũng không thấy tiến bộ. Lúc đó nhiều người tưởng mình không có tài rồi bỏ. Nhưng theo chuyên gia về học tập, đó là giai đoạn kiến thức đang được sắp xếp trong đầu, rồi một ngày bỗng nghe được, nói được. Trưởng thành gần với bậc thang hơn là con dốc. Biết rằng ngay trước khi lên bậc tiếp theo là lúc cảm thấy dài nhất, có lẽ ta sẽ muốn thử tiếp thêm một chút.
+?Giai đoạn chững lại thực ra là gì?|Kiến thức đang được sắp xếp|Dấu hiệu thiếu tài năng|Học sai cách|Quá mệt mỏi
+?Tác giả so sánh sự tiến bộ với gì?|Bậc thang|Con dốc|Dòng sông|Đường thẳng
+#n2-22|子供食堂|Quán ăn cho trẻ em
+経済的な理由で十分な食事がとれない子供のために、無料または低価格で食事を提供する「子供食堂」が全国に広がっている。運営の多くは住民のボランティアで、食材も寄付に支えられている。興味深いのは、生活に困っていない家庭の子や、一人暮らしの高齢者も歓迎する食堂が多いことだ。対象を限定すると、「貧しい子が行く場所」という目で見られ、本当に必要な子が来にくくなるからである。誰でも来られることが、最も困っている人を守っている。
+Vì trẻ em không ăn đủ do lý do kinh tế, "quán ăn cho trẻ" cung cấp bữa ăn miễn phí hoặc giá rẻ đang lan ra khắp nước. Phần lớn do tình nguyện viên trong vùng vận hành, thực phẩm cũng nhờ quyên góp. Thú vị là nhiều quán hoan nghênh cả con nhà không khó khăn lẫn người già sống một mình. Vì nếu giới hạn đối tượng, quán bị nhìn như "nơi trẻ nghèo đến" và trẻ thật sự cần lại khó đến. Việc ai cũng đến được đang bảo vệ người khó khăn nhất.
+?Vì sao quán đón cả người không khó khăn?|Để trẻ cần thật sự không ngại đến|Để kiếm thêm tiền|Vì thừa thức ăn|Vì luật quy định
+?Quán chủ yếu do ai vận hành?|Tình nguyện viên trong vùng|Nhà nước|Công ty lớn|Trường học
+#n2-23|集中力の限界|Giới hạn của sức tập trung
+人が深く集中できる時間は、せいぜい九十分程度だと言われる。それを超えて机に向かっていても、作業の質は急激に落ちていく。それなのに、休憩を取ることに罪悪感を抱く人は多い。ある音楽家の調査では、一流の演奏家ほど一回の練習時間が短く、間に必ず休みや昼寝を挟んでいた。休むことは怠けることではなく、次の集中のための投資である。長く続けることより、いつ止めるかを決めることのほうが、実は難しいのかもしれない。
+Người ta nói thời gian con người tập trung sâu được cùng lắm khoảng chín mươi phút. Vượt quá mà vẫn ngồi vào bàn thì chất lượng công việc giảm nhanh. Vậy mà nhiều người cảm thấy có lỗi khi nghỉ. Trong khảo sát nhạc công, người càng hàng đầu thì mỗi lần tập càng ngắn và luôn xen kẽ nghỉ ngơi hay ngủ trưa. Nghỉ không phải lười mà là khoản đầu tư cho lần tập trung tiếp theo. Có lẽ quyết định khi nào dừng thật ra khó hơn làm tiếp thật lâu.
+?Nhạc công hàng đầu tập luyện thế nào?|Từng buổi ngắn, xen nghỉ ngơi|Tập liên tục cả ngày|Ít tập|Tập ban đêm
+?Tác giả coi nghỉ ngơi là gì?|Khoản đầu tư|Sự lười biếng|Phần thưởng|Điều không cần thiết
+#n2-24|雑談の効用|Công dụng của tán gẫu
+営業成績のよい社員ほど、商談の前に雑談をすると言われる。天気や食べ物の話など、一見無駄に思えるやり取りが、互いの警戒心を解き、本音を話しやすくするからだ。ただし、相手の私生活に踏み込みすぎると逆効果になる。ある営業担当者は、相手の机や壁に置かれた物に注目するという。飾ってあるということは、話しても構わないという合図だからだ。観察から始まる雑談は、相手への関心を示す最も自然な方法である。
+Người ta nói nhân viên bán hàng giỏi càng hay tán gẫu trước khi bàn việc. Vì những trao đổi tưởng vô ích như thời tiết, đồ ăn làm hai bên bớt đề phòng và dễ nói thật. Tuy nhiên đi quá sâu vào đời tư thì phản tác dụng. Một nhân viên nói anh chú ý đến đồ đặt trên bàn hay tường của đối phương. Vì đã trưng ra nghĩa là tín hiệu có thể nói đến. Tán gẫu bắt đầu từ quan sát là cách tự nhiên nhất để thể hiện sự quan tâm.
+?Vì sao anh nhân viên chú ý đồ trưng trên bàn?|Vì đó là tín hiệu có thể nói đến|Vì muốn mua|Vì tò mò đời tư|Vì để nhớ tên
+?Điều gì gây phản tác dụng?|Đi quá sâu vào đời tư|Nói về thời tiết|Nói về đồ ăn|Quan sát
+#n2-25|都市の緑|Cây xanh đô thị
+街路樹は景観を美しくするだけのものと思われがちだが、その役割は多岐にわたる。夏には日陰を作り、葉から水分を蒸発させることで気温を下げる。大雨の際には水を吸い、洪水の被害を和らげる。にもかかわらず、落ち葉の掃除や管理の費用を理由に、大きな木が次々に切られている地域もある。一本の木が育つには何十年もかかるが、切るのは数分だ。目に見える費用だけでなく、失われる恩恵も計算に入れるべきではないか。
+Cây xanh đường phố hay bị cho là chỉ làm đẹp cảnh quan, nhưng vai trò rất đa dạng. Mùa hè chúng tạo bóng râm, thoát hơi nước từ lá làm giảm nhiệt độ. Khi mưa lớn chúng hút nước, giảm thiệt hại ngập lụt. Dù vậy, có vùng lần lượt chặt cây lớn với lý do tốn tiền quét lá và chăm sóc. Một cái cây lớn lên mất mấy chục năm nhưng chặt chỉ mất vài phút. Phải chăng nên tính cả lợi ích bị mất chứ không chỉ chi phí nhìn thấy được?
+?Vì sao cây lớn bị chặt?|Tốn chi phí quét lá, chăm sóc|Bị bệnh|Chắn xe|Quá già
+?Tác giả muốn tính thêm điều gì?|Lợi ích bị mất đi|Giá gỗ|Số cây trồng mới|Lương công nhân
+#n2-26|消える年賀状|Thiệp năm mới biến mất
+年賀状の発行枚数は、最も多かった年の三分の一以下にまで減った。若い世代を中心に、メッセージアプリで済ませる人が増えたためだ。会社同士の年賀状も、環境への配慮や手間を理由にやめる例が目立つ。高齢を理由に「今年で最後にします」と書かれた年賀状も増えているという。面倒な習慣ではあったが、一年に一度だけ、疎遠になった人とつながり直すきっかけでもあった。形は変わっても、その機会まで失わずにいたいものだ。
+Số thiệp năm mới phát hành giảm còn dưới một phần ba năm nhiều nhất. Vì chủ yếu ở giới trẻ, ngày càng nhiều người chỉ nhắn qua ứng dụng. Thiệp giữa các công ty cũng nổi lên nhiều trường hợp bỏ vì môi trường và công sức. Nghe nói cũng tăng những tấm thiệp ghi "năm nay là lần cuối" vì tuổi cao. Tuy là tập tục phiền phức nhưng cũng là dịp mỗi năm một lần nối lại với người đã xa cách. Dù hình thức đổi thay, tôi mong đừng đánh mất cả cơ hội ấy.
+?Tác giả coi thiệp năm mới có giá trị gì?|Dịp nối lại với người xa cách|Đẹp|Rẻ|Bảo vệ môi trường
+?Vì sao công ty bỏ thiệp?|Vì môi trường và công sức|Vì nhân viên phản đối|Vì cấm|Vì không ai đọc
+#n2-27|失敗学|Khoa học về thất bại
+工場や医療の現場では、「失敗学」という考え方が注目されている。事故が起きたとき、誰が悪いかを追及するのではなく、なぜそうなったのかを徹底的に調べ、同じ失敗を防ぐ仕組みを作るというものだ。個人を責めれば、人は失敗を隠すようになる。隠された失敗は、いつか大きな事故となって現れる。小さなミスを報告した社員を表彰する会社もある。失敗は恥ではなく、共有すべき財産だという発想の転換が必要なのだ。
+Trong nhà máy và y tế, cách nghĩ gọi là "khoa học về thất bại" được chú ý. Khi tai nạn xảy ra, không truy cứu ai sai mà điều tra triệt để vì sao lại thế và lập cơ chế ngăn cùng một thất bại. Trách cá nhân thì người ta sẽ giấu thất bại. Thất bại bị giấu một ngày nào đó hiện ra thành tai nạn lớn. Có công ty còn khen thưởng nhân viên báo cáo lỗi nhỏ. Cần đổi cách nghĩ rằng thất bại không phải sự xấu hổ mà là tài sản nên chia sẻ.
+?Khoa học về thất bại tập trung vào gì?|Nguyên nhân và cơ chế ngăn ngừa|Tìm người có lỗi|Phạt nặng|Giấu thông tin
+?Vì sao không nên trách cá nhân?|Người ta sẽ giấu thất bại|Vì tốn tiền|Vì luật cấm|Vì ai cũng sai
+#n2-28|地域の足|Phương tiện của vùng quê
+利用者の減少により、地方の鉄道の廃止が各地で検討されている。赤字だけを見れば、廃止はやむを得ないように思える。しかし、ある町では、廃止案が出た後で住民が運行計画を見直し、通学や通院の時間に合わせて本数を増やしたところ、乗客が三割増えた。もともと不便だから乗らなかったのに、乗らないから不要だと判断されていたのである。数字の裏にある理由を読み取らなければ、必要なものまで失いかねない。
+Do số người dùng giảm, khắp nơi đang cân nhắc bãi bỏ đường sắt địa phương. Chỉ nhìn thua lỗ thì bãi bỏ có vẻ bất đắc dĩ. Nhưng ở một thị trấn, sau khi có đề án bãi bỏ, cư dân xem lại lịch chạy, tăng số chuyến theo giờ đi học đi khám, hành khách tăng ba mươi phần trăm. Vốn vì bất tiện nên người ta không đi, vậy mà lại bị phán là không đi nên không cần. Không đọc ra lý do đằng sau con số thì có thể mất cả thứ cần thiết.
+?Vì sao trước đây ít người đi?|Vì bất tiện, giờ không hợp|Vì đắt|Vì cũ|Vì mọi người có ô tô
+?Cư dân đã làm gì?|Tăng chuyến theo giờ học và khám bệnh|Mua lại đường sắt|Biểu tình|Giảm giá vé
+#n2-29|「普通」という言葉|Từ "bình thường"
+「普通はそうしない」と言われて、反論できなくなった経験はないだろうか。「普通」は便利な言葉だが、話し手の経験の範囲でしか成り立たないことが多い。家族の形も働き方も多様になった今、自分にとっての当たり前が、相手にとってもそうであるとは限らない。注意したいときは、「普通」の代わりに「私はこう思う」と主語を示すほうがよい。責任の所在がはっきりし、相手も意見を述べやすくなるからである。
+Bạn đã bao giờ bị bảo "Bình thường người ta không làm thế" rồi không cãi lại được? "Bình thường" là từ tiện lợi nhưng nhiều khi chỉ đúng trong phạm vi kinh nghiệm của người nói. Ngày nay hình thái gia đình lẫn cách làm việc đa dạng, điều đương nhiên với mình không hẳn cũng thế với người khác. Khi muốn nhắc nhở, thay vì "bình thường" nên nêu chủ ngữ "tôi nghĩ thế này". Vì trách nhiệm rõ ràng và đối phương cũng dễ nêu ý kiến hơn.
+?Nên thay từ "bình thường" bằng cách nói nào?|"Tôi nghĩ thế này"|"Mọi người đều nói"|"Theo luật"|"Hãy im lặng"
+?Vì sao cách nói đó tốt hơn?|Rõ trách nhiệm và dễ trao đổi|Lịch sự hơn|Ngắn hơn|Mạnh hơn
+#n2-30|値上げの伝え方|Cách báo tăng giá
+原材料の高騰に伴い、多くの店が値上げを余儀なくされている。客離れを恐れて量をこっそり減らす店もあるが、気づかれたときの反発は大きい。ある洋菓子店は、店先に手書きで「バターが一年で一・五倍になりました。味を守るため、三十円値上げします」と理由を掲げた。すると、客から「正直でよい」と励ましの声が寄せられ、売り上げは落ちなかった。信頼は、都合の悪い事実をどう伝えるかで試される。
+Cùng với giá nguyên liệu tăng vọt, nhiều cửa hàng buộc phải tăng giá. Có nơi sợ mất khách mà lén giảm lượng, nhưng khi bị phát hiện thì phản ứng dữ dội. Một tiệm bánh ngọt treo bảng viết tay nêu lý do: "Bơ tăng 1,5 lần trong một năm. Để giữ hương vị, chúng tôi tăng giá 30 yên." Thế là khách gửi lời động viên "trung thực thật tốt" và doanh thu không giảm. Lòng tin được thử thách ở cách truyền đạt sự thật bất lợi.
+?Tiệm bánh đã làm gì?|Công khai lý do tăng giá|Lén giảm lượng|Đổi nguyên liệu rẻ|Đóng cửa
+?Bài học là gì?|Trung thực giữ được lòng tin|Không nên tăng giá|Giảm lượng tốt hơn|Khách chỉ quan tâm giá
+#n2-31|電子書籍と紙の本|Sách điện tử và sách giấy
+電子書籍は場所を取らず、文字の大きさも変えられる。では、紙の本はいずれ消えるのだろうか。いくつかの調査によれば、同じ文章を読んでも、紙で読んだ人のほうが内容の順序をよく覚えていたという。ページの厚みや位置が、記憶の手がかりになるらしい。もっとも、専門家は優劣をつけるのではなく使い分けを勧めている。移動中の小説は電子で、じっくり学ぶ専門書は紙で。道具に自分を合わせるのではなく、目的に道具を合わせればよいのだ。
+Sách điện tử không chiếm chỗ, đổi được cỡ chữ. Vậy sách giấy rồi sẽ biến mất sao? Theo một số khảo sát, cùng đọc một văn bản, người đọc trên giấy nhớ thứ tự nội dung tốt hơn. Có vẻ độ dày và vị trí trang là manh mối cho trí nhớ. Dù vậy chuyên gia không phân hơn kém mà khuyên dùng tuỳ lúc. Tiểu thuyết đọc khi đi lại thì điện tử, sách chuyên môn học kỹ thì giấy. Không phải bắt mình theo công cụ mà để công cụ theo mục đích là được.
+?Vì sao đọc giấy nhớ thứ tự tốt hơn?|Độ dày và vị trí trang là manh mối|Chữ to hơn|Không mỏi mắt|Đọc chậm hơn
+?Chuyên gia khuyên gì?|Chọn công cụ theo mục đích|Chỉ đọc giấy|Chỉ đọc điện tử|Đọc cả hai cùng lúc
+#n2-32|公園の「禁止」|Biển "cấm" trong công viên
+近所の公園に行くと、「ボール遊び禁止」「大声禁止」「花火禁止」と、看板ばかりが目につく。苦情が寄せられるたびに禁止事項が増えていった結果だという。安全や静けさは守られたが、遊ぶ子供の姿も消えた。そこで市は、小学生と近隣住民が話し合う場を設けた。すると、「夕方五時までならボールを使ってよい」という規則が生まれ、苦情も減った。禁止は簡単だが、折り合いをつけるには、まず互いの顔が見えなければならない。
+Đến công viên gần nhà, toàn thấy biển "cấm chơi bóng", "cấm nói to", "cấm pháo hoa". Nghe nói là kết quả của việc mỗi lần có phàn nàn lại thêm điều cấm. An toàn và yên tĩnh được giữ nhưng bóng dáng trẻ con chơi đùa cũng biến mất. Vì vậy thành phố mở buổi cho học sinh tiểu học và cư dân lân cận bàn bạc. Thế là ra đời quy tắc "đến năm giờ chiều thì được dùng bóng", phàn nàn cũng giảm. Cấm thì dễ, nhưng để dung hoà thì trước hết phải thấy mặt nhau.
+?Quy tắc mới là gì?|Được chơi bóng đến 5 giờ chiều|Cấm bóng hoàn toàn|Chơi bóng cả ngày|Chỉ cuối tuần
+?Điều gì giúp giải quyết vấn đề?|Hai bên cùng trò chuyện trực tiếp|Thêm biển cấm|Tăng bảo vệ|Xây tường
+#n2-33|ジェネリックな旅|Chuyến đi giống nhau
+SNSで話題の場所を訪れ、同じ角度で写真を撮り、同じ店で同じものを食べる。効率よく「正解」を回る旅行が増えている。失敗がない代わりに、誰の旅も似たようなものになってしまう。旅行会社に勤める知人は、最近、目的地を知らせない旅を企画した。駅に着いて初めて行き先がわかるのだ。不安を訴える客もいたが、満足度は過去最高だったという。予定どおりにいかないことこそ、旅を自分だけのものにするのではないだろうか。
+Đến nơi đang nổi trên mạng xã hội, chụp ảnh cùng góc, ăn cùng món ở cùng quán. Những chuyến đi quanh "đáp án đúng" thật hiệu quả đang tăng. Đổi lại không thất bại, chuyến đi của ai cũng na ná nhau. Người quen làm ở công ty du lịch gần đây lên kế hoạch chuyến đi không báo điểm đến. Đến ga mới biết đi đâu. Có khách than lo lắng nhưng nghe nói độ hài lòng cao nhất từ trước đến nay. Phải chăng chính những điều không theo kế hoạch mới làm chuyến đi thành của riêng mình?
+?Đặc điểm chuyến đi do người quen lên kế hoạch?|Không báo trước điểm đến|Giá rất rẻ|Đi một mình|Chỉ đi quán nổi tiếng
+?Tác giả cho rằng điều gì làm chuyến đi thành của riêng mình?|Những điều ngoài kế hoạch|Ảnh đẹp|Món ăn nổi tiếng|Khách sạn tốt
+#n2-34|老いを支える技術|Công nghệ hỗ trợ tuổi già
+介護の現場では人手不足が深刻さを増している。そのため、体を起こす動作を補助する装置や、夜間の見守りセンサーの導入が進められている。職員の腰の負担が減り、夜の巡回も必要なときだけで済むようになった。ただ、導入した施設の責任者は、「機械が生んだ時間を、書類仕事ではなく、話を聞くことに使わなければ意味がない」と強調する。技術は人の手を減らすためではなく、人にしかできないことに手をかけるためにあるのだ。
+Trong ngành chăm sóc người già, thiếu người ngày càng nghiêm trọng. Vì thế thiết bị hỗ trợ đỡ người dậy và cảm biến theo dõi ban đêm đang được đưa vào. Gánh nặng lưng của nhân viên giảm, đi tuần đêm cũng chỉ khi cần. Tuy vậy, người phụ trách cơ sở nhấn mạnh: "Nếu không dùng thời gian máy tạo ra để lắng nghe chứ không phải giấy tờ thì vô nghĩa." Công nghệ không phải để giảm bàn tay con người mà để dành bàn tay cho điều chỉ con người làm được.
+?Theo người phụ trách, thời gian có thêm nên dùng vào gì?|Lắng nghe người già|Làm giấy tờ|Nghỉ ngơi|Đi tuần
+?Cảm biến ban đêm giúp gì?|Chỉ đi tuần khi cần|Đỡ người dậy|Nấu ăn|Ghi giấy tờ
+#n2-35|第一印象の訂正|Sửa ấn tượng đầu tiên
+第一印象は数秒で決まり、その後なかなか変わらないと言われる。私たちは一度下した判断に合う情報ばかりを集め、合わない情報を無視しがちだからだ。これは採用面接でも起こる。最初に好印象を持った応募者の欠点は、「緊張していたのだろう」と好意的に解釈されやすい。これを防ぐため、質問の内容と採点の基準をあらかじめ統一する企業が増えてきた。人を見る目に自信がある人ほど、この偏りに注意したほうがよい。
+Người ta nói ấn tượng đầu quyết định trong vài giây rồi khó thay đổi. Vì ta có xu hướng chỉ gom thông tin khớp với phán đoán đã đưa ra và bỏ qua thông tin không khớp. Điều này xảy ra cả khi phỏng vấn tuyển dụng. Khuyết điểm của ứng viên gây ấn tượng tốt ban đầu dễ được giải thích thiện chí là "chắc do hồi hộp". Để ngăn điều đó, ngày càng nhiều doanh nghiệp thống nhất trước nội dung câu hỏi và tiêu chí chấm. Người càng tự tin có mắt nhìn người càng nên chú ý độ lệch này.
+?Doanh nghiệp làm gì để tránh thiên lệch?|Thống nhất câu hỏi và tiêu chí|Phỏng vấn nhiều lần|Bỏ phỏng vấn|Chỉ xem bằng cấp
+?Ai càng nên chú ý?|Người tự tin có mắt nhìn người|Người mới|Ứng viên|Người hay hồi hộp
+#n2-36|音のない花火|Pháo hoa không tiếng
+犬や猫、また音に敏感な人にとって、花火の大きな音は恐怖の対象となる。そうした声を受けて、音をほとんど出さない花火を採用する町が海外で現れた。派手さには欠けるものの、赤ん坊を連れた家族にも好評だったという。もちろん、腹に響くあの音こそ花火だと惜しむ人もいる。全員が満足する答えはない。だが、楽しめない人がいることを知ったうえで選ぶのと、知らずに続けるのとでは、同じ花火でも意味が違ってくる。
+Với chó mèo và người nhạy cảm với âm thanh, tiếng nổ lớn của pháo hoa là nỗi sợ. Trước tiếng nói đó, ở nước ngoài xuất hiện thị trấn dùng pháo hoa gần như không tiếng. Tuy thiếu hoành tráng nhưng nghe nói được cả gia đình có em bé khen. Dĩ nhiên có người tiếc vì chính tiếng vang trong bụng ấy mới là pháo hoa. Không có câu trả lời làm mọi người hài lòng. Nhưng chọn khi đã biết có người không vui được và tiếp tục mà không hay biết, cùng là pháo hoa mà ý nghĩa khác nhau.
+?Pháo hoa không tiếng ra đời vì ai?|Người và vật nhạy cảm với tiếng ồn|Khách du lịch|Thợ pháo hoa|Người già
+?Tác giả coi trọng điều gì?|Lựa chọn khi đã biết đến người khác|Pháo hoa thật to|Tiết kiệm chi phí|Truyền thống
+#n2-37|仕事の引き継ぎ|Bàn giao công việc
+担当者が突然休むと仕事が止まる、という職場は少なくない。「あの人にしかわからない」状態は、本人の評価を高めるように見えて、実は組織にとって大きな危険である。ある工場では、すべての作業を写真付きの手順書にまとめたところ、ベテランが不満を漏らした。自分の価値がなくなると感じたのだ。だが、手順を教える役になった彼は、新しい改善案を次々と出すようになった。知識は、渡すことで減るのではなく、次の知識を生む余地を作る。
+Không ít nơi làm việc hễ người phụ trách nghỉ đột ngột là công việc dừng lại. Tình trạng "chỉ người đó mới biết" trông như nâng đánh giá của họ nhưng thật ra là nguy hiểm lớn với tổ chức. Ở một nhà máy, khi tập hợp mọi công đoạn thành tài liệu hướng dẫn có ảnh, một người kỳ cựu than phiền. Ông cảm thấy mình mất giá trị. Nhưng khi thành người dạy quy trình, ông lần lượt đưa ra đề xuất cải tiến mới. Kiến thức không giảm đi khi trao mà tạo chỗ cho kiến thức tiếp theo.
+?Vì sao người kỳ cựu than phiền?|Sợ mất giá trị|Tốn thời gian|Tài liệu sai|Lương giảm
+?Sau đó ông thay đổi ra sao?|Đưa ra nhiều đề xuất cải tiến|Nghỉ việc|Giấu kiến thức|Không dạy nữa
+#n2-38|食文化の逆輸入|Nhập khẩu ngược ẩm thực
+海外で人気の「照り焼きピザ」や「アボカドの巻き寿司」を、邪道だと眉をひそめる人がいる。しかし、日本のカレーやラーメンももとは外国の料理であり、日本人の好みに合わせて変化した結果、今では国民食と呼ばれている。最近は、海外で生まれた寿司が日本の回転寿司店のメニューに加わることも珍しくない。文化は、守られるだけでなく、旅をして戻ってくることで豊かになる。どこからが本物で、どこからが偽物なのか、線を引くのは思いのほか難しい。
+Có người nhăn mặt coi "pizza teriyaki" hay "sushi cuộn bơ" được ưa chuộng ở nước ngoài là tà đạo. Nhưng cà ri hay ramen Nhật vốn cũng là món nước ngoài, biến đổi theo khẩu vị người Nhật rồi nay được gọi là món quốc dân. Gần đây sushi ra đời ở nước ngoài được thêm vào thực đơn quán sushi băng chuyền Nhật cũng không hiếm. Văn hoá không chỉ được giữ gìn mà giàu lên khi đi du hành rồi trở về. Đâu là thật, đâu là giả, vạch ranh giới khó hơn ta tưởng.
+?Cà ri và ramen là ví dụ cho điều gì?|Món ngoại biến đổi thành món quốc dân|Món Nhật thuần tuý|Món bị quên|Món tà đạo
+?Tác giả nghĩ gì về ranh giới thật giả?|Khó vạch ra|Rất rõ ràng|Không quan trọng với Nhật|Do nhà nước quyết
+#n2-39|雨水の利用|Tận dụng nước mưa
+日本は雨の多い国だが、一人当たりの水資源は世界平均の半分程度しかない。人口が多く、雨が短期間に集中し、すぐ海に流れてしまうからだ。そのため、屋根に降った雨をタンクにため、トイレや庭に使う取り組みが注目されている。災害で断水した際にも役立つ。設置に補助金を出す自治体も多い。空から無料で届く水を、下水に流すために費用をかけている現状は、考えてみれば奇妙なことである。
+Nhật là nước nhiều mưa nhưng tài nguyên nước bình quân đầu người chỉ khoảng một nửa trung bình thế giới. Vì dân đông, mưa tập trung thời gian ngắn và chảy ngay ra biển. Do đó, việc gom mưa rơi trên mái vào bồn để dùng cho nhà vệ sinh, vườn được chú ý. Khi mất nước do thiên tai cũng có ích. Nhiều chính quyền trợ cấp lắp đặt. Hiện trạng tốn tiền để xả xuống cống thứ nước được trời cho miễn phí, nghĩ ra thì thật kỳ lạ.
+?Vì sao nước bình quân đầu người ở Nhật thấp?|Dân đông, mưa tập trung và chảy nhanh ra biển|Ít mưa|Nước bị ô nhiễm|Dùng nhiều cho nông nghiệp
+?Tác giả thấy điều gì kỳ lạ?|Tốn tiền xả bỏ nước mưa miễn phí|Có trợ cấp|Trời mưa nhiều|Dùng nước mưa tưới vườn
+#n2-40|スポーツと勝敗|Thể thao và thắng thua
+少年野球の指導者が、試合に勝つために小学生に毎日何百球も投げさせ、肩を壊してしまう例が後を絶たない。医師の警告を受け、投球数を制限する規則が設けられたが、「それでは勝てない」と反発する声もあった。あるチームは、全員を必ず試合に出すという方針を掲げた。成績は落ちたが、中学に進んでも野球を続ける子の割合は倍になった。子供時代の勝利より、好きでい続けられることのほうが、長い目で見れば大きな成果だと言えよう。
+Không dứt những trường hợp huấn luyện viên bóng chày thiếu nhi vì muốn thắng mà bắt học sinh tiểu học ném mấy trăm quả mỗi ngày đến hỏng vai. Theo cảnh báo của bác sĩ, quy định giới hạn số lần ném được đặt ra, nhưng cũng có tiếng phản đối "thế thì không thắng được". Một đội đưa ra phương châm cho tất cả đều được ra sân. Thành tích giảm nhưng tỉ lệ em tiếp tục chơi khi lên cấp hai tăng gấp đôi. So với chiến thắng thời thơ ấu, vẫn tiếp tục yêu thích được có thể nói là thành quả lớn hơn nếu nhìn xa.
+?Đội bóng áp dụng phương châm gì?|Cho tất cả ra sân|Chỉ em giỏi ra sân|Ném nhiều hơn|Không thi đấu
+?Kết quả lâu dài là gì?|Nhiều em tiếp tục chơi ở cấp hai|Thắng nhiều hơn|Ít chấn thương hơn|Đội giải tán
+#n2-41|時差出勤の効果|Hiệu quả đi làm lệch giờ
+満員電車による疲労は、一日の仕事の能率を下げるだけでなく、体調にも影響を及ぼす。そこで、始業時間を社員が選べる時差出勤を導入する企業が増えた。鉄道会社も、混雑の少ない時間に乗ると割引される定期券を発売している。ところが、「会議が朝九時にあるから結局同じ電車に乗る」という声も聞かれる。制度があっても、仕事の進め方が昔のままでは効果は限られる。制度と習慣の両輪がそろって、初めて車は前に進むのである。
+Mệt mỏi vì tàu chật không chỉ giảm hiệu suất cả ngày mà còn ảnh hưởng sức khoẻ. Vì vậy ngày càng nhiều công ty áp dụng đi làm lệch giờ cho nhân viên chọn giờ bắt đầu. Công ty đường sắt cũng bán vé tháng giảm giá khi đi giờ vắng. Thế nhưng cũng nghe nói "họp lúc chín giờ nên rốt cuộc vẫn đi tàu đó". Có chế độ mà cách làm việc vẫn như cũ thì hiệu quả hạn chế. Phải đủ hai bánh xe chế độ và thói quen thì xe mới tiến lên.
+?Vì sao chế độ chưa hiệu quả?|Họp vẫn cố định buổi sáng|Tàu ít chuyến|Vé đắt|Nhân viên không biết
+?Hai bánh xe mà tác giả nói là gì?|Chế độ và thói quen|Tàu và công ty|Sếp và nhân viên|Tiền và thời gian
+#n2-42|本音と建前|Suy nghĩ thật và lời xã giao
+「また今度、飲みに行きましょう」と言われて日程を尋ねたら、困った顔をされた。来日したばかりの友人の体験である。社交辞令は嘘だと非難する人もいるが、断って相手を傷つけるのを避けるための配慮でもある。とはいえ、慣れない人には区別が難しい。手がかりの一つは、具体的な日や場所が出てくるかどうかだ。「来週の金曜はどうですか」と聞かれれば本気と考えてよい。言葉の意味だけでなく、その濃さを読む必要がある。
+"Hôm nào đi uống nhé" – nghe vậy rồi hỏi ngày thì thấy người ta lúng túng. Đó là trải nghiệm của người bạn mới sang Nhật. Có người chê lời xã giao là nói dối, nhưng đó cũng là sự ý tứ để tránh từ chối làm tổn thương người khác. Dù vậy, người chưa quen khó phân biệt. Một manh mối là có ngày hay địa điểm cụ thể hay không. Được hỏi "Thứ sáu tuần sau thế nào?" thì có thể coi là thật lòng. Không chỉ ý nghĩa của lời mà cần đọc cả độ đậm nhạt của nó.
+?Làm sao biết lời mời là thật?|Có ngày, địa điểm cụ thể|Người ta cười|Nói nhiều lần|Nói to
+?Lời xã giao có mục đích gì?|Tránh làm tổn thương người khác|Lừa dối|Khoe khoang|Kết thúc nhanh
+#n2-43|家電の寿命|Tuổi thọ đồ điện
+洗濯機が壊れて修理を頼むと、「部品がもうないので、買い替えたほうが安いですよ」と言われた。購入からわずか八年である。消費者に買い替えを促すため、わざと寿命を短くしているのではないかと疑う声は世界中にある。欧州では、一定期間の部品の保管や、修理のしやすさの表示を企業に義務づける動きが進む。直して長く使うことが、環境にも家計にもやさしい。安さや新しさに加え、「直せるかどうか」を選ぶ基準にしたい。
+Máy giặt hỏng, tôi nhờ sửa thì được bảo "Hết linh kiện rồi, mua mới còn rẻ hơn". Mới mua có tám năm. Trên khắp thế giới có tiếng nghi ngờ rằng nhà sản xuất cố tình rút ngắn tuổi thọ để thúc người dùng mua mới. Ở châu Âu đang tiến hành buộc doanh nghiệp giữ linh kiện trong thời gian nhất định và ghi rõ mức dễ sửa. Sửa để dùng lâu thì có lợi cho cả môi trường lẫn túi tiền. Ngoài giá rẻ và mới, tôi muốn lấy "có sửa được không" làm tiêu chí chọn.
+?Châu Âu đang làm gì?|Buộc doanh nghiệp giữ linh kiện và ghi mức dễ sửa|Cấm máy giặt cũ|Tăng thuế|Tặng máy mới
+?Tác giả thêm tiêu chí nào khi mua?|Có sửa được không|Thương hiệu|Màu sắc|Kích thước
+#n2-44|無言の優しさ|Lòng tốt không lời
+骨折して松葉杖をついていた一か月、多くの人に助けられた。席を譲る人、荷物を持つ人。ありがたかったが、最も心に残ったのは、横断歩道で私の隣をゆっくり歩き、{何|なに}も言わずに車の側に立ってくれた高校生だ。渡り終えると、彼は急に早足になって去っていった。親切にされると、時に負い目を感じる。彼は、それすら感じさせなかった。人を助けることには、助けたと気づかせない方法もあるのだと知った。
+Một tháng gãy xương phải chống nạng, tôi được nhiều người giúp. Người nhường ghế, người xách đồ. Tôi biết ơn, nhưng đọng lại nhất là cậu học sinh cấp ba đi chậm bên cạnh tôi trên vạch sang đường, không nói gì mà đứng về phía xe chạy. Sang đường xong cậu bỗng bước nhanh đi mất. Được đối xử tốt đôi khi ta thấy mắc nợ. Cậu ấy không để tôi cảm thấy cả điều đó. Tôi biết rằng giúp người còn có cách không để người ta nhận ra là được giúp.
+?Cậu học sinh đã làm gì?|Đi chậm bên cạnh, che phía xe chạy|Xách đồ|Nhường ghế|Đỡ tay
+?Điều làm người viết xúc động nhất là gì?|Giúp mà không để mang ơn|Lời nói tử tế|Sức khoẻ của cậu|Nhiều người giúp
+#n2-45|データと勘|Dữ liệu và trực giác
+あるワイン評論家は、収穫年の気温と降水量だけでワインの価格を予測した経済学者の式に激怒した。しかし、結果は評論家よりも正確だった。農業や医療、スポーツでも、データの分析が熟練者の勘を上回る例は増えている。では、経験は不要なのか。そうではない。どのデータを集めるべきか、式が外れたときに{何|なに}が起きているのかを見抜くのは、現場を知る人間である。勘をデータで検証し、データに勘で問いを立てる。両者は対立するものではない。
+Một nhà phê bình rượu vang nổi giận trước công thức của nhà kinh tế dự đoán giá rượu chỉ bằng nhiệt độ và lượng mưa năm thu hoạch. Nhưng kết quả chính xác hơn nhà phê bình. Trong nông nghiệp, y tế, thể thao, ngày càng nhiều trường hợp phân tích dữ liệu vượt trực giác người lành nghề. Vậy kinh nghiệm là không cần? Không phải. Cần thu dữ liệu nào, khi công thức sai thì điều gì đang xảy ra, người nhìn thấu là người hiểu hiện trường. Kiểm chứng trực giác bằng dữ liệu, đặt câu hỏi cho dữ liệu bằng trực giác. Hai thứ không đối lập.
+?Nhà kinh tế dự đoán giá rượu bằng gì?|Nhiệt độ và lượng mưa|Nếm thử|Tên nhà sản xuất|Ý kiến khách
+?Tác giả kết luận gì?|Dữ liệu và trực giác bổ sung cho nhau|Kinh nghiệm vô dụng|Dữ liệu không đáng tin|Nhà phê bình luôn đúng
+#n2-46|待つという技術|Kỹ thuật chờ đợi
+新人の教育係になった当初、私は質問されるとすぐに答えを教えていた。親切のつもりだったが、半年たっても彼は同じことを聞いてくる。先輩に相談すると、「君が考える機会を奪っているんだよ」と言われた。それからは、「どう思う?」と聞き返し、答えるまで黙って待つことにした。沈黙の三十秒は驚くほど長い。だが、待てるようになったとき、彼は質問に来る前に自分の案を用意してくるようになった。
+Hồi mới làm người hướng dẫn nhân viên mới, tôi được hỏi là trả lời ngay. Tôi tưởng thế là tốt bụng, nhưng nửa năm sau cậu ấy vẫn hỏi điều tương tự. Tôi hỏi ý đàn anh thì được bảo "Em đang cướp cơ hội suy nghĩ của cậu ấy đấy". Từ đó tôi hỏi lại "Em nghĩ sao?" và im lặng chờ đến khi cậu trả lời. Ba mươi giây im lặng dài đến kinh ngạc. Nhưng khi tôi biết chờ, cậu ấy bắt đầu chuẩn bị phương án của mình trước khi đến hỏi.
+?Sai lầm ban đầu của người viết là gì?|Trả lời ngay mọi câu hỏi|Không trả lời|Mắng nhân viên|Hỏi quá nhiều
+?Kết quả của việc chờ đợi là gì?|Nhân viên chuẩn bị phương án trước|Nhân viên nghỉ việc|Công việc chậm lại|Nhân viên sợ hỏi
+#n2-47|外来種は悪者か|Loài ngoại lai có phải kẻ xấu
+池の水を抜き、外国から来た魚や亀を取り除く活動がテレビで人気を集めている。在来の生き物を守るには確かに必要な作業だ。しかし、番組を見ていると、外来種が悪者のように扱われることに違和感を覚える。彼らの多くは、人間がペットとして持ち込み、飼いきれずに捨てたものだからだ。生き物に罪はない。駆除と同時に、最後まで飼う責任を伝えなければ、池は何度でも同じ状態に戻ってしまうだろう。
+Hoạt động tháo cạn ao để loại bỏ cá, rùa từ nước ngoài đang được yêu thích trên tivi. Đúng là việc cần thiết để bảo vệ sinh vật bản địa. Nhưng xem chương trình tôi thấy gợn vì loài ngoại lai bị đối xử như kẻ xấu. Bởi phần lớn chúng là do con người mang về làm thú cưng rồi vứt đi khi không nuôi nổi. Sinh vật không có tội. Đồng thời với diệt trừ, nếu không truyền đạt trách nhiệm nuôi đến cùng thì cái ao sẽ quay lại tình trạng ấy bao nhiêu lần.
+?Vì sao loài ngoại lai có trong ao?|Con người vứt thú cưng|Tự bơi đến|Do lũ|Do chim mang
+?Tác giả nhấn mạnh điều gì?|Trách nhiệm nuôi đến cùng|Diệt hết cá ngoại|Bỏ chương trình tivi|Cấm nuôi cá
+#n2-48|記念日を忘れる理由|Vì sao ta quên ngày kỷ niệm
+毎年、結婚記念日を忘れて妻に怒られる。携帯に登録しても、仕事に追われていると通知を消してしまう。ある年、妻が怒るどころか笑って、「今年は私も忘れていた」と言った。気づいたのは三日後だった。二人で近所の中華料理店へ行き、遅れたお祝いをした。考えてみれば、記念日を忘れるほど普段どおりに過ごせているのは、案外悪くないことなのかもしれない。もちろん、この説は妻にはまだ話していない。
+Năm nào tôi cũng quên kỷ niệm ngày cưới và bị vợ giận. Dù cài vào điện thoại, bận việc tôi lại tắt thông báo. Một năm nọ, vợ chẳng những không giận mà còn cười "Năm nay em cũng quên". Ba ngày sau mới nhớ ra. Hai vợ chồng đến quán Trung Hoa gần nhà ăn mừng muộn. Nghĩ lại, sống bình thường đến mức quên cả ngày kỷ niệm có khi cũng không tệ. Dĩ nhiên thuyết này tôi vẫn chưa kể với vợ.
+?Năm đó chuyện gì xảy ra?|Cả hai cùng quên|Vợ giận bỏ đi|Chồng nhớ|Họ đi du lịch
+?Giọng điệu của câu cuối thế nào?|Hài hước|Buồn bã|Giận dữ|Nghiêm trang
+#n2-49|やさしい日本語|Tiếng Nhật dễ hiểu
+災害時に「高台に避難してください」という放送が流れても、日本語を学び始めたばかりの外国人には伝わらないことがある。そこで考えられたのが「やさしい日本語」だ。「高い所に逃げてください」と言い換え、一文を短くする。外国語への翻訳より早く、しかも子供や高齢者にも伝わりやすい。日本で暮らす外国人の多くは、英語よりも簡単な日本語のほうが理解できるという調査もある。言葉の壁は、相手だけでなく、こちらが低くすることもできるのだ。
+Khi thiên tai, dù phát thanh "xin sơ tán lên vùng đất cao" bằng từ khó, người nước ngoài mới học tiếng Nhật có khi không hiểu. Vì thế "tiếng Nhật dễ" được nghĩ ra. Đổi thành "hãy chạy lên chỗ cao" và rút ngắn mỗi câu. Nhanh hơn dịch ra tiếng nước ngoài, lại dễ hiểu cả với trẻ em và người già. Có khảo sát cho thấy phần lớn người nước ngoài sống ở Nhật hiểu tiếng Nhật đơn giản hơn tiếng Anh. Bức tường ngôn ngữ không chỉ người kia mà chính ta cũng có thể hạ thấp.
+?"Tiếng Nhật dễ" là gì?|Dùng từ đơn giản, câu ngắn|Dịch sang tiếng Anh|Viết toàn hiragana|Nói chậm
+?Khảo sát cho biết điều gì?|Nhiều người nước ngoài hiểu tiếng Nhật đơn giản hơn tiếng Anh|Họ chỉ hiểu tiếng Anh|Họ không cần thông tin|Trẻ em không hiểu
+#n2-50|商品の「物語」|"Câu chuyện" của sản phẩm
+同じ品質の皿でも、「百円の皿」と書かれているのと、「三代続く窯で、孫が初めて焼いた皿」と書かれているのとでは、感じる価値がまるで違う。人は物だけでなく、その背後にある物語にもお金を払うのだ。もっとも、近年は感動的な物語をでっち上げる広告も見られる。真実を知ったとき、客が失うのはその商品への興味だけではない。語られた物語すべてへの信頼である。物語の力は強いからこそ、誠実に使われなければならない。
+Cùng chất lượng, chiếc đĩa ghi "đĩa một trăm yên" và chiếc ghi "đĩa đầu tay cháu trai nung ở lò gốm ba đời" cho cảm nhận giá trị hoàn toàn khác. Người ta trả tiền không chỉ cho vật mà cho cả câu chuyện đằng sau. Tuy vậy gần đây cũng thấy quảng cáo bịa ra câu chuyện cảm động. Khi biết sự thật, thứ khách mất không chỉ là hứng thú với món hàng. Đó là lòng tin vào mọi câu chuyện được kể. Chính vì sức mạnh của câu chuyện lớn nên phải dùng một cách trung thực.
+?Vì sao chiếc đĩa thứ hai có vẻ giá trị hơn?|Vì có câu chuyện đằng sau|Vì đẹp hơn|Vì bền hơn|Vì hiếm hơn
+?Bịa chuyện dẫn đến hậu quả gì?|Mất lòng tin vào mọi câu chuyện|Bán được nhiều hơn|Bị phạt tiền|Không sao cả
+#n2-51|朝の一杯|Tách cà phê buổi sáng
+コーヒーは眠気を覚ます飲み物として知られるが、起きてすぐ飲むのは効率が悪いという説がある。目覚めた直後は、体を活動的にするホルモンがもともと多く分泌されているため、カフェインの効果が十分に出ないというのだ。飲むなら、起きて一時間半ほどたってからがよいらしい。また、カフェインの半分が体から抜けるには五時間ほどかかるので、夕方以降は控えたほうが眠りの質は保たれる。好きなものだからこそ、時間を選んで味わいたい。
+Cà phê được biết là đồ uống làm tỉnh ngủ, nhưng có thuyết cho rằng uống ngay khi dậy thì kém hiệu quả. Vì ngay sau khi thức, hormone làm cơ thể hoạt động vốn đã tiết ra nhiều nên caffeine không phát huy đủ tác dụng. Nếu uống thì nên sau khi dậy khoảng một tiếng rưỡi. Ngoài ra mất khoảng năm tiếng để một nửa caffeine ra khỏi cơ thể nên từ chiều tối nên hạn chế thì giữ được chất lượng giấc ngủ. Chính vì là thứ yêu thích nên muốn chọn giờ mà thưởng thức.
+?Nên uống cà phê lúc nào?|Khoảng 1,5 tiếng sau khi dậy|Ngay khi dậy|Buổi tối|Trước khi ngủ
+?Vì sao không nên uống từ chiều tối?|Một nửa caffeine mất khoảng 5 tiếng mới hết|Vì đắng|Vì làm béo|Vì hết tác dụng
+#n2-52|町内会は必要か|Có cần hội khu phố
+加入者の減少で、解散する町内会が増えている。行事の準備や役員の仕事が負担だという理由が多い。一方、大きな地震を経験した地域では、「あの家には寝たきりのおばあさんがいる」という隣人の情報が救助を早めたという報告がある。昔のやり方をそのまま守る必要はない。行事を減らし、連絡はメールにし、防災だけを残した町内会もある。やめるか続けるかの二択ではなく、{何|なに}を残すかを話し合うことが、出発点になるだろう。
+Vì số người tham gia giảm, ngày càng nhiều hội khu phố giải tán. Nhiều lý do là chuẩn bị sự kiện và việc của ban cán sự nặng nề. Mặt khác, ở vùng từng trải qua động đất lớn có báo cáo rằng thông tin của hàng xóm "nhà kia có bà cụ nằm liệt" đã giúp cứu hộ nhanh hơn. Không cần giữ nguyên cách cũ. Có hội giảm sự kiện, liên lạc qua email, chỉ giữ lại phòng chống thiên tai. Không phải chọn giữa bỏ hay tiếp tục mà bàn xem giữ lại điều gì sẽ là điểm xuất phát.
+?Trong động đất, hội khu phố có ích gì?|Thông tin hàng xóm giúp cứu nhanh hơn|Phát thức ăn|Dựng nhà|Gọi điện
+?Tác giả đề nghị gì?|Bàn xem nên giữ lại điều gì|Giải tán hết|Giữ nguyên như cũ|Bắt buộc tham gia
+#n2-53|「できない」を言う力|Sức mạnh của việc nói "không làm được"
+頼まれると断れず、仕事を抱え込んで体を壊した同僚がいる。期待に応えたいという気持ちは尊いが、引き受けた仕事が遅れれば、結局は周囲に迷惑をかける。断るときは、ただ「できません」と言うのではなく、「今週は難しいですが、来週の水曜なら半分はできます」と条件を示すとよい。相手は予定を立て直せるし、こちらの状況も伝わる。断ることは関係を壊すことではなく、できる範囲を正直に示す約束なのだ。
+Có đồng nghiệp được nhờ là không từ chối được, ôm việc đến đổ bệnh. Mong muốn đáp ứng kỳ vọng thật đáng quý, nhưng việc đã nhận mà chậm thì rốt cuộc gây phiền cho người xung quanh. Khi từ chối, đừng chỉ nói "không làm được" mà nên nêu điều kiện "tuần này khó nhưng thứ tư tuần sau thì làm được một nửa". Đối phương có thể sắp xếp lại kế hoạch và hiểu tình hình của mình. Từ chối không phải phá vỡ quan hệ mà là lời hứa trung thực về phạm vi mình làm được.
+?Cách từ chối nào được khuyên?|Nêu điều kiện mình làm được|Chỉ nói không|Im lặng|Nhận rồi làm chậm
+?Lợi ích của cách này là gì?|Đối phương sắp xếp lại được kế hoạch|Không phải làm gì|Được khen|Được tăng lương
+#n2-54|歴史の教え方|Cách dạy lịch sử
+年号を語呂合わせで覚えるだけの歴史の授業に、疑問を持つ教師がいた。彼は教科書を閉じ、「もし自分がこの時代の農民だったら、一揆に参加するか」と生徒に問いかけた。議論は白熱し、授業後に図書館へ走る生徒も現れたという。答えのない問いは、時間がかかり、試験の点数にすぐには結びつかない。しかし、過去の人々の選択を自分のこととして考えた経験は、年号を忘れた後も残る。学ぶとは、覚えたことの量ではなく、考えた時間の深さである。
+Có một giáo viên nghi ngờ kiểu dạy lịch sử chỉ nhớ năm bằng câu vần. Thầy gấp sách lại và hỏi học sinh "Nếu em là nông dân thời này, em có tham gia khởi nghĩa không?". Tranh luận sôi nổi, sau giờ học có học sinh chạy đến thư viện. Câu hỏi không có đáp án thì mất thời gian và không gắn ngay với điểm thi. Nhưng trải nghiệm nghĩ về lựa chọn của người xưa như của chính mình vẫn còn sau khi quên năm tháng. Học không phải là lượng điều nhớ được mà là độ sâu của thời gian suy nghĩ.
+?Thầy giáo đã hỏi gì?|Nếu là nông dân, có khởi nghĩa không|Khởi nghĩa xảy ra năm nào|Ai là vua|Sách nói gì
+?Theo tác giả, học là gì?|Độ sâu của thời gian suy nghĩ|Lượng kiến thức nhớ được|Điểm thi|Đọc nhiều sách
+#n2-55|声の仕事|Nghề giọng nói
+駅や電車の案内放送は、機械的で感情がないように聞こえるかもしれない。だが、録音を担当した声優によれば、最も気を配ったのは「急がせないこと」だったという。「ドアが閉まります」という一言を、危険を知らせながらも乗客を焦らせない調子で読むのは、想像以上に難しかったそうだ。毎日何百万人が耳にするその声に、誰も名前を知らない人の工夫がある。当たり前のように流れるものほど、作った人の努力は見えにくい。
+Phát thanh hướng dẫn ở ga và trên tàu có thể nghe máy móc, vô cảm. Nhưng theo diễn viên lồng tiếng đảm nhận thu âm, điều chú ý nhất là "không làm hành khách vội". Đọc câu "Cửa sắp đóng" bằng giọng vừa báo nguy hiểm vừa không làm người ta cuống, nghe nói khó hơn tưởng tượng. Trong giọng nói hằng ngày mấy triệu người nghe có sự khéo léo của một người không ai biết tên. Thứ trôi qua càng tự nhiên thì nỗ lực của người làm ra càng khó thấy.
+?Diễn viên chú ý nhất điều gì?|Không làm hành khách vội|Đọc nhanh|Đọc to|Có cảm xúc mạnh
+?Ý chính của bài là gì?|Nỗ lực đằng sau những điều tưởng đương nhiên|Tàu Nhật đúng giờ|Máy thay con người|Nghề lồng tiếng nổi tiếng
+#n2-56|ごみ箱のない町|Thành phố không thùng rác
+日本の街角にごみ箱が少ないのは、一九九五年の地下鉄での事件以降、安全のために撤去が進んだことが大きな理由とされる。その後、テロ対策だけでなく、管理の費用を抑える目的でも設置されなくなった。その結果、ごみを持ち帰る習慣が定着した。だが、観光客の増加により、路上に捨てられるごみが問題となり、中身が見える透明なごみ箱を試験的に設ける都市も出てきた。習慣は時代とともに見直されるものである。
+Lý do lớn khiến góc phố Nhật ít thùng rác được cho là sau vụ việc ở tàu điện ngầm năm 1995, thùng rác bị dỡ bỏ dần vì an toàn. Sau đó không chỉ vì chống khủng bố mà cũng vì tiết kiệm chi phí quản lý nên không đặt nữa. Kết quả là thói quen mang rác về nhà bám rễ. Nhưng do khách du lịch tăng, rác vứt trên đường thành vấn đề và có thành phố thử đặt thùng trong suốt nhìn thấy bên trong. Thói quen vốn được xem lại theo thời đại.
+?Vì sao thùng rác bị dỡ bỏ?|Vì an toàn sau vụ việc năm 1995|Vì xấu|Vì luật môi trường|Vì không ai dùng
+?Hiện nay một số nơi thử điều gì?|Thùng rác trong suốt|Phạt tiền|Phát túi rác|Cấm khách du lịch
+#n2-57|父の手帳|Cuốn sổ của bố
+父が亡くなった後、引き出しから三十冊もの手帳が見つかった。仕事の予定がびっしり書かれている中に、時折、小さな字で「娘、発表会」「娘、熱」とあった。仕事一筋で、行事にもほとんど来なかった父だ。私は長い間、関心がないのだと思い込んでいた。来られなかった日にも丸印がついているのを見て、初めて、父がずっと気にかけていたことを知った。言葉にされなかった思いは、見つけられるまで何年でも待っている。
+Sau khi bố mất, tôi tìm thấy tới ba mươi cuốn sổ trong ngăn kéo. Giữa lịch công việc kín đặc, thỉnh thoảng có dòng chữ nhỏ "con gái, buổi biểu diễn", "con gái, sốt". Bố chỉ biết công việc, hầu như không đến sự kiện nào. Tôi đã nghĩ suốt một thời gian dài là bố không quan tâm. Thấy cả những ngày bố không đến được cũng có dấu tròn, tôi mới biết bố luôn để tâm. Tình cảm không nói thành lời sẽ đợi bao nhiêu năm cho đến khi được tìm thấy.
+?Trong sổ có ghi điều gì về người viết?|Buổi biểu diễn và lúc sốt|Tiền học|Lời mắng|Không có gì
+?Người viết nhận ra điều gì?|Bố luôn quan tâm dù không nói|Bố không quan tâm|Bố hay quên|Bố ghét công việc
+#n2-58|フードデリバリーの裏側|Mặt sau của giao đồ ăn
+スマートフォン一つで料理が届くサービスは、もはや生活の一部になりつつある。しかし、配達員の多くは会社に雇われた社員ではなく、個人で契約した働き手だ。そのため、けがをしても補償が十分でない場合があり、悪天候の日ほど報酬が上がる仕組みが、危険な運転を招いているとの批判もある。好きな時間に働ける自由と、守られない不安定さは表裏一体である。安さと速さの陰で誰が負担を引き受けているのか、利用者も無関心ではいられない。
+Dịch vụ giao món chỉ bằng một chiếc điện thoại đang dần thành một phần cuộc sống. Nhưng phần lớn người giao không phải nhân viên được công ty thuê mà là người lao động ký hợp đồng cá nhân. Vì vậy có trường hợp bị thương mà không được bồi thường đủ, và cơ chế thời tiết càng xấu tiền công càng cao bị phê phán là gây lái xe nguy hiểm. Tự do làm việc giờ mình thích và sự bất ổn không được bảo vệ là hai mặt của một vấn đề. Ai đang gánh chịu phía sau rẻ và nhanh, người dùng cũng không thể thờ ơ.
+?Vấn đề của người giao hàng là gì?|Ít được bồi thường, dễ lái nguy hiểm|Lương quá cao|Không được chọn giờ|Phải mặc đồng phục
+?"Hai mặt của một vấn đề" chỉ gì?|Tự do và sự bất ổn|Rẻ và nhanh|Mưa và nắng|Công ty và khách
+#n2-59|宇宙から見た夜|Đêm nhìn từ vũ trụ
+人工衛星が撮影した夜の日本は、輪郭がわかるほど明るい。電力の無駄という以上に、この光は生き物にも影響を与えている。海を目指すはずのウミガメの子が街の明かりに向かって進んで死んでしまい、渡り鳥が方向を見失うこともある。近年、暗い夜空を観光資源として守る町が現れた。街灯の向きを下に変えただけで星が見えるようになり、宿泊客が増えたという。失って初めて価値に気づくものの中に、暗闇も含まれている。
+Đêm Nhật Bản do vệ tinh chụp sáng đến mức thấy được đường viền đất nước. Hơn cả lãng phí điện, ánh sáng này còn ảnh hưởng đến sinh vật. Rùa biển con đáng lẽ ra biển lại đi về phía ánh đèn thành phố mà chết, chim di cư mất phương hướng. Gần đây xuất hiện thị trấn giữ bầu trời đêm tối như tài nguyên du lịch. Chỉ đổi hướng đèn đường chiếu xuống mà đã thấy sao và khách trọ tăng. Trong những thứ mất đi rồi ta mới nhận ra giá trị có cả bóng tối.
+?Ánh sáng ảnh hưởng rùa con thế nào?|Đi nhầm về phía thành phố|Lớn nhanh hơn|Không ngủ được|Bị bắt
+?Thị trấn kia đã làm gì?|Hướng đèn đường xuống dưới|Tắt hết đèn|Lắp đèn mới sáng hơn|Xây đài thiên văn
+#n2-60|読書感想文|Bài cảm nhận sách
+夏休みの読書感想文が嫌いだったという大人は多い。「感動した」と書かなければならないような気がして、つまらなかった本をほめた経験は私にもある。ところが、息子の担任は「面白くなかった理由を書いてもいい」と伝えた。息子は、主人公に共感できなかった理由を三枚も書いた。好きなものより、嫌いなものを説明するほうが、自分の考えがはっきりすることがある。本に正しい感想がないのなら、感想文にも正解はないはずだ。
+Nhiều người lớn nói từng ghét bài cảm nhận sách dịp hè. Tôi cũng từng có kinh nghiệm khen một cuốn chán vì cảm thấy phải viết "em xúc động". Thế nhưng cô chủ nhiệm của con trai bảo "viết lý do không thấy hay cũng được". Con viết tới ba trang về lý do không đồng cảm được với nhân vật chính. Đôi khi giải thích điều mình ghét làm suy nghĩ của mình rõ hơn điều mình thích. Nếu sách không có cảm nhận đúng thì bài cảm nhận cũng không có đáp án đúng.
+?Cô chủ nhiệm nói gì?|Viết lý do không hay cũng được|Phải viết cảm động|Không cần nộp|Chọn sách dễ
+?Người viết nhận ra điều gì?|Giải thích điều mình ghét giúp hiểu suy nghĩ của mình|Con trai lười|Sách chán|Giáo viên dễ tính
+#n2-61|値切らない国|Đất nước không mặc cả
+海外の市場で値段の交渉を楽しんだ後に帰国すると、日本の買い物が味気なく感じられることがある。どの店でも値札どおりに払うのが当然だからだ。実は江戸時代の初めまでは、日本でも客ごとに値段を変えて交渉するのが普通だった。ある呉服店が「現金なら誰にでも同じ値段で売る」という方法を始め、大成功したことが、定価の習慣を広めるきっかけになったと言われる。当たり前の買い方にも、当時としては大胆な工夫があったのだ。
+Sau khi thích thú mặc cả ở chợ nước ngoài rồi về nước, có khi thấy mua sắm ở Nhật tẻ nhạt. Vì cửa hàng nào cũng trả đúng giá niêm yết là đương nhiên. Thật ra đến đầu thời Edo, ở Nhật việc đổi giá theo từng khách và mặc cả cũng là bình thường. Người ta nói một tiệm vải bắt đầu cách "tiền mặt thì bán cùng giá cho mọi người" và thành công lớn, là dịp phổ biến thói quen giá cố định. Ngay cả cách mua đương nhiên cũng từng là sáng kiến táo bạo lúc đó.
+?Trước thời Edo người ta mua bán thế nào?|Mặc cả theo từng khách|Giá cố định|Đổi hàng|Chỉ bán chịu
+?Ai khởi đầu thói quen giá cố định?|Một tiệm vải|Nhà nước|Người nước ngoài|Chợ cá
+#n2-62|靴の修理屋|Thợ sửa giày
+駅の地下で靴の修理をしている職人は、客の靴底を見れば、その人の歩き方や疲れがわかるという。「右のかかとだけ減っている人は、重いかばんをいつも同じ側に持っている」。ただ直すのではなく、反対側にも持つように勧めるそうだ。新しい靴を買えば済むのに、わざわざ直しに来る客が絶えないのは、体のことまで気にかけてもらえるからだろう。安い靴が次々と生まれる時代に、一足を履き続ける人を支える仕事がある。
+Người thợ sửa giày ở tầng hầm nhà ga nói rằng nhìn đế giày khách là biết dáng đi và độ mệt. "Người chỉ mòn gót phải là luôn xách túi nặng cùng một bên." Bác không chỉ sửa mà còn khuyên đổi sang bên kia nữa. Mua giày mới là xong, vậy mà khách cất công đến sửa không dứt, có lẽ vì được quan tâm cả đến cơ thể. Trong thời đại giày rẻ liên tục ra đời, có công việc nâng đỡ người đi mãi một đôi.
+?Người thợ biết gì qua đế giày?|Dáng đi và thói quen của khách|Tuổi khách|Giá giày|Nghề nghiệp
+?Vì sao khách vẫn đến sửa?|Vì được quan tâm cả đến sức khoẻ|Vì rẻ hơn|Vì không có giày mới|Vì gần nhà
+#n2-63|翻訳機の先|Sau máy dịch
+高性能な翻訳アプリの登場で、外国語を学ぶ意味を問い直す声がある。確かに、道を尋ねたり、注文したりする程度なら機械で十分かもしれない。しかし、ある通訳者は、「機械は言葉を訳すが、沈黙は訳せない」と言う。相手が言いよどんだ理由や、冗談に込められた親しみは、文字にはならない。外国語を学ぶことは、別の世界の見方を身につけることでもある。便利な道具が普及したからこそ、学ぶ目的が問われているのだ。
+Với sự xuất hiện của ứng dụng dịch hiệu năng cao, có tiếng hỏi lại ý nghĩa học ngoại ngữ. Đúng là hỏi đường, gọi món thì máy có thể đủ. Nhưng một phiên dịch viên nói: "Máy dịch được lời nhưng không dịch được im lặng." Lý do đối phương ngập ngừng, sự thân mật gửi trong câu đùa không thành chữ. Học ngoại ngữ cũng là tiếp thu cách nhìn khác về thế giới. Chính vì công cụ tiện lợi phổ biến mà mục đích học càng được đặt ra.
+?Máy dịch không làm được gì?|Dịch sự im lặng, ý ngầm|Hỏi đường|Gọi món|Dịch chữ
+?Học ngoại ngữ có ý nghĩa gì theo tác giả?|Có thêm cách nhìn thế giới|Tiết kiệm tiền|Khoe khoang|Thi cử
+#n2-64|住宅街の井戸|Giếng nước trong khu dân cư
+東京の住宅街に、今も使われている古い井戸がある。普段は子供たちが水遊びをするだけだが、十数年前の地震で水道が止まったとき、近所の人が列を作り、この井戸に助けられたという。それ以来、町内会は毎月水質を検査し、手押しポンプを点検している。維持には手間も費用もかかるが、「使わないで済むのが一番いい」と会長は笑う。備えとは、役に立たないことを願いながら続ける努力のことである。
+Trong khu dân cư Tokyo có cái giếng cổ đến giờ vẫn dùng. Bình thường chỉ trẻ con chơi nước, nhưng trong trận động đất hơn mười năm trước khi mất nước máy, hàng xóm xếp hàng và được cái giếng này cứu giúp. Từ đó hội khu phố kiểm tra chất lượng nước và bảo dưỡng bơm tay hằng tháng. Duy trì tốn công tốn tiền nhưng hội trưởng cười "không phải dùng đến là tốt nhất". Chuẩn bị là nỗ lực tiếp tục trong khi mong nó không cần đến.
+?Vì sao giếng được giữ gìn?|Từng giúp khi mất nước vì động đất|Để trẻ chơi|Vì đẹp|Để bán nước
+?Theo tác giả, chuẩn bị là gì?|Nỗ lực mong không phải dùng đến|Việc lãng phí|Trách nhiệm của nhà nước|Thói quen cũ
+#n2-65|人工知能と絵|AI và tranh vẽ
+指示を入力するだけで絵を描く人工知能が話題を呼んでいる。美しい作品が数秒でできる一方、過去の画家の絵を無断で学習しているという批判もある。ある画家は、当初強く反発したが、今は下描きの段階で利用しているという。「選ぶのも描くうち。{何|なに}を良いと感じるかは、結局、自分の目でしか決められない」。技術が進むほど、作る力と同じくらい、選ぶ力と責任を引き受ける覚悟が問われるようになるのだろう。
+AI vẽ tranh chỉ cần nhập chỉ dẫn đang gây chú ý. Tạo ra tác phẩm đẹp trong vài giây, nhưng cũng có phê phán rằng nó học tranh của hoạ sĩ trước đây mà không xin phép. Một hoạ sĩ ban đầu phản đối mạnh nhưng giờ dùng ở khâu phác thảo. "Chọn cũng là một phần của vẽ. Cảm thấy gì là tốt rốt cuộc chỉ mắt mình quyết được." Công nghệ càng tiến, sức chọn lựa và sự sẵn sàng nhận trách nhiệm có lẽ càng được đòi hỏi ngang với sức sáng tạo.
+?AI bị phê phán vì điều gì?|Học tranh hoạ sĩ mà không xin phép|Vẽ xấu|Tốn thời gian|Quá đắt
+?Hoạ sĩ hiện dùng AI thế nào?|Ở khâu phác thảo|Thay hoàn toàn|Không dùng|Để bán tranh
+#n2-66|駅前の大きな時計|Chiếc đồng hồ lớn trước ga
+再開発で、駅前の大きな時計が撤去されることになった。誰もが携帯電話で時間を確かめる今、不要だと判断されたのだ。ところが、撤去の知らせが貼られると、時計の下に小さな花束やメモが置かれ始めた。「ここでプロポーズしました」「息子と毎朝待ち合わせました」。市は計画を変え、時計を新しい広場に残すことに決めた。時間を知らせる役目は終えても、人々が会う約束の場所としての役目は、まだ終わっていなかったのだ。
+Do tái phát triển, chiếc đồng hồ lớn trước ga sẽ bị dỡ. Giờ ai cũng xem giờ bằng điện thoại nên bị cho là không cần. Thế nhưng khi thông báo dỡ được dán lên, bó hoa nhỏ và mẩu giấy bắt đầu được đặt dưới đồng hồ. "Tôi đã cầu hôn ở đây", "Sáng nào tôi cũng hẹn con trai ở đây". Thành phố đổi kế hoạch, quyết định giữ đồng hồ ở quảng trường mới. Vai trò báo giờ đã hết nhưng vai trò nơi hẹn gặp thì vẫn chưa.
+?Vì sao thành phố đổi kế hoạch?|Vì kỷ niệm của người dân|Vì thiếu tiền|Vì đồng hồ đắt|Vì luật bảo tồn
+?Vai trò nào của đồng hồ vẫn còn?|Nơi hẹn gặp|Báo giờ|Trang trí|Quảng cáo
+#n2-67|学び直し|Học lại
+三十五歳で大学院に入った会社員に話を聞いた。会社の研修とは違い、答えを教えてくれる人はいない。自分で問いを立て、調べ、反論される。最初は年下の学生に論理の甘さを指摘されて落ち込んだそうだ。しかし、その経験は職場で役立った。部下の意見に反対されても腹が立たなくなったのだ。「学び直しの一番の収穫は、知識ではなく、間違いを認める練習ができたことです」と彼女は話した。
+Tôi nghe chuyện một nhân viên vào cao học ở tuổi ba mươi lăm. Khác với đào tạo của công ty, không ai dạy đáp án. Tự đặt câu hỏi, tìm hiểu, bị phản bác. Ban đầu chị nản vì bị sinh viên trẻ hơn chỉ ra lập luận lỏng lẻo. Nhưng trải nghiệm đó có ích ở chỗ làm. Bị cấp dưới phản đối chị không còn bực nữa. "Thu hoạch lớn nhất của việc học lại không phải kiến thức mà là được luyện thừa nhận sai lầm", chị nói.
+?Khác biệt giữa cao học và đào tạo công ty?|Phải tự đặt câu hỏi, không ai cho đáp án|Miễn phí|Dễ hơn|Ngắn hơn
+?Thu hoạch lớn nhất là gì?|Luyện thừa nhận sai lầm|Kiến thức mới|Bằng cấp|Lương tăng
+#n2-68|人口減少時代の学校|Trường học thời dân số giảm
+子供の数が減り、廃校になる学校が毎年四百校を超えている。取り壊すには多額の費用がかかるため、使われないまま放置された校舎も少なくない。その一方で、校舎を水族館や宿泊施設、酒蔵などに生まれ変わらせた例もある。体育館が工場になり、教室で働く元卒業生もいるという。学校は地域の人にとって思い出の詰まった場所だ。役目が変わっても灯りがともることは、住民にとって想像以上の励ましになっている。
+Số trẻ giảm, mỗi năm hơn bốn trăm trường phải đóng cửa. Phá dỡ tốn nhiều tiền nên không ít ngôi trường bị bỏ hoang. Mặt khác có những ví dụ biến trường thành thuỷ cung, nhà nghỉ, xưởng rượu. Có nhà thể chất thành nhà máy, và cựu học sinh làm việc ngay trong lớp học cũ. Trường học là nơi đầy kỷ niệm với người trong vùng. Dù đổi vai trò, việc đèn vẫn sáng là niềm động viên hơn cả tưởng tượng với cư dân.
+?Vì sao nhiều trường bị bỏ hoang?|Phá dỡ tốn nhiều tiền|Không ai cho phép|Quá cũ|Bị ma ám
+?Trường cũ được dùng làm gì?|Thuỷ cung, nhà nghỉ, xưởng rượu|Bệnh viện|Bãi đỗ xe|Nhà tù
+#n2-69|批判と悪口|Phê bình và nói xấu
+SNSでは、作品への厳しい意見と、作者への攻撃とが混同されやすい。「この映画は後半の展開が急すぎる」は批判だが、「こんな監督は才能がない」は悪口に近い。前者には理由があり、作り手が次に生かせるが、後者には残るものがない。書き込む前に、対象が作品なのか人なのかを確かめ、本人の前でも同じことを言えるかを想像するだけで、言葉は変わる。匿名であることは、責任がないということを意味しない。
+Trên mạng xã hội, ý kiến gay gắt về tác phẩm và công kích tác giả dễ bị lẫn lộn. "Phim này nửa sau diễn biến quá gấp" là phê bình, còn "đạo diễn kiểu này không có tài" gần với nói xấu. Cái trước có lý do và người làm có thể dùng cho lần sau, cái sau chẳng để lại gì. Trước khi viết, chỉ cần xác nhận đối tượng là tác phẩm hay con người và tưởng tượng có nói được trước mặt người đó không là lời lẽ sẽ đổi. Ẩn danh không có nghĩa là không có trách nhiệm.
+?Phê bình khác nói xấu ở điểm nào?|Có lý do và nhắm vào tác phẩm|Ngắn hơn|Lịch sự hơn|Ẩn danh
+?Trước khi viết nên làm gì?|Tưởng tượng nói trước mặt người đó|Viết thật nhanh|Dùng tên giả|Hỏi bạn bè
+#n2-70|冬の電気代|Tiền điện mùa đông
+電気代の高騰を受けて、家の断熱に注目が集まっている。暖房の熱の半分以上は窓から逃げるため、内側にもう一枚窓をつけるだけで消費電力が大きく減るという。日本の住宅は夏の暑さを基準に作られてきた歴史があり、冬は部屋ごとの温度差が大きい。浴室で倒れる事故が冬に多いのも、この差が一因だ。節約のために我慢して寒さに耐えるより、逃がさない工夫をするほうが、家計にも命にもやさしい選択である。
+Trước tình hình tiền điện tăng vọt, cách nhiệt nhà được chú ý. Hơn nửa nhiệt sưởi thoát qua cửa sổ nên chỉ cần lắp thêm một lớp cửa bên trong là điện tiêu thụ giảm nhiều. Nhà Nhật có lịch sử xây theo tiêu chí nóng mùa hè nên mùa đông chênh lệch nhiệt giữa các phòng lớn. Việc hay có tai nạn ngã quỵ trong phòng tắm mùa đông một phần cũng do chênh lệch này. So với chịu lạnh để tiết kiệm, tìm cách giữ nhiệt là lựa chọn có lợi cho cả túi tiền lẫn mạng sống.
+?Nhiệt sưởi thoát nhiều nhất qua đâu?|Cửa sổ|Mái nhà|Sàn|Cửa ra vào
+?Vì sao mùa đông hay có tai nạn trong phòng tắm?|Chênh lệch nhiệt độ giữa các phòng|Sàn trơn|Nước quá nóng|Mất điện
+#n2-71|沈黙の会議|Cuộc họp im lặng
+ある企業では、会議の最初の十五分間、誰も話さず資料を読む。説明の時間を省き、全員が同じ理解から議論を始めるためだ。導入前は、声の大きい人の意見に流れやすく、資料を読んでいない参加者も多かった。静かな時間のおかげで、普段あまり発言しない社員の書き込みが議論を動かすことも増えたという。話し合うことに意味があるとしても、まず黙ることがその質を高めるというのは、少し皮肉である。
+Ở một công ty, mười lăm phút đầu cuộc họp không ai nói mà đọc tài liệu. Để bỏ thời gian giải thích và mọi người bắt đầu bàn từ cùng một hiểu biết. Trước khi áp dụng, dễ bị cuốn theo ý người nói to và nhiều người dự chưa đọc tài liệu. Nhờ thời gian yên lặng, ghi chú của nhân viên ít phát biểu cũng làm chuyển hướng thảo luận nhiều hơn. Dù bàn bạc có ý nghĩa, việc trước hết im lặng làm tăng chất lượng thì hơi trớ trêu.
+?Mười lăm phút đầu làm gì?|Im lặng đọc tài liệu|Nghe sếp nói|Uống trà|Giới thiệu bản thân
+?Lợi ích nào được nêu?|Người ít nói cũng có ảnh hưởng|Họp dài hơn|Ít người dự|Không cần tài liệu
+#n2-72|大人の友達|Bạn bè khi trưởng thành
+社会人になってから新しい友達ができないと嘆く人は多い。学生時代のように毎日同じ場所で過ごす時間がないからだ。ある心理学者によれば、親しい友人になるには合計で二百時間ほど一緒に過ごす必要があるという。つまり、一度の食事で気が合わなかったと決めつけるのは早すぎる。月に一度の散歩でも、定期的に会う約束を続ければ、時間は積み重なっていく。友情は出会いの運より、続ける意志で育つものなのだろう。
+Nhiều người than rằng đi làm rồi thì không có bạn mới. Vì không còn thời gian ngày nào cũng ở cùng một nơi như thời sinh viên. Theo một nhà tâm lý học, để thành bạn thân cần khoảng hai trăm giờ ở cùng nhau tổng cộng. Nghĩa là một bữa ăn mà kết luận không hợp thì quá sớm. Dù chỉ đi dạo mỗi tháng một lần, duy trì hẹn gặp đều đặn thì thời gian sẽ tích lại. Tình bạn lớn lên nhờ ý chí duy trì hơn là vận may gặp gỡ.
+?Cần khoảng bao nhiêu giờ để thành bạn thân?|200 giờ|20 giờ|2.000 giờ|50 giờ
+?Tình bạn lớn lên nhờ điều gì?|Ý chí duy trì|May mắn|Tiền bạc|Cùng tuổi

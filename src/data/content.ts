@@ -22,6 +22,8 @@ export interface Word {
   ex: Example[];
   /** Trọng âm (Kanjium): vị trí mora hạ giọng, 0 = bằng. */
   p?: number[];
+  /** Mã chủ đề (xem data/topics.ts). */
+  t?: string;
 }
 
 export interface KanjiEntry {
@@ -53,6 +55,16 @@ export interface LevelData {
   grammar: GrammarPoint[];
 }
 
+/** Bảng kê bài đọc (nhẹ, dùng cho lộ trình và danh sách). */
+export interface ReadingInfo {
+  id: string;
+  level: Level;
+  title: string;
+  titleVi: string;
+  /** Số chữ. */
+  n: number;
+}
+
 export interface Reading {
   id: string;
   level: Level;
@@ -63,6 +75,17 @@ export interface Reading {
   questions: { q: string; options: string[]; answer: number }[];
   /** Tách từ lúc build (kuromoji): s = chữ, b = thể gốc, f = cách đọc (hiragana), x = trợ từ/dấu câu. */
   tokens: { s: string; b?: string; f?: string; x?: 1 }[];
+}
+
+/** Hội thoại ngắn hai người (hoặc hơn), có câu hỏi nghe hiểu. */
+export interface Dialogue {
+  id: string;
+  level: Level;
+  title: string;
+  titleVi: string;
+  /** s: người nói; f: câu có furigana. */
+  lines: { s: string; ja: string; f: string; vi: string }[];
+  questions: { q: string; options: string[]; answer: number }[];
 }
 
 /** Đặt furigana chỉ trên phần kanji: 起き + おき → [起|お]き. */
@@ -104,8 +127,12 @@ export function loadJson<T>(path: string): Promise<T> {
 export const loadLevel = (lv: Level) => loadJson<LevelData>(`${lv}.json`);
 export const loadStrokes = (name: Level | 'kana') => loadJson<Record<string, string[]>>(`strokes/${name}.json`);
 export const loadMnemonics = () => loadJson<Mnemonics>('mnemonics.json');
-export const loadReadings = () => loadJson<Reading[]>('readings.json');
+export const loadReadingIndex = () => loadJson<ReadingInfo[]>('readings/index.json');
+export const loadReadings = (lv: Level) => loadJson<Reading[]>(`readings/${lv}.json`);
+export const loadDialogues = () => loadJson<Dialogue[]>('dialogues.json');
 export const loadDict = () => loadJson<DictEntry[]>('dict.json');
+/** Phần từ ít gặp của JMdict, chỉ tải khi người dùng tra từ điển. */
+export const loadDictExt = () => loadJson<DictEntry[]>('dict-ext.json');
 
 export async function loadAllLevels(): Promise<Record<Level, LevelData>> {
   const all = await Promise.all(LEVELS.map(loadLevel));

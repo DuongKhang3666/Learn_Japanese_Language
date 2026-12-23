@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Card, PageTitle, Segmented } from '../components/ui';
+import { Card, EnTag, LevelTabs, Loading, PageTitle, Segmented, secondaryBtn, smallBtn } from '../components/ui';
 import { LEVELS, loadLevel, type Level, type LevelData } from '../data/content';
-import { searchDict, type DictResult } from '../features/dict/search';
+import { formsOf, searchDict, searchDictExt, viRank, type DictResult } from '../features/dict/search';
 import { useEdits } from '../features/edits/edits';
 import { grammarMeaning, kanjiMeaning, wordMeaning } from '../features/quiz/questions';
 import { useMasteryMap } from '../features/review/useProgress';
@@ -32,26 +32,16 @@ export default function Lookup() {
             { value: 'dict', label: 'Từ điển' },
           ]}
         />
-        {tab !== 'dict' && (
-          <div className="flex gap-1.5">
-            {LEVELS.map((lv) => (
-              <button
-                key={lv}
-                onClick={() => set({ lv })}
-                className={`flex-1 rounded-lg border py-1.5 text-sm font-semibold ${lv === level ? 'border-accent bg-accent text-white' : 'border-line bg-card text-muted'}`}
-              >
-                {lv.toUpperCase()}
-              </button>
-            ))}
-          </div>
+        {tab !== 'dict' && !query.trim() && (
+          <LevelTabs<Level> value={level} options={LEVELS.map((lv) => ({ value: lv, label: lv.toUpperCase() }))} onChange={(lv) => set({ lv })} />
         )}
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder={tab === 'dict' ? 'Gõ kana, romaji, kanji hoặc tiếng Việt…' : 'Lọc…'}
+          placeholder={tab === 'dict' ? 'Gõ kana, romaji, kanji hoặc tiếng Việt…' : 'Tìm: tiếng Việt, romaji, kana, kanji…'}
           autoCapitalize="none"
           autoCorrect="off"
-          className="w-full rounded-2xl border border-line bg-card px-4 py-3 outline-none focus:border-accent"
+          className="field"
           aria-label="Tìm kiếm"
         />
         {tab === 'dict' ? <DictTab query={query} /> : <LevelList tab={tab} level={level} query={query} />}
@@ -60,54 +50,94 @@ export default function Lookup() {
   );
 }
 
+interface Row {
+  key: string;
+  to: string;
+  jp: string;
+  sub: string;
+  text: string;
+  card: string;
+  level: Level;
+  /** Phần chữ Nhật để so khớp. */
+  ja: string[];
+  /** Nghĩa tiếng Việt, tiếng Anh. */
+  vi: string;
+  en: string;
+}
+
+function rowsOf(tab: Exclude<Tab, 'dict'>, level: Level, data: LevelData, edits: ReturnType<typeof useEdits>): Row[] {
+  if (tab === 'vocab')
+    return data.vocab.map((w) => ({ key: w.id, to: `/word/${level}/${w.id}`, jp: w.w, sub: w.w !== w.r ? w.r : '', text: wordMeaning(w, edits), card: `word:${w.id}`, level, ja: [w.w, w.r], vi: w.vi ?? '', en: w.en }));
+  if (tab === 'kanji')
+    return data.kanji.map((k) => ({
+      key: k.c, to: `/kanji/${encodeURIComponent(k.c)}`, jp: k.c, sub: k.hv, text: kanjiMeaning(k, edits), card: `kanji:${k.c}`, level,
+      ja: [k.c, ...k.on, ...k.kun.map((x) => x.replace(/[.-]/g, ''))], vi: `${k.hv}; ${k.vi ?? ''}`, en: k.en,
+    }));
+  return data.grammar.map((g) => ({ key: g.id, to: `/grammar/${level}/${g.id}`, jp: g.p, sub: '', text: grammarMeaning(g, edits), card: `grammar:${g.id}`, level, ja: g.p.split(/\s*\/\s*/).map((x) => x.replace(/^[〜～]/, '')), vi: g.vi ?? '', en: g.en }));
+}
+
+/** Không gõ gì: danh sách của một cấp. Có gõ: tìm trong mọi cấp, khớp nhất đứng trước. */
 function LevelList({ tab, level, query }: { tab: Exclude<Tab, 'dict'>; level: Level; query: string }) {
-  const [data, setData] = useState<LevelData | null>(null);
+  const [data, setData] = useState<{ level: Level; data: LevelData }[] | null>(null);
   const [limit, setLimit] = useState(PAGE);
   const edits = useEdits();
   const mastery = useMasteryMap();
-  useEffect(() => {
-    setData(null);
-    setLimit(PAGE);
-    void loadLevel(level).then(setData);
-  }, [level]);
-
   const q = query.trim().toLowerCase();
-  const rows = useMemo(() => {
-    if (!data) return [];
-    if (tab === 'vocab')
-      return data.vocab
-        .map((w) => ({ key: w.id, to: `/word/${level}/${w.id}`, jp: w.w, sub: w.w !== w.r ? w.r : '', text: wordMeaning(w, edits), card: `word:${w.id}`, hay: `${w.w} ${w.r} ${w.vi ?? ''} ${w.en}` }))
-        .filter((r) => !q || r.hay.toLowerCase().includes(q));
-    if (tab === 'kanji')
-      return data.kanji
-        .map((k) => ({ key: k.c, to: `/kanji/${encodeURIComponent(k.c)}`, jp: k.c, sub: k.hv, text: kanjiMeaning(k, edits), card: `kanji:${k.c}`, hay: `${k.c} ${k.hv} ${k.vi ?? ''} ${k.en} ${k.on.join(' ')} ${k.kun.join(' ')}` }))
-        .filter((r) => !q || r.hay.toLowerCase().includes(q));
-    return data.grammar
-      .map((g) => ({ key: g.id, to: `/grammar/${level}/${g.id}`, jp: g.p, sub: '', text: grammarMeaning(g, edits), card: `grammar:${g.id}`, hay: `${g.p} ${g.vi ?? ''} ${g.en}` }))
-      .filter((r) => !q || r.hay.toLowerCase().includes(q));
-  }, [data, tab, q, level, edits]);
+  const scope = q ? 'all' : level;
+  useEffect(() => {
+    let alive = true;
+    setLimit(PAGE);
+    const levels = scope === 'all' ? LEVELS : [scope];
+    void Promise.all(levels.map(async (lv) => ({ level: lv, data: await loadLevel(lv) }))).then((d) => alive && setData(d));
+    return () => {
+      alive = false;
+    };
+  }, [scope]);
 
-  if (!data) return <p className="py-8 text-center text-muted">Đang tải…</p>;
+  const all = useMemo(() => data?.flatMap((d) => rowsOf(tab, d.level, d.data, edits)) ?? [], [data, tab, edits]);
+  const rows = useMemo(() => {
+    if (!q) return all;
+    const { jpForms, latin } = formsOf(q);
+    const forms = [...jpForms];
+    const byVi = viRank(q);
+    const en = latin && q.length > 2 ? new RegExp(`\\b${q.replace(/[^a-z\s]/g, '')}`, 'i') : null;
+    return all
+      .flatMap((r) => {
+        const ja = r.ja.some((x) => jpForms.has(x)) ? 0 : r.ja.some((x) => forms.some((f) => x.startsWith(f))) ? 2.5 : r.ja.some((x) => forms.some((f) => f.length > 1 && x.includes(f))) ? 4.5 : 9;
+        const score = Math.min(ja, byVi(r.vi), en?.test(r.en) ? 7 : 9);
+        return score < 9 ? [{ r, score }] : [];
+      })
+      .sort((a, b) => a.score - b.score)
+      .map((x) => x.r);
+  }, [all, q]);
+
+  if (!data) return <Loading />;
   return (
     <>
-      <p className="text-xs text-muted">{rows.length} mục</p>
-      <Card className="divide-y divide-line p-0">
+      <p className="text-xs text-muted">{q ? `${rows.length} kết quả trong mọi cấp` : `${rows.length} mục`}</p>
+      {q && !rows.length && (
+        <Link to={`/lookup?tab=dict&q=${encodeURIComponent(query.trim())}`} className={secondaryBtn}>
+          Tìm “{query.trim()}” trong từ điển
+        </Link>
+      )}
+      {rows.length > 0 && <Card className="page-in divide-y divide-line overflow-hidden !p-0">
         {rows.slice(0, limit).map((r) => {
           const m = mastery?.get(r.card)?.mastery;
           return (
-            <Link key={r.key} to={r.to} className="flex items-center gap-3 px-4 py-3 active:bg-line/50">
+            <Link key={r.key} to={r.to} className="row-tap flex items-center gap-3 px-4 py-3">
               <span className={`font-jp shrink-0 ${tab === 'kanji' ? 'w-10 text-center text-3xl' : 'text-xl'}`}>{r.jp}</span>
               <span className="min-w-0 flex-1">
                 {r.sub && <span className={`block text-xs ${tab === 'kanji' ? 'font-semibold text-accent' : 'font-jp text-muted'}`}>{r.sub}</span>}
                 <span className="line-clamp-2 block text-sm">{r.text}</span>
               </span>
+              {q && <span className="shrink-0 rounded bg-accent-soft px-1.5 text-xs font-semibold text-accent">{r.level.toUpperCase()}</span>}
               {m && <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${m === 'known' ? 'bg-good' : 'bg-warn'}`} title={m === 'known' ? 'Đã thuộc' : 'Đang học'} />}
             </Link>
           );
         })}
-      </Card>
+      </Card>}
       {rows.length > limit && (
-        <button onClick={() => setLimit((l) => l + PAGE)} className="w-full rounded-2xl border border-line py-3 text-sm">
+        <button onClick={() => setLimit((l) => l + PAGE)} className={secondaryBtn}>
           Xem thêm ({rows.length - limit})
         </button>
       )}
@@ -117,17 +147,21 @@ function LevelList({ tab, level, query }: { tab: Exclude<Tab, 'dict'>; level: Le
 
 function DictTab({ query }: { query: string }) {
   const [res, setRes] = useState<DictResult[] | null>(null);
-  const [ms, setMs] = useState(0);
+  const [more, setMore] = useState(false);
   useEffect(() => {
     if (!query.trim()) return setRes(null);
     let alive = true;
-    const t = setTimeout(() => {
-      const t0 = performance.now();
-      void searchDict(query).then((r) => {
-        if (!alive) return;
-        setMs(Math.round(performance.now() - t0));
-        setRes(r);
-      });
+    const t = setTimeout(async () => {
+      const first = await searchDict(query);
+      if (!alive) return;
+      setRes(first);
+      setMore(true);
+      // Từ ít gặp tìm sau, nối vào cuối danh sách.
+      const rest = await searchDictExt(query).catch(() => []);
+      if (!alive) return;
+      const seen = new Set(first.map((r) => r.key));
+      setRes([...first, ...rest.filter((r) => !seen.has(r.key))].slice(0, 100));
+      setMore(false);
     }, 180);
     return () => {
       alive = false;
@@ -138,17 +172,17 @@ function DictTab({ query }: { query: string }) {
   if (!res)
     return (
       <p className="py-6 text-center text-sm text-muted">
-        Từ điển offline: hơn 22.000 từ thông dụng (JMdict) và 7.800 từ JLPT.
+        Hơn 219.000 mục từ. Gõ được <i>taberu</i>, 食べる hoặc <i>ăn</i>.
         <br />
-        Ví dụ: <i>taberu</i>, 食べる, <i>ăn</i>.
+        Lần đầu cần mạng để tải phần từ ít gặp, sau đó tra được khi không có mạng.
       </p>
     );
   return (
     <>
       <p className="text-xs text-muted">
-        {res.length} kết quả · {ms} ms
+        {res.length ? `${res.length} kết quả` : more ? 'Đang tìm trong từ điển đầy đủ…' : 'Không tìm thấy từ nào'}
       </p>
-      <Card className="divide-y divide-line p-0">
+      {res.length > 0 && <Card className="page-in divide-y divide-line overflow-hidden !p-0">
         {res.map((r) => {
           const inner = (
             <>
@@ -158,13 +192,13 @@ function DictTab({ query }: { query: string }) {
                 {r.jlpt && <span className="ml-auto rounded bg-accent-soft px-1.5 text-xs font-semibold text-accent">{r.jlpt.level.toUpperCase()}</span>}
               </div>
               <div className="text-sm">
-                {r.lang === 'en' && <span className="mr-1 rounded bg-line px-1 text-[10px] text-muted">EN</span>}
+                {r.lang === 'en' && <EnTag />}
                 {r.meaning}
               </div>
             </>
           );
           return r.jlpt ? (
-            <Link key={r.key} to={`/word/${r.jlpt.level}/${r.jlpt.word.id}`} className="block px-4 py-3 active:bg-line/50">
+            <Link key={r.key} to={`/word/${r.jlpt.level}/${r.jlpt.word.id}`} className="row-tap block px-4 py-3">
               {inner}
             </Link>
           ) : (
@@ -172,14 +206,14 @@ function DictTab({ query }: { query: string }) {
               <div className="min-w-0 flex-1">{inner}</div>
               <Link
                 to={`/add?w=${encodeURIComponent(r.word)}&r=${encodeURIComponent(r.reading)}&m=${encodeURIComponent(r.meaning.split(' | ')[0])}`}
-                className="shrink-0 rounded-lg border border-line px-2 py-1 text-xs text-accent"
+                className={`${smallBtn} text-accent`}
               >
-                + Từ của tôi
+                Lưu từ
               </Link>
             </div>
           );
         })}
-      </Card>
+      </Card>}
     </>
   );
 }

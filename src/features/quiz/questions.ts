@@ -4,6 +4,7 @@ import { stripFurigana, type GrammarPoint, type KanjiEntry, type Word } from '..
 import { moras, patternOf, PATTERN_LABEL, type PitchPattern } from '../../lib/pitch';
 import type { QuizMode } from '../../store/settings';
 import type { StudyItem } from '../decks/decks';
+import { kanjiDecoys, sameMeaning, wordDecoys } from './decoys';
 import { makeQuestion, shuffle, type Rng } from './quiz';
 import { isRomajiCorrect } from './romaji';
 
@@ -87,7 +88,7 @@ export function makeGQ(item: StudyItem, pool: StudyItem[], mode: QuizMode, edits
       const r = rng();
       const types = ['word-meaning', 'meaning-word', 'listen', ...(hasKanji && mode !== 'choice' ? ['reading', 'reading'] : [])];
       const type = mode === 'typing' && hasKanji ? 'reading' : types[Math.floor(r * types.length)];
-      const others = pick(words, 8, (x) => x.id === w.id || x.w === w.w, rng);
+      const others = wordDecoys(w, words, 8, rng);
       if (type === 'reading')
         return {
           instruction: 'Gõ cách đọc (romaji tự đổi thành kana)',
@@ -117,7 +118,7 @@ export function makeGQ(item: StudyItem, pool: StudyItem[], mode: QuizMode, edits
       const k = item.kanji;
       const all = pool.flatMap((p) => (p.kind === 'kanji' ? [p.kanji] : []));
       const label = (x: KanjiEntry) => [x.hv, kanjiMeaning(x, edits)].filter(Boolean).join(' – ');
-      const others = pick(all, 8, (x) => x.c === k.c, rng);
+      const others = kanjiDecoys(k, all, 8, rng);
       const reveal = { main: `${k.c} ${k.hv}`, jp: true, detail: `${kanjiMeaning(k, edits)} · On: ${k.on.join('、') || '–'} · Kun: ${k.kun.join('、') || '–'}` };
       if (rng() < 0.6)
         return {
@@ -140,7 +141,7 @@ export function makeGQ(item: StudyItem, pool: StudyItem[], mode: QuizMode, edits
       const g = item.grammar;
       const all = pool.flatMap((p) => (p.kind === 'grammar' ? [p.grammar] : []));
       const reveal = { main: g.p, jp: true, detail: grammarMeaning(g, edits) };
-      const others = pick(all, 8, (x) => x.id === g.id, rng);
+      const others = pick(all, 8, (x) => x.id === g.id || sameMeaning(grammarMeaning(x), grammarMeaning(g)), rng);
       // Điền vào chỗ trống: tìm mẫu trong câu ví dụ.
       const ex = shuffle(g.ex, rng).find((e) => grammarCores(g.p).some((c) => e.ja.includes(c)));
       if (ex && rng() < 0.7) {
@@ -182,6 +183,34 @@ export function makeGQ(item: StudyItem, pool: StudyItem[], mode: QuizMode, edits
       };
     }
   }
+}
+
+/**
+ * Câu hỏi khó hơn cho vòng cuối bài: gõ cách đọc, điền từ vào câu, nghe. Khác vòng luyện (trắc nghiệm nghĩa)
+ * để phải tự nhớ lại chứ không chỉ nhận mặt.
+ */
+export function makeFinalGQ(item: StudyItem, pool: StudyItem[], edits: Edits, rng: Rng = Math.random): GQ {
+  if (item.kind === 'kana') return makeGQ(item, pool, rng() < 0.6 ? 'typing' : 'choice', edits, rng);
+  if (item.kind !== 'word') return makeGQ(item, pool, 'mixed', edits, rng);
+  const w = item.word;
+  const ex = shuffle(w.ex, rng).find((e) => e.ja.includes(w.w));
+  const r = rng();
+  if (ex && r < 0.45) {
+    const words = pool.flatMap((p) => (p.kind === 'word' && p.word.id !== w.id ? [p.word] : []));
+    const same = words.filter((x) => x.pos[0] === w.pos[0] && !ex.ja.includes(x.w));
+    const others = [...shuffle(same, rng), ...shuffle(words.filter((x) => !ex.ja.includes(x.w)), rng)];
+    const options = choiceOptions({ id: w.id, label: w.w, jp: true }, others.map((o) => ({ id: o.id, label: o.w, jp: true })), rng);
+    if (options.length >= 3)
+      return {
+        instruction: 'Chọn từ điền vào chỗ trống',
+        prompt: { text: ex.ja.replace(w.w, '＿＿'), jp: true, sub: ex.vi ?? ex.en },
+        options,
+        answerId: w.id,
+        reveal: { main: ex.ja, jp: true, detail: `${w.w}（${w.r}）: ${wordMeaning(w, edits)}` },
+        speak: ex.ja,
+      };
+  }
+  return makeGQ(item, pool, w.w !== w.r && r < 0.8 ? 'typing' : 'choice', edits, rng);
 }
 
 export { stripFurigana };

@@ -1,4 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
+import { askText } from '../../components/overlay';
 import { db } from '../../db';
 import type { Edits } from '../quiz/questions';
 
@@ -26,8 +27,8 @@ export function Editable({ editKey, text, edits, className = '', label = 'nội 
     <span className={className}>
       {value}
       <button
-        onClick={() => void saveEdit(editKey, window.prompt(`Sửa ${label} (để trống để dùng lại bản gốc):`, value))}
-        className="ml-1.5 inline-flex translate-y-[-1px] items-center rounded-md px-1 text-xs text-muted underline decoration-dotted"
+        onClick={() => void askText({ title: `Sửa ${label}`, text: 'Để trống để dùng lại bản gốc.', value }).then((v) => saveEdit(editKey, v))}
+        className="relative ml-1.5 inline-flex translate-y-[-1px] before:absolute before:-inset-x-3 before:-inset-y-3.5 items-center rounded-md px-1 text-xs text-muted underline decoration-dotted"
         aria-label={`Sửa ${label}`}
       >
         {edited ? 'đã sửa' : 'Sửa'}

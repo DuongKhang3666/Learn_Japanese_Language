@@ -1,0 +1,346 @@
+// Bài đọc N4 (AI viết).
+#n4-4|朝型の生活|Lối sống dậy sớm
+私は前は夜遅くまで起きていて、朝起きるのが苦手でした。しかし、去年から朝五時に起きるようにしています。朝は静かなので、勉強に集中できます。一時間勉強してから、ゆっくり朝ご飯を食べます。夜は十時になると眠くなります。友達と夜遊びに行けなくなったのは残念ですが、体の調子はとてもよくなりました。
+Trước đây tôi hay thức khuya và rất ngại dậy sớm. Nhưng từ năm ngoái tôi cố gắng dậy lúc năm giờ sáng. Buổi sáng yên tĩnh nên tôi tập trung học được. Học một tiếng rồi tôi thong thả ăn sáng. Tối cứ mười giờ là buồn ngủ. Tiếc là không đi chơi đêm với bạn được nữa, nhưng sức khoẻ tốt lên hẳn.
+?Vì sao người viết học buổi sáng?|Vì yên tĩnh, dễ tập trung|Vì không có thời gian tối|Vì bạn rủ|Vì trường bắt đầu sớm
+?Điều gì khiến người viết thấy tiếc?|Không đi chơi đêm với bạn được|Phải ăn sáng nhanh|Sức khoẻ kém đi|Ngủ ít hơn
+#n4-5|お弁当|Cơm hộp
+会社の近くの店は昼になるととても込みます。それに毎日外で食べると、お金がかかります。そこで、先月からお弁当を作り始めました。前の日の晩ご飯を多めに作って、残りを入れるだけなので簡単です。一か月で一万円ぐらい節約できました。同僚に「おいしそうですね」と言われるのも、ちょっとうれしいです。
+Quán ăn gần công ty cứ đến trưa là rất đông. Hơn nữa ngày nào cũng ăn ngoài thì tốn tiền. Vì vậy từ tháng trước tôi bắt đầu làm cơm hộp. Chỉ cần nấu bữa tối hôm trước nhiều hơn một chút rồi cho phần còn lại vào nên rất đơn giản. Một tháng tôi tiết kiệm được khoảng mười nghìn yên. Được đồng nghiệp khen "trông ngon nhỉ" cũng hơi vui.
+?Người viết làm cơm hộp thế nào?|Dùng phần thừa của bữa tối hôm trước|Dậy sớm nấu|Mua ở siêu thị|Nhờ mẹ làm
+?Một tháng tiết kiệm được khoảng bao nhiêu?|10.000 yên|1.000 yên|100.000 yên|5.000 yên
+#n4-6|道に迷った日|Ngày lạc đường
+先週、友達の新しい家に行くとき、道に迷ってしまいました。携帯の電池が切れて、地図も見られませんでした。困っていると、犬を連れた男の人が声をかけてくれました。住所を見せると、その人は「近いから、一緒に行きましょう」と言って、家の前まで案内してくれました。お礼を言う前に、その人は行ってしまいました。
+Tuần trước, khi đến nhà mới của bạn, tôi bị lạc đường. Điện thoại hết pin nên không xem được bản đồ. Đang lúng túng thì một người đàn ông dắt chó bắt chuyện. Tôi cho xem địa chỉ, người đó nói "Gần thôi, để tôi đi cùng" và dẫn đến tận trước nhà. Tôi chưa kịp cảm ơn thì người ấy đã đi mất.
+?Vì sao không xem được bản đồ?|Điện thoại hết pin|Quên điện thoại|Không có mạng|Bản đồ sai
+?Người đàn ông đã làm gì?|Dẫn đến tận nhà|Vẽ bản đồ|Cho mượn điện thoại|Gọi taxi
+#n4-7|図書館からのお知らせ|Thông báo từ thư viện
+いつも図書館をご利用いただき、ありがとうございます。来月五日から十日まで、本の整理のため休館します。その間、本を借りることはできませんが、入口の箱に本を返すことはできます。また、休館の前の日までに借りた本は、いつもより一週間長く借りられます。ご不便をおかけしますが、よろしくお願いします。
+Cảm ơn quý vị đã luôn sử dụng thư viện. Từ mùng năm đến mùng mười tháng sau, thư viện đóng cửa để sắp xếp sách. Trong thời gian đó không mượn sách được nhưng có thể trả sách vào thùng ở lối vào. Ngoài ra, sách mượn trước ngày đóng cửa được mượn dài hơn bình thường một tuần. Mong quý vị thông cảm vì sự bất tiện.
+?Vì sao thư viện đóng cửa?|Để sắp xếp sách|Để sửa nhà|Vì nghỉ lễ|Vì thiếu người
+?Trong thời gian đóng cửa có thể làm gì?|Trả sách vào thùng|Mượn sách|Đọc sách bên trong|Dùng máy tính
+#n4-8|ペットを飼う|Nuôi thú cưng
+子供のころから犬を飼いたかったのですが、アパートでは飼うことができませんでした。今年、ペットを飼ってもいいアパートに引っ越して、やっと犬を飼い始めました。毎朝散歩に行かなければならないので、早く起きるようになりました。病院のお金もかかります。大変ですが、家に帰ると喜んで走ってくる犬を見ると、疲れを忘れます。
+Từ nhỏ tôi đã muốn nuôi chó nhưng ở căn hộ thì không nuôi được. Năm nay tôi chuyển đến căn hộ cho phép nuôi thú cưng và cuối cùng cũng nuôi được chó. Sáng nào cũng phải dắt đi dạo nên tôi dậy sớm hơn. Tiền thú y cũng tốn. Vất vả thật, nhưng về nhà thấy nó mừng rỡ chạy ra là tôi quên hết mệt.
+?Vì sao trước đây không nuôi chó?|Căn hộ không cho phép|Không thích chó|Không có tiền|Gia đình phản đối
+?Cuộc sống thay đổi thế nào?|Dậy sớm hơn|Ngủ nhiều hơn|Ít tốn tiền hơn|Không về nhà muộn
+#n4-9|母の誕生日|Sinh nhật mẹ
+母の誕生日に、兄弟三人で料理を作ることにしました。兄は魚を焼き、妹はサラダを作り、私はケーキを担当しました。ケーキは初めてだったので、うまく膨らみませんでした。私はがっかりしましたが、母は「今まで食べた中で一番おいしい」と言って、全部食べてくれました。来年はもっと上手に作れるように練習するつもりです。
+Sinh nhật mẹ, ba anh em tôi quyết định nấu ăn. Anh trai nướng cá, em gái làm salad, tôi phụ trách bánh kem. Vì là lần đầu làm bánh nên nó không nở đẹp. Tôi thất vọng nhưng mẹ nói "Ngon nhất trong những cái mẹ từng ăn" và ăn hết. Tôi định sẽ luyện tập để năm sau làm khéo hơn.
+?Người viết làm món gì?|Bánh kem|Cá nướng|Salad|Súp
+?Mẹ phản ứng thế nào?|Khen ngon và ăn hết|Thất vọng|Ăn một chút|Cười vì bánh hỏng
+#n4-10|電車の遅れ|Tàu trễ
+今朝、大雪のために電車が一時間も遅れました。駅は人でいっぱいで、バスもタクシーも乗れませんでした。会社に電話すると、課長は「無理をしないで、家で仕事をしてもいいですよ」と言ってくれました。それで私は家に戻って、パソコンで仕事をしました。通勤の時間がないと、仕事が早く終わることに気がつきました。
+Sáng nay vì tuyết lớn mà tàu trễ tới một tiếng. Nhà ga đông nghịt, xe buýt lẫn taxi đều không lên được. Tôi gọi đến công ty, trưởng phòng bảo "Đừng cố quá, làm việc ở nhà cũng được". Thế là tôi về nhà làm việc bằng máy tính. Tôi nhận ra khi không mất thời gian đi lại thì công việc xong sớm hơn.
+?Vì sao tàu trễ?|Vì tuyết lớn|Vì tai nạn|Vì bão|Vì hỏng máy
+?Người viết nhận ra điều gì?|Không phải đi lại thì việc xong sớm|Ở nhà khó tập trung|Trưởng phòng khó tính|Taxi tiện hơn
+#n4-11|ホームステイ|Ở nhà người bản xứ
+私は夏休みに二週間、北海道の農家にホームステイしました。朝四時半に起きて、牛の世話を手伝いました。最初は牛が怖かったのですが、三日目には名前を覚えて、触れるようになりました。お父さんは無口でしたが、別れるとき「また来なさい」と言って、手作りのチーズを持たせてくれました。
+Kỳ nghỉ hè tôi ở homestay hai tuần tại một nhà nông ở Hokkaido. Tôi dậy lúc bốn rưỡi sáng và giúp chăm bò. Lúc đầu tôi sợ bò, nhưng đến ngày thứ ba thì đã nhớ tên và chạm vào được. Ông chủ nhà ít nói, nhưng lúc chia tay ông bảo "Lại đến nhé" và cho tôi mang về phô mai nhà làm.
+?Người viết giúp việc gì?|Chăm bò|Trồng lúa|Làm phô mai|Nấu ăn
+?Ông chủ nhà là người thế nào?|Ít nói nhưng ấm áp|Hay nói|Khó tính|Hay giận
+#n4-12|禁煙|Bỏ thuốc lá
+父は三十年間たばこを吸っていました。家族が何度やめてほしいと言っても、やめませんでした。ところが、去年孫が生まれると、すぐにたばこをやめました。「孫に臭いと言われたくないから」だそうです。最初の一か月はいらいらしていましたが、今は食事がおいしくなったと喜んでいます。
+Bố tôi hút thuốc suốt ba mươi năm. Dù gia đình bao lần xin bố bỏ, bố cũng không bỏ. Vậy mà năm ngoái khi có cháu, bố bỏ thuốc ngay. Nghe nói là "vì không muốn bị cháu chê hôi". Tháng đầu bố hay cáu, nhưng giờ bố mừng vì ăn thấy ngon hơn.
+?Vì sao bố bỏ thuốc?|Vì có cháu|Vì bị bệnh|Vì thuốc đắt|Vì mẹ giận
+?Bây giờ bố cảm thấy gì?|Ăn ngon hơn|Hay cáu|Muốn hút lại|Mệt hơn
+#n4-13|地震の準備|Chuẩn bị cho động đất
+日本は地震が多い国です。いつ大きい地震が起きるかわかりませんから、普段から準備しておくことが大切です。水と食べ物は三日分以上用意しておきましょう。寝る部屋には背の高い家具を置かないほうが安全です。また、家族と連絡が取れなくなったとき、どこで会うかを決めておくと安心です。
+Nhật Bản là nước nhiều động đất. Không biết khi nào động đất lớn xảy ra nên chuẩn bị sẵn từ lúc bình thường là rất quan trọng. Hãy chuẩn bị nước và thức ăn cho ít nhất ba ngày. Phòng ngủ không nên đặt đồ đạc cao thì an toàn hơn. Ngoài ra nên quyết định trước với gia đình sẽ gặp nhau ở đâu khi mất liên lạc.
+?Nên chuẩn bị nước và thức ăn cho mấy ngày?|Ít nhất 3 ngày|1 ngày|1 tuần|1 tháng
+?Phòng ngủ nên thế nào?|Không đặt đồ đạc cao|Đặt nhiều đồ|Ở tầng cao|Không có cửa sổ
+#n4-14|フリーマーケット|Chợ đồ cũ
+日曜日、公園のフリーマーケットに参加しました。着なくなった服や読み終わった本を並べました。最初はなかなか売れませんでしたが、値段を下げると急に売れ始めました。小さい女の子が、私が子供のとき大切にしていた人形を買ってくれました。お金は少しだけでしたが、物を捨てるよりずっと気持ちがいいと思いました。
+Chủ nhật tôi tham gia chợ đồ cũ ở công viên. Tôi bày quần áo không mặc nữa và sách đã đọc xong. Ban đầu mãi không bán được, nhưng hạ giá thì bỗng bán chạy. Một bé gái mua con búp bê tôi từng nâng niu hồi nhỏ. Tiền chỉ được chút ít nhưng tôi thấy dễ chịu hơn vứt đồ đi nhiều.
+?Khi nào đồ bắt đầu bán chạy?|Khi hạ giá|Khi trời nắng|Khi gần tối|Khi bày sách ra
+?Bé gái mua gì?|Búp bê|Sách|Quần áo|Đồ chơi mới
+#n4-15|敬語|Kính ngữ
+日本語の勉強で一番難しいのは敬語です。先日、会社で部長に「コーヒーを飲みたいですか」と聞いてしまいました。後で先輩が「コーヒーはいかがですか、のほうがいいよ」と教えてくれました。意味は同じでも、言い方で印象が変わります。それからは、テレビやお店で使われている敬語をメモするようにしています。
+Trong việc học tiếng Nhật, khó nhất là kính ngữ. Hôm trước ở công ty tôi lỡ hỏi trưởng bộ phận "Anh có muốn uống cà phê không?". Sau đó đàn anh chỉ cho tôi nên nói "Mời anh dùng cà phê ạ?". Nghĩa như nhau nhưng cách nói làm ấn tượng khác đi. Từ đó tôi cố ghi lại kính ngữ dùng trên tivi và ở cửa hàng.
+?Ai chỉ cho người viết cách nói đúng?|Đàn anh|Trưởng bộ phận|Giáo viên|Nhân viên cửa hàng
+?Bây giờ người viết làm gì để học kính ngữ?|Ghi lại kính ngữ nghe được|Đọc sách ngữ pháp|Đi học thêm|Hỏi trưởng bộ phận
+#n4-16|自動販売機|Máy bán hàng tự động
+日本には自動販売機がたくさんあります。飲み物だけでなく、パンや花、傘を売っている機械もあります。冬になると、同じ機械で温かい飲み物も買えます。外国から来た友達は、夜遅く静かな道で光っている機械を見て、「どうして壊されないの」と驚いていました。日本が安全な国だということがわかる例の一つかもしれません。
+Nhật Bản có rất nhiều máy bán hàng tự động. Không chỉ đồ uống mà còn có máy bán bánh mì, hoa, ô. Đến mùa đông, cùng máy đó có thể mua đồ uống nóng. Người bạn nước ngoài của tôi thấy cái máy sáng đèn trên con đường vắng đêm khuya đã ngạc nhiên hỏi "Sao không bị phá nhỉ?". Có lẽ đó là một ví dụ cho thấy Nhật là nước an toàn.
+?Bạn nước ngoài ngạc nhiên vì điều gì?|Máy không bị phá|Máy đắt|Máy nhiều đồ uống|Máy to
+?Mùa đông có gì khác?|Mua được đồ uống nóng|Máy không hoạt động|Chỉ bán bánh mì|Giá đắt hơn
+#n4-17|祖父の畑|Mảnh ruộng của ông
+祖父は八十歳ですが、今も畑で野菜を作っています。朝早く起きて、水をやり、草を取ります。「体を動かしていないと病気になる」といつも言っています。夏になると、トマトやきゅうりを送ってくれます。形は悪いですが、店のものより味が濃いです。今年の夏は、私も手伝いに行こうと思っています。
+Ông tôi tám mươi tuổi nhưng giờ vẫn trồng rau ngoài ruộng. Ông dậy sớm, tưới nước, nhổ cỏ. Ông luôn nói "Không vận động là sinh bệnh". Đến mùa hè ông gửi cà chua, dưa chuột cho tôi. Hình dáng xấu nhưng vị đậm hơn đồ ở cửa hàng. Hè này tôi cũng định về giúp ông.
+?Rau của ông thế nào?|Xấu mã nhưng vị đậm|Đẹp nhưng nhạt|Đắt|Giống ở cửa hàng
+?Hè này người viết định làm gì?|Về giúp ông|Bán rau|Đi du lịch|Trồng rau ở nhà
+#n4-18|美容院|Tiệm làm tóc
+初めて日本の美容院へ行きました。どう言えばいいかわからなかったので、雑誌の写真を見せて「こんな感じにしてください」と頼みました。美容師さんは「短くなりますが、大丈夫ですか」と何度も聞いてくれました。終わった後、肩のマッサージまでしてくれて驚きました。少し高かったですが、また行きたいです。
+Tôi lần đầu đến tiệm làm tóc ở Nhật. Vì không biết nói thế nào nên tôi đưa ảnh trong tạp chí và nhờ "Làm cho tôi kiểu như thế này". Thợ hỏi đi hỏi lại "Sẽ ngắn đấy, có được không ạ?". Xong xuôi còn được xoa bóp vai làm tôi ngạc nhiên. Hơi đắt nhưng tôi muốn đi nữa.
+?Người viết giải thích kiểu tóc bằng cách nào?|Cho xem ảnh trong tạp chí|Vẽ hình|Nhờ bạn dịch|Viết ra giấy
+?Điều gì làm người viết ngạc nhiên?|Được xoa bóp vai|Giá rẻ|Tóc quá ngắn|Phải chờ lâu
+#n4-19|健康診断|Khám sức khoẻ
+会社の健康診断で、先生に「少し太りましたね」と言われました。最近、仕事が忙しくて運動していませんでした。甘い飲み物もよく飲んでいました。それで、エレベーターを使わないで階段を上ることにしました。飲み物も水かお茶に変えました。三か月後、体重が四キロ減って、階段を上っても疲れなくなりました。
+Trong đợt khám sức khoẻ của công ty, bác sĩ bảo tôi "Anh hơi béo lên nhỉ". Dạo này bận việc nên tôi không vận động. Tôi còn hay uống đồ ngọt. Vì thế tôi quyết định không dùng thang máy mà leo cầu thang bộ. Đồ uống cũng đổi thành nước hoặc trà. Ba tháng sau tôi giảm bốn cân và leo cầu thang không còn mệt.
+?Người viết đã đổi điều gì?|Leo cầu thang và uống nước, trà|Chạy bộ mỗi sáng|Không ăn tối|Đi bơi
+?Sau ba tháng thế nào?|Giảm 4 cân|Giảm 3 cân|Tăng cân|Không đổi
+#n4-20|花火大会|Lễ hội pháo hoa
+昨日の花火大会には、十万人が集まったそうです。私たちは場所を取るために、昼の三時から川の近くに座っていました。待っている間、知らない家族と話して、お菓子を分け合いました。花火が始まると、みんな静かになりました。帰りの駅は人が多すぎて、電車に乗るまで一時間もかかりましたが、行ってよかったです。
+Nghe nói lễ hội pháo hoa hôm qua có một trăm nghìn người đến. Để giữ chỗ, chúng tôi ngồi gần sông từ ba giờ chiều. Trong lúc đợi, chúng tôi nói chuyện với một gia đình không quen và chia bánh kẹo cho nhau. Khi pháo hoa bắt đầu, ai cũng im lặng. Lúc về ga quá đông nên mất cả tiếng mới lên được tàu, nhưng tôi thấy đi là đúng.
+?Vì sao họ đến từ ba giờ?|Để giữ chỗ|Để ăn trưa|Vì nhầm giờ|Để bơi
+?Lúc về có gì vất vả?|Chờ một tiếng mới lên được tàu|Mưa to|Lạc đường|Hết tàu
+#n4-21|日本の学校の掃除|Dọn vệ sinh ở trường Nhật
+日本の小学校では、子供たちが自分で教室を掃除します。毎日、昼休みの後に十五分ぐらい、床をふいたり、窓をきれいにしたりします。外国の人は「掃除の会社に頼まないのですか」と聞くことがあります。しかし、自分で掃除をすると、汚さないように気をつけるようになります。これも大切な教育だと考えられています。
+Ở trường tiểu học Nhật, trẻ em tự dọn lớp học. Mỗi ngày sau giờ nghỉ trưa khoảng mười lăm phút các em lau sàn, lau cửa sổ. Người nước ngoài đôi khi hỏi "Không thuê công ty vệ sinh sao?". Nhưng khi tự dọn, các em sẽ chú ý để không làm bẩn. Việc này được coi là một phần giáo dục quan trọng.
+?Trẻ em dọn vệ sinh khi nào?|Sau giờ nghỉ trưa|Buổi sáng|Trước khi về|Cuối tuần
+?Tự dọn vệ sinh có lợi gì?|Biết giữ gìn không làm bẩn|Tiết kiệm tiền điện|Khoẻ hơn|Được nghỉ học
+#n4-22|留学を決める|Quyết định du học
+大学三年生のとき、留学しようかどうか迷っていました。言葉も心配だったし、お金も足りませんでした。先生に相談すると、「行かないで後悔するより、行って苦労するほうがいい」と言われました。その言葉で決心して、一年間アルバイトをしてお金をためました。今、東京で勉強しています。苦労は多いですが、後悔はしていません。
+Hồi năm ba đại học, tôi phân vân không biết có nên đi du học không. Tôi lo về ngôn ngữ, tiền cũng không đủ. Khi hỏi thầy, thầy nói "Đi mà vất vả còn hơn không đi rồi hối hận". Nhờ câu đó tôi quyết tâm, làm thêm một năm để dành tiền. Giờ tôi đang học ở Tokyo. Vất vả nhiều nhưng tôi không hối hận.
+?Thầy khuyên điều gì?|Đi mà vất vả còn hơn hối hận vì không đi|Nên ở lại học|Nên để dành tiền trước|Nên học tiếng trước
+?Người viết chuẩn bị tiền thế nào?|Làm thêm một năm|Vay thầy|Xin bố mẹ|Nhận học bổng
+#n4-23|宅配便|Dịch vụ giao hàng
+昨日、家に帰ると、ドアに紙が入っていました。荷物を届けに来たけれど、留守だったので持って帰ったと書いてありました。紙に書いてある番号に電話すると、届ける日と時間を選べました。今日の夜八時から九時を選ぶと、八時ちょうどに来てくれました。箱の中は、母が送ってくれた国の調味料でした。
+Hôm qua về nhà tôi thấy có tờ giấy ở cửa. Trên đó ghi là đã đến giao hàng nhưng vắng nhà nên mang về. Tôi gọi vào số trên giấy và chọn được ngày giờ giao. Tôi chọn tối nay từ tám đến chín giờ thì đúng tám giờ họ đến. Trong thùng là gia vị quê nhà mẹ gửi cho.
+?Vì sao hàng bị mang về?|Vì không có ai ở nhà|Vì sai địa chỉ|Vì chưa trả tiền|Vì muộn quá
+?Trong thùng có gì?|Gia vị quê nhà|Quần áo|Sách|Bánh kẹo
+#n4-24|カラオケ|Karaoke
+同僚に誘われて、カラオケに行きました。私は歌が下手なので、行きたくなかったのですが、断れませんでした。みんなが歌った後、「次はリンさんの番」と言われて、国の歌を歌いました。言葉がわからないのに、みんな手をたたいてくれました。上手に歌うことより、一緒に楽しむことが大切なのだと思いました。
+Được đồng nghiệp rủ, tôi đi karaoke. Tôi hát dở nên không muốn đi nhưng không từ chối được. Mọi người hát xong, nghe bảo "Đến lượt Linh", tôi hát một bài nước mình. Dù không hiểu lời, mọi người vẫn vỗ tay. Tôi nghĩ việc cùng vui quan trọng hơn việc hát hay.
+?Vì sao Linh không muốn đi?|Vì hát dở|Vì mệt|Vì tốn tiền|Vì muộn
+?Linh rút ra điều gì?|Cùng vui quan trọng hơn hát hay|Nên luyện hát|Nên từ chối|Bài hát Nhật khó
+#n4-25|古い写真|Bức ảnh cũ
+引き出しを整理していたら、古い写真が出てきました。小学生の私が、泣きながら自転車に乗っている写真です。父が後ろで笑っています。あの日、私は何度も転びました。もうやめたいと言うと、父は「あと一回だけ」と言いました。その一回で、私は一人で乗れるようになったのです。写真を見て、父に電話したくなりました。
+Đang dọn ngăn kéo thì tôi thấy một bức ảnh cũ. Trong ảnh tôi hồi tiểu học vừa khóc vừa đi xe đạp. Bố đứng sau đang cười. Hôm đó tôi ngã bao nhiêu lần. Khi tôi nói muốn bỏ, bố bảo "Chỉ một lần nữa thôi". Chính lần đó tôi đã tự đi được. Nhìn ảnh, tôi muốn gọi điện cho bố.
+?Trong ảnh người viết đang làm gì?|Vừa khóc vừa đi xe đạp|Chơi với bố|Ngã trong vườn|Cười
+?"Chỉ một lần nữa" dẫn đến điều gì?|Người viết tự đi được xe|Người viết bị thương|Người viết bỏ cuộc|Bố giận
+#n4-26|節電|Tiết kiệm điện
+今年の夏は電気代がとても高くなりました。それで家族で節電を始めました。使っていない部屋の電気は消して、エアコンは二十八度にします。洗濯は週に三回だけにしました。弟は「暑い」と文句を言っていましたが、先月より三千円安くなったので、そのお金でアイスクリームを買ったら、文句を言わなくなりました。
+Hè năm nay tiền điện tăng rất cao. Vì vậy cả nhà bắt đầu tiết kiệm điện. Tắt đèn phòng không dùng, để điều hoà hai mươi tám độ. Giặt đồ chỉ ba lần một tuần. Em trai phàn nàn "Nóng quá", nhưng vì rẻ hơn tháng trước ba nghìn yên nên chúng tôi lấy tiền đó mua kem, thế là em hết phàn nàn.
+?Gia đình KHÔNG làm điều gì?|Bỏ hẳn điều hoà|Tắt đèn phòng trống|Giảm số lần giặt|Để điều hoà 28 độ
+?Vì sao em trai hết phàn nàn?|Vì được mua kem|Vì trời mát|Vì điều hoà mới|Vì bị mắng
+#n4-27|日本の結婚式|Đám cưới Nhật
+先月、会社の先輩の結婚式に招待されました。何を着ていけばいいのか、お金はいくら包めばいいのか、わからないことばかりでした。同僚に聞くと、お祝いは三万円で、新しいお札を入れると教えてくれました。二で割れる数は「別れる」を思わせるので、避けるのだそうです。式では先輩の手紙にみんなが泣きました。
+Tháng trước tôi được mời dự đám cưới của đàn anh ở công ty. Nên mặc gì, bỏ phong bì bao nhiêu, toàn điều tôi không biết. Hỏi đồng nghiệp thì được chỉ là tiền mừng ba mươi nghìn yên và bỏ tờ tiền mới. Nghe nói người ta tránh số chia hết cho hai vì gợi đến "chia lìa". Trong lễ, mọi người đều khóc khi nghe lá thư của đàn anh.
+?Vì sao tránh số chia hết cho hai?|Vì gợi đến chia lìa|Vì khó đổi tiền|Vì ít quá|Vì quy định của công ty
+?Nên bỏ tiền thế nào?|Tờ tiền mới|Tiền xu|Tờ tiền cũ|Tiền nước mình
+#n4-28|テレビを捨てた|Bỏ tivi
+私の部屋にはテレビがありません。半年前に捨てました。前は家に帰るとすぐテレビをつけて、何時間も見ていました。特に見たい番組があったわけではありません。テレビがなくなってから、本を読む時間が増えました。ニュースは携帯で読みます。友達との話題に困ることもありますが、もう一度買うつもりはありません。
+Phòng tôi không có tivi. Tôi bỏ nó nửa năm trước. Trước kia cứ về nhà là tôi bật tivi ngay và xem hàng tiếng đồng hồ. Không phải vì có chương trình nào đặc biệt muốn xem. Từ khi không còn tivi, tôi có nhiều thời gian đọc sách hơn. Tin tức thì đọc trên điện thoại. Đôi khi khó tìm chuyện để nói với bạn, nhưng tôi không định mua lại.
+?Trước đây người viết xem tivi thế nào?|Xem hàng giờ dù không có gì muốn xem|Chỉ xem tin tức|Ít khi xem|Xem với bạn
+?Đôi khi có khó khăn gì?|Khó tìm chuyện để nói với bạn|Không biết tin tức|Buồn chán|Không ngủ được
+#n4-29|料理の失敗|Nấu ăn thất bại
+友達を家に呼んで、カレーを作りました。ところが、砂糖と塩を間違えて入れてしまいました。一口食べて、友達は変な顔をしました。捨てるしかないと思いましたが、友達が「牛乳とじゃがいもを足してみよう」と言いました。やってみると、不思議なことに食べられる味になりました。今では二人の笑い話になっています。
+Tôi mời bạn đến nhà và nấu cà ri. Thế nhưng tôi cho nhầm muối với đường. Ăn một miếng, bạn tôi nhăn mặt. Tôi nghĩ chỉ có nước bỏ đi, nhưng bạn nói "Thử cho thêm sữa và khoai tây xem". Làm thử thì lạ thay thành ra vị ăn được. Giờ chuyện đó thành chuyện cười của hai đứa.
+?Người viết mắc lỗi gì?|Nhầm muối với đường|Để cháy|Quên gạo|Cho quá nhiều nước
+?Bạn đề nghị thêm gì?|Sữa và khoai tây|Nước và cà rốt|Đường|Thịt
+#n4-30|会議の時間|Giờ họp
+来週の会議についてお知らせします。水曜日の午後二時の予定でしたが、部長の出張のため、金曜日の午前十時に変わりました。場所は同じ三階の会議室です。資料は木曜日の夕方までにメールで送りますので、読んでから来てください。出席できない人は、木曜日の昼までに山田に連絡してください。
+Xin thông báo về cuộc họp tuần sau. Dự kiến là hai giờ chiều thứ tư, nhưng do trưởng bộ phận đi công tác nên chuyển sang mười giờ sáng thứ sáu. Địa điểm vẫn là phòng họp tầng ba. Tài liệu sẽ gửi qua email trước chiều tối thứ năm, mong mọi người đọc trước khi đến. Ai không dự được hãy báo cho Yamada trước trưa thứ năm.
+?Cuộc họp diễn ra khi nào?|10 giờ sáng thứ sáu|2 giờ chiều thứ tư|Trưa thứ năm|Chiều tối thứ năm
+?Vì sao đổi giờ?|Trưởng bộ phận đi công tác|Phòng họp hỏng|Tài liệu chưa xong|Yamada bận
+#n4-31|傘のシェア|Dùng chung ô
+急に雨が降ったとき、どうしますか。多くの人はコンビニで安い傘を買いますが、雨がやむと忘れたり、捨てたりします。日本では一年に一億本以上の傘が売られているそうです。最近、駅などで傘を借りて、別の駅で返せるサービスが始まりました。一日百円ぐらいで、ごみも減らせます。これからもっと広がるかもしれません。
+Khi trời đột nhiên mưa, bạn làm gì? Nhiều người mua ô rẻ ở cửa hàng tiện lợi, nhưng tạnh mưa thì quên hoặc vứt đi. Nghe nói mỗi năm ở Nhật bán hơn một trăm triệu chiếc ô. Gần đây có dịch vụ mượn ô ở nhà ga và trả ở ga khác. Khoảng một trăm yên một ngày và giảm được rác. Có lẽ sau này sẽ phổ biến hơn.
+?Dịch vụ mới có gì tiện?|Mượn ở ga này, trả ở ga khác|Ô miễn phí|Ô đẹp|Giao ô tận nhà
+?Dịch vụ này có lợi gì cho môi trường?|Giảm rác|Tiết kiệm nước|Giảm khói xe|Giảm tiền điện
+#n4-32|初めての面接|Buổi phỏng vấn đầu tiên
+昨日、レストランのアルバイトの面接を受けました。緊張して、自分の名前を言うとき声が小さくなってしまいました。店長は「日本語が上手ですね」と笑ってくれました。週に何日働けるか、敬語が使えるかと聞かれました。最後に「何か質問はありますか」と聞かれて、制服について質問しました。結果は三日後に電話で来るそうです。
+Hôm qua tôi đi phỏng vấn làm thêm ở nhà hàng. Tôi hồi hộp nên khi nói tên mình giọng nhỏ hẳn đi. Quản lý cười và nói "Tiếng Nhật của em giỏi nhỉ". Tôi được hỏi một tuần làm được mấy ngày, có dùng được kính ngữ không. Cuối cùng khi được hỏi "Em có câu hỏi gì không?", tôi hỏi về đồng phục. Nghe nói kết quả sẽ báo qua điện thoại sau ba ngày.
+?Người viết hỏi về điều gì?|Đồng phục|Lương|Giờ làm|Bữa ăn
+?Kết quả báo thế nào?|Qua điện thoại sau ba ngày|Qua email|Ngay hôm đó|Qua thư
+#n4-33|山の天気|Thời tiết trên núi
+山の天気は変わりやすいです。先月、友達と山に登ったとき、朝は雲一つない天気でした。それで雨具を持って行きませんでした。ところが、頂上に着くころ、急に空が暗くなって、強い雨が降り出しました。小さい小屋があったので助かりましたが、寒くて震えました。山では、晴れていても雨具を持って行くべきだと学びました。
+Thời tiết trên núi dễ thay đổi. Tháng trước, khi tôi leo núi với bạn, buổi sáng trời không một gợn mây. Vì thế chúng tôi không mang đồ đi mưa. Thế nhưng gần đến đỉnh thì trời bỗng tối sầm và mưa lớn. May mà có một cái lều nhỏ nhưng chúng tôi lạnh run. Tôi học được rằng leo núi dù trời nắng cũng nên mang đồ đi mưa.
+?Vì sao họ không mang đồ đi mưa?|Vì sáng trời rất đẹp|Vì quên|Vì nặng|Vì không có
+?Bài học rút ra là gì?|Dù nắng cũng nên mang đồ đi mưa|Không nên leo núi|Nên leo buổi chiều|Nên ở trong lều
+#n4-34|言葉の交換|Trao đổi ngôn ngữ
+私は毎週土曜日、日本人の佐藤さんと喫茶店で会います。一時間は日本語で、一時間はベトナム語で話します。佐藤さんは来年ハノイで働く予定なので、とても熱心です。最初は発音が難しくて、「{何|なに}を言っても通じない」と困っていました。今は注文したり、道を聞いたりできるようになりました。お金がかからない、いい勉強方法です。
+Mỗi thứ bảy tôi gặp anh/chị Sato, người Nhật, ở quán cà phê. Một tiếng nói tiếng Nhật, một tiếng nói tiếng Việt. Sato dự định năm sau làm việc ở Hà Nội nên rất chăm chỉ. Ban đầu phát âm khó, Sato than "Nói gì cũng không ai hiểu". Giờ đã gọi món, hỏi đường được. Đây là cách học tốt mà không tốn tiền.
+?Vì sao Sato học tiếng Việt?|Sẽ làm việc ở Hà Nội|Có bạn người Việt|Muốn du lịch|Học ở đại học
+?Bây giờ Sato làm được gì?|Gọi món và hỏi đường|Đọc báo|Dạy tiếng Việt|Viết thư
+#n4-35|眠れない夜|Đêm mất ngủ
+最近、夜なかなか眠れません。布団に入ってからも携帯を見てしまうからです。医者に相談したら、寝る一時間前から画面を見ないように言われました。代わりに、温かい牛乳を飲んだり、静かな音楽を聞いたりするといいそうです。携帯を別の部屋に置いて寝ることにしました。すると、三十分以内に眠れるようになりました。
+Dạo này ban đêm tôi mãi không ngủ được. Vì vào chăn rồi tôi vẫn xem điện thoại. Hỏi bác sĩ thì được dặn không nhìn màn hình từ một tiếng trước khi ngủ. Thay vào đó nên uống sữa nóng hoặc nghe nhạc nhẹ. Tôi quyết định để điện thoại ở phòng khác khi ngủ. Thế là tôi ngủ được trong vòng ba mươi phút.
+?Vì sao người viết mất ngủ?|Xem điện thoại trong chăn|Uống cà phê|Lo công việc|Phòng nóng
+?Người viết đã làm gì?|Để điện thoại ở phòng khác|Uống thuốc ngủ|Tập thể dục|Ngủ sớm hơn
+#n4-36|町のパン屋|Tiệm bánh trong phố
+家の近くのパン屋は、七時に開きますが、六時半にはもう人が並んでいます。一番人気があるのは塩パンで、九時までに売り切れてしまいます。店の主人は、毎朝三時に起きてパンを焼いているそうです。「お客さんがおいしいと言ってくれるから、続けられる」と話していました。大きいスーパーができても、この店はなくならないと思います。
+Tiệm bánh gần nhà tôi mở lúc bảy giờ, nhưng sáu rưỡi đã có người xếp hàng. Bán chạy nhất là bánh mì muối, đến chín giờ là hết. Nghe nói chủ tiệm mỗi sáng dậy lúc ba giờ nướng bánh. Người ấy kể "Vì khách khen ngon nên tôi làm tiếp được". Dù có siêu thị lớn mở ra, tôi nghĩ tiệm này sẽ không mất đi.
+?Bánh mì muối hết lúc nào?|Trước 9 giờ|Lúc 7 giờ|Buổi trưa|6 rưỡi
+?Điều gì giúp chủ tiệm làm tiếp?|Lời khen của khách|Tiền nhiều|Gia đình giúp|Không có đối thủ
+#n4-37|サッカーの試合|Trận bóng đá
+昨日、弟のサッカーの試合を見に行きました。弟のチームは前半に二点取られて、みんな元気がなくなりました。しかし、後半が始まると、弟がゴールを決めました。最後の一分でもう一点入って、二対二で終わりました。勝てませんでしたが、弟は「あきらめなくてよかった」と言って笑っていました。
+Hôm qua tôi đi xem trận bóng của em trai. Đội em bị ghi hai bàn trong hiệp một nên ai cũng mất tinh thần. Nhưng hiệp hai vừa bắt đầu, em trai tôi ghi bàn. Phút cuối thêm một bàn nữa, trận đấu kết thúc hai đều. Không thắng được nhưng em cười nói "May mà không bỏ cuộc".
+?Tỉ số cuối cùng là gì?|2 – 2|2 – 0|2 – 1|1 – 2
+?Em trai cảm thấy thế nào?|Vui vì không bỏ cuộc|Buồn vì không thắng|Giận đồng đội|Muốn nghỉ chơi
+#n4-38|お土産|Quà lưu niệm
+日本では、旅行に行くと、会社の人にお土産を買ってくる習慣があります。一人一人に高い物を買う必要はありません。小さいお菓子がたくさん入っている箱が人気です。一つずつ紙に包まれているので、配りやすいからです。最初は面倒だと思いましたが、お土産をきっかけに、あまり話したことがない人とも話せるようになりました。
+Ở Nhật có thói quen đi du lịch thì mua quà về cho người ở công ty. Không cần mua đồ đắt cho từng người. Hộp có nhiều bánh kẹo nhỏ được ưa chuộng. Vì từng cái được gói riêng nên dễ chia. Ban đầu tôi thấy phiền, nhưng nhờ quà mà tôi nói chuyện được với cả những người ít khi trò chuyện.
+?Vì sao hộp bánh nhỏ được ưa chuộng?|Gói riêng nên dễ chia|Rẻ nhất|Ngon nhất|Để được lâu
+?Quà lưu niệm giúp người viết điều gì?|Nói chuyện với người ít quen|Được tăng lương|Được đi du lịch|Tiết kiệm tiền
+#n4-39|自転車のルール|Luật đi xe đạp
+自転車は便利ですが、ルールを守らないと危険です。道の左側を走らなければなりません。夜は必ずライトをつけてください。傘を差しながら、または携帯を見ながら乗ってはいけません。二人で乗ることも禁止されています。事故を起こすと、大きなお金を払うこともあります。「自転車だから大丈夫」と思わないようにしましょう。
+Xe đạp tiện lợi nhưng không giữ luật thì nguy hiểm. Phải đi bên trái đường. Buổi tối nhất định phải bật đèn. Không được vừa đi vừa che ô hay xem điện thoại. Đi hai người cũng bị cấm. Gây tai nạn có khi phải trả rất nhiều tiền. Đừng nghĩ "xe đạp thôi mà, không sao".
+?Phải đi phía nào của đường?|Bên trái|Bên phải|Ở giữa|Bên nào cũng được
+?Việc nào được phép?|Bật đèn buổi tối|Che ô khi đi|Đi hai người|Xem điện thoại
+#n4-40|隣の部屋の音|Tiếng ồn phòng bên
+アパートの隣の部屋から、毎晩ギターの音が聞こえます。最初はうるさいと思って、大家さんに言おうか迷いました。ある日、廊下で隣の人に会ったので、思い切って話してみました。その人は「すみません、聞こえるとは思いませんでした」と謝って、夜九時以降は弾かないと約束してくれました。直接話してよかったと思います。
+Từ phòng bên cạnh căn hộ tôi, tối nào cũng nghe tiếng guitar. Ban đầu tôi thấy ồn và phân vân có nên nói với chủ nhà không. Một hôm gặp người hàng xóm ở hành lang, tôi đánh liều nói thử. Người đó xin lỗi "Xin lỗi, tôi không nghĩ là nghe thấy" và hứa không chơi sau chín giờ tối. Tôi nghĩ nói trực tiếp là đúng.
+?Người viết giải quyết bằng cách nào?|Nói trực tiếp với hàng xóm|Nói với chủ nhà|Viết thư|Chuyển nhà
+?Hàng xóm hứa gì?|Không chơi sau 9 giờ tối|Bỏ chơi guitar|Chuyển phòng|Chơi nhỏ hơn
+#n4-41|贈り物|Món quà
+同僚が病気で入院したので、お見舞いに行くことにしました。花屋で鉢植えの花を買おうとしたら、店の人が「お見舞いですか。それなら鉢植えはやめたほうがいいですよ」と教えてくれました。「根がつく」という言葉が、「寝つく」、つまり長く寝ることを思わせるからだそうです。結局、小さい花束と果物を持って行きました。
+Đồng nghiệp ốm nằm viện nên tôi quyết định đi thăm. Khi định mua chậu hoa ở tiệm, người bán chỉ cho tôi "Thăm bệnh ạ? Vậy thì không nên mua hoa trồng chậu". Nghe nói vì từ "bén rễ" gợi đến "nằm liệt", tức là nằm bệnh lâu. Cuối cùng tôi mang một bó hoa nhỏ và hoa quả.
+?Vì sao không nên tặng hoa chậu khi thăm bệnh?|Vì gợi đến việc nằm bệnh lâu|Vì nặng|Vì đắt|Vì bệnh viện cấm
+?Cuối cùng người viết mang gì?|Bó hoa nhỏ và hoa quả|Chậu hoa|Bánh kẹo|Sách
+#n4-42|アルバイトのメモ|Ghi chú làm thêm
+新しいアルバイトの方へ。店に着いたら、まず手を洗って、制服に着替えてください。レジを使う前に、必ず店長に声をかけてください。わからないことがあったら、一人で決めないで、近くの人に聞きましょう。遅れるときや休むときは、始まる一時間前までに電話してください。メールではいけません。
+Gửi các bạn làm thêm mới. Đến quán, trước hết hãy rửa tay và thay đồng phục. Trước khi dùng máy tính tiền nhất định phải báo quản lý. Nếu có điều không hiểu, đừng tự quyết mà hãy hỏi người gần đó. Khi đến muộn hoặc nghỉ, hãy gọi điện chậm nhất một tiếng trước giờ bắt đầu. Không được dùng email.
+?Khi muốn nghỉ phải làm gì?|Gọi điện trước ít nhất 1 tiếng|Gửi email|Nói với bạn làm cùng|Đến quán báo
+?Việc đầu tiên khi đến quán là gì?|Rửa tay|Thay đồng phục|Mở máy tính tiền|Chào khách
+#n4-43|赤ちゃんの名前|Tên em bé
+姉に赤ちゃんが生まれました。名前を決めるのに、二週間もかかりました。姉は響きがきれいな名前がいいと言い、姉の夫は漢字の意味を大切にしたいと言いました。祖母も意見を言うので、なかなか決まりませんでした。結局、「陽菜」という名前になりました。太陽のように明るい子に育ってほしいという意味だそうです。
+Chị tôi sinh em bé. Riêng việc đặt tên mất tận hai tuần. Chị muốn cái tên nghe hay, chồng chị muốn coi trọng ý nghĩa kanji. Bà cũng góp ý nên mãi không quyết được. Rốt cuộc bé tên là "Hina". Nghe nói mang nghĩa mong bé lớn lên tươi sáng như mặt trời.
+?Chồng chị coi trọng điều gì?|Ý nghĩa của kanji|Âm nghe hay|Tên ngắn|Tên của ông bà
+?Tên bé có ý nghĩa gì?|Tươi sáng như mặt trời|Đẹp như hoa|Khoẻ mạnh|Thông minh
+#n4-44|日本語のテスト|Kỳ thi tiếng Nhật
+七月の日本語能力試験を受けることにしました。あと三か月しかありません。毎日、単語を二十覚えて、電車で聞く練習をしています。読む問題は時間が足りなくなるので、時計を見ながら解くようにしています。去年は五点足りなくて不合格でした。悔しかったので、今年は絶対に合格するつもりです。
+Tôi quyết định thi năng lực tiếng Nhật tháng bảy. Chỉ còn ba tháng. Mỗi ngày tôi nhớ hai mươi từ và luyện nghe trên tàu. Phần đọc hay thiếu thời gian nên tôi vừa làm vừa nhìn đồng hồ. Năm ngoái tôi trượt vì thiếu năm điểm. Vì ấm ức nên năm nay tôi nhất định sẽ đỗ.
+?Vì sao người viết vừa làm vừa nhìn đồng hồ?|Vì phần đọc hay thiếu giờ|Vì muốn nghỉ sớm|Vì phần nghe khó|Vì thầy yêu cầu
+?Năm ngoái kết quả thế nào?|Trượt, thiếu 5 điểm|Đỗ sát điểm|Không thi|Đỗ cao
+#n4-45|水族館の仕事|Công việc ở thuỷ cung
+私は水族館で働いています。魚に餌をやったり、水槽を掃除したりします。お客さんの前では楽しそうに見えますが、冬の水は冷たくて、手が動かなくなることもあります。それでも、子供たちが目を丸くして魚を見ているのを見ると、この仕事を選んでよかったと思います。将来は、海の生き物を守る仕事にも関わりたいです。
+Tôi làm việc ở thuỷ cung. Tôi cho cá ăn, lau bể. Trước mặt khách trông có vẻ vui, nhưng nước mùa đông lạnh, có khi tay không cử động được. Dù vậy khi thấy trẻ con tròn mắt ngắm cá, tôi thấy chọn công việc này là đúng. Sau này tôi cũng muốn tham gia công việc bảo vệ sinh vật biển.
+?Khó khăn của công việc là gì?|Nước mùa đông lạnh|Khách khó tính|Lương thấp|Cá nguy hiểm
+?Tương lai người viết muốn làm gì?|Tham gia bảo vệ sinh vật biển|Mở thuỷ cung|Làm giáo viên|Đi du lịch
+#n4-46|エレベーターの中で|Trong thang máy
+会社のビルのエレベーターで、毎朝同じ人に会います。最初はお互いに黙っていました。ある朝、その人が「寒くなりましたね」と言いました。次の日、私も「今日も寒いですね」と言いました。それから少しずつ話すようになりました。先週、その人が別の会社の社長だと知って、びっくりしました。
+Trong thang máy toà nhà công ty, sáng nào tôi cũng gặp cùng một người. Ban đầu cả hai đều im lặng. Một sáng, người đó nói "Trời lạnh rồi nhỉ". Hôm sau tôi cũng nói "Hôm nay lại lạnh nhỉ". Từ đó chúng tôi dần nói chuyện. Tuần trước tôi giật mình khi biết người đó là giám đốc một công ty khác.
+?Câu chuyện đầu tiên nói về gì?|Thời tiết|Công việc|Gia đình|Bữa trưa
+?Vì sao người viết giật mình?|Người đó là giám đốc|Người đó nghỉ việc|Người đó là hàng xóm|Thang máy hỏng
+#n4-47|海外からのお客さん|Khách từ nước ngoài
+祖母の旅館に、初めて外国のお客さんが来ました。祖母は英語ができませんが、手や絵を使って一生懸命説明しました。お風呂の入り方は、絵を描いて見せました。お客さんは三日泊まって、「世界で一番温かい宿」とノートに書いてくれました。それを訳して読むと、祖母は涙を流して喜びました。
+Quán trọ của bà tôi lần đầu có khách nước ngoài. Bà không biết tiếng Anh nhưng dùng tay và hình vẽ ra sức giải thích. Cách vào bồn tắm thì bà vẽ tranh cho xem. Khách ở ba ngày và viết vào sổ "Nhà trọ ấm áp nhất thế giới". Tôi dịch và đọc cho bà nghe, bà mừng đến rơi nước mắt.
+?Bà giải thích cách tắm bằng gì?|Tranh vẽ|Tiếng Anh|Người phiên dịch|Video
+?Vì sao bà khóc?|Vì vui khi nghe lời khen|Vì khách phàn nàn|Vì mệt|Vì khách về sớm
+#n4-48|約束の時間|Giờ hẹn
+日本では、約束の時間の五分前に着くのがいいと言われています。私の国では、十分ぐらい遅れても問題になりません。日本に来たばかりのころ、友達を十五分待たせて、怒らせてしまいました。私は理由がわかりませんでした。文化の違いだと知ってからは、早めに家を出るようにしています。待っている間に本が読めるので、いいこともあります。
+Ở Nhật người ta nói nên đến trước giờ hẹn năm phút. Ở nước tôi trễ khoảng mười phút cũng không thành vấn đề. Hồi mới sang Nhật, tôi để bạn chờ mười lăm phút và làm bạn giận. Tôi không hiểu vì sao. Từ khi biết đó là khác biệt văn hoá, tôi cố ra khỏi nhà sớm hơn. Trong lúc chờ đọc sách được nên cũng có cái hay.
+?Vì sao bạn giận?|Vì phải chờ 15 phút|Vì người viết quên hẹn|Vì đến quá sớm|Vì nói sai
+?Bây giờ người viết làm gì?|Ra khỏi nhà sớm hơn|Không hẹn nữa|Gọi điện báo trễ|Hẹn muộn hơn
+#n4-49|台所のリフォーム|Sửa bếp
+家を建てて二十年になるので、台所を直すことにしました。母は背が低いので、台を少し低くしてもらいました。棚も手が届く高さにしました。工事の間の二週間は料理ができなくて、毎日外で食べたり、弁当を買ったりしました。新しい台所を見て、母は「料理が楽しくなりそう」と言いました。食べる私たちも楽しみです。
+Nhà xây được hai mươi năm nên chúng tôi quyết định sửa bếp. Mẹ tôi thấp nên chúng tôi nhờ làm mặt bếp thấp hơn một chút. Giá cũng để ở độ cao với tới được. Hai tuần thi công không nấu được nên ngày nào cũng ăn ngoài hoặc mua cơm hộp. Nhìn bếp mới, mẹ nói "Nấu ăn có vẻ sẽ vui đây". Chúng tôi, những người ăn, cũng mong chờ.
+?Vì sao mặt bếp làm thấp hơn?|Vì mẹ thấp|Vì phòng nhỏ|Vì rẻ hơn|Vì trẻ con dùng
+?Trong lúc sửa bếp gia đình ăn thế nào?|Ăn ngoài hoặc mua cơm hộp|Nấu ở nhà hàng xóm|Nhịn ăn tối|Bà nấu mang đến
+#n4-50|ボランティア|Tình nguyện
+毎月第一日曜日、川の掃除のボランティアに参加しています。去年、友達に誘われて一度だけのつもりで行きました。ごみの多さに驚きました。ペットボトルや自転車、テレビまでありました。一人では{何|なに}もできませんが、五十人で拾えば、二時間で川がきれいになります。終わった後にみんなで食べるおにぎりは格別です。
+Chủ nhật đầu tiên mỗi tháng tôi tham gia tình nguyện dọn sông. Năm ngoái bạn rủ, tôi định đi một lần thôi. Tôi ngạc nhiên vì rác quá nhiều. Có chai nhựa, xe đạp, có cả tivi. Một mình thì chẳng làm được gì, nhưng năm mươi người cùng nhặt thì hai tiếng là sông sạch. Cơm nắm ăn cùng mọi người sau khi xong thật đặc biệt.
+?Ban đầu người viết định thế nào?|Chỉ đi một lần|Đi hằng tháng|Không đi|Đi thay bạn
+?Trong sông có gì?|Chai nhựa, xe đạp, tivi|Chỉ có chai nhựa|Cá chết|Quần áo cũ
+#n4-51|スマホの電池|Pin điện thoại
+携帯電話の電池を長く使うには、いくつかの方法があります。まず、画面を少し暗くすることです。次に、使っていないアプリを閉じます。それから、電池が完全になくなるまで使わないほうがいいそうです。二十パーセントぐらいになったら、充電を始めましょう。また、とても暑い所に置いておくと、電池が早く悪くなります。
+Có vài cách để dùng pin điện thoại được lâu. Trước hết là để màn hình tối đi một chút. Tiếp theo, đóng các ứng dụng không dùng. Ngoài ra nghe nói không nên dùng đến khi pin hết sạch. Khi còn khoảng hai mươi phần trăm thì hãy bắt đầu sạc. Và để ở nơi rất nóng thì pin nhanh hỏng.
+?Khi nào nên sạc?|Khi còn khoảng 20%|Khi hết sạch|Khi còn 50%|Lúc nào cũng được
+?Điều gì làm pin nhanh hỏng?|Để nơi rất nóng|Màn hình tối|Đóng ứng dụng|Sạc ở 20%
+#n4-52|秋の京都|Kyoto mùa thu
+十一月に京都へ行きました。紅葉の季節なので、どこも込んでいました。有名な寺では、入るまでに四十分並びました。疲れてしまったので、次の日は朝六時に小さい寺へ行きました。誰もいない庭に、赤い葉が静かに落ちていました。有名な場所もいいですが、私はこの小さい寺の朝が一番心に残っています。
+Tháng mười một tôi đi Kyoto. Vì là mùa lá đỏ nên nơi nào cũng đông. Ở ngôi chùa nổi tiếng phải xếp hàng bốn mươi phút mới vào được. Tôi mệt nên hôm sau đi đến một ngôi chùa nhỏ lúc sáu giờ sáng. Trong khu vườn không một bóng người, lá đỏ lặng lẽ rơi. Nơi nổi tiếng cũng hay, nhưng buổi sáng ở ngôi chùa nhỏ này đọng lại trong tôi nhất.
+?Vì sao hôm sau người viết đi sớm?|Vì hôm trước đông quá, mệt|Vì phải về sớm|Vì chùa đóng sớm|Vì mưa buổi chiều
+?Điều gì đọng lại nhất?|Buổi sáng ở chùa nhỏ|Ngôi chùa nổi tiếng|Việc xếp hàng|Món ăn Kyoto
+#n4-53|子供の質問|Câu hỏi của trẻ con
+五歳の娘は「どうして」が大好きです。「どうして空は青いの」「どうして夜は暗いの」と一日に何十回も聞きます。忙しいときは、「後でね」と言ってしまいます。でも、昨日「どうしてママはいつも後でなの」と聞かれて、はっとしました。それからは、わからないことは一緒に本で調べるようにしています。
+Con gái năm tuổi của tôi rất thích hỏi "tại sao". "Tại sao trời xanh?", "Tại sao đêm lại tối?", mỗi ngày hỏi mấy chục lần. Lúc bận tôi hay bảo "Để sau nhé". Nhưng hôm qua bị hỏi "Sao lúc nào mẹ cũng để sau?", tôi giật mình. Từ đó điều gì không biết, hai mẹ con cùng tra sách.
+?Điều gì khiến người mẹ giật mình?|Con hỏi sao mẹ luôn "để sau"|Con hỏi về bầu trời|Con khóc|Con không hỏi nữa
+?Bây giờ người mẹ làm gì?|Cùng con tra sách|Trả lời ngay|Bảo con hỏi bố|Mua đồ chơi
+#n4-54|古い喫茶店|Quán cà phê cũ
+駅の裏に、五十年続いている喫茶店があります。椅子も壁も古くて、音楽はいつもジャズです。コーヒーは一杯六百円で、チェーン店の二倍です。それでもお客さんが絶えないのは、店の主人が一人一人の好みを覚えているからです。私が座ると、{何|なに}も言わなくても、砂糖なしのコーヒーが出てきます。
+Sau nhà ga có một quán cà phê mở được năm mươi năm. Ghế và tường đều cũ, nhạc lúc nào cũng là jazz. Cà phê sáu trăm yên một tách, gấp đôi quán chuỗi. Dù vậy khách vẫn không ngớt vì chủ quán nhớ sở thích từng người. Tôi vừa ngồi xuống, chẳng cần nói gì, cà phê không đường đã được mang ra.
+?Vì sao quán vẫn đông khách?|Chủ nhớ sở thích từng người|Giá rẻ|Gần nhà ga|Ghế mới
+?Người viết hay uống gì?|Cà phê không đường|Cà phê sữa|Trà|Cà phê có đường
+#n4-55|インフルエンザ|Cúm mùa
+冬はインフルエンザがはやる季節です。予防するには、家に帰ったらすぐ手を洗い、うがいをすることが大切です。人が多い所へ行くときは、マスクをしましょう。もし高い熱が出たら、無理に学校や会社へ行ってはいけません。ほかの人にうつしてしまうからです。医者に「もう大丈夫です」と言われるまで、家で休んでください。
+Mùa đông là mùa cúm lây lan. Để phòng tránh, quan trọng là về nhà rửa tay ngay và súc miệng. Đến chỗ đông người hãy đeo khẩu trang. Nếu sốt cao thì không được cố đến trường hay công ty, vì sẽ lây cho người khác. Hãy nghỉ ở nhà cho đến khi bác sĩ bảo "Ổn rồi".
+?Vì sao sốt cao không nên đi học?|Vì sẽ lây cho người khác|Vì mệt|Vì bị phạt|Vì không học được
+?Về nhà nên làm gì trước?|Rửa tay và súc miệng|Đi ngủ|Uống thuốc|Đeo khẩu trang
+#n4-56|メールの間違い|Gửi nhầm email
+昨日、大変な失敗をしました。友達に送るつもりのメールを、部長に送ってしまったのです。「今日の会議、長くて眠かった」と書いてありました。気がついて、顔が真っ青になりました。すぐに謝りに行くと、部長は「実は私も眠かった」と笑いました。それ以来、送る前に必ず名前を確認しています。
+Hôm qua tôi mắc sai lầm tai hại. Tôi gửi nhầm cho trưởng bộ phận email định gửi cho bạn. Trong đó viết "Cuộc họp hôm nay dài, buồn ngủ quá". Nhận ra, mặt tôi tái mét. Tôi đến xin lỗi ngay thì trưởng bộ phận cười "Thật ra tôi cũng buồn ngủ". Từ đó trước khi gửi tôi luôn kiểm tra tên.
+?Email định gửi cho ai?|Bạn|Trưởng bộ phận|Đồng nghiệp|Khách hàng
+?Trưởng bộ phận phản ứng thế nào?|Cười và nói mình cũng buồn ngủ|Giận|Không nói gì|Bắt viết báo cáo
+#n4-57|雪国の暮らし|Cuộc sống xứ tuyết
+私が生まれた村は、冬になると雪が三メートルも積もります。朝起きると、最初にする仕事は雪かきです。しないと、玄関のドアが開かなくなります。車も雪に埋まってしまいます。大変ですが、近所の人たちが助け合うので、寂しくありません。春になって雪が解けると、一度に花が咲きます。その景色は言葉にできないほど美しいです。
+Ngôi làng tôi sinh ra, đến mùa đông tuyết dày tới ba mét. Sáng dậy việc đầu tiên là xúc tuyết. Không làm thì cửa ra vào không mở được. Xe cũng bị vùi trong tuyết. Vất vả nhưng hàng xóm giúp đỡ nhau nên không buồn. Đến xuân tuyết tan, hoa nở cùng một lúc. Cảnh ấy đẹp không tả nổi.
+?Nếu không xúc tuyết thì sao?|Cửa không mở được|Nhà bị sập|Hoa không nở|Hết điện
+?Vì sao cuộc sống không buồn?|Hàng xóm giúp đỡ nhau|Có nhiều cửa hàng|Có tivi|Mùa đông ngắn
+#n4-58|習い事|Lớp học thêm
+子供のころ、水泳と書道とピアノを習っていました。毎日忙しくて、友達と遊ぶ時間がありませんでした。書道だけは好きだったので、続けたいと言うと、母はほかの二つをやめさせてくれました。大人になった今も書道を続けています。たくさん習うより、好きなことを一つ見つけるほうが大事だと、自分の子供にも教えたいです。
+Hồi nhỏ tôi học bơi, thư pháp và piano. Ngày nào cũng bận, không có thời gian chơi với bạn. Tôi chỉ thích thư pháp nên khi nói muốn học tiếp, mẹ cho tôi bỏ hai môn kia. Giờ lớn rồi tôi vẫn viết thư pháp. Tôi muốn dạy con mình rằng tìm được một điều mình thích quan trọng hơn học thật nhiều.
+?Người viết tiếp tục môn nào?|Thư pháp|Bơi|Piano|Không môn nào
+?Người viết muốn dạy con điều gì?|Tìm một điều mình thích|Học thật nhiều môn|Không cần học thêm|Nghe lời mẹ
+#n4-59|引っ越しのあいさつ|Chào hỏi khi chuyển nhà
+新しい町に引っ越したとき、隣の家にあいさつに行きました。小さいタオルを持って、「よろしくお願いします」と言いました。隣の人は七十歳ぐらいの女性で、ごみの日や安い店を詳しく教えてくれました。最近はあいさつに行かない人が増えているそうです。でも、困ったときに助け合えるのは、やはり近くの人だと思います。
+Khi chuyển đến thị trấn mới, tôi sang chào nhà bên. Tôi mang chiếc khăn nhỏ và nói "Mong được giúp đỡ". Người hàng xóm là một phụ nữ khoảng bảy mươi tuổi, chỉ cho tôi kỹ về ngày đổ rác và cửa hàng rẻ. Nghe nói dạo này nhiều người không đi chào hỏi nữa. Nhưng tôi nghĩ người giúp nhau lúc khó vẫn là hàng xóm.
+?Người viết mang gì đi chào?|Khăn nhỏ|Bánh|Hoa|Trà
+?Dạo này có xu hướng gì?|Nhiều người không đi chào hỏi|Nhiều người tặng quà đắt|Người già chuyển đi|Hàng xóm thân hơn
+#n4-60|時間の使い方|Cách dùng thời gian
+一日は誰にとっても二十四時間です。しかし、使い方は人によって違います。私は毎晩寝る前に、次の日にすることを三つだけ紙に書きます。たくさん書くと、できなかったとき嫌になるからです。朝、一番難しいことから始めます。三つ終わったら、あとは自由です。この方法にしてから、一日が長く感じられるようになりました。
+Một ngày với ai cũng là hai mươi tư giờ. Nhưng cách dùng thì mỗi người mỗi khác. Mỗi tối trước khi ngủ tôi viết ra giấy chỉ ba việc cho ngày hôm sau. Vì viết nhiều mà không làm được thì chán. Buổi sáng tôi bắt đầu từ việc khó nhất. Xong ba việc thì còn lại tự do. Từ khi dùng cách này tôi thấy một ngày dài hơn.
+?Vì sao chỉ viết ba việc?|Vì nhiều quá không làm được sẽ chán|Vì giấy nhỏ|Vì không có nhiều việc|Vì sếp yêu cầu
+?Buổi sáng làm việc nào trước?|Việc khó nhất|Việc dễ nhất|Việc ngắn nhất|Việc mới nhất
+#n4-61|夜行バス|Xe buýt đêm
+東京から大阪まで、新幹線なら二時間半ですが、一万四千円ぐらいかかります。夜行バスなら八時間かかりますが、四千円で行けます。私は学生なので、いつもバスを使います。寝ている間に着くので、ホテル代も節約できます。ただし、隣の人がいびきをかくと眠れません。耳栓を持って行くことをお勧めします。
+Từ Tokyo đến Osaka, đi Shinkansen thì hai tiếng rưỡi nhưng mất khoảng mười bốn nghìn yên. Đi xe buýt đêm thì mất tám tiếng nhưng chỉ bốn nghìn yên. Tôi là sinh viên nên luôn đi xe buýt. Ngủ một giấc là đến nên tiết kiệm được cả tiền khách sạn. Có điều người bên cạnh ngáy thì không ngủ được. Tôi khuyên nên mang nút tai.
+?Ưu điểm của xe buýt đêm là gì?|Rẻ và tiết kiệm tiền khách sạn|Nhanh|Yên tĩnh|Có bữa sáng
+?Người viết khuyên mang gì?|Nút tai|Gối|Áo ấm|Đồ ăn
+#n4-62|レシート|Hoá đơn
+お金がたまらないので、レシートを集めることにしました。一か月後に見てみると、コンビニで一万五千円も使っていました。一回は三百円ぐらいでも、毎日行くと大きい金額になります。特に、必要ではないお菓子や飲み物が多かったです。それからは、水筒を持って出かけています。今月は半分に減りました。
+Vì không để dành được tiền nên tôi quyết định gom hoá đơn. Một tháng sau xem lại, tôi đã tiêu tới mười lăm nghìn yên ở cửa hàng tiện lợi. Mỗi lần chỉ khoảng ba trăm yên nhưng ngày nào cũng ghé thì thành số tiền lớn. Đặc biệt nhiều bánh kẹo, đồ uống không cần thiết. Từ đó tôi mang bình nước khi ra ngoài. Tháng này giảm còn một nửa.
+?Người viết tiêu nhiều vào việc gì?|Bánh kẹo, đồ uống ở cửa hàng tiện lợi|Quần áo|Tiền thuê nhà|Đi tàu
+?Người viết làm gì để tiết kiệm?|Mang bình nước|Không ra ngoài|Nấu cơm hộp|Bỏ ăn sáng
+#n4-63|方言|Tiếng địa phương
+大阪に出張したとき、店の人に「おおきに」と言われました。私は意味がわからなくて、「大きいですか」と聞き返してしまいました。それは「ありがとう」という意味でした。学校で習うのは共通語ですが、地方にはいろいろな方言があります。方言で話すと、人との距離が近くなるように感じます。今は少しずつ大阪弁を覚えています。
+Khi đi công tác Osaka, người bán hàng nói với tôi "ōkini". Tôi không hiểu nên hỏi lại "To ạ?". Hoá ra nó nghĩa là "cảm ơn". Ở trường học tiếng phổ thông, nhưng các địa phương có nhiều phương ngữ. Nói phương ngữ, tôi cảm thấy khoảng cách với người khác gần lại. Giờ tôi đang học dần tiếng Osaka.
+?"Ōkini" nghĩa là gì?|Cảm ơn|To lớn|Xin lỗi|Chào buổi sáng
+?Người viết nghĩ gì về phương ngữ?|Làm người ta gần nhau hơn|Rất khó hiểu nên bỏ|Không lịch sự|Không cần học
+#n4-64|映画館|Rạp chiếu phim
+毎月一日は、映画が千二百円で見られます。普段は二千円なので、とても得です。私は一日になると、仕事の後に一人で映画館へ行きます。友達と見るのも楽しいですが、一人だと好きな席を選べて、泣いても恥ずかしくありません。見終わった後、近くの店で感想を手帳に書くのが、私の小さな楽しみです。
+Mùng một hằng tháng xem phim chỉ một nghìn hai trăm yên. Bình thường hai nghìn yên nên rất lời. Cứ đến mùng một là tôi đi xem phim một mình sau giờ làm. Xem với bạn cũng vui, nhưng đi một mình thì chọn được chỗ thích, khóc cũng không ngại. Xem xong, viết cảm nhận vào sổ tay ở quán gần đó là niềm vui nhỏ của tôi.
+?Mùng một rẻ hơn bao nhiêu?|800 yên|1200 yên|2000 yên|500 yên
+?Vì sao thích xem một mình?|Chọn được chỗ và khóc cũng không ngại|Không có bạn|Rẻ hơn|Bạn không thích phim
+#n4-65|犬の名札|Thẻ tên của chó
+昨日、公園で迷子の犬を見つけました。首に小さい名札がついていて、電話番号が書いてありました。電話をかけると、おじいさんがすぐに走ってきました。犬はうれしそうにしっぽを振りました。おじいさんは「雷の音に驚いて逃げてしまった」と説明しました。名札がなかったら、会えなかったかもしれません。
+Hôm qua tôi thấy một chú chó đi lạc ở công viên. Cổ nó có thẻ tên nhỏ ghi số điện thoại. Tôi gọi thì một ông cụ chạy đến ngay. Con chó mừng rỡ vẫy đuôi. Ông giải thích "Nó giật mình vì tiếng sấm nên chạy mất". Nếu không có thẻ tên, có lẽ họ đã không gặp lại được.
+?Vì sao con chó chạy mất?|Giật mình vì tiếng sấm|Đuổi theo mèo|Ông cụ quên khoá cửa|Đói
+?Nhờ đâu tìm được chủ?|Số điện thoại trên thẻ tên|Hỏi người trong công viên|Báo cảnh sát|Con chó tự về
+#n4-66|外国語で話す|Nói bằng ngoại ngữ
+外国語を話すとき、間違えるのが怖いという人は多いです。私もそうでした。しかし、ある先生に「赤ちゃんは間違いながら話せるようになるんですよ」と言われて、気持ちが楽になりました。それから、間違いを数えるのをやめて、一日に何回話したかを数えるようにしました。話す回数が増えると、間違いは自然に減っていきました。
+Nhiều người sợ nói sai khi nói ngoại ngữ. Tôi cũng thế. Nhưng một giáo viên nói "Trẻ con cũng vừa sai vừa học nói đấy", tôi thấy nhẹ lòng. Từ đó tôi thôi đếm lỗi mà đếm xem mỗi ngày nói được mấy lần. Số lần nói tăng lên thì lỗi tự nhiên giảm đi.
+?Bây giờ người viết đếm gì?|Số lần nói trong ngày|Số lỗi|Số từ mới|Số giờ học
+?Kết quả thế nào?|Lỗi tự nhiên giảm|Lỗi tăng|Không đổi|Ngại nói hơn
+#n4-67|温泉のマナー|Phép tắc suối nước nóng
+温泉に入る前に、まず体を洗いましょう。お湯の中にタオルを入れてはいけません。頭の上に載せている人が多いのは、そのためです。髪が長い人は、結んでください。お湯の中で泳いだり、大きい声で話したりするのもよくありません。上がった後は、水分をよく取りましょう。冷たい牛乳を飲む人も多いです。
+Trước khi vào suối nước nóng, trước hết hãy tắm rửa sạch. Không được cho khăn vào bồn nước. Đó là lý do nhiều người để khăn trên đầu. Ai tóc dài thì buộc lên. Bơi hay nói to trong bồn cũng không nên. Sau khi lên hãy uống nhiều nước. Nhiều người còn uống sữa lạnh.
+?Vì sao nhiều người để khăn trên đầu?|Vì không được cho khăn vào nước|Vì nóng|Vì đẹp|Vì tóc ướt
+?Trước khi vào bồn phải làm gì?|Tắm rửa sạch|Uống sữa|Uống nước|Đội mũ
+#n4-68|会社の昼休み|Nghỉ trưa ở công ty
+私の会社では、昼休みは一時間です。前はみんな自分の机で携帯を見ながら食べていました。先月、新しく入った人が「一緒に食べませんか」と声をかけてから、七、八人が集まるようになりました。話すのは仕事のことではなく、週末の予定や好きな店のことです。おかげで、仕事の相談もしやすくなりました。
+Công ty tôi nghỉ trưa một tiếng. Trước đây ai cũng vừa ăn tại bàn vừa xem điện thoại. Tháng trước, một người mới vào rủ "Ăn cùng nhau không?", từ đó có bảy tám người tụ lại. Chuyện nói không phải công việc mà là kế hoạch cuối tuần, quán ăn yêu thích. Nhờ thế mà bàn bạc công việc cũng dễ hơn.
+?Ai khởi đầu việc ăn cùng nhau?|Người mới vào|Người viết|Trưởng phòng|Đồng nghiệp lâu năm
+?Họ nói chuyện về gì?|Cuối tuần và quán ăn|Công việc|Tin tức|Lương
+#n4-69|川の橋|Cây cầu trên sông
+町の古い橋が、来月から新しくなります。工事の間、一年ほど渡ることができません。学校へ行く子供たちは、遠い橋を通らなければならず、二十分も長くかかります。町は朝と夕方だけ、無料のバスを出すことにしました。少し不便になりますが、古い橋は大雨のたびに危険だったので、住民の多くは賛成しています。
+Cây cầu cũ của thị trấn sẽ được làm mới từ tháng sau. Trong thời gian thi công khoảng một năm không qua cầu được. Trẻ em đi học phải đi cầu xa hơn, mất thêm tới hai mươi phút. Thị trấn quyết định cho chạy xe buýt miễn phí chỉ vào sáng và chiều tối. Hơi bất tiện, nhưng cầu cũ cứ mưa lớn là nguy hiểm nên phần lớn cư dân tán thành.
+?Thị trấn làm gì để giúp học sinh?|Cho chạy xe buýt miễn phí sáng và chiều tối|Cho nghỉ học|Làm cầu tạm|Đổi giờ học
+?Vì sao cư dân tán thành?|Cầu cũ nguy hiểm khi mưa lớn|Cầu mới đẹp|Được tiền|Xe buýt tiện hơn
+#n4-70|初雪|Tuyết đầu mùa
+十二月の夜、窓の外が急に静かになりました。カーテンを開けると、雪が降っていました。私の国では雪が降らないので、すぐに外に出ました。手のひらに載せると、すぐ消えてしまいます。寒さも忘れて、一時間も歩きました。次の朝、熱が出てしまいましたが、あの夜の静けさは一生忘れないと思います。
+Một đêm tháng mười hai, ngoài cửa sổ bỗng im ắng. Kéo rèm ra thì tuyết đang rơi. Nước tôi không có tuyết nên tôi ra ngoài ngay. Đặt lên lòng bàn tay, tuyết tan biến liền. Quên cả lạnh, tôi đi bộ suốt một tiếng. Sáng hôm sau tôi bị sốt, nhưng tôi nghĩ sự tĩnh lặng đêm ấy sẽ không quên cả đời.
+?Hôm sau người viết thế nào?|Bị sốt|Đi chơi tuyết|Đi làm muộn|Về nước
+?Vì sao người viết ra ngoài ngay?|Nước mình không có tuyết|Có người gọi|Muốn mua đồ|Phòng nóng
+#n4-71|仕事を変える|Đổi việc
+五年働いた銀行を辞めて、家具を作る会社に入りました。給料は三分の二になりました。両親は反対しましたが、私は手で物を作る仕事がしたかったのです。最初の一年は木を切ることしかさせてもらえませんでした。先日、初めて一人で作った椅子が売れました。買ってくれた人の名前を、私はきっと忘れません。
+Tôi bỏ ngân hàng đã làm năm năm và vào công ty làm đồ gỗ. Lương còn hai phần ba. Bố mẹ phản đối nhưng tôi muốn làm công việc tự tay tạo ra đồ vật. Năm đầu tôi chỉ được cho cắt gỗ. Hôm trước, chiếc ghế đầu tiên tôi tự làm một mình đã bán được. Tên người mua chắc chắn tôi sẽ không quên.
+?Vì sao người viết đổi việc?|Muốn tự tay làm ra đồ vật|Lương cao hơn|Bố mẹ khuyên|Bị đuổi việc
+?Năm đầu người viết làm gì?|Chỉ cắt gỗ|Làm ghế|Bán hàng|Thiết kế
+#n4-72|桜の木|Cây anh đào
+学校の庭に、大きい桜の木がありました。古くなって危ないので、切られることになりました。卒業生たちは残してほしいと頼みましたが、木は中まで病気だったそうです。最後の春、近所の人も集まって花を見ました。切られた木は、小さい机や鉛筆になって、生徒たちに配られました。今、その場所には若い桜が植えられています。
+Sân trường từng có một cây anh đào lớn. Vì già và nguy hiểm nên nó bị chặt. Cựu học sinh xin giữ lại nhưng nghe nói cây đã bệnh đến tận bên trong. Mùa xuân cuối cùng, cả hàng xóm cũng đến ngắm hoa. Cây bị chặt được làm thành bàn nhỏ và bút chì, chia cho học sinh. Giờ ở chỗ đó đã trồng một cây anh đào non.
+?Vì sao không giữ lại cây được?|Cây bị bệnh đến tận bên trong|Cần đất xây nhà|Hàng xóm phản đối|Không có tiền
+?Gỗ cây được làm gì?|Bàn nhỏ và bút chì|Đốt lấy củi|Làm ghế công viên|Bán đi

@@ -5,6 +5,8 @@ export type QuizMode = 'mixed' | 'choice' | 'typing';
 /** Chiều hỏi khi ôn thẻ: chữ Nhật → nghĩa, nghĩa → chữ Nhật, nghe → nghĩa, hoặc trộn. */
 export type ReviewDirection = 'jp' | 'vi' | 'listen' | 'mixed';
 export type Theme = 'system' | 'light' | 'dark';
+/** Kiểu nền tối: bảng đen xanh lục hoặc đen tuyền. */
+export type DarkStyle = 'board' | 'black';
 
 export interface Settings {
   /** Các bộ học đang bật (xem features/decks). */
@@ -24,11 +26,16 @@ export interface Settings {
   /** Mức ghi nhớ mong muốn của FSRS (0.80–0.97). */
   retention: number;
   reviewDirection: ReviewDirection;
+  /** Số thẻ mỗi phiên ôn. */
+  reviewBatch: number;
   /** Gõ cách đọc trước khi lật thẻ. */
   typeBeforeFlip: boolean;
   /** Tên giọng đọc (web); rỗng = tự chọn. */
   voice: string;
   theme: Theme;
+  darkStyle: DarkStyle;
+  /** Tắt bớt hiệu ứng chuyển động (máy bật sẵn thì cũng tắt). */
+  reduceMotion: boolean;
   /** Đã qua màn hình chào lần đầu. */
   onboarded: boolean;
   /** Hoãn nhắc sao lưu tới thời điểm này. */
@@ -50,9 +57,12 @@ export const DEFAULT_SETTINGS: Settings = {
   reminderTime: null,
   retention: 0.9,
   reviewDirection: 'mixed',
+  reviewBatch: 30,
   typeBeforeFlip: false,
   voice: '',
   theme: 'system',
+  darkStyle: 'board',
+  reduceMotion: false,
   onboarded: false,
   backupSnoozeUntil: 0,
   installHintDismissed: false,
@@ -75,7 +85,7 @@ export const useSettings = create<SettingsStore>()(
     }),
     {
       name: 'nihongo.settings',
-      version: 3,
+      version: 4,
       // MVP lưu bảng chữ bằng "scripts".
       migrate: (old, version) => {
         const s = { ...((old ?? {}) as Record<string, unknown>) } as Partial<Settings> & { scripts?: string };

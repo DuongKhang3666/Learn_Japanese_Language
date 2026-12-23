@@ -1,4 +1,4 @@
-﻿/// <reference types="vitest/config" />
+/// <reference types="vitest/config" />
 import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -7,8 +7,8 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string };
 
-// Q1: base './' + HashRouter â†’ má»™t báº£n build cháº¡y Ä‘Æ°á»£c cáº£ trÃªn GitHub Pages
-// (https://duongkhang3666.github.io/Learn_Japanese_Language/) láº«n trong APK sau nÃ y.
+// Q1: base './' + HashRouter → một bản build chạy được cả trên GitHub Pages
+// (https://duongkhang3666.github.io/Learn_Japanese_Language/) lẫn trong APK sau này.
 export default defineConfig({
   base: './',
   define: {
@@ -23,13 +23,13 @@ export default defineConfig({
       manifest: {
         name: 'Nihongo',
         short_name: 'Nihongo',
-        description: 'App há»c tiáº¿ng Nháº­t cÃ¡ nhÃ¢n: Hiragana, Katakana, Ã´n táº­p ngáº¯t quÃ£ng.',
+        description: 'App học tiếng Nhật cá nhân: từ bảng chữ cái tới JLPT N1, chạy offline.',
         lang: 'vi',
         start_url: './',
         scope: './',
         display: 'standalone',
-        background_color: '#f6f1e7',
-        theme_color: '#c8442b',
+        background_color: '#f1f6f1',
+        theme_color: '#f1f6f1',
         icons: [
           { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
@@ -38,9 +38,17 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // Cache cáº£ public/data/*.json Ä‘á»ƒ dÃ¹ng offline (Q9).
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,json}'],
+        // Lưu sẵn cả public/data để dùng offline. Từ điển phần từ ít gặp (nặng) chỉ lưu sau lần tra đầu tiên.
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,json,woff2}'],
+        globIgnores: ['data/dict-ext.json'],
         maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,
+        runtimeCaching: [
+          {
+            urlPattern: /\/data\/dict-ext\.json$/,
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'dict-ext' },
+          },
+        ],
       },
     }),
   ],

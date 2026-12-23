@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { loadMnemonics, type Mnemonics } from '../data/content';
 import { Editable, useEdits } from '../features/edits/edits';
-import { PageTitle, Segmented, SpeakButton } from '../components/ui';
+import { Header, Segmented, SpeakButton, primaryBtn, secondaryBtn } from '../components/ui';
+import { Sheet } from '../components/overlay';
 import { GROUP_LABEL, chartRows, groupsOf, kanaOf, type Kana, type Script } from '../data/kana';
 import { kanaCardId } from '../db';
 import type { Mastery } from '../features/review/srs';
@@ -19,6 +20,7 @@ const TONE: Record<Mastery, string> = {
 const MASTERY_LABEL: Record<Mastery, string> = { new: 'Chưa học', learning: 'Đang học', known: 'Đã thuộc' };
 
 export default function Chart() {
+  const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const script: Script = params.get('script') === 'katakana' ? 'katakana' : 'hiragana';
   const map = useMasteryMap();
@@ -28,7 +30,10 @@ export default function Chart() {
 
   return (
     <div className="pb-28">
-      <PageTitle sub={`${known}/${kanaOf(script).length} chữ đã thuộc · chạm vào chữ để nghe`}>Bảng chữ</PageTitle>
+      <div className="px-5 pt-3 pb-3">
+        <Header title="Bảng chữ cái" onBack={() => navigate(-1)} right={`${known}/${kanaOf(script).length}`} />
+        <p className="mt-1 text-sm text-muted">Chạm vào chữ để nghe và xem mẹo nhớ.</p>
+      </div>
       <div className="px-5">
         <Segmented
           label="Chọn bảng chữ"
@@ -52,7 +57,7 @@ export default function Chart() {
           const cols = rows[0].cells.length === 3 ? 'grid-cols-3' : 'grid-cols-5';
           return (
             <section key={group} className="mt-6">
-              <h2 className="mb-2 text-sm font-semibold tracking-wide text-muted uppercase">{GROUP_LABEL[group]}</h2>
+              <h2 className="mb-2 text-[1.05rem] font-semibold">{GROUP_LABEL[group]}</h2>
               <div className={`grid ${cols} gap-1.5`}>
                 {rows.flatMap(({ row, cells }) =>
                   cells.map((k, col) => {
@@ -66,7 +71,7 @@ export default function Chart() {
                           speak(k.char);
                         }}
                         aria-label={`${k.char}, ${k.romaji}, ${MASTERY_LABEL[m]}`}
-                        className={`flex aspect-square flex-col items-center justify-center rounded-xl border active:scale-95 ${TONE[m]}`}
+                        className={`flex aspect-square flex-col items-center justify-center rounded-xl border-[1.5px] tap ${TONE[m]}`}
                       >
                         <span className={`font-jp leading-none ${k.char.length > 1 ? 'text-xl' : 'text-2xl'}`}>{k.char}</span>
                         <span className="mt-1 text-[11px] text-muted">{k.romaji}</span>
@@ -104,9 +109,7 @@ function KanaSheet({
   }, []);
   const tip = mn?.kana[kana.char];
   return (
-    <div className="fixed inset-0 z-30 flex items-end justify-center bg-black/40" onClick={onClose} role="dialog" aria-modal aria-label={`Chi tiết chữ ${kana.char}`}>
-      <div className="pop-in pb-safe w-full max-w-md rounded-t-3xl bg-card px-6 pt-3" onClick={(e) => e.stopPropagation()}>
-        <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-line" />
+    <Sheet label={`Chi tiết chữ ${kana.char}`} onClose={onClose}>
         <div className="flex items-center gap-5">
           <div className="font-jp text-8xl leading-none">{kana.char}</div>
           <div className="flex-1">
@@ -123,19 +126,18 @@ function KanaSheet({
           {info && <span className="text-muted"> · ôn lại {relativeTime(info.row.due)}</span>}
         </div>
         {tip && (
-          <div className="mt-3 rounded-xl bg-accent-soft/60 px-4 py-3 text-sm">
+          <div className="mt-3 rounded-xl bg-warn-soft px-4 py-3 text-sm">
             <span className="mr-1 text-lg">{tip.e}</span>
             <Editable editKey={`mn:${kana.char}`} text={tip.m} edits={edits} label="mẹo nhớ" />
           </div>
         )}
-        <Link to={`/write/${encodeURIComponent(kana.char)}`} className="mt-3 block rounded-2xl bg-accent py-3 text-center font-semibold text-white">
-          ✍️ Luyện viết
+        <Link to={`/write/${encodeURIComponent(kana.char)}`} className={`${primaryBtn} mt-4`}>
+          Luyện viết
         </Link>
-        <button onClick={onClose} className="my-3 w-full rounded-2xl border border-line py-3 font-medium">
+        <button onClick={onClose} className={`${secondaryBtn} my-4`}>
           Đóng
         </button>
-      </div>
-    </div>
+    </Sheet>
   );
 }
 
@@ -147,7 +149,7 @@ function Rules() {
   if (!mn) return null;
   return (
     <section className="mt-8 space-y-2 px-5">
-      <h2 className="text-sm font-semibold tracking-wide text-muted uppercase">Quy tắc cần nhớ</h2>
+      <h2 className="text-[1.05rem] font-semibold">Quy tắc cần nhớ</h2>
       {mn.rules.map((r) => (
         <div key={r.t} className="flex gap-3 rounded-2xl border border-line bg-card px-4 py-3">
           <span className="font-jp text-2xl text-accent">{r.e}</span>

@@ -1,0 +1,748 @@
+// Hội thoại (AI viết). #id|tiêu đề|tiêu đề Việt, các dòng "người nói: câu Nhật|câu Việt", rồi ?câu hỏi|đáp án đúng|sai|sai|sai
+#n5-d1|はじめまして|Lần đầu gặp mặt
+田中: はじめまして。田中です。|Rất vui được gặp bạn. Tôi là Tanaka.
+リン: はじめまして。リンです。ベトナムから来ました。|Rất vui được gặp anh. Em là Linh. Em đến từ Việt Nam.
+田中: リンさんは学生ですか。|Linh là sinh viên à?
+リン: はい、日本語学校の学生です。田中さんは？|Vâng, em là học sinh trường tiếng Nhật. Còn anh Tanaka?
+田中: 私は会社員です。銀行で働いています。|Tôi là nhân viên công ty. Tôi làm ở ngân hàng.
+リン: そうですか。どうぞよろしくお願いします。|Vậy ạ. Rất mong được anh giúp đỡ.
+田中: こちらこそ、よろしくお願いします。|Tôi cũng vậy, mong được giúp đỡ.
+?Anh Tanaka làm ở đâu?|Ngân hàng|Trường học|Bệnh viện|Nhà hàng
+?Linh đang làm gì ở Nhật?|Học trường tiếng Nhật|Làm ở ngân hàng|Đi du lịch|Dạy tiếng Việt
+#n5-d2|喫茶店で|Ở quán cà phê
+店員: いらっしゃいませ。ご注文は？|Kính chào quý khách. Quý khách dùng gì ạ?
+客: コーヒーを一つください。|Cho tôi một cà phê.
+店員: 熱いのと冷たいのがあります。|Có loại nóng và loại lạnh ạ.
+客: 冷たいのをお願いします。それから、ケーキもください。|Cho tôi loại lạnh. Và cho tôi cả bánh ngọt nữa.
+店員: ケーキは、いちごとチョコレートがあります。|Bánh có dâu và sô cô la ạ.
+客: じゃあ、チョコレートのケーキをお願いします。|Vậy cho tôi bánh sô cô la.
+店員: はい。全部で八百円です。|Vâng. Tất cả là 800 yên ạ.
+?Khách gọi món gì?|Cà phê lạnh và bánh sô cô la|Cà phê nóng và bánh dâu|Cà phê lạnh và bánh dâu|Chỉ có cà phê nóng
+?Tổng cộng bao nhiêu tiền?|800 yên|600 yên|1.800 yên|900 yên
+#n5-d3|駅はどこですか|Nhà ga ở đâu
+リン: すみません、駅はどこですか。|Xin lỗi, nhà ga ở đâu ạ?
+男の人: この道をまっすぐ行ってください。|Bạn hãy đi thẳng đường này.
+リン: まっすぐですね。|Đi thẳng đúng không ạ.
+男の人: はい。二つ目の信号を左に曲がってください。|Đúng. Rẽ trái ở đèn tín hiệu thứ hai.
+リン: ここから遠いですか。|Từ đây có xa không ạ?
+男の人: いいえ、歩いて五分ぐらいです。|Không, đi bộ khoảng 5 phút.
+リン: わかりました。ありがとうございます。|Em hiểu rồi. Cảm ơn anh ạ.
+?Phải rẽ ở đâu?|Rẽ trái ở đèn thứ hai|Rẽ phải ở đèn thứ hai|Rẽ trái ở đèn thứ nhất|Không phải rẽ
+?Đến ga mất bao lâu?|Đi bộ khoảng 5 phút|Đi bộ khoảng 15 phút|Đi xe 5 phút|Đi bộ khoảng 2 phút
+#n5-d4|服を買う|Mua quần áo
+客: すみません、このシャツはいくらですか。|Xin lỗi, áo sơ mi này bao nhiêu tiền?
+店員: 三千円です。|3.000 yên ạ.
+客: もう少し大きいのはありますか。|Có cỡ lớn hơn một chút không?
+店員: はい。白と青がありますが、どちらがいいですか。|Có ạ. Có màu trắng và xanh, quý khách thích màu nào?
+客: 青いのを着てみてもいいですか。|Tôi mặc thử cái màu xanh được không?
+店員: どうぞ、あちらです。|Mời quý khách, phòng thử ở đằng kia.
+客: ちょうどいいです。これをください。|Vừa vặn. Cho tôi cái này.
+?Khách mua áo màu gì?|Xanh|Trắng|Đen|Đỏ
+?Cái áo đầu tiên không hợp vì sao?|Hơi nhỏ|Quá đắt|Quá lớn|Không đẹp
+#n5-d5|映画に誘う|Rủ đi xem phim
+マイ: 土曜日、ひまですか。|Thứ bảy anh có rảnh không?
+健: 土曜日はアルバイトがあります。どうして？|Thứ bảy anh có việc làm thêm. Sao thế?
+マイ: 一緒に映画を見ませんか。|Mình cùng đi xem phim không?
+健: いいですね。日曜日はどうですか。|Hay đấy. Chủ nhật thì sao?
+マイ: 日曜日は大丈夫です。何時がいいですか。|Chủ nhật được ạ. Mấy giờ thì tiện?
+健: 二時に駅の前で会いましょう。|Mình gặp nhau trước ga lúc 2 giờ nhé.
+マイ: はい、楽しみにしています。|Vâng, em rất mong chờ.
+?Hai người đi xem phim khi nào?|Chủ nhật|Thứ bảy|Thứ sáu|Thứ hai
+?Họ gặp nhau ở đâu?|Trước nhà ga|Trước rạp phim|Ở quán cà phê|Ở nhà Mai
+#n5-d6|病院で|Ở bệnh viện
+医者: どうしましたか。|Bạn bị sao?
+患者: 昨日からおなかが痛いです。|Từ hôm qua tôi bị đau bụng.
+医者: 熱はありますか。|Có sốt không?
+患者: いいえ、ありません。|Không, không sốt ạ.
+医者: 昨日、何を食べましたか。|Hôm qua bạn ăn gì?
+患者: 夜、冷たいアイスクリームをたくさん食べました。|Buổi tối tôi ăn rất nhiều kem lạnh.
+医者: それですね。薬を出しますから、ご飯の後で飲んでください。|Do cái đó rồi. Tôi kê thuốc, bạn hãy uống sau bữa ăn.
+?Vì sao bệnh nhân đau bụng?|Ăn nhiều kem lạnh|Bị cảm|Không ăn sáng|Uống rượu
+?Uống thuốc khi nào?|Sau bữa ăn|Trước bữa ăn|Trước khi ngủ|Khi đau
+#n5-d7|家族の写真|Ảnh gia đình
+友達: この写真、リンさんの家族ですか。|Ảnh này là gia đình Linh à?
+リン: はい。父と母と弟です。|Vâng. Là bố, mẹ và em trai mình.
+友達: お父さんは何をしていますか。|Bố bạn làm nghề gì?
+リン: 父は医者です。母は家で働いています。|Bố mình là bác sĩ. Mẹ mình làm việc ở nhà.
+友達: 弟さんは背が高いですね。何歳ですか。|Em trai cao nhỉ. Em bao nhiêu tuổi?
+リン: 十五歳です。私より高いです。|15 tuổi. Cao hơn mình.
+友達: 犬もかわいいですね。|Con chó cũng dễ thương nhỉ.
+?Bố của Linh làm nghề gì?|Bác sĩ|Giáo viên|Nhân viên ngân hàng|Đầu bếp
+?Em trai của Linh thế nào?|15 tuổi, cao hơn Linh|15 tuổi, thấp hơn Linh|20 tuổi|5 tuổi
+#n5-d8|郵便局で|Ở bưu điện
+客: この荷物をベトナムに送りたいです。|Tôi muốn gửi kiện hàng này về Việt Nam.
+局員: 飛行機ですか、船ですか。|Gửi máy bay hay tàu biển ạ?
+客: 飛行機は何日ぐらいかかりますか。|Máy bay mất khoảng mấy ngày?
+局員: 一週間ぐらいです。船は一か月かかります。|Khoảng một tuần. Tàu biển mất một tháng.
+客: じゃあ、飛行機でお願いします。|Vậy cho tôi gửi máy bay.
+局員: 四千円です。中に何が入っていますか。|4.000 yên ạ. Bên trong có gì ạ?
+客: お菓子と本です。|Bánh kẹo và sách.
+?Khách gửi bằng gì?|Máy bay|Tàu biển|Xe tải|Tàu hoả
+?Trong kiện hàng có gì?|Bánh kẹo và sách|Quần áo và sách|Thuốc và bánh|Chỉ có sách
+#n5-d9|電話で予約|Đặt chỗ qua điện thoại
+店員: はい、レストランさくらです。|Vâng, nhà hàng Sakura xin nghe.
+客: 予約をお願いします。明日の夜七時です。|Tôi muốn đặt chỗ. 7 giờ tối mai.
+店員: 何名様ですか。|Quý khách đi mấy người ạ?
+客: 四人です。|Bốn người.
+店員: すみません、七時はいっぱいです。八時はいかがですか。|Xin lỗi, 7 giờ kín chỗ rồi. 8 giờ thì sao ạ?
+客: 八時で大丈夫です。|8 giờ cũng được.
+店員: ありがとうございます。お名前をお願いします。|Cảm ơn quý khách. Xin cho biết tên ạ.
+?Khách đặt chỗ lúc mấy giờ?|8 giờ|7 giờ|4 giờ|9 giờ
+?Có mấy người?|4|7|8|2
+#n5-d10|忘れ物|Đồ bỏ quên
+学生: 先生、教室に傘を忘れました。|Cô ơi, em để quên ô trong lớp.
+先生: どんな傘ですか。|Ô như thế nào?
+学生: 黒くて、長い傘です。|Cái ô màu đen, dài ạ.
+先生: 名前が書いてありますか。|Có ghi tên không?
+学生: いいえ、書いていません。|Không ạ, em không ghi.
+先生: 机の下にありましたよ。これですか。|Nó ở dưới gầm bàn. Cái này phải không?
+学生: はい、それです。ありがとうございます。|Vâng, đúng cái đó ạ. Em cảm ơn cô.
+?Cái ô ở đâu?|Dưới gầm bàn|Trên ghế|Ngoài hành lang|Trong tủ
+?Cái ô trông thế nào?|Đen và dài|Đen và ngắn|Trắng và dài|Xanh
+#n5-d11|趣味の話|Nói về sở thích
+佐藤: 休みの日は何をしますか。|Ngày nghỉ bạn làm gì?
+ナム: サッカーをしたり、音楽を聞いたりします。|Tôi đá bóng, nghe nhạc.
+佐藤: 料理はしますか。|Bạn có nấu ăn không?
+ナム: いいえ、できません。佐藤さんは？|Không, tôi không biết nấu. Còn chị Sato?
+佐藤: 私は料理が好きです。毎週新しい料理を作ります。|Tôi thích nấu ăn. Tuần nào tôi cũng nấu món mới.
+ナム: いいですね。食べてみたいです。|Hay quá. Tôi muốn ăn thử.
+佐藤: じゃあ、今度うちへ来てください。|Vậy lần tới hãy đến nhà tôi nhé.
+?Nam làm gì ngày nghỉ?|Đá bóng, nghe nhạc|Nấu ăn|Đọc sách|Đi bơi
+?Chị Sato mời Nam làm gì?|Đến nhà ăn món chị nấu|Đi xem phim|Học nấu ăn|Đá bóng
+#n5-d12|切符を買う|Mua vé
+客: 京都まで二枚ください。|Cho tôi hai vé đến Kyoto.
+駅員: 何時の電車がいいですか。|Quý khách đi chuyến mấy giờ?
+客: 今、九時ですね。次の電車は何時ですか。|Bây giờ là 9 giờ nhỉ. Chuyến tiếp theo mấy giờ?
+駅員: 九時二十分です。その次は十時です。|9 giờ 20 phút. Chuyến sau nữa là 10 giờ.
+客: 九時二十分の電車でお願いします。|Cho tôi chuyến 9 giờ 20.
+駅員: はい、三番線です。|Vâng, sân ga số 3 ạ.
+客: ありがとうございます。|Cảm ơn anh.
+?Khách đi chuyến mấy giờ?|9 giờ 20|9 giờ|10 giờ|9 giờ 03
+?Tàu ở sân ga số mấy?|3|2|9|10
+#n5-d13|天気の話|Nói chuyện thời tiết
+山田: 今日は寒いですね。|Hôm nay lạnh nhỉ.
+マイ: そうですね。昨日は暖かかったのに。|Vâng. Hôm qua ấm thế mà.
+山田: 夜、雪が降りますよ。|Tối nay có tuyết đấy.
+マイ: 本当ですか。私、雪を見たことがありません。|Thật ạ? Em chưa thấy tuyết bao giờ.
+山田: じゃあ、写真をたくさん撮ってください。|Vậy hãy chụp thật nhiều ảnh nhé.
+マイ: はい。でも、明日の朝、電車は大丈夫ですか。|Vâng. Nhưng sáng mai tàu có chạy bình thường không ạ?
+山田: 遅れるかもしれません。早く家を出てください。|Có thể trễ đấy. Hãy ra khỏi nhà sớm.
+?Mai chưa từng thấy gì?|Tuyết|Biển|Núi|Hoa anh đào
+?Anh/chị Yamada khuyên Mai làm gì?|Ra khỏi nhà sớm|Ở nhà|Đi xe buýt|Mang ô
+#n5-d14|部屋を探す|Tìm phòng
+不動産屋: どんな部屋がいいですか。|Quý khách muốn phòng như thế nào?
+学生: 駅に近くて、安い部屋がいいです。|Tôi muốn phòng gần ga và rẻ.
+不動産屋: 一か月いくらまでですか。|Một tháng tối đa bao nhiêu ạ?
+学生: 五万円までです。|Tối đa 50.000 yên.
+不動産屋: この部屋は四万八千円です。駅から十五分です。|Phòng này 48.000 yên. Cách ga 15 phút.
+学生: 少し遠いですね。でも、広いです。|Hơi xa nhỉ. Nhưng rộng.
+不動産屋: 今から見に行きませんか。|Mình đi xem bây giờ nhé?
+?Tiền thuê phòng là bao nhiêu?|48.000 yên|50.000 yên|15.000 yên|84.000 yên
+?Phòng này có nhược điểm gì?|Hơi xa ga|Chật|Đắt quá|Ồn
+#n5-d15|日本の料理|Món ăn Nhật
+先生: 日本の食べ物で、何が好きですか。|Trong món Nhật em thích gì?
+ナム: すしが好きです。でも、わさびは苦手です。|Em thích sushi. Nhưng em không ăn được wasabi.
+先生: 納豆は食べたことがありますか。|Em ăn natto bao giờ chưa?
+ナム: 一度食べましたが、においが強かったです。|Em ăn một lần rồi, nhưng mùi nồng lắm ạ.
+先生: みんなそう言います。体にいいですよ。|Ai cũng nói vậy. Tốt cho sức khoẻ đấy.
+ナム: じゃあ、もう一度食べてみます。|Vậy em sẽ thử ăn lại lần nữa.
+?Nam không ăn được gì?|Wasabi|Sushi|Cơm|Cá
+?Nam nghĩ natto thế nào?|Mùi nồng|Rất ngon|Cay|Ngọt
+#n5-d16|また明日|Hẹn mai gặp
+健: もう六時ですね。帰りましょう。|Sáu giờ rồi nhỉ. Mình về thôi.
+リン: 私はまだ宿題があります。|Em vẫn còn bài tập.
+健: 手伝いましょうか。|Anh giúp nhé?
+リン: 大丈夫です。あと少しですから。|Không sao ạ. Còn một chút thôi.
+健: そうですか。外は暗いですから、気をつけてください。|Vậy à. Bên ngoài tối rồi, em cẩn thận nhé.
+リン: ありがとうございます。また明日。|Cảm ơn anh. Hẹn mai gặp.
+?Vì sao Linh chưa về?|Còn bài tập|Đợi bạn|Trời mưa|Làm thêm
+?Ken nhắc Linh điều gì?|Cẩn thận vì trời tối|Mang ô|Ăn tối|Dậy sớm
+#n4-d1|道に迷って|Lạc đường
+リン: もしもし、今、駅に着いたんだけど、出口がわからなくて。|A lô, tớ vừa đến ga rồi mà không biết lối ra nào.
+健: 北口に出て。大きい時計が見えると思う。|Ra cửa Bắc nhé. Chắc cậu sẽ thấy cái đồng hồ to.
+リン: あ、時計はある。それから？|À, có đồng hồ. Rồi sao nữa?
+健: 時計の前の道をまっすぐ行くと、コンビニがあるんだ。|Đi thẳng con đường trước đồng hồ thì có cửa hàng tiện lợi.
+リン: コンビニを過ぎてから、曲がるの？|Qua cửa hàng tiện lợi rồi rẽ à?
+健: ううん、コンビニの手前で右。迎えに行こうか。|Không, rẽ phải ngay trước cửa hàng. Tớ ra đón nhé?
+リン: ありがとう。でも、一人で行ってみる。|Cảm ơn. Nhưng tớ sẽ thử tự đi.
+健: わかった。迷ったら、また電話して。|Được rồi. Lạc thì gọi lại nhé.
+?Phải rẽ ở đâu?|Ngay trước cửa hàng tiện lợi|Sau cửa hàng tiện lợi|Trước đồng hồ|Ở cửa Bắc
+?Linh quyết định thế nào?|Tự đi thử|Đợi Ken đón|Đi taxi|Đi về
+#n4-d2|アルバイトの面接|Phỏng vấn làm thêm
+店長: どうしてこの店で働きたいんですか。|Vì sao em muốn làm ở quán này?
+マイ: 料理が好きで、日本語も練習したいと思ったからです。|Vì em thích nấu ăn và muốn luyện tiếng Nhật ạ.
+店長: 週に何日ぐらい入れますか。|Một tuần em làm được khoảng mấy ngày?
+マイ: 三日です。水曜日は授業があるので、入れません。|Ba ngày ạ. Thứ tư em có giờ học nên không làm được.
+店長: 土日はどうですか。いちばん忙しいんです。|Cuối tuần thì sao? Lúc đó bận nhất.
+マイ: 土曜日も日曜日も大丈夫です。|Thứ bảy lẫn chủ nhật đều được ạ.
+店長: それは助かります。来週から来られますか。|Thế thì tốt quá. Tuần sau em bắt đầu được không?
+マイ: はい、よろしくお願いします。|Vâng, em xin nhờ anh chị giúp đỡ.
+?Hôm nào Mai không làm được?|Thứ tư|Thứ bảy|Chủ nhật|Thứ hai
+?Khi nào quán bận nhất?|Cuối tuần|Thứ tư|Buổi sáng|Đầu tháng
+#n4-d3|風邪を引いた|Bị cảm
+佐藤: 顔が赤いけど、大丈夫？|Mặt cậu đỏ thế, có sao không?
+ナム: 朝から頭が痛くて、少し寒いんだ。|Từ sáng tớ đau đầu, hơi lạnh.
+佐藤: 熱を測ったほうがいいよ。|Nên đo nhiệt độ đi.
+ナム: さっき測ったら、三十八度だった。|Vừa đo thì 38 độ.
+佐藤: それなら、早く帰って休まなきゃ。|Thế thì phải về nghỉ sớm đi.
+ナム: でも、午後の会議の資料を作らないといけないんだ。|Nhưng tớ phải làm tài liệu cho cuộc họp chiều.
+佐藤: 資料は私が作っておくから、心配しないで。|Tài liệu để tớ làm cho, đừng lo.
+ナム: ありがとう。今度、昼ご飯をごちそうするよ。|Cảm ơn cậu. Lần tới tớ khao cậu bữa trưa.
+?Sato làm gì giúp Nam?|Làm tài liệu họp|Mua thuốc|Đưa Nam đi viện|Dự họp thay
+?Nam hứa gì?|Mời Sato ăn trưa|Làm việc cuối tuần|Mua quà|Trả tiền
+#n4-d4|旅行の相談|Bàn chuyện du lịch
+マイ: 夏休みに北海道へ行こうと思っているんです。|Em định đi Hokkaido dịp nghỉ hè.
+山田: いいですね。飛行機で行くつもりですか。|Hay đấy. Em định đi máy bay à?
+マイ: はい。でも、八月は高いので、迷っています。|Vâng. Nhưng tháng tám đắt nên em đang phân vân.
+山田: 七月の初めなら、安いし、花もきれいですよ。|Đầu tháng bảy thì vừa rẻ, hoa lại đẹp.
+マイ: そうなんですか。じゃあ、七月にします。|Vậy ạ. Thế em sẽ đi tháng bảy.
+山田: 夜は寒くなることがあるから、上着を持って行ったほうがいいですよ。|Buổi tối có khi lạnh, nên mang áo khoác nhé.
+マイ: 北海道は夏でも寒いんですね。|Hokkaido hè mà cũng lạnh nhỉ.
+?Vì sao Mai chọn tháng bảy?|Rẻ và hoa đẹp|Được nghỉ học|Mát hơn|Có lễ hội
+?Yamada khuyên mang gì?|Áo khoác|Ô|Máy ảnh|Bản đồ
+#n4-d5|近所のトラブル|Rắc rối với hàng xóm
+リン: 隣の人が夜遅くまで音楽をかけていて、眠れないんです。|Người phòng bên mở nhạc đến khuya, em không ngủ được.
+大家: それは困りますね。何時ごろまでですか。|Thế thì phiền nhỉ. Đến khoảng mấy giờ?
+リン: 十二時を過ぎても聞こえます。|Quá mười hai giờ vẫn còn nghe thấy ạ.
+大家: 直接話してみましたか。|Cháu đã thử nói trực tiếp chưa?
+リン: いいえ、怖くて言えませんでした。|Chưa ạ, cháu sợ nên không dám nói.
+大家: わかりました。私から注意しておきます。|Được rồi. Để bác nhắc.
+リン: すみません。私の名前は言わないでいただけますか。|Cháu xin lỗi. Bác đừng nói tên cháu được không ạ?
+大家: もちろんです。安心してください。|Tất nhiên rồi. Cháu yên tâm.
+?Linh nhờ chủ nhà điều gì?|Đừng nói tên Linh|Đổi phòng|Giảm tiền nhà|Gọi cảnh sát
+?Vì sao Linh chưa nói trực tiếp?|Vì sợ|Vì bận|Vì không gặp|Vì không biết tiếng
+#n4-d6|誕生日の準備|Chuẩn bị sinh nhật
+健: 来週、田中さんの誕生日だね。何をあげようか。|Tuần sau là sinh nhật Tanaka nhỉ. Tặng gì đây?
+マイ: 時計はどう？この前、壊れたって言ってたよ。|Đồng hồ thì sao? Hôm trước cậu ấy bảo cái cũ hỏng.
+健: でも、時計は高いよ。みんなでお金を出し合う？|Nhưng đồng hồ đắt lắm. Mọi người góp tiền nhé?
+マイ: そうしよう。五人いるから、一人二千円だね。|Thế đi. Có năm người nên mỗi người 2.000 yên.
+健: ケーキは僕が作るよ。|Bánh để tớ làm.
+マイ: え、作れるの？|Ơ, cậu biết làm à?
+健: 母に教えてもらったんだ。楽しみにしてて。|Mẹ tớ dạy cho. Cứ chờ xem.
+?Đồng hồ giá bao nhiêu?|10.000 yên|2.000 yên|5.000 yên|7.000 yên
+?Ai làm bánh?|Ken|Mai|Tanaka|Mẹ của Mai
+#n4-d7|スマホが壊れた|Điện thoại hỏng
+客: 携帯電話を水の中に落としてしまって、動かないんです。|Tôi làm rơi điện thoại xuống nước, giờ không lên.
+店員: いつ落とされましたか。|Quý khách làm rơi khi nào ạ?
+客: 昨日の夜です。すぐにふいたんですが。|Tối qua. Tôi đã lau ngay rồi.
+店員: 修理には二週間ぐらいかかります。料金は二万円ほどです。|Sửa mất khoảng hai tuần. Chi phí tầm 20.000 yên.
+客: そんなにかかるんですか。中の写真は消えますか。|Lâu và đắt thế cơ à? Ảnh trong máy có mất không?
+店員: 残念ですが、消える可能性があります。|Rất tiếc, có khả năng sẽ mất ạ.
+客: 困ったな。修理の間、代わりの電話を借りられますか。|Gay thật. Trong lúc sửa có mượn được máy khác không?
+店員: はい、無料でお貸しします。|Vâng, chúng tôi cho mượn miễn phí.
+?Sửa máy mất bao lâu?|Khoảng hai tuần|Hai ngày|Một tháng|Một tuần
+?Trong lúc sửa khách được gì?|Mượn máy miễn phí|Giảm giá|Máy mới|Sao lưu ảnh
+#n4-d8|料理を習う|Học nấu ăn
+マイ: おばあさん、この煮物の作り方を教えてくれませんか。|Bà ơi, bà dạy cháu cách nấu món ninh này được không ạ?
+おばあさん: いいですよ。まず、野菜を大きく切ってね。|Được chứ. Trước hết cắt rau miếng to nhé.
+マイ: このぐらいですか。|Cỡ này ạ?
+おばあさん: もう少し大きいほうがいいわ。小さいと、形がなくなるから。|To hơn chút nữa thì hơn. Nhỏ quá là nát mất.
+マイ: しょうゆはいつ入れますか。|Khi nào thì cho xì dầu ạ?
+おばあさん: 野菜が柔らかくなってから。先に入れると、硬くなるのよ。|Sau khi rau mềm. Cho trước thì rau sẽ cứng.
+マイ: なるほど。メモしておきます。|Ra vậy. Cháu ghi lại ạ.
+?Vì sao cắt rau to?|Nhỏ sẽ bị nát|Nấu nhanh hơn|Đẹp hơn|Dễ ăn
+?Khi nào cho xì dầu?|Sau khi rau mềm|Ngay từ đầu|Trước khi cắt|Khi ăn
+#n4-d9|遅刻の理由|Lý do đi muộn
+先生: ナムさん、もう十時ですよ。|Nam, mười giờ rồi đấy.
+ナム: すみません。電車が止まってしまって。|Em xin lỗi. Tàu bị dừng ạ.
+先生: 事故ですか。|Tai nạn à?
+ナム: 強い風のためだそうです。一時間も待ちました。|Nghe nói do gió mạnh. Em đợi cả tiếng.
+先生: それは大変でしたね。遅れるときは、電話をしてください。|Vất vả nhỉ. Khi muộn thì hãy gọi điện nhé.
+ナム: 電池が切れて、かけられなかったんです。|Điện thoại em hết pin nên không gọi được ạ.
+先生: 駅で遅延証明書をもらいましたか。|Em có lấy giấy xác nhận tàu trễ ở ga không?
+ナム: はい、これです。|Có ạ, đây ạ.
+?Vì sao tàu dừng?|Gió mạnh|Tai nạn|Tuyết|Hỏng máy
+?Nam đưa cho cô giáo cái gì?|Giấy xác nhận tàu trễ|Bài tập|Vé tàu|Đơn thuốc
+#n4-d10|引っ越しの手伝い|Giúp chuyển nhà
+健: この箱、重いなあ。何が入ってるの？|Cái thùng này nặng quá. Có gì trong đó thế?
+リン: 本。全部で五十冊ぐらいかな。|Sách. Tất cả chắc khoảng 50 quyển.
+健: 二つに分けたほうがいいよ。|Nên chia làm hai thùng.
+リン: そうだね。ごめん。|Ừ nhỉ. Xin lỗi cậu.
+健: 冷蔵庫はどこに置く？|Tủ lạnh để đâu?
+リン: 台所の右側にお願い。窓の近くはやめて。|Để bên phải bếp nhé. Đừng gần cửa sổ.
+健: わかった。終わったら、何か食べに行こう。|Được. Xong rồi đi ăn gì nhé.
+リン: うん、今日は私が払うから。|Ừ, hôm nay để tớ trả.
+?Thùng nặng vì có gì?|Sách|Quần áo|Bát đĩa|Đồ điện
+?Tủ lạnh đặt ở đâu?|Bên phải bếp|Gần cửa sổ|Trong phòng ngủ|Bên trái bếp
+#n4-d11|レストランで|Trong nhà hàng
+客: すみません、頼んだ料理がまだ来ないんですが。|Xin lỗi, món tôi gọi vẫn chưa ra.
+店員: 申し訳ございません。すぐに確認いたします。|Thành thật xin lỗi. Tôi sẽ kiểm tra ngay.
+客: もう三十分も待っています。|Tôi đợi 30 phút rồi.
+店員: お待たせしております。注文が入っていなかったようです。|Xin lỗi đã để quý khách đợi. Hình như chưa ghi món của quý khách.
+客: えっ、そうですか。次の予定があるので、急いでもらえますか。|Hả, vậy à. Tôi có việc tiếp theo, làm nhanh giúp được không?
+店員: はい、五分でお持ちします。飲み物はサービスいたします。|Vâng, năm phút nữa mang ra ạ. Đồ uống xin được miễn phí.
+客: わかりました。お願いします。|Được rồi. Nhờ bạn.
+?Vì sao món chưa ra?|Nhân viên chưa ghi món|Hết nguyên liệu|Quá đông|Bếp hỏng
+?Nhân viên đền bù thế nào?|Miễn phí đồ uống|Giảm nửa giá|Miễn phí món ăn|Tặng bánh
+#n4-d12|試験の前|Trước kỳ thi
+ナム: 来週の試験、全然自信がないよ。|Kỳ thi tuần sau tớ chẳng tự tin tí nào.
+マイ: 漢字は覚えた？|Cậu nhớ kanji chưa?
+ナム: 半分ぐらいかな。聞く問題が一番苦手なんだ。|Chắc khoảng nửa. Tớ kém nhất là phần nghe.
+マイ: 私は毎朝、電車でニュースを聞くようにしているよ。|Tớ cố nghe tin tức trên tàu mỗi sáng.
+ナム: 速くてわからなくない？|Nhanh quá không hiểu thì sao?
+マイ: 最初はわからなかったけど、続けたら少しずつ聞けるようになった。|Ban đầu không hiểu, nhưng cứ tiếp tục thì dần nghe được.
+ナム: よし、今日から始めてみるよ。|Được, tớ sẽ thử bắt đầu từ hôm nay.
+?Nam kém nhất phần nào?|Nghe|Đọc|Kanji|Ngữ pháp
+?Mai luyện nghe thế nào?|Nghe tin tức trên tàu|Xem phim|Nghe nhạc|Học với thầy
+#n4-d13|銀行の口座|Mở tài khoản ngân hàng
+客: 口座を作りたいんですが。|Tôi muốn mở tài khoản.
+銀行員: 在留カードと印鑑はお持ちですか。|Quý khách có mang thẻ lưu trú và con dấu không ạ?
+客: 印鑑は持っていません。サインでもいいですか。|Tôi không có con dấu. Ký tên có được không?
+銀行員: はい、サインでも作れます。こちらに住所とお名前を書いてください。|Vâng, ký tên cũng mở được. Xin viết địa chỉ và tên vào đây.
+客: カードはいつもらえますか。|Khi nào tôi nhận được thẻ?
+銀行員: 一週間ほどで、ご自宅に届きます。|Khoảng một tuần sẽ gửi đến nhà quý khách.
+客: 引っ越したばかりで、まだ住所を変えていないんです。|Tôi mới chuyển nhà, chưa đổi địa chỉ.
+銀行員: それでは、先に市役所で手続きをお願いします。|Vậy xin quý khách làm thủ tục ở toà thị chính trước ạ.
+?Khách phải làm gì trước?|Đổi địa chỉ ở toà thị chính|Làm con dấu|Đợi một tuần|Nộp tiền
+?Không có con dấu thì sao?|Ký tên cũng được|Không mở được|Mượn của ngân hàng|Phải làm ngay
+#n4-d14|ペットの病気|Thú cưng bị ốm
+獣医: どうしましたか。|Bé bị làm sao?
+飼い主: 昨日から何も食べないし、散歩にも行きたがりません。|Từ hôm qua nó không ăn gì, cũng không muốn đi dạo.
+獣医: 何か変なものを食べませんでしたか。|Nó có ăn phải thứ gì lạ không?
+飼い主: もしかしたら、チョコレートを食べたかもしれません。|Có thể nó đã ăn sô cô la.
+獣医: それは危険です。犬には毒なんですよ。|Thế thì nguy hiểm. Với chó đó là chất độc.
+飼い主: 知りませんでした。治りますか。|Tôi không biết. Có khỏi không bác sĩ?
+獣医: 量が少ないようですから、大丈夫でしょう。今夜は入院させましょう。|Có vẻ lượng ít nên chắc không sao. Tối nay cho nó nằm viện nhé.
+?Con chó có thể đã ăn gì?|Sô cô la|Xương cá|Hành|Kẹo cao su
+?Bác sĩ quyết định thế nào?|Cho nằm viện tối nay|Cho về ngay|Phẫu thuật|Chỉ cho thuốc
+#n4-d15|道具を借りる|Mượn đồ
+マイ: すみません、はさみを貸していただけませんか。|Xin lỗi, cho em mượn kéo được không ạ?
+先輩: いいよ。引き出しの中にあるから、使って。|Được. Trong ngăn kéo ấy, cứ dùng đi.
+マイ: ありがとうございます。あれ、ありませんよ。|Cảm ơn anh. Ơ, không có ạ.
+先輩: おかしいな。さっき使ったんだけど。|Lạ nhỉ. Anh vừa dùng xong mà.
+マイ: 机の上の新聞の下にありました。|Nó ở dưới tờ báo trên bàn ạ.
+先輩: ああ、ごめん。片付けるのを忘れてた。|À, xin lỗi. Anh quên cất.
+マイ: 使い終わったら、引き出しに戻しておきますね。|Dùng xong em sẽ cất lại vào ngăn kéo nhé.
+?Cái kéo ở đâu?|Dưới tờ báo trên bàn|Trong ngăn kéo|Trong túi|Trên giá
+?Mai sẽ làm gì sau khi dùng?|Cất vào ngăn kéo|Để trên bàn|Trả tận tay|Mang về
+#n4-d16|別れのあいさつ|Lời chào tạm biệt
+田中: リンさん、来週国へ帰るって聞きましたよ。|Linh này, nghe nói tuần sau em về nước.
+リン: はい。三年間、本当にお世話になりました。|Vâng. Ba năm qua em được mọi người giúp đỡ nhiều quá ạ.
+田中: 寂しくなりますね。帰ったら何をするんですか。|Sẽ buồn lắm đây. Về nước em làm gì?
+リン: 日本の会社で通訳の仕事をすることになりました。|Em sẽ làm phiên dịch cho một công ty Nhật ạ.
+田中: それはすごい。日本語が役に立ちますね。|Tuyệt quá. Tiếng Nhật có ích rồi.
+リン: 田中さんのおかげです。ハノイへ来たら、必ず連絡してください。|Nhờ anh Tanaka cả đấy ạ. Đến Hà Nội nhất định liên lạc với em nhé.
+田中: もちろん。おいしいフォーの店に連れて行ってください。|Tất nhiên. Nhớ dẫn tôi đến quán phở ngon nhé.
+?Linh sẽ làm nghề gì?|Phiên dịch|Giáo viên|Đầu bếp|Hướng dẫn viên
+?Anh Tanaka muốn gì khi đến Hà Nội?|Đi ăn phở ngon|Xem múa rối|Mua quà|Học tiếng Việt
+#n3-d1|仕事のミス|Lỗi trong công việc
+部下: 課長、申し訳ありません。先方に送る見積書の金額を間違えてしまいました。|Trưởng phòng, em xin lỗi. Em ghi sai số tiền trong báo giá gửi khách.
+課長: えっ、もう送ってしまったの？|Hả, gửi rồi à?
+部下: はい、今朝メールで。一桁少ない金額でした。|Vâng, sáng nay qua email. Thiếu mất một chữ số.
+課長: 気づいたのはいつ？|Em nhận ra lúc nào?
+部下: 十分ほど前です。|Khoảng mười phút trước ạ.
+課長: まず電話でおわびして、それから正しいものを送り直そう。メールだけで済ませちゃだめだよ。|Trước hết gọi điện xin lỗi, rồi gửi lại bản đúng. Không được chỉ gửi email cho xong.
+部下: わかりました。すぐに電話します。|Em hiểu rồi. Em gọi ngay ạ.
+課長: 早く報告してくれてよかった。次からは送る前に二人で確認するようにしよう。|May mà em báo sớm. Từ lần sau hãy để hai người cùng kiểm tra trước khi gửi.
+?Lỗi sai là gì?|Thiếu một chữ số trong số tiền|Sai tên khách|Gửi muộn|Gửi nhầm người
+?Trưởng phòng bảo làm gì trước?|Gọi điện xin lỗi|Gửi lại email|Chờ khách trả lời|Viết báo cáo
+#n3-d2|家事の分担|Chia việc nhà
+妻: ねえ、最近ずっと私ばかり料理してない？|Này, dạo này toàn mình em nấu ăn không phải sao?
+夫: ごめん、帰りが遅くて。その代わり、皿は洗ってるよ。|Xin lỗi, anh về muộn. Bù lại anh rửa bát mà.
+妻: 皿洗いは十分で終わるけど、料理は一時間かかるの。|Rửa bát mười phút là xong, còn nấu ăn mất cả tiếng.
+夫: 確かに。じゃあ、週末は僕が作るっていうのはどう？|Đúng thật. Vậy cuối tuần anh nấu thì sao?
+妻: それはうれしいけど、平日が大変なのよ。|Thế thì vui, nhưng ngày thường mới vất vả.
+夫: 週末にまとめて作って、冷凍しておくよ。平日は温めるだけにしよう。|Cuối tuần anh nấu một thể rồi cấp đông. Ngày thường chỉ cần hâm nóng.
+妻: それなら助かる。まずは今週末、試してみましょう。|Thế thì đỡ. Trước hết thử cuối tuần này đi.
+?Người chồng đề nghị gì?|Nấu sẵn cuối tuần rồi cấp đông|Ăn ngoài hằng ngày|Thuê người nấu|Rửa bát nhiều hơn
+?Người vợ phàn nàn điều gì?|Việc nấu ăn dồn hết cho mình|Chồng không rửa bát|Chồng nấu dở|Tốn tiền
+#n3-d3|部屋の温度|Nhiệt độ phòng
+佐藤: この部屋、ちょっと寒くないですか。|Phòng này hơi lạnh phải không?
+ナム: 私はちょうどいいですけど。温度を上げましょうか。|Tôi thì thấy vừa. Tôi tăng nhiệt độ nhé?
+佐藤: いえ、暑がりの人もいますから、上着を着ます。|Thôi, cũng có người hay nóng, tôi mặc áo khoác.
+ナム: 席を替わりましょうか。そこは風が直接当たるんですよ。|Mình đổi chỗ nhé? Chỗ đó gió thổi thẳng vào.
+佐藤: いいんですか。助かります。|Được à? Thế thì tốt quá.
+ナム: ええ、私は国が暑いので、涼しいほうが好きなんです。|Vâng, nước tôi nóng nên tôi thích mát hơn.
+佐藤: 暑い国の人は寒がりだと思っていました。|Tôi cứ nghĩ người xứ nóng hay sợ lạnh.
+ナム: 人によりますね。|Tuỳ người thôi.
+?Hai người giải quyết bằng cách nào?|Đổi chỗ ngồi|Tăng nhiệt độ|Tắt điều hoà|Mở cửa sổ
+?Vì sao chỗ Sato lạnh?|Gió thổi thẳng vào|Gần cửa sổ|Áo mỏng|Điều hoà hỏng
+#n3-d4|中古の自転車|Xe đạp cũ
+客: この自転車、もう少し安くなりませんか。|Chiếc xe đạp này giảm chút được không?
+店主: うーん、これでもかなり下げているんですよ。|Ừm, thế này là hạ nhiều rồi đấy.
+客: ライトが壊れているようですけど。|Hình như đèn bị hỏng.
+店主: あ、本当だ。気づきませんでした。直してお渡しします。|À, đúng thật. Tôi không để ý. Tôi sẽ sửa rồi giao.
+客: 自分で直すので、その分引いてもらえませんか。|Tôi tự sửa được, bác trừ phần đó cho tôi nhé?
+店主: それなら、千円引きましょう。その代わり、返品はできませんよ。|Vậy tôi giảm 1.000 yên. Đổi lại không được trả hàng đâu nhé.
+客: わかりました。それでお願いします。|Được. Vậy cho tôi lấy.
+?Xe có vấn đề gì?|Đèn hỏng|Phanh hỏng|Lốp xẹp|Khoá mất
+?Điều kiện khi giảm giá là gì?|Không được trả hàng|Trả tiền mặt|Mua thêm đèn|Phải đợi một tuần
+#n3-d5|進路の相談|Bàn hướng đi sau này
+先生: 卒業後は就職か進学か、決めましたか。|Sau tốt nghiệp em đi làm hay học lên, quyết định chưa?
+学生: まだ迷っています。両親は就職してほしいと言うんですが。|Em vẫn phân vân. Bố mẹ em muốn em đi làm ạ.
+先生: あなた自身はどうしたいんですか。|Bản thân em muốn sao?
+学生: 本当は、大学院でデザインを勉強したいんです。|Thật ra em muốn học thiết kế ở cao học.
+先生: ご両親にその気持ちを伝えましたか。|Em nói với bố mẹ chưa?
+学生: いいえ、お金のことを考えると、言い出しにくくて。|Chưa ạ, nghĩ đến chuyện tiền nong em khó mở lời.
+先生: 奨学金の制度もありますよ。資料を集めてから、一度話し合ってみたらどうですか。|Cũng có chế độ học bổng đấy. Em gom tài liệu rồi thử nói chuyện một lần xem sao?
+学生: そうですね。まず調べてみます。|Vâng. Trước hết em sẽ tìm hiểu ạ.
+?Học sinh thật ra muốn gì?|Học thiết kế ở cao học|Đi làm ngay|Về quê|Du học
+?Vì sao khó nói với bố mẹ?|Vì chuyện tiền nong|Vì bố mẹ nghiêm|Vì ở xa|Vì điểm kém
+#n3-d6|道のり|Đi bằng gì đến sân bay
+リン: 明日の飛行機は七時なんですが、空港まで何で行くのがいいでしょうか。|Máy bay mai lúc 7 giờ, em nên đi bằng gì ra sân bay ạ?
+受付: 始発の電車では間に合いませんね。|Tàu chuyến đầu thì không kịp đâu ạ.
+リン: タクシーだと、どのくらいかかりますか。|Taxi thì hết khoảng bao nhiêu ạ?
+受付: 一万円以上かかると思います。|Tôi nghĩ hơn 10.000 yên.
+リン: そんなに。ほかに方法はありますか。|Nhiều thế. Còn cách nào khác không ạ?
+受付: 朝四時にホテルの前から空港行きのバスが出ています。二千円です。|Bốn giờ sáng có xe buýt ra sân bay chạy từ trước khách sạn. 2.000 yên ạ.
+リン: それなら間に合いそうですね。予約は必要ですか。|Thế thì chắc kịp. Có cần đặt chỗ không ạ?
+受付: はい、今夜九時までにお願いします。私が手続きしましょうか。|Vâng, trước 9 giờ tối nay ạ. Để tôi làm thủ tục giúp nhé?
+?Linh sẽ đi bằng gì?|Xe buýt lúc 4 giờ sáng|Tàu chuyến đầu|Taxi|Đi bộ
+?Phải đặt chỗ trước lúc nào?|9 giờ tối nay|4 giờ sáng|7 giờ sáng|Trưa mai
+#n3-d7|意見の違い|Khác ý kiến
+健: 会議で、君の案に反対してごめん。|Xin lỗi vì đã phản đối ý tưởng của cậu trong cuộc họp.
+マイ: ううん、気にしてないよ。理由がわかったから。|Không, tớ không để bụng. Vì tớ hiểu lý do.
+健: 予算が足りなくなると思ったんだ。|Tớ nghĩ sẽ thiếu ngân sách.
+マイ: 言われて初めて気づいた。だから、規模を小さくして出し直すつもり。|Nghe cậu nói tớ mới nhận ra. Nên tớ định thu nhỏ quy mô rồi trình lại.
+健: それなら賛成だよ。データを集めるのを手伝おうか。|Thế thì tớ tán thành. Tớ giúp gom số liệu nhé?
+マイ: 本当？助かる。去年の売り上げを調べてもらえる？|Thật à? Tốt quá. Cậu tra giúp doanh thu năm ngoái nhé?
+健: 任せて。明日までに送るよ。|Để tớ. Mai tớ gửi.
+?Vì sao Ken phản đối?|Lo thiếu ngân sách|Không thích Mai|Ý tưởng cũ|Không có thời gian
+?Mai sẽ làm gì?|Thu nhỏ quy mô rồi trình lại|Bỏ ý tưởng|Nhờ sếp|Giữ nguyên
+#n3-d8|ジムの体験|Tập thử ở phòng gym
+受付: 本日は体験をご希望ですね。運動の経験はございますか。|Hôm nay quý khách muốn tập thử ạ. Quý khách từng tập luyện chưa?
+客: 学生時代に水泳をしていましたが、十年ぐらい何もしていません。|Thời sinh viên tôi bơi, nhưng khoảng mười năm nay không làm gì cả.
+受付: では、まず軽い運動から始めましょう。目標はありますか。|Vậy bắt đầu từ bài nhẹ nhé. Quý khách có mục tiêu gì không?
+客: 階段を上っても息が切れないようになりたいんです。|Tôi muốn leo cầu thang mà không hụt hơi.
+受付: 週に二回通えば、二か月ほどで変化を感じられると思います。|Tập hai buổi một tuần thì khoảng hai tháng là thấy thay đổi.
+客: 仕事の後でも間に合いますか。|Sau giờ làm có kịp không?
+受付: 平日は夜十一時まで開いていますので、大丈夫ですよ。|Ngày thường mở đến 11 giờ đêm nên được ạ.
+?Mục tiêu của khách là gì?|Leo cầu thang không hụt hơi|Giảm cân|Tập cơ|Học bơi
+?Ngày thường phòng tập mở đến mấy giờ?|11 giờ đêm|9 giờ tối|10 giờ tối|Nửa đêm
+#n3-d9|贈り物のマナー|Phép tắc tặng quà
+ナム: 部長のお宅に招待されたんですが、何を持って行けばいいですか。|Em được mời đến nhà trưởng bộ phận, nên mang gì ạ?
+佐藤: 三千円ぐらいのお菓子がいいと思うよ。|Chị nghĩ bánh kẹo khoảng 3.000 yên là được.
+ナム: お酒はどうでしょう。|Rượu thì sao ạ?
+佐藤: 飲めるかどうかわからないから、やめたほうが無難だね。|Không biết anh ấy uống được không nên tránh thì an toàn hơn.
+ナム: 渡すとき、何と言えばいいですか。|Lúc đưa thì nên nói gì ạ?
+佐藤: 「お口に合うとうれしいです」って言うと、感じがいいよ。|Nói "Mong là hợp khẩu vị của anh chị" thì lịch sự.
+ナム: 「つまらないものですが」じゃないんですね。|Không phải "chỉ là món quà mọn" ạ.
+佐藤: 最近は、あまり使わなくなってきたんだ。|Dạo này người ta ít dùng câu đó hơn rồi.
+?Sato khuyên mang gì?|Bánh kẹo khoảng 3.000 yên|Rượu|Hoa|Tiền
+?Vì sao không nên mang rượu?|Không biết trưởng bộ phận uống được không|Quá đắt|Bị cấm|Khó mang
+#n3-d10|騒音の苦情|Phàn nàn về tiếng ồn
+管理人: 下の階の方から、足音が響くと連絡がありまして。|Người ở tầng dưới báo là tiếng bước chân vang xuống ạ.
+住人: すみません。二歳の子供がいて、走り回ってしまうんです。|Xin lỗi anh. Nhà tôi có bé hai tuổi, cứ chạy quanh.
+管理人: お子さんのことですから、仕方ない面もありますね。|Trẻ con mà, cũng có phần đành chịu.
+住人: 厚いマットを敷いてみます。夜八時には寝かせるようにします。|Tôi sẽ thử trải thảm dày. Và cố cho cháu ngủ lúc 8 giờ tối.
+管理人: ありがとうございます。一度、下の方に直接ご挨拶されてはいかがですか。|Cảm ơn chị. Hay chị thử chào trực tiếp người tầng dưới một lần?
+住人: そうですね。顔を見れば、少しは安心してもらえるかもしれません。|Vâng. Gặp mặt thì có lẽ họ cũng yên tâm hơn.
+?Tiếng ồn do đâu?|Trẻ hai tuổi chạy|Nhạc|Máy giặt|Chó
+?Quản lý gợi ý gì?|Đến chào trực tiếp người tầng dưới|Chuyển nhà|Phạt tiền|Mua thảm
+#n3-d11|ネットの買い物|Mua hàng trên mạng
+客: 注文した靴のサイズが違っていたんですが。|Đôi giày tôi đặt sai cỡ.
+係: ご迷惑をおかけして申し訳ございません。注文番号をお願いできますか。|Xin lỗi đã làm phiền quý khách. Cho tôi xin mã đơn hàng ạ.
+客: 四七二九です。二十五センチを頼んだのに、二十四センチが届きました。|4729. Tôi đặt 25 cm mà nhận 24 cm.
+係: 確認できました。交換と返金、どちらをご希望ですか。|Đã xác nhận ạ. Quý khách muốn đổi hay hoàn tiền?
+客: 週末に使いたいので、間に合うなら交換で。|Tôi cần cuối tuần nên nếu kịp thì đổi.
+係: 在庫がございますので、明日発送いたします。金曜日には届く予定です。|Còn hàng nên mai chúng tôi gửi. Dự kiến thứ sáu đến ạ.
+客: 間違った靴はどうすればいいですか。|Đôi sai thì làm thế nào?
+係: 配達員にお渡しください。送料はこちらで負担いたします。|Xin đưa cho người giao hàng. Phí gửi chúng tôi chịu ạ.
+?Khách chọn cách nào?|Đổi giày|Hoàn tiền|Giữ lại|Huỷ đơn
+?Ai trả phí gửi lại?|Cửa hàng|Khách|Người giao hàng|Chia đôi
+#n3-d12|ボランティア募集|Tuyển tình nguyện viên
+マイ: 掲示板で見たんですが、日本語が完璧じゃなくても参加できますか。|Em thấy trên bảng tin, tiếng Nhật chưa giỏi có tham gia được không ạ?
+担当者: もちろんです。子供に外国の遊びを教えてくれる人を探しているんです。|Tất nhiên. Chúng tôi đang tìm người dạy trò chơi nước ngoài cho trẻ.
+マイ: ベトナムの遊びなら、いくつか知っています。|Trò chơi Việt Nam thì em biết vài trò.
+担当者: それは子供たちが喜びますよ。毎月第二土曜日ですが、都合はどうですか。|Bọn trẻ sẽ thích lắm. Thứ bảy tuần thứ hai mỗi tháng, bạn thấy sao?
+マイ: 大丈夫です。交通費は出ますか。|Được ạ. Có hỗ trợ tiền đi lại không ạ?
+担当者: 往復千円まで出ます。昼食も用意しています。|Hỗ trợ khứ hồi tối đa 1.000 yên. Chúng tôi cũng chuẩn bị bữa trưa.
+マイ: では、来月から参加させてください。|Vậy cho em tham gia từ tháng sau ạ.
+?Mai sẽ làm gì?|Dạy trò chơi Việt Nam cho trẻ|Dạy tiếng Việt|Nấu ăn|Dọn dẹp
+?Hoạt động diễn ra khi nào?|Thứ bảy tuần thứ hai mỗi tháng|Mỗi thứ bảy|Chủ nhật đầu tháng|Hằng ngày
+#n3-d13|久しぶりの再会|Gặp lại sau thời gian dài
+健: もしかして、佐藤さん？高校で同じクラスだった健だけど。|Có phải Sato không? Tớ là Ken học cùng lớp cấp ba đây.
+佐藤: えっ、健君？全然変わってないね。|Ơ, Ken à? Chẳng thay đổi gì cả.
+健: 佐藤さんは雰囲気が変わったね。眼鏡、やめたんだ。|Sato thì trông khác hẳn. Bỏ kính rồi à.
+佐藤: うん、手術したの。今、何してるの？|Ừ, mình phẫu thuật mắt. Giờ cậu làm gì?
+健: 小さい本屋をやってるんだ。この通りの角。|Tớ mở hiệu sách nhỏ. Ngay góc phố này.
+佐藤: あの緑のドアの店？毎日前を通ってるのに、気づかなかった。|Cái tiệm cửa xanh ấy hả? Ngày nào tớ cũng đi qua mà không biết.
+健: 今度寄ってよ。コーヒーぐらい出すから。|Lần tới ghé nhé. Tớ mời cà phê.
+佐藤: 行く行く。昔の友達も誘っていい？|Đi chứ. Rủ cả bạn cũ được không?
+?Ken đang làm gì?|Mở hiệu sách nhỏ|Làm bác sĩ|Dạy học|Bán cà phê
+?Vì sao Sato trông khác?|Không đeo kính nữa|Cắt tóc|Gầy đi|Cao lên
+#n3-d14|健康診断の結果|Kết quả khám sức khoẻ
+医者: 血圧が少し高めですね。塩辛いものがお好きですか。|Huyết áp hơi cao. Anh có thích đồ mặn không?
+患者: ええ、ラーメンのスープはいつも全部飲みます。|Vâng, nước ramen tôi luôn uống hết.
+医者: それが原因かもしれません。スープは残すようにしてください。|Có thể đó là nguyên nhân. Hãy cố để lại nước dùng.
+患者: 薬を飲む必要はありますか。|Có cần uống thuốc không bác sĩ?
+医者: 今の段階では、食事と運動で様子を見ましょう。|Ở giai đoạn này, ta theo dõi bằng ăn uống và vận động.
+患者: 運動は、週末にゴルフをしています。|Vận động thì cuối tuần tôi chơi golf.
+医者: それに加えて、毎日三十分歩けるといいですね。三か月後にもう一度来てください。|Thêm vào đó mỗi ngày đi bộ được 30 phút thì tốt. Ba tháng sau anh đến lại nhé.
+?Bác sĩ khuyên gì về món ramen?|Đừng uống hết nước dùng|Không ăn nữa|Ăn ít mì|Thêm rau
+?Khi nào phải đến lại?|Sau ba tháng|Sau một tuần|Sau một năm|Tháng sau
+#n3-d15|古い家を直す|Sửa nhà cũ
+大工: 屋根はまだ使えますが、床はかなり傷んでいますね。|Mái vẫn dùng được nhưng sàn hỏng khá nặng.
+客: 全部張り替えると、どのくらいかかりますか。|Thay hết sàn thì tốn khoảng bao nhiêu?
+大工: 八十万円ほどです。傷んだ所だけなら三十万円で済みます。|Khoảng 800.000 yên. Chỉ chỗ hỏng thì 300.000 là đủ.
+客: 十年住むつもりなら、どちらがいいでしょうか。|Nếu tôi định ở mười năm thì nên chọn cách nào?
+大工: 正直に言うと、部分的な修理では五年ぐらいでまた必要になります。|Nói thật thì sửa từng phần khoảng năm năm lại phải làm tiếp.
+客: それなら、最初に全部直したほうが結局安いですね。|Thế thì sửa hết từ đầu rốt cuộc lại rẻ hơn nhỉ.
+大工: そう思います。補助金が使えるかどうか、市役所に聞いてみてください。|Tôi nghĩ vậy. Anh hỏi toà thị chính xem có được trợ cấp không.
+?Khách chọn cách nào?|Thay toàn bộ sàn|Chỉ sửa chỗ hỏng|Sửa mái|Không sửa
+?Thợ gợi ý hỏi gì ở toà thị chính?|Trợ cấp|Giấy phép|Bản vẽ|Thuế
+#n3-d16|SNSの写真|Ảnh trên mạng xã hội
+リン: 昨日の写真、もうネットに載せたの？|Ảnh hôm qua cậu đăng lên mạng rồi à?
+健: うん、よく撮れてたから。まずかった？|Ừ, chụp đẹp mà. Có sao không?
+リン: 私の後ろに、知らない子供の顔が写ってたでしょう。|Sau lưng tớ có mặt một đứa trẻ không quen đúng không.
+健: あ、気がつかなかった。すぐ消すよ。|À, tớ không để ý. Tớ xoá ngay.
+リン: それに、うちの近くだってわかる看板も写ってるし。|Với lại còn dính cả biển hiệu biết ngay gần nhà tớ.
+健: ごめん。これからは、載せる前に見せるようにする。|Xin lỗi. Từ giờ trước khi đăng tớ sẽ cho cậu xem.
+リン: うん、そうしてくれると安心。写真自体はすごく好きだよ。|Ừ, thế thì tớ yên tâm. Bản thân bức ảnh thì tớ rất thích.
+?Vì sao Linh lo?|Ảnh lộ mặt trẻ lạ và chỗ ở|Ảnh xấu|Ken không xin tiền|Ảnh bị mờ
+?Ken hứa gì?|Cho Linh xem trước khi đăng|Không chụp nữa|Đăng lại|Chỉnh sửa màu
+#n2-d1|取引先との交渉|Đàm phán với đối tác
+営業: 納期の件ですが、来月十日ではいかがでしょうか。|Về thời hạn giao hàng, mùng mười tháng sau có được không ạ?
+取引先: 正直なところ、それでは遅すぎます。月末の展示会に間に合わせたいのです。|Nói thật thì thế muộn quá. Chúng tôi muốn kịp triển lãm cuối tháng.
+営業: 全数となると難しいのですが、半分でしたら二十五日にお届けできます。|Toàn bộ thì khó, nhưng nếu một nửa thì ngày 25 chúng tôi giao được.
+取引先: 展示会に必要なのは百個だけですから、それで足ります。|Triển lãm chỉ cần 100 cái nên vậy là đủ.
+営業: では、百個を先に、残りを来月十日にということでよろしいでしょうか。|Vậy giao trước 100 cái, phần còn lại mùng mười tháng sau được không ạ?
+取引先: 結構です。ただ、二回に分けることで送料が増えるようでしたら困ります。|Được. Có điều chia làm hai lần mà tăng phí vận chuyển thì tôi khó xử.
+営業: 当方の都合ですので、送料は一回分のみ請求させていただきます。|Là do phía chúng tôi nên chỉ xin tính phí một lần ạ.
+取引先: それでしたら問題ありません。契約書を送ってください。|Thế thì không vấn đề gì. Hãy gửi hợp đồng nhé.
+?Hai bên thoả thuận thế nào?|Giao trước 100 cái, còn lại mùng 10|Giao hết cuối tháng|Giao hết mùng 10|Huỷ đơn
+?Phí vận chuyển được tính thế nào?|Chỉ tính một lần|Tính hai lần|Miễn phí hoàn toàn|Đối tác trả gấp đôi
+#n2-d2|退職の相談|Bàn chuyện nghỉ việc
+部下: 突然ですが、三月いっぱいで退職させていただきたいと考えております。|Đột ngột quá, nhưng em muốn xin nghỉ việc hết tháng ba ạ.
+部長: それは驚いたな。何か不満でもあったのか。|Bất ngờ đấy. Em có gì bất mãn à?
+部下: いいえ。父が倒れまして、実家の店を継ぐことになったのです。|Không ạ. Bố em ngã bệnh nên em phải nối nghiệp cửa hàng của gia đình.
+部長: そうだったのか。引き留めるわけにはいかないね。|Ra vậy. Tôi không thể giữ em lại được.
+部下: 引き継ぎは責任を持って行います。後任の方が決まり次第、始めるつもりです。|Em sẽ có trách nhiệm bàn giao. Ngay khi có người thay em sẽ bắt đầu.
+部長: 助かるよ。君の担当は取引先との関係が深いから、早めに紹介して回ってほしい。|Tốt quá. Mảng của em gắn bó với đối tác nên tôi muốn em sớm dẫn người mới đi giới thiệu.
+部下: 承知しました。五年間、本当にありがとうございました。|Em hiểu rồi. Năm năm qua em thật sự cảm ơn anh.
+?Vì sao nhân viên nghỉ việc?|Nối nghiệp cửa hàng gia đình|Bất mãn|Đi du học|Chuyển công ty
+?Trưởng bộ phận muốn gì?|Sớm giới thiệu người thay với đối tác|Giữ nhân viên lại|Giảm lương|Tuyển gấp
+#n2-d3|賃貸の更新|Gia hạn thuê nhà
+借主: 更新の案内が届いたのですが、家賃が五千円上がるそうですね。|Tôi nhận thông báo gia hạn, thấy bảo tiền nhà tăng 5.000 yên.
+管理会社: はい。固定資産税や修繕費の上昇に伴うお願いでございます。|Vâng. Do thuế tài sản và chi phí sửa chữa tăng nên xin quý khách thông cảm.
+借主: しかし、エレベーターは半年も故障したままですよ。|Nhưng thang máy hỏng nửa năm nay rồi vẫn thế.
+管理会社: ご不便をおかけしております。部品の入荷を待っている状況でして。|Xin lỗi vì sự bất tiện. Chúng tôi đang đợi linh kiện về.
+借主: 直らないうちに値上げというのは、納得しかねます。|Chưa sửa xong mà đã tăng giá thì tôi khó chấp nhận.
+管理会社: ごもっともです。修理が完了するまで据え置けないか、家主に掛け合ってみます。|Quý khách nói phải. Tôi sẽ thương lượng với chủ nhà xem có giữ nguyên đến khi sửa xong không.
+借主: 返事は書面でいただけますか。口頭だけでは不安ですので。|Cho tôi câu trả lời bằng văn bản được không? Chỉ nói miệng thì tôi không yên tâm.
+?Người thuê không hài lòng điều gì?|Tăng giá khi thang máy chưa sửa|Phòng nhỏ|Hàng xóm ồn|Hợp đồng ngắn
+?Người thuê yêu cầu điều gì?|Trả lời bằng văn bản|Trả tiền lại|Đổi phòng|Thang máy mới
+#n2-d4|番組の収録|Ghi hình chương trình
+司会: 先生は、子供に留守番をさせるのは何歳からが適当だとお考えですか。|Theo giáo sư, từ mấy tuổi thì phù hợp để trẻ ở nhà một mình?
+専門家: 年齢で一律に線を引くのは難しいですね。その子の性格や住環境によります。|Khó vạch ranh giới đồng loạt theo tuổi. Tuỳ tính cách và môi trường sống của trẻ.
+司会: では、何を基準にすればいいのでしょうか。|Vậy nên lấy gì làm tiêu chí ạ?
+専門家: 困ったときに電話で助けを求められるかどうか、これが最低条件です。|Lúc gặp khó khăn có gọi điện cầu cứu được không, đó là điều kiện tối thiểu.
+司会: いきなり長時間というわけにはいきませんよね。|Không thể ngay lập tức để lâu được ạ.
+専門家: ええ。まず十分から始めて、できたことを褒めながら延ばしていくのが望ましいです。|Vâng. Nên bắt đầu từ mười phút, vừa khen khi bé làm được vừa kéo dài dần.
+司会: 親の側の練習でもありそうですね。|Có vẻ cũng là bài tập cho phía bố mẹ.
+専門家: おっしゃるとおりです。心配を抑えることのほうが、難しいかもしれません。|Đúng như vậy. Kìm nỗi lo có khi còn khó hơn.
+?Điều kiện tối thiểu là gì?|Biết gọi điện cầu cứu|Đủ mười tuổi|Biết nấu ăn|Có anh chị
+?Nên bắt đầu thế nào?|Từ 10 phút rồi kéo dài dần|Cả ngày|Vào buổi tối|Khi trẻ tự đòi
+#n2-d5|苦情対応|Xử lý khiếu nại
+客: 先月買った加湿器が、もう動かなくなったんですけど。|Máy tạo ẩm tôi mua tháng trước hỏng rồi.
+係: 申し訳ございません。水以外のものを入れられたことはございますか。|Thành thật xin lỗi. Quý khách có từng cho thứ gì ngoài nước vào không ạ?
+客: 香りのするオイルを少し。いけなかったんですか。|Một ít tinh dầu thơm. Không được à?
+係: 恐れ入りますが、説明書に、故障の原因になると記載しております。|Rất tiếc, sách hướng dẫn có ghi việc đó gây hỏng ạ.
+客: そんな細かいところまで読みませんよ。|Ai mà đọc kỹ đến thế.
+係: お気持ちはよくわかります。保証の対象外にはなりますが、修理代を半額にさせていただけないでしょうか。|Tôi rất hiểu cảm giác của quý khách. Tuy ngoài phạm vi bảo hành, xin cho chúng tôi được giảm nửa tiền sửa ạ.
+客: 半額ですか。それなら、お願いします。|Nửa giá à? Thế thì nhờ các bạn.
+係: ありがとうございます。今後は、注意書きを本体にも貼るよう改善いたします。|Cảm ơn quý khách. Từ nay chúng tôi sẽ cải tiến bằng cách dán chú ý lên cả thân máy.
+?Vì sao máy hỏng?|Khách cho tinh dầu vào|Rơi|Hết hạn|Lỗi nhà máy
+?Hai bên giải quyết thế nào?|Giảm nửa tiền sửa|Đổi máy mới|Hoàn tiền|Không sửa
+#n2-d6|企画会議|Họp kế hoạch
+部長: 若者向けの商品だというのに、宣伝が新聞広告だけでは弱いのではないか。|Sản phẩm cho giới trẻ mà chỉ quảng cáo báo thì yếu quá phải không?
+社員: 動画も検討しましたが、予算の都合で見送りました。|Chúng em có xem xét cả video, nhưng vì ngân sách nên thôi ạ.
+部長: 有名人を使うから高くつくんだろう。社員が出演すればいいじゃないか。|Đắt là vì dùng người nổi tiếng chứ gì. Để nhân viên xuất hiện là được mà.
+社員: 素人っぽさが、かえって親しみやすいかもしれませんね。|Vẻ nghiệp dư có khi lại dễ gần hơn ạ.
+部長: 開発で失敗した話なんか、面白いと思うがね。|Tôi nghĩ mấy chuyện thất bại khi phát triển sẽ thú vị.
+社員: 失敗談を公開しても差し支えないでしょうか。|Công khai chuyện thất bại có sao không ạ?
+部長: 正直さで信頼を得るほうが得だよ。来週までに台本を考えてくれ。|Được lòng tin nhờ trung thực thì lợi hơn. Tuần sau nghĩ kịch bản cho tôi.
+?Trưởng bộ phận đề xuất gì?|Video do nhân viên xuất hiện|Thuê người nổi tiếng|Bỏ quảng cáo|Tăng quảng cáo báo
+?Nội dung video dự kiến là gì?|Chuyện thất bại khi phát triển|Giá sản phẩm|Lịch sử công ty|Bài hát
+#n2-d7|親の介護|Chăm sóc bố mẹ già
+姉: 母さん、最近同じ話を何度もするようになったと思わない？|Em có thấy dạo này mẹ hay kể đi kể lại một chuyện không?
+弟: 年のせいだろう。心配しすぎだよ。|Do tuổi tác thôi. Chị lo quá rồi.
+姉: 先週なんて、鍋を火にかけたまま出かけてしまったのよ。|Tuần trước mẹ còn để nồi trên bếp rồi đi ra ngoài đấy.
+弟: えっ、それは危ないな。一度病院で診てもらったほうがいいかもしれない。|Hả, thế thì nguy hiểm. Có lẽ nên cho mẹ đi khám một lần.
+姉: 本人は行きたがらないの。「年寄り扱いしないで」って。|Mẹ không chịu đi. Bảo "đừng coi mẹ như bà già".
+弟: 健康診断のついでという形にすれば、抵抗が少ないんじゃないかな。|Nếu lấy cớ tiện khám sức khoẻ thì mẹ đỡ phản đối hơn chăng.
+姉: いい考えね。私一人で抱え込まずに、もっと早く相談すればよかった。|Ý hay đấy. Chị đáng lẽ nên bàn sớm hơn, đừng ôm một mình.
+弟: これからは交代で様子を見に行こう。月に二回は僕が行くよ。|Từ nay mình thay nhau qua xem. Mỗi tháng em đi hai lần.
+?Chuyện gì khiến người em lo?|Mẹ để nồi trên bếp rồi đi ra ngoài|Mẹ quên tên|Mẹ bị ngã|Mẹ không ăn
+?Họ định đưa mẹ đi khám bằng cách nào?|Lấy cớ khám sức khoẻ|Ép buộc|Mời bác sĩ đến nhà|Giấu mẹ
+#n2-d8|論文の指導|Hướng dẫn luận văn
+教授: 調査の結果は興味深いのですが、結論が飛躍していますね。|Kết quả khảo sát thú vị nhưng kết luận nhảy cóc quá.
+学生: どの部分でしょうか。|Phần nào ạ?
+教授: 三十人へのアンケートだけで、若者全体の傾向だとは言い切れないでしょう。|Chỉ khảo sát 30 người thì không thể khẳng định là xu hướng của toàn giới trẻ.
+学生: 確かに、対象もこの大学の学生に限られていました。|Đúng là đối tượng cũng chỉ gói trong sinh viên trường này.
+教授: 調査を増やすか、結論の範囲を狭めるか、どちらかです。|Hoặc tăng khảo sát, hoặc thu hẹp phạm vi kết luận.
+学生: 提出まで三週間ですので、範囲を狭める方向で書き直します。|Còn ba tuần nữa nộp nên em sẽ viết lại theo hướng thu hẹp ạ.
+教授: それが賢明ですね。限界を正直に書くことは、弱点にはなりませんよ。|Thế là khôn ngoan. Viết thật lòng về giới hạn không phải là điểm yếu đâu.
+?Lỗi của luận văn là gì?|Kết luận rộng hơn dữ liệu|Thiếu trích dẫn|Quá dài|Sai chính tả
+?Sinh viên chọn cách nào?|Thu hẹp phạm vi kết luận|Khảo sát thêm|Đổi đề tài|Xin hoãn
+#n2-d9|旅館のトラブル|Sự cố ở lữ quán
+客: 予約した部屋と違うようなのですが。海側をお願いしたはずです。|Hình như không phải phòng tôi đặt. Tôi đã yêu cầu phía biển mà.
+女将: 大変失礼いたしました。確認いたしましたところ、手違いで山側をご用意しておりました。|Vô cùng xin lỗi quý khách. Kiểm tra lại thì do sơ suất chúng tôi chuẩn bị phòng phía núi.
+客: 両親の結婚記念日の旅行なので、海が見えないと困るんです。|Đây là chuyến đi kỷ niệm ngày cưới của bố mẹ tôi, không thấy biển thì khó lắm.
+女将: あいにく海側は満室でございますが、最上階の特別室が一室空いております。|Tiếc là phòng phía biển kín cả, nhưng còn một phòng đặc biệt ở tầng cao nhất.
+客: 料金が上がるのではありませんか。|Giá sẽ tăng phải không?
+女将: こちらの不手際ですので、料金はそのままで結構でございます。|Lỗi của chúng tôi nên giá giữ nguyên ạ.
+客: それはありがたいです。両親も喜ぶと思います。|Thế thì tốt quá. Bố mẹ tôi chắc sẽ vui.
+女将: ささやかですが、夕食にお祝いの一品を添えさせていただきます。|Xin được thêm một món chúc mừng nho nhỏ vào bữa tối ạ.
+?Lữ quán xử lý thế nào?|Đổi lên phòng đặc biệt, giữ giá|Hoàn tiền|Chuyển sang lữ quán khác|Đợi hôm sau
+?Vì sao khách cần phòng nhìn ra biển?|Kỷ niệm ngày cưới của bố mẹ|Chụp ảnh cưới|Thích bơi|Đi công tác
+#n2-d10|転勤の話|Chuyện chuyển công tác
+夫: 実は、大阪への転勤を打診されたんだ。|Thật ra anh được hỏi chuyện chuyển công tác đi Osaka.
+妻: えっ、いつから？|Hả, từ bao giờ?
+夫: 早ければ四月。断ることもできるけど、出世には響くだろうな。|Sớm thì tháng tư. Có thể từ chối nhưng chắc ảnh hưởng thăng tiến.
+妻: 下の子は受験を控えているのよ。今、転校させるのはかわいそう。|Con út sắp thi. Bắt chuyển trường lúc này thì tội.
+夫: 単身赴任という手もある。二年で戻れる約束だから。|Cũng có cách anh đi một mình. Vì hứa hai năm là về.
+妻: 二年といっても、小さい子にとっては長いわよ。|Nói hai năm nhưng với trẻ thì dài lắm.
+夫: 週末は必ず帰るし、夕食の時間には毎日ビデオ通話をしよう。|Cuối tuần anh nhất định về, giờ cơm tối ngày nào cũng gọi video.
+妻: まずは子供たちの気持ちも聞いてから決めましょう。|Trước hết hỏi cảm nghĩ của các con rồi quyết định nhé.
+?Vì sao người vợ lo?|Con út sắp thi|Không thích Osaka|Lương giảm|Phải bán nhà
+?Họ sẽ làm gì trước khi quyết định?|Hỏi ý các con|Từ chối ngay|Xem nhà ở Osaka|Hỏi sếp
+#n2-d11|古書店で|Ở tiệm sách cũ
+客: この本を売りたいのですが、値段がつきますか。|Tôi muốn bán quyển này, có được giá không?
+店主: ほう、初版ですね。状態がよければ高く買えるのですが、書き込みがありますな。|Ồ, bản in đầu đấy. Tình trạng tốt thì mua giá cao được, nhưng có chữ ghi.
+客: 祖父のものなんです。価値が下がりますか。|Của ông tôi. Có bị giảm giá trị không?
+店主: 普通ならそうです。ただ、この字は…。もしや、お祖父様は文学の先生では？|Bình thường thì có. Nhưng nét chữ này… Có phải ông anh là giáo sư văn học không?
+客: ええ、大学で教えていました。なぜおわかりに？|Vâng, ông dạy đại học. Sao bác biết?
+店主: 私の恩師の字です。この書き込みは、本そのものより値打ちがありますよ。|Đây là chữ thầy tôi. Những dòng ghi này quý hơn cả quyển sách.
+客: それを伺ったら、手放すのが惜しくなってきました。|Nghe vậy tôi thấy tiếc không muốn bán nữa.
+店主: それがいい。大切にしてください。|Thế là phải. Hãy giữ gìn nhé.
+?Vì sao chủ tiệm nhận ra nét chữ?|Là chữ của thầy mình|Có ký tên|Từng mua trước đây|Đọc báo
+?Cuối cùng khách làm gì?|Không bán nữa|Bán giá cao|Tặng chủ tiệm|Bán rẻ
+#n2-d12|避難訓練の反省|Rút kinh nghiệm diễn tập sơ tán
+担当: 今回の訓練は、全員の避難に十二分かかりました。目標の倍です。|Lần diễn tập này mất 12 phút để mọi người sơ tán hết. Gấp đôi mục tiêu.
+社員: 階段が一か所に集中してしまったのが原因ではないでしょうか。|Nguyên nhân có phải do dồn vào một cầu thang không ạ?
+担当: そのとおりです。西側の階段はほとんど使われませんでした。|Đúng vậy. Cầu thang phía tây hầu như không ai dùng.
+社員: そもそも、西側に階段があることを知らない人が多いようです。|Vốn dĩ nhiều người có vẻ không biết phía tây có cầu thang.
+担当: なるほど。案内図を見直す必要がありそうですね。|Ra vậy. Có lẽ cần xem lại sơ đồ hướng dẫn.
+社員: 部署ごとに使う階段を決めておけば、混乱も防げるかと思います。|Quy định sẵn cầu thang theo phòng ban thì cũng tránh được hỗn loạn.
+担当: では、その案を次回までにまとめてください。|Vậy anh tổng hợp phương án đó trước lần tới nhé.
+?Mục tiêu sơ tán là khoảng mấy phút?|6 phút|12 phút|24 phút|10 phút
+?Nhân viên đề nghị gì?|Quy định cầu thang cho từng phòng ban|Xây thêm cầu thang|Bỏ diễn tập|Dùng thang máy
+#n1-d1|社外取締役の苦言|Lời khó nghe của thành viên hội đồng ngoài
+社長: 今期の減益は、為替の影響によるところが大きいと考えております。|Tôi cho rằng lợi nhuận kỳ này giảm phần lớn do ảnh hưởng tỷ giá.
+取締役: 失礼ながら、同業他社は同じ環境で増益を確保しています。為替だけに帰すのは無理があるのでは。|Xin thất lễ, các công ty cùng ngành trong cùng môi trường vẫn giữ được tăng lợi nhuận. Quy hết cho tỷ giá thì gượng ép chăng?
+社長: 確かに、新製品の投入が遅れたことは否めません。|Đúng là không thể phủ nhận việc tung sản phẩm mới bị chậm.
+取締役: 遅れの原因は、現場の声が経営陣に届いていなかったことにあると聞いています。|Tôi nghe nói nguyên nhân chậm là tiếng nói hiện trường không đến được ban lãnh đạo.
+社長: 耳の痛いご指摘です。会議で異論が出なかったことを、賛同と取り違えておりました。|Lời chỉ ra thật chối tai. Tôi đã nhầm việc không ai phản đối trong họp là tán thành.
+取締役: 沈黙は同意ではありません。匿名で意見を吸い上げる仕組みを設けてはいかがですか。|Im lặng không phải đồng ý. Hay lập cơ chế thu thập ý kiến ẩn danh?
+社長: 早急に検討いたします。来月の会で具体案をお示しします。|Tôi sẽ xem xét gấp. Tháng sau tôi xin trình phương án cụ thể.
+?Thành viên hội đồng phê phán điều gì?|Đổ lỗi hết cho tỷ giá|Giá sản phẩm|Lương nhân viên|Quảng cáo
+?Giám đốc nhận ra sai lầm nào?|Nhầm sự im lặng là tán thành|Đầu tư quá nhiều|Tuyển ít người|Bỏ qua đối thủ
+#n1-d2|師匠と弟子|Thầy và trò
+弟子: 師匠、この器は、形こそ整っていますが、どこか物足りない気がします。|Thưa thầy, cái bát này hình dáng thì chỉnh nhưng con thấy như thiếu gì đó.
+師匠: 整いすぎているからだろう。手の跡が消えてしまっている。|Vì chỉnh quá. Dấu tay đã biến mất hết.
+弟子: 歪みは未熟さの表れだと思い、懸命に直してきました。|Con cứ nghĩ méo là biểu hiện của non tay nên đã ra sức sửa.
+師匠: 下手な歪みと、生きた歪みは別物だ。違いは、作り手が土の声を聞いたかどうかだよ。|Méo vụng và méo có hồn là hai thứ khác nhau. Khác ở chỗ người làm có nghe tiếng của đất hay không.
+弟子: 土の声、ですか。|Tiếng của đất ạ?
+師匠: 理屈で追いかけても捕まらん。百個作って九十九個壊すうちに、向こうから聞こえてくる。|Đuổi theo bằng lý lẽ không bắt được. Làm trăm cái đập chín mươi chín cái, rồi nó tự vọng đến.
+弟子: 気の遠くなる話ですが、もう一度、土をこねるところから始めます。|Nghe xa vời quá, nhưng con sẽ bắt đầu lại từ khâu nhào đất.
+師匠: それでいい。急ぐ者に、窯は微笑まんよ。|Thế là được. Lò nung không mỉm cười với kẻ vội vàng đâu.
+?Theo người thầy, cái bát thiếu gì?|Dấu tay, sự sống động|Màu men|Độ bền|Hình dáng chỉnh
+?Người trò quyết định làm gì?|Bắt đầu lại từ khâu nhào đất|Bỏ nghề|Bán cái bát|Hỏi thầy khác
+#n1-d3|記者会見|Họp báo
+記者: 問題を把握したのは三月だと伺っていますが、公表まで二か月を要したのはなぜですか。|Tôi nghe nói công ty nắm được vấn đề từ tháng ba, vì sao mất hai tháng mới công bố?
+広報: 事実関係の確認に慎重を期したためでございます。|Vì chúng tôi muốn thận trọng xác minh sự việc.
+記者: その間も製品は販売され続けていました。被害の拡大を招いたとの認識はおありですか。|Trong thời gian đó sản phẩm vẫn bán. Công ty có nhận thức là đã khiến thiệt hại lan rộng không?
+広報: 結果としてそのようなご批判を受けることは、真摯に受け止めております。|Chúng tôi nghiêm túc tiếp nhận việc rốt cuộc bị chỉ trích như vậy.
+記者: 「結果として」ではなく、判断そのものの誤りをお認めになるかどうかを伺っています。|Không phải "rốt cuộc", tôi hỏi công ty có thừa nhận chính quyết định đó là sai không.
+広報: …販売を直ちに止めるべきであったと、今では考えております。|…Giờ chúng tôi cho rằng đáng lẽ phải ngừng bán ngay.
+記者: 再発防止策は、いつまでに示されますか。|Khi nào công ty đưa ra biện pháp ngăn tái diễn?
+広報: 今月中に、第三者委員会の報告とあわせて公表いたします。|Trong tháng này, cùng với báo cáo của uỷ ban bên thứ ba, chúng tôi sẽ công bố.
+?Phóng viên truy hỏi điều gì?|Có thừa nhận quyết định sai không|Giá sản phẩm|Tên nhân viên|Số tiền phạt
+?Cuối cùng công ty thừa nhận gì?|Đáng lẽ phải ngừng bán ngay|Không có vấn đề|Phóng viên nhầm|Đã bán hết hàng
+#n1-d4|終末期の選択|Lựa chọn cuối đời
+医師: お父様は、これ以上の積極的な治療を望まないとおっしゃっています。|Bố anh nói không muốn điều trị tích cực thêm nữa.
+息子: 弱気になっているだけではないでしょうか。まだ手立てはあるはずです。|Có phải bố chỉ đang nản không? Hẳn vẫn còn cách chứ.
+医師: 治療を続ければ、数か月は延びるかもしれません。ただし、病院から出られない公算が大きい。|Tiếp tục điều trị có thể kéo dài vài tháng. Nhưng nhiều khả năng không ra khỏi viện được.
+息子: 父は、何か理由を申しておりましたか。|Bố tôi có nói lý do gì không ạ?
+医師: 「庭の梅が咲くのを、家で見たい」と。|Bác bảo "muốn ở nhà ngắm cây mơ trong vườn nở".
+息子: …あの梅は、母と二人で植えたものなんです。|…Cây mơ đó bố với mẹ tôi cùng trồng.
+医師: 痛みを和らげる手当ては、ご自宅でも十分に行えます。私どもも伺います。|Chăm sóc giảm đau vẫn làm đầy đủ tại nhà được. Chúng tôi cũng sẽ đến.
+息子: わかりました。生かしたいと願っていたのは、父のためではなく、私のためだったのかもしれません。|Tôi hiểu rồi. Có lẽ mong giữ bố sống không phải vì bố mà là vì tôi.
+?Người bố mong điều gì?|Ở nhà ngắm hoa mơ nở|Điều trị thêm|Đi du lịch|Gặp bạn cũ
+?Người con nhận ra điều gì?|Mong muốn của mình là vì chính mình|Bác sĩ sai|Bố chưa bệnh nặng|Nên đổi bệnh viện
+#n1-d5|編集者と作家|Biên tập viên và nhà văn
+編集者: 結末ですが、読者に親切すぎるきらいがあるかと存じます。|Về phần kết, tôi thấy có hơi quá tử tế với độc giả.
+作家: 誤解されるくらいなら、書き切ったほうがましだと思ったんだがね。|Tôi nghĩ thà viết rõ ra còn hơn bị hiểu lầm.
+編集者: 最後の三行を削ってみてはいかがでしょう。主人公が手紙を破る場面で、すでに十分伝わっています。|Hay thử bỏ ba dòng cuối? Ở cảnh nhân vật chính xé thư đã truyền tải đủ rồi.
+作家: あの三行には二晩かけたんだ。そう簡単に言ってくれるな。|Tôi mất hai đêm cho ba dòng đó. Đừng nói dễ thế.
+編集者: 二晩かけたからこそ、手前の場面がここまで研ぎ澄まされたのではないでしょうか。|Phải chăng chính vì mất hai đêm nên cảnh ngay trước mới được mài sắc đến thế?
+作家: うまいことを言う。…なるほど、声に出して読むと、ここで終わったほうが余韻がある。|Khéo nói thật. …Ra vậy, đọc thành tiếng thì dừng ở đây dư âm hơn.
+編集者: 恐れ入ります。では、この形で進めさせていただきます。|Xin cảm ơn ông. Vậy tôi xin tiến hành theo bản này.
+?Biên tập viên đề nghị gì?|Bỏ ba dòng cuối|Viết thêm kết|Đổi nhân vật|Đổi tên truyện
+?Nhà văn đồng ý sau khi làm gì?|Đọc thành tiếng|Hỏi độc giả|Ngủ một đêm|Đọc sách khác
+#n1-d6|再開発をめぐって|Quanh chuyện tái phát triển
+市職員: 駅前の再開発により、防災面の向上と税収の増加が見込まれます。|Tái phát triển khu trước ga dự kiến nâng cao phòng chống thiên tai và tăng thu thuế.
+店主: 理屈はわかります。しかし、立ち退いた店が元の場所に戻れる保証はないんでしょう。|Lý lẽ tôi hiểu. Nhưng không bảo đảm các tiệm phải dời đi được quay lại chỗ cũ đúng không?
+市職員: 優先的に入居いただけますが、賃料は現在の相場に準じることになります。|Quý vị được ưu tiên vào, nhưng tiền thuê theo giá thị trường hiện nay.
+店主: それでは、うちのような小さな店は事実上締め出されるも同然です。|Thế thì tiệm nhỏ như chúng tôi thực tế chẳng khác nào bị đuổi.
+市職員: 五年間の賃料補助を設ける方向で調整しております。|Chúng tôi đang điều chỉnh theo hướng trợ cấp tiền thuê trong năm năm.
+店主: 五年後に補助が切れたとたん、全国どこにでもある店ばかり並ぶ。そんな駅前を望む住民がどれほどいるでしょうか。|Năm năm sau vừa hết trợ cấp thì toàn những cửa hàng đâu cũng có. Có bao nhiêu cư dân mong một khu trước ga như thế?
+市職員: 重く受け止めます。計画の確定に先立ち、住民投票の実施も含めて持ち帰らせてください。|Tôi xin ghi nhận nghiêm túc. Trước khi chốt kế hoạch, cho tôi mang về bàn, kể cả việc bỏ phiếu cư dân.
+?Chủ tiệm lo nhất điều gì?|Tiệm nhỏ không trả nổi tiền thuê mới|Mất điện|Khách nước ngoài|Công trình ồn
+?Nhân viên thành phố hứa gì?|Mang về bàn cả việc bỏ phiếu cư dân|Dừng kế hoạch|Miễn tiền thuê mãi mãi|Bồi thường ngay
+#n1-d7|言葉の専門家|Chuyên gia ngôn ngữ
+聞き手: 近頃の若者の言葉の乱れについて、どうご覧になりますか。|Ông nhìn nhận thế nào về sự lộn xộn ngôn ngữ của giới trẻ gần đây?
+言語学者: 「乱れ」と呼ぶか「変化」と呼ぶかで、すでに評価が含まれていますね。|Gọi là "lộn xộn" hay "biến đổi" thì đã hàm chứa đánh giá rồi.
+聞き手: とはいえ、耳障りだと感じる方は少なくありません。|Dù vậy không ít người thấy chướng tai.
+言語学者: 平安時代の随筆にも、若者の言葉遣いを嘆くくだりがあります。千年来の恒例行事とでも申しましょうか。|Tuỳ bút thời Heian cũng có đoạn than cách nói của giới trẻ. Có thể gọi là lệ thường nghìn năm.
+聞き手: では、放っておけばよいのでしょうか。|Vậy cứ để mặc là được ạ?
+言語学者: 場に応じて使い分ける力さえ養えば、案ずるには及びません。問題は新語ではなく、語彙が一つの場面に閉じてしまうことです。|Chỉ cần rèn khả năng dùng tuỳ hoàn cảnh thì không cần lo. Vấn đề không phải từ mới mà là vốn từ khép lại trong một tình huống.
+聞き手: 先生ご自身も、新語をお使いになりますか。|Bản thân ông có dùng từ mới không ạ?
+言語学者: 孫の前では、無理をしない程度に。笑われるのがおちですがね。|Trước mặt cháu thì có, vừa phải thôi. Rốt cuộc cũng bị cười.
+?Vì sao ông nhắc thời Heian?|Để cho thấy lời than này có từ nghìn năm|Để khen văn cổ|Để dạy lịch sử|Để chê giới trẻ
+?Theo ông vấn đề thực sự là gì?|Vốn từ bó hẹp trong một tình huống|Từ mới quá nhiều|Kính ngữ mất đi|Sách ít đi
+#n1-d8|契約の落とし穴|Cái bẫy hợp đồng
+依頼人: この契約書、署名しても差し支えないでしょうか。|Hợp đồng này tôi ký có sao không ạ?
+弁護士: 第八条が気になりますね。中途解約の際、残りの期間の料金を全額支払うとあります。|Tôi để ý điều 8. Ghi là khi huỷ giữa chừng phải trả toàn bộ phí thời gian còn lại.
+依頼人: 途中でやめるつもりは毛頭ありませんが。|Tôi hoàn toàn không có ý định bỏ giữa chừng.
+弁護士: 皆さん、最初はそうおっしゃいます。しかも、相手方の都合で終了する場合の規定がどこにもない。|Ban đầu ai cũng nói vậy. Hơn nữa chẳng đâu có quy định trường hợp bên kia chấm dứt.
+依頼人: それは不公平ですね。気づきませんでした。|Thế thì bất công. Tôi không nhận ra.
+弁護士: 双方に同じ条件を課すよう、修正を求めましょう。応じないようなら、取引そのものを考え直すべきです。|Ta yêu cầu sửa để áp cùng điều kiện cho hai bên. Nếu họ không chịu thì nên nghĩ lại cả giao dịch.
+依頼人: 関係を損ねないか心配で…。|Tôi lo làm hỏng quan hệ…
+弁護士: 正当な修正を嫌がる相手とは、早晩もめるものです。今のうちに確かめておくに越したことはありません。|Với đối tác ghét sửa đổi chính đáng thì sớm muộn cũng xích mích. Tốt nhất là kiểm tra ngay lúc này.
+?Điều khoản nào bị cho là bất công?|Phạt khi huỷ chỉ áp cho một bên|Giá quá cao|Thời hạn quá ngắn|Thiếu chữ ký
+?Luật sư khuyên gì?|Yêu cầu sửa điều kiện cho công bằng|Ký ngay|Không nói gì|Đổi luật sư
+#n1-d9|舞台裏|Sau cánh gà
+演出家: 泣く芝居は要らない。涙をこらえる芝居を見せてほしいんだ。|Tôi không cần diễn khóc. Tôi muốn thấy diễn kìm nước mắt.
+俳優: しかし、客席の後ろまで悲しみが届くでしょうか。|Nhưng nỗi buồn có đến được cuối khán phòng không ạ?
+演出家: 人は泣いている者を眺めるが、こらえている者の代わりには泣いてくれる。|Người ta ngắm kẻ đang khóc, nhưng khóc thay cho kẻ đang kìm nén.
+俳優: なるほど。では、あの長い台詞は、むしろ淡々と？|Ra vậy. Thế câu thoại dài kia ngược lại nên nói bình thản ạ?
+演出家: 買い物の話でもするようにね。そのほうが、最後の一言が刺さる。|Như đang kể chuyện đi chợ. Thế thì câu cuối mới đâm vào lòng.
+俳優: 怖いですね。感情に頼れないというのは。|Đáng sợ thật. Không được dựa vào cảm xúc.
+演出家: 怖くなければ、稽古をする意味がないだろう。もう一度、冒頭から。|Không sợ thì tập để làm gì. Làm lại từ đầu nào.
+?Đạo diễn muốn diễn viên làm gì?|Kìm nước mắt|Khóc thật to|Nói nhanh|Cười
+?Câu thoại dài nên nói thế nào?|Bình thản như chuyện đi chợ|Đầy cảm xúc|Hét lên|Thì thầm
+#n1-d10|科学者の倫理|Đạo đức của nhà khoa học
+助手: 先生、この技術が軍事に転用されるおそれはないのでしょうか。|Thưa thầy, không có nguy cơ công nghệ này bị chuyển sang quân sự sao ạ?
+教授: ないとは言い切れない。農薬の研究が毒ガスにつながった例もある。|Không thể nói là không. Có trường hợp nghiên cứu thuốc trừ sâu dẫn đến khí độc.
+助手: それでも、発表なさるのですか。|Vậy mà thầy vẫn công bố ạ?
+教授: 伏せたところで、いずれ誰かがたどり着く。ならば、危険性とあわせて公にするほうがまだましだと考えている。|Có giấu thì rồi ai đó cũng tới được. Vậy công khai kèm cả mối nguy còn hơn, tôi nghĩ thế.
+助手: 知ってしまった以上、知らなかったふりはできない、と。|Nghĩa là đã biết rồi thì không thể giả vờ không biết.
+教授: そのとおりだ。科学者の責任は、発見で終わるのではなく、そこから始まる。|Đúng thế. Trách nhiệm nhà khoa học không kết thúc ở phát hiện mà bắt đầu từ đó.
+助手: では、論文に規制の提言を一章設けてはいかがでしょう。|Vậy thêm một chương đề xuất quy định vào bài báo thì sao ạ?
+教授: いい考えだ。その章は君が書きなさい。|Ý hay. Chương đó em viết đi.
+?Vì sao giáo sư vẫn công bố?|Giấu thì sớm muộn cũng có người tìm ra|Vì muốn nổi tiếng|Vì được trả tiền|Vì không biết nguy hiểm
+?Trợ lý đề nghị thêm gì?|Chương đề xuất quy định|Thêm hình ảnh|Tên nhà tài trợ|Dữ liệu mới
+#n1-d11|家業の岐路|Ngã rẽ của nghề gia đình
+父: 俺の代で酒蔵を畳もうと思っている。|Bố định đóng xưởng rượu ở đời bố.
+娘: 本気で言っているの？百五十年続いた蔵を。|Bố nói thật à? Xưởng đã 150 năm rồi đấy.
+父: 国内の消費は減る一方だ。借金を抱えてお前に渡すのは忍びない。|Tiêu thụ trong nước chỉ có giảm. Bố không nỡ giao lại cho con cùng món nợ.
+娘: 海外なら伸びているわ。私、この三年、輸出の仕事をしながらずっと考えていたの。|Nước ngoài thì đang tăng. Ba năm nay con vừa làm xuất khẩu vừa luôn nghĩ đến chuyện này.
+父: 味のわからん連中に売るために、造り方を変えろと言うのか。|Con bảo bố đổi cách nấu để bán cho những kẻ không biết vị à?
+娘: 逆よ。昔ながらの造り方だからこそ、買いたいという人がいるの。変えるのは売り方だけ。|Ngược lại. Chính vì cách nấu xưa nên có người muốn mua. Chỉ đổi cách bán thôi.
+父: …三年も考えていたのか。なぜもっと早く言わなかった。|…Con nghĩ suốt ba năm à? Sao không nói sớm hơn?
+娘: お父さんが継いでくれと言ってくれるのを、待っていたのよ。|Con đợi bố nói "hãy nối nghiệp đi".
+?Vì sao người bố muốn đóng xưởng?|Không muốn giao nợ cho con|Không có người mua|Bị bệnh|Rượu hỏng
+?Người con muốn đổi gì?|Chỉ cách bán|Cách nấu|Tên xưởng|Nguyên liệu
+#n1-d12|卒業の日の対話|Đối thoại ngày tốt nghiệp
+学生: 四年間学んで、かえってわからないことが増えた気がします。|Học bốn năm, em lại thấy điều mình không hiểu nhiều lên.
+教授: それは何よりの成果ですよ。わからないことの輪郭が見えるようになったのですから。|Đó là thành quả quý nhất đấy. Vì em đã thấy được đường nét của điều mình không hiểu.
+学生: 就職先では、即戦力を求められると聞いて不安です。|Em nghe nói chỗ làm đòi hỏi dùng được ngay nên lo lắm.
+教授: すぐに役立つものは、すぐに役立たなくなるものです。焦ることはありません。|Thứ có ích ngay thì cũng hết ích ngay. Không cần sốt ruột.
+学生: 先生が若い頃、支えになった言葉はありますか。|Hồi trẻ thầy có câu nói nào nâng đỡ mình không ạ?
+教授: 恩師に「迷っているうちは、道の上にいる」と言われました。立ち止まった者は迷いもしない、と。|Thầy tôi bảo "Còn lạc nghĩa là còn đang trên đường". Kẻ dừng lại thì chẳng lạc nữa.
+学生: 胸に刻んでおきます。いつか、誰かに同じことを言えるように。|Em sẽ khắc ghi. Để một ngày nào đó em nói được điều ấy với ai đó.
+教授: そのときは、もっとよい言葉にして渡してください。学問とは、そういう贈り物ですから。|Lúc đó hãy trao nó bằng lời hay hơn. Học vấn là món quà như thế đấy.
+?Giáo sư coi "thêm điều không hiểu" là gì?|Thành quả quý|Thất bại|Sự lười biếng|Dấu hiệu học sai
+?"Còn lạc nghĩa là còn đang trên đường" có ý gì?|Trăn trở là dấu hiệu vẫn đang tiến bước|Nên mua bản đồ|Nên dừng lại|Nên quay về

@@ -1,0 +1,346 @@
+// Bài đọc N5 (AI viết). #id|tiêu đề|tiêu đề Việt, đoạn Nhật, bản dịch, rồi ?câu hỏi|đáp án đúng|sai|sai|sai
+#n5-4|私の部屋|Phòng của tôi
+私の部屋は二階にあります。あまり広くないですが、とても明るいです。部屋に机とベッドと本棚があります。机の上にパソコンと花があります。窓から大きい木が見えます。私はこの部屋が大好きです。
+Phòng của tôi ở tầng hai. Không rộng lắm nhưng rất sáng. Trong phòng có bàn, giường và giá sách. Trên bàn có máy tính và hoa. Từ cửa sổ nhìn thấy một cái cây to. Tôi rất thích căn phòng này.
+?Phòng của người viết như thế nào?|Không rộng nhưng sáng|Rộng và sáng|Rộng nhưng tối|Nhỏ và tối
+?Trên bàn có gì?|Máy tính và hoa|Sách và hoa|Máy tính và sách|Chỉ có máy tính
+#n5-5|スーパーで|Ở siêu thị
+昨日、母とスーパーへ行きました。野菜と果物と肉を買いました。りんごは五つで四百円でした。安かったですから、たくさん買いました。牛乳は買いませんでした。家にまだありますから。
+Hôm qua tôi đi siêu thị với mẹ. Chúng tôi mua rau, hoa quả và thịt. Táo năm quả bốn trăm yên. Vì rẻ nên chúng tôi mua nhiều. Chúng tôi không mua sữa. Vì ở nhà vẫn còn.
+?Năm quả táo giá bao nhiêu?|400 yên|500 yên|300 yên|900 yên
+?Vì sao không mua sữa?|Vì ở nhà vẫn còn|Vì đắt|Vì không thích|Vì hết hàng
+#n5-6|友達の誕生日|Sinh nhật bạn
+今日は友達のマイさんの誕生日です。マイさんは二十歳になりました。夜、友達の家でパーティーをします。私はケーキを作りました。リンさんは花を買いました。八時から始まります。とても楽しみです。
+Hôm nay là sinh nhật bạn tôi, Mai. Mai tròn hai mươi tuổi. Buổi tối chúng tôi mở tiệc ở nhà bạn. Tôi làm bánh kem. Linh mua hoa. Bữa tiệc bắt đầu từ tám giờ. Tôi rất mong chờ.
+?Ai mua hoa?|Linh|Mai|Người viết|Mẹ của Mai
+?Bữa tiệc bắt đầu lúc mấy giờ?|8 giờ|6 giờ|7 giờ|9 giờ
+#n5-7|天気|Thời tiết
+今週は天気がよくないです。月曜日と火曜日は雨でした。水曜日は曇りでした。今日は木曜日です。朝から風が強くて、寒いです。でも、明日は晴れます。明日、友達と海へ行きます。
+Tuần này thời tiết không đẹp. Thứ hai và thứ ba trời mưa. Thứ tư trời nhiều mây. Hôm nay là thứ năm. Từ sáng gió mạnh và lạnh. Nhưng ngày mai trời nắng. Mai tôi đi biển với bạn.
+?Hôm nay thời tiết thế nào?|Gió mạnh và lạnh|Mưa|Nắng|Nhiều mây và ấm
+?Khi nào người viết đi biển?|Thứ sáu|Thứ năm|Thứ bảy|Thứ tư
+#n5-8|私の町|Thị trấn của tôi
+私の町は小さいですが、きれいな町です。駅の前にデパートと銀行があります。デパートの隣に図書館があります。川の近くに大きい公園があります。朝、たくさんの人が公園を走ります。町の人はとても親切です。
+Thị trấn của tôi nhỏ nhưng đẹp. Trước ga có trung tâm thương mại và ngân hàng. Cạnh trung tâm thương mại có thư viện. Gần sông có công viên lớn. Buổi sáng nhiều người chạy bộ trong công viên. Người dân ở đây rất tốt bụng.
+?Thư viện ở đâu?|Cạnh trung tâm thương mại|Gần sông|Trong công viên|Cạnh ngân hàng
+?Buổi sáng nhiều người làm gì ở công viên?|Chạy bộ|Đọc sách|Chơi bóng|Ăn sáng
+#n5-9|猫のタマ|Con mèo Tama
+私の家に猫がいます。名前はタマです。白くて、小さい猫です。タマは魚が大好きです。昼はいつもソファで寝ています。夜は元気です。私が帰ると、タマはすぐ来ます。タマは私の大切な家族です。
+Nhà tôi có một con mèo. Tên nó là Tama. Nó là con mèo trắng và nhỏ. Tama rất thích cá. Ban ngày nó luôn ngủ trên sofa. Buổi tối nó khoẻ khoắn. Khi tôi về, Tama đến ngay. Tama là gia đình quý giá của tôi.
+?Ban ngày Tama làm gì?|Ngủ trên sofa|Ăn cá|Chơi ngoài vườn|Chạy trong nhà
+?Tama là con mèo thế nào?|Trắng và nhỏ|Đen và nhỏ|Trắng và to|Nâu và to
+#n5-10|電車で学校へ|Đi tàu đến trường
+私は毎日電車で学校へ行きます。家から駅まで歩いて十分です。電車に三十分乗ります。朝の電車はいつも人が多いですから、座ることができません。私は電車の中で日本語の歌を聞きます。帰りの電車では時々寝ます。
+Hằng ngày tôi đi tàu đến trường. Từ nhà đến ga đi bộ mười phút. Tôi đi tàu ba mươi phút. Tàu buổi sáng lúc nào cũng đông nên không ngồi được. Trên tàu tôi nghe bài hát tiếng Nhật. Trên tàu về tôi thỉnh thoảng ngủ.
+?Đi tàu mất bao lâu?|30 phút|10 phút|40 phút|20 phút
+?Buổi sáng trên tàu người viết làm gì?|Nghe bài hát tiếng Nhật|Ngủ|Đọc sách|Nói chuyện với bạn
+#n5-11|好きな食べ物|Món ăn yêu thích
+私は日本の食べ物が好きです。一番好きなのはラーメンです。温かくて、安くて、おいしいです。すしも好きですが、少し高いですから、あまり食べません。納豆はまだ食べたことがありません。来週、友達と食べてみます。
+Tôi thích đồ ăn Nhật. Thích nhất là ramen. Nó nóng, rẻ và ngon. Tôi cũng thích sushi nhưng hơi đắt nên không ăn nhiều. Tôi chưa từng ăn natto. Tuần sau tôi sẽ ăn thử với bạn.
+?Người viết thích món nào nhất?|Ramen|Sushi|Natto|Tempura
+?Vì sao ít ăn sushi?|Vì hơi đắt|Vì không ngon|Vì không thích cá|Vì không có quán
+#n5-12|手紙|Bức thư
+お母さん、お元気ですか。私は元気です。日本はもう寒いです。先週、初めて雪を見ました。とてもきれいでした。学校の勉強は難しいですが、先生は優しいです。友達もたくさんできました。来月、写真を送ります。リンより
+Mẹ ơi, mẹ có khoẻ không? Con khoẻ. Nhật Bản đã lạnh rồi. Tuần trước con lần đầu thấy tuyết. Đẹp lắm. Bài học ở trường khó nhưng thầy cô hiền. Con cũng có nhiều bạn. Tháng sau con sẽ gửi ảnh. Con, Linh
+?Tuần trước Linh lần đầu thấy gì?|Tuyết|Biển|Núi Phú Sĩ|Hoa anh đào
+?Tháng sau Linh sẽ gửi gì?|Ảnh|Tiền|Quà|Sách
+#n5-13|図書館|Thư viện
+図書館は朝九時から夜八時までです。月曜日は休みです。本は二週間借りることができます。一人五冊までです。図書館の中で食べ物を食べてはいけません。水は飲んでもいいです。静かに本を読んでください。
+Thư viện mở từ chín giờ sáng đến tám giờ tối. Thứ hai nghỉ. Có thể mượn sách trong hai tuần. Mỗi người tối đa năm quyển. Không được ăn trong thư viện. Được uống nước. Xin đọc sách trong yên lặng.
+?Thư viện nghỉ ngày nào?|Thứ hai|Chủ nhật|Thứ tư|Không nghỉ
+?Trong thư viện được làm gì?|Uống nước|Ăn đồ ăn|Nói chuyện to|Mượn 10 quyển
+#n5-14|朝ご飯|Bữa sáng
+私の家族の朝ご飯はみんな違います。父はご飯とみそ汁を食べます。母はパンとサラダを食べます。兄は忙しいですから、コーヒーだけ飲みます。私は果物とヨーグルトを食べます。日曜日はみんな一緒にご飯を食べます。
+Bữa sáng của gia đình tôi mỗi người mỗi khác. Bố ăn cơm và súp miso. Mẹ ăn bánh mì và salad. Anh trai bận nên chỉ uống cà phê. Tôi ăn hoa quả và sữa chua. Chủ nhật mọi người cùng ăn cơm.
+?Anh trai buổi sáng dùng gì?|Chỉ uống cà phê|Cơm và súp miso|Bánh mì|Hoa quả
+?Khi nào cả nhà ăn cùng nhau?|Chủ nhật|Mỗi sáng|Thứ bảy|Buổi tối
+#n5-15|新しい靴|Đôi giày mới
+先週の日曜日、デパートで新しい靴を買いました。青い靴と黒い靴がありました。青いのは少し小さかったですから、黒いのを買いました。八千円でした。この靴は軽くて、とても歩きやすいです。毎日はいています。
+Chủ nhật tuần trước tôi mua giày mới ở trung tâm thương mại. Có giày xanh và giày đen. Đôi xanh hơi nhỏ nên tôi mua đôi đen. Giá tám nghìn yên. Đôi giày này nhẹ và rất dễ đi. Ngày nào tôi cũng đi.
+?Người viết mua đôi nào?|Đôi đen|Đôi xanh|Cả hai đôi|Đôi trắng
+?Vì sao không mua đôi kia?|Vì hơi nhỏ|Vì đắt|Vì nặng|Vì cũ
+#n5-16|病院へ|Đến bệnh viện
+今朝、頭が痛かったです。熱も三十八度ありました。会社に電話して、休みました。それから、近くの病院へ行きました。医者は「風邪です。薬を飲んで、ゆっくり寝てください」と言いました。今、薬を飲みました。これから寝ます。
+Sáng nay tôi bị đau đầu. Tôi còn sốt ba mươi tám độ. Tôi gọi điện đến công ty xin nghỉ. Sau đó tôi đến bệnh viện gần nhà. Bác sĩ nói: "Bị cảm rồi. Hãy uống thuốc và ngủ nhiều vào." Giờ tôi đã uống thuốc. Tôi sẽ đi ngủ.
+?Người viết bị bệnh gì?|Cảm|Đau bụng|Gãy chân|Đau răng
+?Việc đầu tiên người viết làm là gì?|Gọi điện đến công ty|Uống thuốc|Đi ngủ|Đến bệnh viện
+#n5-17|夏休み|Nghỉ hè
+夏休みは一か月あります。七月に国へ帰ります。国で家族や友達に会います。毎日母の料理を食べたいです。八月に日本へ戻って、アルバイトをします。レストランで皿を洗う仕事です。お金をためて、冬にスキーに行きたいです。
+Nghỉ hè kéo dài một tháng. Tháng bảy tôi về nước. Tôi sẽ gặp gia đình và bạn bè. Ngày nào tôi cũng muốn ăn món mẹ nấu. Tháng tám tôi trở lại Nhật và đi làm thêm. Đó là việc rửa bát ở nhà hàng. Tôi muốn để dành tiền để mùa đông đi trượt tuyết.
+?Tháng tám người viết làm gì?|Làm thêm|Về nước|Đi trượt tuyết|Đi học
+?Người viết để dành tiền để làm gì?|Đi trượt tuyết|Mua xe|Về nước|Mua quà
+#n5-18|田中先生|Thầy Tanaka
+田中先生は日本語の先生です。背が高くて、眼鏡をかけています。声が大きいですから、よく聞こえます。授業はとても面白いです。先生は時々ギターを弾きます。私たちは先生のギターで歌を歌います。みんな田中先生が好きです。
+Thầy Tanaka là giáo viên tiếng Nhật. Thầy cao và đeo kính. Giọng thầy to nên nghe rất rõ. Giờ học rất thú vị. Thỉnh thoảng thầy chơi guitar. Chúng tôi hát theo tiếng guitar của thầy. Mọi người đều thích thầy Tanaka.
+?Thầy Tanaka trông thế nào?|Cao và đeo kính|Thấp và đeo kính|Cao và để râu|Thấp và béo
+?Thỉnh thoảng thầy làm gì trong giờ học?|Chơi guitar|Chơi piano|Kể chuyện ma|Vẽ tranh
+#n5-19|駅までの道|Đường ra ga
+すみません、駅までどうやって行きますか。この道をまっすぐ行ってください。二つ目の信号を右に曲がります。左に郵便局があります。郵便局の前の橋を渡ってください。駅は橋の向こうです。ここから歩いて十五分くらいです。
+Xin lỗi, đến ga đi thế nào ạ? Hãy đi thẳng đường này. Rẽ phải ở đèn tín hiệu thứ hai. Bên trái có bưu điện. Hãy đi qua cây cầu trước bưu điện. Nhà ga ở bên kia cầu. Từ đây đi bộ khoảng mười lăm phút.
+?Phải rẽ ở đâu?|Đèn tín hiệu thứ hai|Đèn tín hiệu thứ nhất|Bưu điện|Cây cầu
+?Nhà ga ở đâu?|Bên kia cầu|Cạnh bưu điện|Bên phải đèn tín hiệu|Trước cầu
+#n5-20|私の趣味|Sở thích của tôi
+私の趣味は写真を撮ることです。休みの日はカメラを持って、散歩に行きます。花や空や古い建物の写真を撮ります。人の写真はあまり撮りません。去年、父が新しいカメラをくれました。このカメラで、日本の四季を撮りたいです。
+Sở thích của tôi là chụp ảnh. Ngày nghỉ tôi mang máy ảnh đi dạo. Tôi chụp hoa, bầu trời và các toà nhà cổ. Tôi ít chụp người. Năm ngoái bố cho tôi máy ảnh mới. Bằng máy này tôi muốn chụp bốn mùa ở Nhật.
+?Người viết ít chụp gì?|Người|Hoa|Bầu trời|Toà nhà cổ
+?Ai cho máy ảnh mới?|Bố|Mẹ|Bạn|Tự mua
+#n5-21|レストランのメニュー|Thực đơn nhà hàng
+「さくら食堂」の昼ご飯は十一時から二時までです。魚定食は八百円、肉定食は九百円です。どちらもご飯とみそ汁とサラダがつきます。コーヒーは昼ご飯と一緒に頼むと百円です。日曜日と祝日は休みです。
+Bữa trưa của "Quán ăn Sakura" từ mười một giờ đến hai giờ. Suất cá tám trăm yên, suất thịt chín trăm yên. Cả hai đều kèm cơm, súp miso và salad. Cà phê gọi cùng bữa trưa thì một trăm yên. Chủ nhật và ngày lễ nghỉ.
+?Ăn suất cá và uống cà phê hết bao nhiêu?|900 yên|800 yên|1000 yên|1100 yên
+?Khi nào quán nghỉ?|Chủ nhật và ngày lễ|Thứ hai|Thứ bảy|Buổi trưa
+#n5-22|花見|Ngắm hoa
+四月に、クラスのみんなで花見をしました。公園の桜がとてもきれいでした。私たちは木の下に座って、お弁当を食べました。先生はお茶を持ってきました。歌を歌ったり、ゲームをしたりしました。少し寒かったですが、楽しかったです。
+Tháng tư cả lớp cùng đi ngắm hoa. Hoa anh đào ở công viên rất đẹp. Chúng tôi ngồi dưới gốc cây ăn cơm hộp. Thầy mang trà đến. Chúng tôi hát, chơi trò chơi. Hơi lạnh nhưng vui.
+?Thầy mang gì đến?|Trà|Cơm hộp|Bánh|Trò chơi
+?Thời tiết hôm đó thế nào?|Hơi lạnh|Nóng|Mưa|Rất lạnh
+#n5-23|弟|Em trai tôi
+弟は十歳です。小学校の四年生です。サッカーが大好きで、毎日学校の後で友達とサッカーをします。勉強はあまり好きじゃありません。でも、体育と音楽は好きです。将来、サッカーの選手になりたいと言っています。
+Em trai tôi mười tuổi. Em học lớp bốn. Em rất thích bóng đá, ngày nào tan học cũng đá bóng với bạn. Em không thích học lắm. Nhưng em thích thể dục và âm nhạc. Em nói sau này muốn thành cầu thủ bóng đá.
+?Em trai học lớp mấy?|Lớp 4|Lớp 3|Lớp 5|Lớp 10
+?Em trai thích môn nào?|Thể dục và âm nhạc|Toán và tiếng Nhật|Tiếng Anh|Lịch sử
+#n5-24|雨の日|Ngày mưa
+私は雨の日が好きです。雨の日は出かけません。家で温かいお茶を飲みながら、本を読みます。窓の外の雨の音を聞くと、気持ちが静かになります。でも、洗濯ができませんから、母は雨の日が嫌いです。
+Tôi thích ngày mưa. Ngày mưa tôi không ra ngoài. Ở nhà tôi vừa uống trà nóng vừa đọc sách. Nghe tiếng mưa ngoài cửa sổ, lòng tôi yên tĩnh lại. Nhưng mẹ tôi ghét ngày mưa vì không giặt đồ được.
+?Ngày mưa người viết làm gì?|Uống trà và đọc sách|Đi dạo|Giặt đồ|Xem tivi
+?Vì sao mẹ ghét ngày mưa?|Vì không giặt đồ được|Vì lạnh|Vì phải đi làm|Vì ồn
+#n5-25|アパート|Căn hộ
+私は今、駅の近くのアパートに住んでいます。部屋は一つですが、台所とお風呂があります。家賃は一か月五万円です。スーパーもコンビニも近いですから、便利です。でも、夜、電車の音が少しうるさいです。
+Hiện tôi sống trong căn hộ gần ga. Chỉ có một phòng nhưng có bếp và phòng tắm. Tiền thuê một tháng năm mươi nghìn yên. Siêu thị lẫn cửa hàng tiện lợi đều gần nên tiện. Nhưng ban đêm tiếng tàu hơi ồn.
+?Tiền thuê một tháng bao nhiêu?|50.000 yên|15.000 yên|5.000 yên|40.000 yên
+?Điểm không tốt của căn hộ là gì?|Ban đêm có tiếng tàu|Xa siêu thị|Không có bếp|Xa ga
+#n5-26|動物園|Vườn thú
+昨日、家族で動物園へ行きました。大人は六百円、子供は二百円でした。最初に象を見ました。象は水を飲んでいました。それから、パンダを見ました。パンダは寝ていました。妹は「起きて」と言いましたが、起きませんでした。
+Hôm qua gia đình tôi đi vườn thú. Người lớn sáu trăm yên, trẻ em hai trăm yên. Đầu tiên chúng tôi xem voi. Voi đang uống nước. Sau đó xem gấu trúc. Gấu trúc đang ngủ. Em gái tôi nói "dậy đi" nhưng nó không dậy.
+?Gấu trúc đang làm gì?|Ngủ|Uống nước|Ăn|Chơi
+?Vé trẻ em giá bao nhiêu?|200 yên|600 yên|400 yên|Miễn phí
+#n5-27|私の国|Đất nước tôi
+私はベトナムから来ました。ベトナムは長い国です。北は四つの季節がありますが、南はいつも暑いです。海も山もきれいです。食べ物はおいしくて、安いです。フォーとパンが有名です。みなさん、ぜひ来てください。
+Tôi đến từ Việt Nam. Việt Nam là đất nước dài. Miền Bắc có bốn mùa còn miền Nam lúc nào cũng nóng. Biển lẫn núi đều đẹp. Đồ ăn ngon và rẻ. Phở và bánh mì nổi tiếng. Mọi người nhất định hãy đến nhé.
+?Miền Nam Việt Nam thời tiết thế nào?|Lúc nào cũng nóng|Có bốn mùa|Có tuyết|Lạnh
+?Đồ ăn Việt Nam thế nào?|Ngon và rẻ|Ngon nhưng đắt|Cay và đắt|Ngọt
+#n5-28|アルバイトの一日|Một ngày làm thêm
+私は土曜日と日曜日に喫茶店で働いています。朝九時から午後三時までです。コーヒーを作ったり、テーブルをきれいにしたりします。お客さんは年を取った人が多いです。「ありがとう」と言われると、うれしいです。
+Tôi làm việc ở quán cà phê vào thứ bảy và chủ nhật. Từ chín giờ sáng đến ba giờ chiều. Tôi pha cà phê, lau bàn. Khách phần nhiều là người lớn tuổi. Khi được nói "cảm ơn", tôi thấy vui.
+?Người viết làm việc mấy tiếng một ngày?|6 tiếng|3 tiếng|9 tiếng|8 tiếng
+?Khách của quán phần nhiều là ai?|Người lớn tuổi|Sinh viên|Trẻ em|Khách nước ngoài
+#n5-29|傘|Cái ô
+今朝は天気がよかったですから、傘を持たないで出かけました。でも、午後から雨が降りました。駅で困っていると、知らない女の人が「どうぞ、使ってください」と言って、傘をくれました。とても親切な人でした。
+Sáng nay trời đẹp nên tôi ra ngoài không mang ô. Nhưng từ chiều trời mưa. Đang lúng túng ở ga thì một phụ nữ không quen nói "Xin mời dùng" và cho tôi cái ô. Người đó thật tốt bụng.
+?Vì sao người viết không mang ô?|Vì sáng trời đẹp|Vì quên|Vì ô hỏng|Vì không có ô
+?Ai cho người viết cái ô?|Một phụ nữ không quen|Bạn|Nhân viên nhà ga|Mẹ
+#n5-30|日曜日の父|Bố tôi ngày chủ nhật
+父は会社員です。月曜日から金曜日まで、朝早く出て、夜遅く帰ります。日曜日は家で料理をします。父のカレーは少し辛いですが、とてもおいしいです。母は日曜日に料理をしません。ゆっくり休みます。
+Bố tôi là nhân viên công ty. Từ thứ hai đến thứ sáu bố đi sớm về muộn. Chủ nhật bố nấu ăn ở nhà. Món cà ri của bố hơi cay nhưng rất ngon. Chủ nhật mẹ không nấu ăn. Mẹ nghỉ ngơi thong thả.
+?Chủ nhật ai nấu ăn?|Bố|Mẹ|Người viết|Không ai
+?Món cà ri của bố thế nào?|Hơi cay nhưng ngon|Ngọt|Không ngon|Rất nhạt
+#n5-31|映画|Phim
+金曜日の夜、友達と映画を見ました。日本の古い映画でした。言葉は少し難しかったですが、話はよくわかりました。最後の場面で、友達は泣いていました。映画の後で、ラーメンを食べながら、映画の話をしました。
+Tối thứ sáu tôi xem phim với bạn. Đó là phim Nhật cũ. Lời thoại hơi khó nhưng tôi hiểu rõ câu chuyện. Ở cảnh cuối, bạn tôi khóc. Sau phim chúng tôi vừa ăn ramen vừa nói về bộ phim.
+?Bạn của người viết khóc khi nào?|Ở cảnh cuối|Ở đầu phim|Sau khi xem xong|Khi ăn ramen
+?Hai người ăn gì sau phim?|Ramen|Sushi|Cà ri|Bánh
+#n5-32|漢字の勉強|Học kanji
+私は毎晩、漢字を五つ勉強します。最初に、ノートに十回書きます。次に、その漢字の言葉を読みます。漢字は難しいですが、面白いです。「木」が二つで「林」、三つで「森」になります。一年で千の漢字を覚えたいです。
+Mỗi tối tôi học năm chữ kanji. Đầu tiên tôi viết mười lần vào vở. Tiếp theo tôi đọc các từ có chữ đó. Kanji khó nhưng thú vị. Hai chữ "cây" thành "rừng thưa", ba chữ thành "rừng rậm". Tôi muốn nhớ một nghìn chữ kanji trong một năm.
+?Mỗi tối người viết học mấy chữ?|5 chữ|10 chữ|3 chữ|1000 chữ
+?Ba chữ 木 ghép lại thành chữ gì?|森|林|本|休
+#n5-33|お祭り|Lễ hội
+私の町では、八月にお祭りがあります。夜、道にたくさんの店が出ます。焼きそばやアイスクリームを売っています。子供たちは浴衣を着ています。九時に花火が上がります。去年は雨でしたから、花火がありませんでした。
+Thị trấn tôi có lễ hội vào tháng tám. Buổi tối dọc đường có nhiều quầy hàng. Họ bán mì xào, kem. Trẻ con mặc yukata. Chín giờ bắn pháo hoa. Năm ngoái trời mưa nên không có pháo hoa.
+?Vì sao năm ngoái không có pháo hoa?|Vì trời mưa|Vì không có tiền|Vì gió mạnh|Vì không có người
+?Lễ hội vào tháng mấy?|Tháng 8|Tháng 7|Tháng 9|Tháng 4
+#n5-34|隣の人|Người hàng xóm
+隣に鈴木さんというおばあさんが住んでいます。七十五歳ですが、とても元気です。毎朝、庭で花の世話をしています。先週、鈴木さんは野菜をくれました。私は国のお菓子をあげました。鈴木さんは「珍しいね」と言って、喜びました。
+Cạnh nhà tôi có bà cụ tên Suzuki. Bà bảy mươi lăm tuổi nhưng rất khoẻ. Mỗi sáng bà chăm hoa trong vườn. Tuần trước bà cho tôi rau. Tôi biếu bà bánh kẹo của nước tôi. Bà nói "Lạ quá nhỉ" và rất vui.
+?Bà Suzuki cho người viết gì?|Rau|Hoa|Bánh kẹo|Hoa quả
+?Mỗi sáng bà Suzuki làm gì?|Chăm hoa trong vườn|Đi dạo|Đi chợ|Nấu ăn
+#n5-35|時計|Cái đồng hồ
+これは祖父の時計です。五十年前の時計ですが、まだ動いています。祖父は毎日この時計を使っていました。去年、祖父は私にこの時計をくれました。少し重いですが、大切に使っています。時計を見ると、祖父の顔を思い出します。
+Đây là đồng hồ của ông tôi. Đồng hồ từ năm mươi năm trước nhưng vẫn chạy. Ông từng dùng nó hằng ngày. Năm ngoái ông cho tôi cái đồng hồ này. Hơi nặng nhưng tôi dùng nâng niu. Nhìn đồng hồ tôi nhớ khuôn mặt ông.
+?Đồng hồ này thế nào?|Cũ nhưng vẫn chạy|Cũ và đã hỏng|Mới và nhẹ|Mới nhưng nặng
+?Ông cho người viết đồng hồ khi nào?|Năm ngoái|50 năm trước|Tuần trước|Năm nay
+#n5-36|コンビニ|Cửa hàng tiện lợi
+日本のコンビニは便利です。二十四時間開いています。食べ物や飲み物だけではありません。切手を買ったり、お金を下ろしたり、荷物を送ったりすることができます。私は夜、よくおにぎりを買います。百五十円くらいです。
+Cửa hàng tiện lợi ở Nhật rất tiện. Mở cửa hai mươi bốn giờ. Không chỉ có đồ ăn, đồ uống. Có thể mua tem, rút tiền, gửi hàng. Buổi tối tôi hay mua cơm nắm. Giá khoảng một trăm năm mươi yên.
+?Ở cửa hàng tiện lợi KHÔNG được nhắc đến việc gì?|Giặt đồ|Mua tem|Rút tiền|Gửi hàng
+?Người viết hay mua gì buổi tối?|Cơm nắm|Bánh mì|Tem|Sữa
+#n5-37|海へ|Đi biển
+先週の土曜日、車で海へ行きました。家から二時間かかりました。水が冷たかったですから、泳ぎませんでした。でも、きれいな貝をたくさん見つけました。昼は、海の近くの店で魚を食べました。夕方の海は赤くて、とてもきれいでした。
+Thứ bảy tuần trước tôi đi ô tô ra biển. Từ nhà mất hai tiếng. Nước lạnh nên tôi không bơi. Nhưng tôi tìm thấy nhiều vỏ sò đẹp. Trưa tôi ăn cá ở quán gần biển. Biển buổi chiều tối đỏ rực, rất đẹp.
+?Vì sao không bơi?|Vì nước lạnh|Vì trời mưa|Vì không biết bơi|Vì không có thời gian
+?Người viết tìm thấy gì?|Vỏ sò|Cá|Đá|Hoa
+#n5-38|クラスの友達|Bạn cùng lớp
+私のクラスには十五人の学生がいます。中国人が六人、ベトナム人が五人、ネパール人が四人です。みんな日本語で話します。昼休みに、自分の国の料理を交換します。ネパールのカレーはとても辛かったです。
+Lớp tôi có mười lăm sinh viên. Sáu người Trung Quốc, năm người Việt Nam, bốn người Nepal. Mọi người nói chuyện bằng tiếng Nhật. Giờ nghỉ trưa chúng tôi đổi món ăn nước mình cho nhau. Cà ri Nepal rất cay.
+?Lớp có mấy người Việt Nam?|5|6|4|15
+?Giờ nghỉ trưa họ làm gì?|Đổi món ăn cho nhau|Học bài|Chơi bóng|Ngủ
+#n5-39|朝の公園|Công viên buổi sáng
+毎朝六時に公園へ行きます。公園にはいつも同じ人がいます。犬と散歩しているおじいさん、走っている女の人、体操をしている人たちです。名前は知りませんが、「おはようございます」と言います。朝の空気はおいしいです。
+Mỗi sáng sáu giờ tôi ra công viên. Ở đó lúc nào cũng có những người ấy. Ông cụ dắt chó đi dạo, cô gái chạy bộ, nhóm người tập thể dục. Tôi không biết tên họ nhưng chúng tôi chào "Chào buổi sáng". Không khí buổi sáng thật trong lành.
+?Người viết và mọi người ở công viên thế nào?|Không biết tên nhưng chào nhau|Là bạn thân|Không chào nhau|Cùng làm một công ty
+?Ông cụ làm gì?|Dắt chó đi dạo|Chạy bộ|Tập thể dục|Đọc báo
+#n5-40|電話|Cuộc điện thoại
+もしもし、リンです。明日の約束ですが、すみません、急に仕事が入りました。二時に会えません。五時はどうですか。場所は同じ駅の前でいいです。もし五時がだめなら、日曜日にしましょう。後で電話をください。
+A lô, Linh đây. Về cuộc hẹn ngày mai, xin lỗi, tôi có việc đột xuất. Không gặp lúc hai giờ được. Năm giờ được không? Địa điểm vẫn trước nhà ga là được. Nếu năm giờ không được thì để chủ nhật nhé. Lát nữa gọi lại cho tôi.
+?Linh muốn đổi giờ hẹn sang mấy giờ?|5 giờ|2 giờ|3 giờ|7 giờ
+?Vì sao Linh đổi giờ?|Có việc đột xuất|Bị ốm|Trời mưa|Quên hẹn
+#n5-41|冬の朝|Sáng mùa đông
+冬の朝は起きるのが大変です。外はまだ暗くて、とても寒いです。目覚まし時計が三回鳴ります。三回目にやっと起きます。急いで顔を洗って、温かいスープを飲みます。スープを飲むと、体が温かくなって、元気が出ます。
+Sáng mùa đông thức dậy thật vất vả. Bên ngoài còn tối và rất lạnh. Đồng hồ báo thức reo ba lần. Lần thứ ba tôi mới dậy. Tôi vội rửa mặt rồi uống súp nóng. Uống súp vào người ấm lên và có sức.
+?Người viết dậy khi nào?|Khi đồng hồ reo lần thứ ba|Khi reo lần đầu|Trước khi reo|Khi trời sáng
+?Uống súp xong thì thế nào?|Người ấm lên|Buồn ngủ|Đau bụng|Lạnh hơn
+#n5-42|プレゼント|Món quà
+来週は母の日です。母に{何|なに}をあげるか、姉と話しました。姉は花がいいと言いました。私はかばんがいいと思いました。かばんは高いですから、二人でお金を出します。花は一本だけ買います。母には、まだ秘密です。
+Tuần sau là Ngày của Mẹ. Tôi và chị nói chuyện xem tặng mẹ gì. Chị bảo hoa thì tốt. Tôi nghĩ túi xách thì tốt. Túi đắt nên hai chị em góp tiền. Hoa chỉ mua một bông. Với mẹ thì vẫn là bí mật.
+?Cuối cùng hai chị em tặng gì?|Túi và một bông hoa|Chỉ túi|Chỉ hoa|Bánh kem
+?Vì sao hai người góp tiền?|Vì túi đắt|Vì hoa đắt|Vì mẹ bảo|Vì không có tiền ăn
+#n5-43|山の上で|Trên đỉnh núi
+父と山に登りました。朝七時に出発して、十一時に山の上に着きました。とても疲れましたが、景色がすばらしかったです。山の上でおにぎりを食べました。同じおにぎりですが、家で食べるよりずっとおいしかったです。
+Tôi leo núi với bố. Chúng tôi xuất phát lúc bảy giờ sáng và đến đỉnh lúc mười một giờ. Rất mệt nhưng phong cảnh tuyệt vời. Trên đỉnh chúng tôi ăn cơm nắm. Cùng là cơm nắm nhưng ngon hơn ăn ở nhà nhiều.
+?Leo lên đỉnh mất mấy tiếng?|4 tiếng|7 tiếng|11 tiếng|3 tiếng
+?Cơm nắm trên núi thế nào?|Ngon hơn ở nhà|Không ngon|Giống ở nhà|Bị lạnh
+#n5-44|ごみの日|Ngày đổ rác
+日本では、ごみを出す日が決まっています。私の町では、火曜日と金曜日に燃えるごみを出します。水曜日は瓶と缶です。朝八時までに出さなければなりません。最初はよくわかりませんでしたが、隣の人が教えてくれました。
+Ở Nhật ngày đổ rác được quy định sẵn. Ở thị trấn tôi, thứ ba và thứ sáu đổ rác cháy được. Thứ tư là chai lọ và lon. Phải đổ trước tám giờ sáng. Lúc đầu tôi không rõ lắm nhưng người hàng xóm đã chỉ cho tôi.
+?Chai lọ đổ vào ngày nào?|Thứ tư|Thứ ba|Thứ sáu|Thứ hai
+?Phải đổ rác trước mấy giờ?|8 giờ sáng|8 giờ tối|7 giờ sáng|9 giờ sáng
+#n5-45|音楽|Âm nhạc
+私は三年前からピアノを習っています。毎週木曜日に先生の家へ行きます。最初は指が動かなくて、大変でした。今は短い曲を弾くことができます。来月、小さいコンサートがあります。家族が見に来ますから、毎日練習しています。
+Tôi học piano từ ba năm trước. Mỗi thứ năm tôi đến nhà cô giáo. Ban đầu ngón tay không cử động được nên vất vả. Giờ tôi chơi được những bản ngắn. Tháng sau có buổi hoà nhạc nhỏ. Gia đình sẽ đến xem nên ngày nào tôi cũng luyện tập.
+?Người viết học piano bao lâu rồi?|3 năm|3 tháng|1 năm|5 năm
+?Vì sao ngày nào cũng luyện tập?|Vì gia đình đến xem hoà nhạc|Vì cô giáo nghiêm|Vì có bài thi|Vì rảnh
+#n5-46|忘れ物|Đồ bỏ quên
+昨日、電車の中にかばんを忘れました。かばんの中に財布と鍵がありました。すぐに駅の人に話しました。駅の人は次の駅に電話しました。一時間後、かばんが見つかりました。お金も全部ありました。本当によかったです。
+Hôm qua tôi bỏ quên túi trên tàu. Trong túi có ví và chìa khoá. Tôi nói ngay với nhân viên nhà ga. Nhân viên gọi điện cho ga tiếp theo. Một tiếng sau đã tìm thấy túi. Tiền cũng còn nguyên. Thật là may.
+?Trong túi có gì?|Ví và chìa khoá|Ví và điện thoại|Chìa khoá và sách|Chỉ có ví
+?Bao lâu sau thì tìm thấy túi?|1 tiếng|1 ngày|30 phút|2 tiếng
+#n5-47|お茶|Trà
+祖母は毎日お茶を飲みます。緑のお茶です。祖母は「朝のお茶は体にいい」と言います。私は苦いお茶が好きじゃありませんでした。でも、祖母と一緒に毎日飲んで、好きになりました。今は甘いお菓子と一緒に飲みます。
+Bà tôi uống trà mỗi ngày. Đó là trà xanh. Bà nói "Trà buổi sáng tốt cho cơ thể". Trước đây tôi không thích trà đắng. Nhưng uống cùng bà mỗi ngày, tôi đã thích. Giờ tôi uống cùng bánh kẹo ngọt.
+?Trước đây người viết thấy trà thế nào?|Không thích vì đắng|Rất thích|Chưa từng uống|Thích vì ngọt
+?Bây giờ người viết uống trà cùng gì?|Bánh kẹo ngọt|Sữa|Cơm|Hoa quả
+#n5-48|自転車|Xe đạp
+私は自転車で会社へ行きます。バスより速いです。バスは三十分ですが、自転車は二十分です。それに、お金もかかりません。雨の日はバスに乗ります。自転車に乗ってから、足が強くなりました。体重も三キロ減りました。
+Tôi đi làm bằng xe đạp. Nhanh hơn xe buýt. Xe buýt mất ba mươi phút còn xe đạp hai mươi phút. Hơn nữa không tốn tiền. Ngày mưa tôi đi xe buýt. Từ khi đi xe đạp chân tôi khoẻ lên. Cân nặng cũng giảm ba cân.
+?Đi xe đạp mất bao lâu?|20 phút|30 phút|10 phút|3 phút
+?Ngày mưa đi làm bằng gì?|Xe buýt|Xe đạp|Tàu điện|Đi bộ
+#n5-49|旅行の計画|Kế hoạch du lịch
+来月、友達と京都へ行きます。二泊三日です。一日目は古い寺を見ます。二日目は着物を着て、町を歩きます。三日目はお土産を買います。ホテルはもう予約しました。新幹線の切符はまだ買っていません。
+Tháng sau tôi đi Kyoto với bạn. Ba ngày hai đêm. Ngày đầu xem chùa cổ. Ngày thứ hai mặc kimono đi dạo phố. Ngày thứ ba mua quà. Khách sạn đã đặt rồi. Vé Shinkansen thì chưa mua.
+?Ngày thứ hai làm gì?|Mặc kimono đi dạo|Xem chùa|Mua quà|Về nhà
+?Việc gì chưa làm?|Mua vé Shinkansen|Đặt khách sạn|Chọn ngày|Rủ bạn
+#n5-50|テスト|Bài kiểm tra
+昨日、日本語のテストがありました。聞く問題は簡単でしたが、読む問題は難しかったです。時間が足りませんでした。最後の問題は書くことができませんでした。今日、結果をもらいました。七十五点でした。次は八十点以上取りたいです。
+Hôm qua có bài kiểm tra tiếng Nhật. Phần nghe dễ nhưng phần đọc khó. Tôi không đủ thời gian. Câu cuối tôi không viết được. Hôm nay tôi nhận kết quả. Được bảy mươi lăm điểm. Lần sau tôi muốn được trên tám mươi điểm.
+?Phần nào khó?|Phần đọc|Phần nghe|Phần nói|Tất cả
+?Người viết được mấy điểm?|75|80|70|85
+#n5-51|電気屋で|Ở cửa hàng điện máy
+新しい冷蔵庫を買いに行きました。大きいのと小さいのがありました。私は一人で住んでいますから、小さいのでいいです。白いのが三万円、赤いのが二万八千円でした。赤いのは安いですが、部屋に合いません。白いのを買いました。
+Tôi đi mua tủ lạnh mới. Có cái to và cái nhỏ. Tôi sống một mình nên cái nhỏ là được. Cái trắng ba mươi nghìn yên, cái đỏ hai mươi tám nghìn yên. Cái đỏ rẻ hơn nhưng không hợp với phòng. Tôi mua cái trắng.
+?Vì sao không mua cái đỏ?|Vì không hợp với phòng|Vì đắt hơn|Vì to quá|Vì hỏng
+?Người viết trả bao nhiêu?|30.000 yên|28.000 yên|58.000 yên|3.000 yên
+#n5-52|私の兄|Anh trai tôi
+兄は大阪で働いています。仕事はコックです。小さいレストランで働いています。兄は子供の時から料理が好きでした。いつか自分の店を持ちたいと言っています。私は兄の店の最初の客になりたいです。
+Anh trai tôi làm việc ở Osaka. Anh là đầu bếp. Anh làm ở một nhà hàng nhỏ. Từ nhỏ anh đã thích nấu ăn. Anh nói một ngày nào đó muốn có quán riêng. Tôi muốn là vị khách đầu tiên của quán anh.
+?Anh trai muốn gì?|Có quán riêng|Về quê|Làm giáo viên|Đi nước ngoài
+?Người viết muốn gì?|Là khách đầu tiên của quán anh|Làm cùng anh|Học nấu ăn|Đến Osaka sống
+#n5-53|八百屋|Hàng rau
+家の近くに小さい八百屋があります。スーパーより少し高いですが、野菜が新しいです。店のおじさんは料理の作り方も教えてくれます。昨日、「この大根は煮るとおいしいよ」と言いました。作ってみました。本当においしかったです。
+Gần nhà tôi có hàng rau nhỏ. Đắt hơn siêu thị một chút nhưng rau tươi. Bác chủ hàng còn chỉ cả cách nấu. Hôm qua bác nói "Củ cải này đem ninh là ngon đấy". Tôi thử làm. Ngon thật.
+?Hàng rau so với siêu thị thế nào?|Đắt hơn nhưng tươi|Rẻ hơn và tươi|Rẻ hơn nhưng cũ|Giống nhau
+?Củ cải nên nấu thế nào?|Ninh|Nướng|Ăn sống|Chiên
+#n5-54|新しいクラス|Lớp mới
+四月から新しいクラスが始まりました。先生は若い女の人です。教室は三階の三〇五です。授業は九時からですが、最初の日、私は二階に行って、遅れました。先生は笑って、「明日は大丈夫ですね」と言いました。
+Từ tháng tư lớp mới bắt đầu. Cô giáo là một phụ nữ trẻ. Phòng học là phòng 305 tầng ba. Giờ học từ chín giờ, nhưng ngày đầu tôi đi nhầm lên tầng hai nên đến muộn. Cô cười và nói "Ngày mai thì ổn nhỉ".
+?Vì sao người viết đến muộn?|Đi nhầm tầng|Ngủ dậy muộn|Tàu trễ|Trời mưa
+?Cô giáo phản ứng thế nào?|Cười|Giận|Không nói gì|Phạt
+#n5-55|夜の町|Phố đêm
+昨日の夜、一人で町を歩きました。店の明かりがきれいでした。道で若い人がギターを弾いていました。私は少し止まって、聞きました。知らない歌でしたが、いい歌でした。寒かったですが、心は温かくなりました。
+Tối qua tôi đi dạo phố một mình. Ánh đèn cửa hàng rất đẹp. Trên đường có một bạn trẻ đang chơi guitar. Tôi dừng lại một chút nghe. Bài hát tôi không biết nhưng hay. Trời lạnh nhưng lòng tôi ấm lên.
+?Trên đường có ai?|Người chơi guitar|Người bán hoa|Bạn của người viết|Cảnh sát
+?Người viết cảm thấy thế nào?|Lòng ấm lên|Buồn|Sợ|Mệt
+#n5-56|薬の飲み方|Cách uống thuốc
+この白い薬は一日三回、ご飯の後で飲んでください。一回に二つです。赤い薬は寝る前に一つ飲んでください。お酒と一緒に飲んではいけません。薬は五日分あります。よくならない時は、また来てください。
+Thuốc trắng này một ngày uống ba lần, sau khi ăn. Mỗi lần hai viên. Thuốc đỏ uống một viên trước khi ngủ. Không được uống cùng rượu. Thuốc đủ cho năm ngày. Nếu không đỡ thì hãy đến lại.
+?Một ngày uống mấy viên thuốc trắng?|6 viên|3 viên|2 viên|5 viên
+?Thuốc đỏ uống khi nào?|Trước khi ngủ|Sau khi ăn|Buổi sáng|Trước khi ăn
+#n5-57|秋|Mùa thu
+私は四つの季節の中で、秋が一番好きです。秋は暑くも寒くもありません。山の木が赤や黄色になります。果物もおいしいです。先週、友達と山へ行って、写真をたくさん撮りました。でも、日本の秋は短いです。すぐ冬になります。
+Trong bốn mùa tôi thích mùa thu nhất. Mùa thu không nóng cũng không lạnh. Cây trên núi chuyển đỏ, vàng. Hoa quả cũng ngon. Tuần trước tôi đi núi với bạn và chụp nhiều ảnh. Nhưng mùa thu Nhật ngắn. Chẳng mấy chốc là đông.
+?Vì sao thích mùa thu?|Không nóng không lạnh, cây và quả đẹp|Vì có tuyết|Vì được nghỉ dài|Vì có biển
+?Mùa thu ở Nhật thế nào?|Ngắn|Dài|Nóng|Hay mưa
+#n5-58|犬の散歩|Dắt chó đi dạo
+私の犬の名前はクロです。黒い犬ですから、クロです。クロは散歩が大好きです。私が靴をはくと、すぐドアの前に来ます。雨の日も行きたがります。昨日は私が風邪でしたから、姉が散歩に連れて行きました。
+Con chó của tôi tên là Kuro. Vì là chó đen nên gọi là Kuro. Kuro rất thích đi dạo. Tôi vừa xỏ giày là nó đến ngay trước cửa. Ngày mưa nó cũng muốn đi. Hôm qua tôi bị cảm nên chị tôi dắt nó đi dạo.
+?Vì sao tên con chó là Kuro?|Vì nó màu đen|Vì nó nhỏ|Vì chị đặt|Vì nó nhanh
+?Hôm qua ai dắt chó đi dạo?|Chị gái|Người viết|Mẹ|Không ai
+#n5-59|銀行|Ngân hàng
+銀行は平日の九時から三時までです。土曜日と日曜日は休みです。でも、機械は夜も使えます。私は昨日の夜、機械でお金を下ろしました。夜は手数料が百十円かかりました。次は昼に行きます。
+Ngân hàng mở ngày thường từ chín giờ đến ba giờ. Thứ bảy và chủ nhật nghỉ. Nhưng máy rút tiền dùng được cả buổi tối. Tối qua tôi rút tiền bằng máy. Buổi tối mất phí một trăm mười yên. Lần sau tôi sẽ đi ban ngày.
+?Vì sao lần sau đi ban ngày?|Vì buổi tối mất phí|Vì tối nguy hiểm|Vì máy hỏng|Vì đông người
+?Ngân hàng đóng cửa lúc mấy giờ?|3 giờ|5 giờ|9 giờ|6 giờ
+#n5-60|料理教室|Lớp dạy nấu ăn
+先週、料理教室に行きました。日本の卵焼きを習いました。卵を三つ使います。砂糖としょうゆを少し入れます。フライパンで少しずつ焼いて、巻きます。私のは少し黒くなりましたが、味はよかったです。家でもう一度作ります。
+Tuần trước tôi đến lớp dạy nấu ăn. Tôi học làm trứng cuộn Nhật. Dùng ba quả trứng. Cho một ít đường và xì dầu. Rán từng chút một trên chảo rồi cuộn lại. Của tôi hơi cháy đen nhưng vị ngon. Tôi sẽ làm lại lần nữa ở nhà.
+?Món trứng của người viết thế nào?|Hơi cháy nhưng ngon|Đẹp nhưng không ngon|Rất đẹp và ngon|Quá mặn
+?Dùng mấy quả trứng?|3|2|4|5
+#n5-61|カレンダー|Tờ lịch
+私の部屋のカレンダーには、たくさんの丸があります。赤い丸はテストの日です。青い丸はアルバイトの日です。今月は青い丸が十二あります。一番大きい丸は二十五日です。その日、家族が日本へ来ます。早く会いたいです。
+Tờ lịch trong phòng tôi có nhiều vòng tròn. Vòng đỏ là ngày kiểm tra. Vòng xanh là ngày làm thêm. Tháng này có mười hai vòng xanh. Vòng to nhất là ngày hai mươi lăm. Hôm đó gia đình tôi sang Nhật. Tôi mong gặp quá.
+?Ngày 25 có việc gì?|Gia đình sang Nhật|Kiểm tra|Làm thêm|Sinh nhật
+?Tháng này người viết làm thêm mấy ngày?|12|25|2|10
+#n5-62|歯医者|Nha sĩ
+三日前から歯が痛いです。甘い物を食べると、もっと痛くなります。歯医者は怖いですが、今日行きました。先生は「大きい虫歯がありますね」と言いました。あと三回行かなければなりません。これからは毎晩、歯をよく磨きます。
+Tôi đau răng từ ba hôm trước. Ăn đồ ngọt thì đau hơn. Tôi sợ nha sĩ nhưng hôm nay đã đi. Bác sĩ nói "Có cái răng sâu to nhỉ". Tôi phải đi thêm ba lần nữa. Từ giờ tối nào tôi cũng đánh răng kỹ.
+?Khi nào răng đau hơn?|Khi ăn đồ ngọt|Khi uống nước|Khi ngủ|Khi nói
+?Còn phải đi mấy lần nữa?|3 lần|1 lần|2 lần|4 lần
+#n5-63|美術館|Bảo tàng mỹ thuật
+この美術館は十時に開きます。月曜日は休みです。学生は五百円、大人は千円です。中で写真を撮ってはいけません。大きいかばんは入口に置いてください。二階に喫茶店があって、庭を見ながらコーヒーを飲むことができます。
+Bảo tàng mỹ thuật này mở lúc mười giờ. Thứ hai nghỉ. Sinh viên năm trăm yên, người lớn một nghìn yên. Bên trong không được chụp ảnh. Túi to xin để ở lối vào. Tầng hai có quán cà phê, có thể vừa ngắm vườn vừa uống cà phê.
+?Hai sinh viên vào hết bao nhiêu?|1000 yên|500 yên|2000 yên|1500 yên
+?Việc gì không được làm?|Chụp ảnh bên trong|Uống cà phê ở tầng hai|Mang túi nhỏ|Ngắm vườn
+#n5-64|雪だるま|Người tuyết
+今朝、起きると、外は真っ白でした。学校は休みになりました。弟と庭で雪だるまを作りました。目はみかん、鼻はにんじんです。父の古い帽子もかぶせました。午後、少し暖かくなって、雪だるまは小さくなりました。
+Sáng nay thức dậy, bên ngoài trắng xoá. Trường được nghỉ. Tôi và em trai làm người tuyết trong vườn. Mắt là quả quýt, mũi là cà rốt. Chúng tôi còn đội cho nó chiếc mũ cũ của bố. Buổi chiều trời ấm lên một chút và người tuyết nhỏ lại.
+?Mũi người tuyết làm bằng gì?|Cà rốt|Quả quýt|Đá|Cái mũ
+?Vì sao người tuyết nhỏ lại?|Vì trời ấm lên|Vì em phá|Vì mưa|Vì gió
+#n5-65|バスの中で|Trên xe buýt
+昨日、バスにおばあさんが乗ってきました。席が全部ありませんでした。私は立って、「どうぞ」と言いました。おばあさんは「ありがとう。次で降りますから、大丈夫です」と言いました。少し恥ずかしかったですが、いい気持ちでした。
+Hôm qua có bà cụ lên xe buýt. Không còn chỗ nào. Tôi đứng dậy và nói "Mời bà". Bà nói "Cảm ơn cháu. Bà xuống bến sau nên không sao". Tôi hơi ngượng nhưng thấy vui.
+?Vì sao bà cụ không ngồi?|Vì xuống bến sau|Vì không mệt|Vì có chỗ khác|Vì không thích
+?Người viết cảm thấy thế nào?|Hơi ngượng nhưng vui|Giận|Buồn|Mệt
+#n5-66|私の仕事|Công việc của tôi
+私は花屋で働いています。朝早く市場へ行って、花を買います。店で花に水をやったり、花束を作ったりします。三月と五月はとても忙しいです。冬は水が冷たくて、手が痛くなります。でも、花が好きですから、楽しいです。
+Tôi làm việc ở tiệm hoa. Sáng sớm tôi ra chợ mua hoa. Ở tiệm tôi tưới hoa, bó hoa. Tháng ba và tháng năm rất bận. Mùa đông nước lạnh, tay tôi bị đau. Nhưng vì thích hoa nên tôi thấy vui.
+?Khi nào bận nhất?|Tháng 3 và tháng 5|Mùa đông|Tháng 1|Mùa hè
+?Mùa đông có gì vất vả?|Nước lạnh làm đau tay|Không có khách|Không có hoa|Phải dậy muộn
+#n5-67|日本の家|Nhà ở Nhật
+日本の家では、入口で靴を脱ぎます。家の中ではスリッパをはきます。でも、畳の部屋ではスリッパも脱ぎます。トイレには別のスリッパがあります。私は最初の日、トイレのスリッパで部屋に入ってしまいました。みんな笑いました。
+Ở nhà Nhật, người ta cởi giày ở lối vào. Trong nhà đi dép lê. Nhưng trong phòng tatami thì cởi cả dép lê. Nhà vệ sinh có dép riêng. Ngày đầu tôi lỡ đi dép nhà vệ sinh vào phòng. Mọi người đều cười.
+?Trong phòng tatami thì sao?|Cởi cả dép lê|Đi giày|Đi dép lê|Đi dép riêng
+?Vì sao mọi người cười?|Vì đi dép nhà vệ sinh vào phòng|Vì không cởi giày|Vì ngã|Vì mặc đồ lạ
+#n5-68|時間がない|Không có thời gian
+最近、とても忙しいです。朝は学校、午後はアルバイト、夜は宿題です。寝る時間は五時間だけです。昨日、授業中に寝てしまいました。先生が「大丈夫ですか」と聞きました。来月からアルバイトを少し減らします。
+Dạo này tôi rất bận. Sáng đi học, chiều làm thêm, tối làm bài tập. Thời gian ngủ chỉ có năm tiếng. Hôm qua tôi ngủ gật trong giờ học. Cô giáo hỏi "Em có sao không?". Từ tháng sau tôi sẽ bớt làm thêm.
+?Mỗi đêm người viết ngủ mấy tiếng?|5 tiếng|7 tiếng|6 tiếng|4 tiếng
+?Người viết sẽ làm gì?|Giảm làm thêm|Nghỉ học|Ngủ trong lớp|Đổi trường
+#n5-69|果物の国|Xứ sở trái cây
+父の家は山の中にあります。庭にりんごの木が十本あります。秋になると、家族みんなでりんごを取ります。大きいりんごは売ります。小さいのはジャムにします。母のりんごジャムは甘くて、パンによく合います。
+Nhà bố tôi ở trong núi. Trong vườn có mười cây táo. Đến mùa thu cả nhà cùng hái táo. Táo to thì bán. Táo nhỏ làm mứt. Mứt táo của mẹ ngọt và rất hợp với bánh mì.
+?Táo nhỏ dùng làm gì?|Làm mứt|Đem bán|Cho hàng xóm|Làm nước ép
+?Khi nào hái táo?|Mùa thu|Mùa xuân|Mùa hè|Mùa đông
+#n5-70|初めての料理|Lần đầu nấu ăn
+昨日、初めて一人で晩ご飯を作りました。野菜スープです。野菜を切って、水を入れて、三十分煮ました。食べてみると、味がありません。塩を忘れました。塩を入れて、もう一度食べました。今度はおいしかったです。
+Hôm qua lần đầu tôi tự nấu bữa tối. Món súp rau. Tôi cắt rau, cho nước, ninh ba mươi phút. Nếm thử thì không có vị. Tôi quên muối. Tôi cho muối và ăn lại. Lần này thì ngon.
+?Vì sao súp không có vị?|Vì quên muối|Vì ít rau|Vì nhiều nước|Vì chưa chín
+?Ninh trong bao lâu?|30 phút|13 phút|1 tiếng|3 phút
+#n5-71|手袋|Đôi găng tay
+電車の中で赤い手袋を見つけました。とても小さい手袋でした。子供のだと思いました。私は駅の人に渡しました。次の日、駅で小さい女の子を見ました。その子は赤い手袋をしていました。私はうれしくなりました。
+Tôi nhặt được đôi găng tay đỏ trên tàu. Đôi găng rất nhỏ. Tôi nghĩ là của trẻ con. Tôi đưa cho nhân viên nhà ga. Hôm sau tôi thấy một bé gái ở ga. Bé đang đeo găng tay đỏ. Tôi thấy vui.
+?Người viết làm gì với đôi găng?|Đưa cho nhân viên nhà ga|Mang về nhà|Để lại trên tàu|Đưa cho bé gái
+?Vì sao người viết vui?|Vì bé gái đã nhận lại găng tay|Vì được cảm ơn|Vì được cho quà|Vì gặp bạn
+#n5-72|さようなら|Tạm biệt
+今日は日本での最後の日です。三年間、この町に住みました。友達が空港まで来てくれました。みんなで写真を撮りました。飛行機の中で、友達の手紙を読みました。「また会いましょう」と書いてありました。私は窓から日本を見て、「また来ます」と言いました。
+Hôm nay là ngày cuối ở Nhật. Tôi đã sống ở thị trấn này ba năm. Bạn bè ra tận sân bay. Mọi người chụp ảnh cùng nhau. Trên máy bay tôi đọc thư của bạn. Trong thư viết "Hẹn gặp lại nhé". Tôi nhìn Nhật Bản qua cửa sổ và nói "Tôi sẽ lại đến".
+?Người viết sống ở thị trấn này bao lâu?|3 năm|1 năm|3 tháng|5 năm
+?Người viết đọc thư ở đâu?|Trên máy bay|Ở sân bay|Ở nhà|Trên tàu
