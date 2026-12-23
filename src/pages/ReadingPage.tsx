@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { BackButton, Card, Collapse, EnTag, SpeakButton, primaryBtn, secondaryBtn } from '../components/ui';
+import { BackButton, Card, Collapse, EnTag, LevelBadge, primaryBtn, secondaryBtn, SpeakButton } from '../components/ui';
 import { Sheet, toast } from '../components/overlay';
 import { Comprehension } from '../components/Comprehension';
 import { Icon } from '../components/Icon';
@@ -135,6 +135,7 @@ function WordPopup({ token, res, onClose }: { token: Reading['tokens'][number]; 
             <div className="flex flex-wrap items-baseline gap-x-2" lang="ja">
               <span className="font-jp text-3xl">{res?.word ?? token.b ?? token.s}</span>
               <span className="font-jp text-muted">{res?.reading ?? token.f}</span>
+              {res && !res.unsure && <LevelBadge level={res.jlpt?.level} className="self-center" />}
             </div>
             <div className="mt-1">
               {res ? (

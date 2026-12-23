@@ -43,11 +43,11 @@ export default defineConfig({
         clientsClaim: true, // lần mở đầu tiên cũng dùng được ngay khi tải xong
         // Lưu sẵn cả public/data để dùng offline. Từ điển phần từ ít gặp (nặng) chỉ lưu sau lần tra đầu tiên.
         globPatterns: ['**/*.{js,css,html,svg,png,ico,json,woff2}'],
-        globIgnores: ['data/dict-ext.json'],
+        globIgnores: ['data/dict-ext-2.json'],
         maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,
         runtimeCaching: [
           {
-            urlPattern: /\/data\/dict-ext\.json$/,
+            urlPattern: /\/data\/dict-ext-2\.json$/,
             handler: 'StaleWhileRevalidate',
             options: { cacheName: 'dict-ext' },
           },

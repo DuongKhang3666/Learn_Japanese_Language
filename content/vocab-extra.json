@@ -1,0 +1,374 @@
+[
+ {
+  "id": "cd4c86039e",
+  "level": "N5",
+  "word": "父",
+  "reading": "ちち",
+  "meanings": [
+   "father"
+  ],
+  "vi": "bố (của mình)",
+  "topic": "e",
+  "pos": [
+   "n"
+  ],
+  "examples": [
+   {
+    "ja": "父は会社員です。",
+    "furigana": "{父|ちち}は{会社員|かいしゃいん}です。",
+    "en": "My father is an office worker.",
+    "vi": "Bố tôi là nhân viên công ty."
+   },
+   {
+    "ja": "ここが父の生まれたところです。",
+    "furigana": "ここが{父|ちち}の{生|う}まれたところです。",
+    "en": "This is the place where my father was born.",
+    "vi": "Đây là nơi bố tôi sinh ra."
+   }
+  ]
+ },
+ {
+  "id": "ed27dfc4eb",
+  "level": "N5",
+  "word": "母",
+  "reading": "はは",
+  "meanings": [
+   "mother"
+  ],
+  "vi": "mẹ (của mình)",
+  "topic": "e",
+  "pos": [
+   "n"
+  ],
+  "examples": [
+   {
+    "ja": "母は料理が上手です。",
+    "furigana": "{母|はは}は{料理|りょうり}が{上手|じょうず}です。",
+    "en": "My mother is good at cooking.",
+    "vi": "Mẹ tôi nấu ăn giỏi."
+   },
+   {
+    "ja": "父と母は木の下に座っていました。",
+    "furigana": "{父|ちち}と{母|はは}は{木|き}の{下|した}に{座|すわ}っていました。",
+    "en": "My father and mother were sitting under a tree.",
+    "vi": "Bố mẹ ngồi dưới gốc cây."
+   }
+  ]
+ },
+ {
+  "id": "02b652068a",
+  "level": "N5",
+  "word": "顔",
+  "reading": "かお",
+  "meanings": [
+   "face"
+  ],
+  "vi": "khuôn mặt",
+  "topic": "n",
+  "pos": [
+   "n"
+  ],
+  "examples": [
+   {
+    "ja": "朝、顔を洗います。",
+    "furigana": "{朝|あさ}、{顔|かお}を{洗|あら}います。",
+    "en": "I wash my face in the morning.",
+    "vi": "Buổi sáng tôi rửa mặt."
+   },
+   {
+    "ja": "顔が赤いですよ。",
+    "furigana": "{顔|かお}が{赤|あか}いですよ。",
+    "en": "Your face is red.",
+    "vi": "Mặt bạn đỏ kìa."
+   }
+  ]
+ },
+ {
+  "id": "7f92ed45bf",
+  "level": "N5",
+  "word": "１月",
+  "reading": "いちがつ",
+  "kanji": "一月",
+  "meanings": [
+   "January"
+  ],
+  "vi": "tháng Một",
+  "topic": "d",
+  "pos": [
+   "n",
+   "adv"
+  ],
+  "examples": [
+   {
+    "ja": "１月は寒いです。",
+    "furigana": "{１月|いちがつ}は{寒|さむ}いです。",
+    "en": "January is cold.",
+    "vi": "Tháng Một lạnh."
+   }
+  ]
+ },
+ {
+  "id": "fd6916e5a0",
+  "level": "N5",
+  "word": "２月",
+  "reading": "にがつ",
+  "kanji": "二月",
+  "meanings": [
+   "February"
+  ],
+  "vi": "tháng Hai",
+  "topic": "d",
+  "pos": [
+   "n",
+   "adv"
+  ],
+  "examples": [
+   {
+    "ja": "２月に雪が降りました。",
+    "furigana": "{２月|にがつ}に{雪|ゆき}が{降|ふ}りました。",
+    "en": "It snowed in February.",
+    "vi": "Tuyết đã rơi vào tháng Hai."
+   }
+  ]
+ },
+ {
+  "id": "45c2e0fbaf",
+  "level": "N5",
+  "word": "３月",
+  "reading": "さんがつ",
+  "kanji": "三月",
+  "meanings": [
+   "March"
+  ],
+  "vi": "tháng Ba",
+  "topic": "d",
+  "pos": [
+   "n",
+   "adv"
+  ],
+  "examples": [
+   {
+    "ja": "３月に卒業します。",
+    "furigana": "{３月|さんがつ}に{卒業|そつぎょう}します。",
+    "en": "I will graduate in March.",
+    "vi": "Tôi sẽ tốt nghiệp vào tháng Ba."
+   }
+  ]
+ },
+ {
+  "id": "67fa74d3e5",
+  "level": "N5",
+  "word": "４月",
+  "reading": "しがつ",
+  "kanji": "四月",
+  "meanings": [
+   "April"
+  ],
+  "vi": "tháng Tư",
+  "topic": "d",
+  "pos": [
+   "n",
+   "adv"
+  ],
+  "examples": [
+   {
+    "ja": "学校は４月に始まります。",
+    "furigana": "{学校|がっこう}は{４月|しがつ}に{始|はじ}まります。",
+    "en": "School starts in April.",
+    "vi": "Trường học bắt đầu vào tháng Tư."
+   }
+  ]
+ },
+ {
+  "id": "1555ed1811",
+  "level": "N5",
+  "word": "５月",
+  "reading": "ごがつ",
+  "kanji": "五月",
+  "meanings": [
+   "May"
+  ],
+  "vi": "tháng Năm",
+  "topic": "d",
+  "pos": [
+   "n",
+   "adv"
+  ],
+  "examples": [
+   {
+    "ja": "５月は休みが多いです。",
+    "furigana": "{５月|ごがつ}は{休|やす}みが{多|おお}いです。",
+    "en": "There are many holidays in May.",
+    "vi": "Tháng Năm có nhiều ngày nghỉ."
+   }
+  ]
+ },
+ {
+  "id": "a96a0fe2ab",
+  "level": "N5",
+  "word": "６月",
+  "reading": "ろくがつ",
+  "kanji": "六月",
+  "meanings": [
+   "June"
+  ],
+  "vi": "tháng Sáu",
+  "topic": "d",
+  "pos": [
+   "n",
+   "adv"
+  ],
+  "examples": [
+   {
+    "ja": "６月は雨がよく降ります。",
+    "furigana": "{６月|ろくがつ}は{雨|あめ}がよく{降|ふ}ります。",
+    "en": "It rains a lot in June.",
+    "vi": "Tháng Sáu mưa nhiều."
+   }
+  ]
+ },
+ {
+  "id": "7e7ff4e453",
+  "level": "N5",
+  "word": "７月",
+  "reading": "しちがつ",
+  "kanji": "七月",
+  "meanings": [
+   "July"
+  ],
+  "vi": "tháng Bảy",
+  "topic": "d",
+  "pos": [
+   "n",
+   "adv"
+  ],
+  "examples": [
+   {
+    "ja": "７月に日本へ行きます。",
+    "furigana": "{７月|しちがつ}に{日本|にほん}へ{行|い}きます。",
+    "en": "I am going to Japan in July.",
+    "vi": "Tháng Bảy tôi sẽ đi Nhật."
+   }
+  ]
+ },
+ {
+  "id": "24a7883d41",
+  "level": "N5",
+  "word": "８月",
+  "reading": "はちがつ",
+  "kanji": "八月",
+  "meanings": [
+   "August"
+  ],
+  "vi": "tháng Tám",
+  "topic": "d",
+  "pos": [
+   "n",
+   "adv"
+  ],
+  "examples": [
+   {
+    "ja": "８月はとても暑いです。",
+    "furigana": "{８月|はちがつ}はとても{暑|あつ}いです。",
+    "en": "August is very hot.",
+    "vi": "Tháng Tám rất nóng."
+   }
+  ]
+ },
+ {
+  "id": "f8550df19d",
+  "level": "N5",
+  "word": "９月",
+  "reading": "くがつ",
+  "kanji": "九月",
+  "meanings": [
+   "September"
+  ],
+  "vi": "tháng Chín",
+  "topic": "d",
+  "pos": [
+   "n",
+   "adv"
+  ],
+  "examples": [
+   {
+    "ja": "９月に友達が来ます。",
+    "furigana": "{９月|くがつ}に{友達|ともだち}が{来|き}ます。",
+    "en": "A friend is coming in September.",
+    "vi": "Tháng Chín bạn tôi sẽ đến."
+   }
+  ]
+ },
+ {
+  "id": "b174da4250",
+  "level": "N5",
+  "word": "１０月",
+  "reading": "じゅうがつ",
+  "kanji": "十月",
+  "meanings": [
+   "October"
+  ],
+  "vi": "tháng Mười",
+  "topic": "d",
+  "pos": [
+   "n",
+   "adv"
+  ],
+  "examples": [
+   {
+    "ja": "１０月は涼しいです。",
+    "furigana": "{１０月|じゅうがつ}は{涼|すず}しいです。",
+    "en": "October is cool.",
+    "vi": "Tháng Mười mát mẻ."
+   }
+  ]
+ },
+ {
+  "id": "69a2145b8e",
+  "level": "N5",
+  "word": "１１月",
+  "reading": "じゅういちがつ",
+  "kanji": "十一月",
+  "meanings": [
+   "November"
+  ],
+  "vi": "tháng Mười một",
+  "topic": "d",
+  "pos": [
+   "n",
+   "adv"
+  ],
+  "examples": [
+   {
+    "ja": "試験は１１月です。",
+    "furigana": "{試験|しけん}は{１１月|じゅういちがつ}です。",
+    "en": "The exam is in November.",
+    "vi": "Kỳ thi vào tháng Mười một."
+   }
+  ]
+ },
+ {
+  "id": "a59b534a3b",
+  "level": "N5",
+  "word": "１２月",
+  "reading": "じゅうにがつ",
+  "kanji": "十二月",
+  "meanings": [
+   "December"
+  ],
+  "vi": "tháng Mười hai",
+  "topic": "d",
+  "pos": [
+   "n",
+   "adv"
+  ],
+  "examples": [
+   {
+    "ja": "１２月は忙しいです。",
+    "furigana": "{１２月|じゅうにがつ}は{忙|いそが}しいです。",
+    "en": "December is busy.",
+    "vi": "Tháng Mười hai bận rộn."
+   }
+  ]
+ }
+]

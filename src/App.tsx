@@ -31,6 +31,7 @@ const Quiz = lazy(() => import('./pages/Quiz'));
 const SettingsPage = lazy(() => import('./pages/Settings'));
 const ReminderGuide = lazy(() => import('./pages/Settings').then((m) => ({ default: m.ReminderGuide })));
 const WordPage = lazy(() => import('./pages/Details').then((m) => ({ default: m.WordPage })));
+const EntryPage = lazy(() => import('./pages/Entry'));
 const KanjiPage = lazy(() => import('./pages/Details').then((m) => ({ default: m.KanjiPage })));
 const GrammarPage = lazy(() => import('./pages/Details').then((m) => ({ default: m.GrammarPage })));
 const WritePage = lazy(() => import('./pages/Details').then((m) => ({ default: m.WritePage })));
@@ -126,6 +127,7 @@ export default function App() {
             <Route path="/chart" element={<Chart />} />
             <Route path="/lookup" element={<Lookup />} />
             <Route path="/word/:lv/:id" element={<WordPage />} />
+            <Route path="/entry/:w/:r" element={<EntryPage />} />
             <Route path="/kanji/:c" element={<KanjiPage />} />
             <Route path="/grammar/:lv/:id" element={<GrammarPage />} />
             <Route path="/write" element={<WritingIndex />} />

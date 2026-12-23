@@ -5,7 +5,7 @@ import Dexie from 'dexie';
 import { createEmptyCard } from 'ts-fsrs';
 import { ALL_KANA, HIRAGANA, KATAKANA, readingsOf, type Kana } from '../data/kana';
 import { LEVELS, loadDialogues, loadLevel, loadReadingIndex, loadReadings, splitRuby, parseFurigana } from '../data/content';
-import { searchDict, viRank } from './dict/search';
+import { searchDict, searchDictExt, viRank } from './dict/search';
 import { misreadings, readingDecoys, sameMeaning } from './quiz/decoys';
 import { buildSteps } from './course/lesson';
 import { TOPICS } from '../data/topics';
@@ -25,6 +25,7 @@ import { charMarks } from './speaking/speaking';
 import { Rating } from 'ts-fsrs';
 import { moras, patternOf, pitchLevels } from '../lib/pitch';
 import { resample, scoreStroke, type Pt } from './writing/scoring';
+import { grammarGroups, kanjiGroups, wordGroups, wordType, type Group } from './dict/groups';
 import { isIdlePath } from '../lib/offline';
 import { chooseVoice } from '../lib/speech';
 import { resolveTheme } from '../lib/theme';
@@ -172,6 +173,46 @@ describe('quiz', () => {
   });
 });
 
+describe('tra cứu theo nhóm', () => {
+  it('mọi từ, kanji, mẫu ngữ pháp nằm trong đúng một nhóm', async () => {
+    for (const lv of LEVELS) {
+      const d = await loadLevel(lv);
+      for (const [groups, all] of [[wordGroups(d), d.vocab], [kanjiGroups(d), d.kanji], [grammarGroups(d), d.grammar]] as [Group<unknown>[], unknown[]][]) {
+        const items = groups.flatMap((g) => g.items);
+        expect(items).toHaveLength(all.length);
+        expect(new Set(items).size).toBe(all.length);
+        expect(groups.every((g) => g.label && g.char && g.items.length)).toBe(true);
+      }
+    }
+  });
+
+  it('từ điển ghi đúng cấp JLPT, kể cả khi viết khác chữ, và không gán nhầm từ đồng âm', async () => {
+    const find = async (q: string) => (await searchDict(q)).find((x) => x.word === q);
+    expect((await find('引き分け'))?.jlpt?.word.w).toBe('引分け');
+    expect((await find('食べる'))?.jlpt?.level).toBe('n5');
+    for (const q of ['かける', 'きる', 'お辞儀', 'taberu']) {
+      const res = await searchDict(q);
+      expect(new Set(res.map((x) => x.key)).size, q).toBe(res.length);
+    }
+    expect((await find('箸')) ?? (await searchDict('はし')).find((x) => x.also === '箸')).toBeTruthy();
+    expect((await searchDict('かわいい'))[0]).toMatchObject({ word: 'かわいい', also: '可愛い', jlpt: { level: 'n5' } });
+    // 掛ける đọc giống かける (N5) mà nghĩa ghi khác nhau: không được nói là ngoài JLPT.
+    expect(await find('掛ける')).toMatchObject({ unsure: true });
+    expect((await find('荒野'))?.unsure).toBeFalsy();
+    // Thán từ あれ (ủa?) không phải あれ (cái kia) ở N5.
+    expect((await searchDictExt('あれ')).filter((x) => x.word === 'あれ' && x.jlpt)).toEqual([]);
+    expect((await searchDict('CDプレーヤー')).every((x) => x.jlpt || x.lang === 'en')).toBe(true);
+  });
+
+  it('nhận loại từ', () => {
+    expect(['v1', 'v5r', 'vs-s', 'vk'].map((p) => wordType([p, 'vt']))).toEqual(['verb', 'verb', 'verb', 'verb']);
+    expect(wordType(['n', 'vs', 'vt'])).toBe('noun');
+    expect(wordType(['adj-na', 'n'])).toBe('adj');
+    expect(wordType(['n', 'adj-no'])).toBe('noun');
+    expect(wordType(['adv'])).toBe('other');
+  });
+});
+
 describe('dùng khi không có mạng', () => {
   it('chỉ tự cập nhật ở màn hình không có bài đang làm', () => {
     for (const h of ['', '#/', '#/course', '#/more', '#/lookup?tab=dict&q=a', '#/exam', '#/stats']) expect(isIdlePath(h), h).toBe(true);
@@ -192,7 +233,7 @@ describe('dùng khi không có mạng', () => {
 
 describe('dữ liệu đã dựng', () => {
   it('đủ số lượng, mọi mục có nghĩa và câu dịch tiếng Việt', async () => {
-    const counts = { n5: [674, 84, 135], n4: [630, 169, 152], n3: [1659, 387, 186], n2: [1778, 398, 213], n1: [3070, 1345, 220] } as const;
+    const counts = { n5: [689, 84, 135], n4: [630, 169, 152], n3: [1659, 387, 186], n2: [1778, 398, 213], n1: [3070, 1345, 220] } as const;
     const topics = new Set<string>(TOPICS.map(([k]) => k));
     const grammarIds: string[] = [];
     for (const lv of LEVELS) {
@@ -341,7 +382,7 @@ describe('lộ trình', () => {
   it('cấp N5: đủ từ, kanji, ngữ pháp, bài đọc; bài từ vựng đứng đầu', async () => {
     const p = await levelPath('n5');
     const words = p.flatMap((x) => (x.kind === 'vocab' ? x.words : []));
-    expect(words).toHaveLength(674);
+    expect(words).toHaveLength(689);
     expect(p.filter((x) => x.kind === 'kanji').flatMap((x) => (x.kind === 'kanji' ? x.kanji : []))).toHaveLength(84);
     expect(p.filter((x) => x.kind === 'grammar')).toHaveLength(135);
     expect(p.filter((x) => x.kind === 'reading').length).toBeGreaterThan(20);

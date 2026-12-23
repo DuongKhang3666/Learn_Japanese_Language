@@ -247,6 +247,15 @@ export function Loading({ rows = 5 }: { rows?: number }) {
 
 export const CountUp = ({ value, ms }: { value: number; ms?: number }) => <span className="tabular-nums">{useCountUp(value, ms).toLocaleString('vi-VN')}</span>;
 
+/** Nhãn cấp JLPT của một từ, kanji hay mẫu ngữ pháp. Không có cấp thì nói rõ là ngoài JLPT. */
+export function LevelBadge({ level, className = '' }: { level?: string; className?: string }) {
+  return (
+    <span className={`shrink-0 rounded px-1.5 text-xs font-semibold ${level ? 'bg-accent-soft text-accent' : 'border border-line text-muted'} ${className}`}>
+      {level ? level.toUpperCase() : 'Ngoài JLPT'}
+    </span>
+  );
+}
+
 /** Hàng nút chọn cấp JLPT. */
 export function LevelTabs<T extends string>({ value, options, onChange }: { value: T; options: { value: T; label: string }[]; onChange: (v: T) => void }) {
   return (
@@ -259,7 +268,7 @@ export function LevelTabs<T extends string>({ value, options, onChange }: { valu
             onChange(o.value);
           }}
           aria-pressed={o.value === value}
-          className={`tap min-h-11 min-w-12 flex-auto shrink-0 rounded-xl border-[1.5px] px-3 text-sm font-semibold whitespace-nowrap ${o.value === value ? 'border-accent bg-accent text-on-accent' : 'border-line bg-card text-muted'}`}
+          className={`tap min-h-11 min-w-11 flex-auto shrink-0 rounded-xl border-[1.5px] px-3 text-sm font-semibold whitespace-nowrap ${o.value === value ? 'border-accent bg-accent text-on-accent' : 'border-line bg-card text-muted'}`}
         >
           {o.label}
         </button>

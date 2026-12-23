@@ -47,6 +47,8 @@ export interface GrammarPoint {
   note: string;
   noteVi?: string;
   ex: Example[];
+  /** Nhóm công dụng (xem GRAMMAR_GROUPS trong data/topics.ts). */
+  t: string;
 }
 
 export interface LevelData {
@@ -107,8 +109,8 @@ export interface Mnemonics {
   rules: { e: string; t: string; m: string }[];
 }
 
-/** [các cách viết kanji, các cách đọc kana, nghĩa tiếng Anh] */
-export type DictEntry = [string[], string[], string];
+/** [các cách viết kanji, các cách đọc kana, nghĩa tiếng Anh, loại từ theo JMdict, nghĩa tiếng Việt nếu đã dịch] */
+export type DictEntry = [kanji: string[], kana: string[], en: string, pos: string, vi?: string];
 
 const cache = new Map<string, Promise<unknown>>();
 
@@ -137,7 +139,7 @@ export const loadReadings = (lv: Level) => loadJson<Reading[]>(`readings/${lv}.j
 export const loadDialogues = () => loadJson<Dialogue[]>('dialogues.json');
 export const loadDict = () => loadJson<DictEntry[]>('dict.json');
 /** Phần từ ít gặp của JMdict, chỉ tải khi người dùng tra từ điển. */
-export const loadDictExt = () => loadJson<DictEntry[]>('dict-ext.json', true);
+export const loadDictExt = () => loadJson<DictEntry[]>('dict-ext-2.json', true);
 
 export async function loadAllLevels(): Promise<Record<Level, LevelData>> {
   const all = await Promise.all(LEVELS.map(loadLevel));

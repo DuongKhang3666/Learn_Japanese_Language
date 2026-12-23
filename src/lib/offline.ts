@@ -57,12 +57,16 @@ export async function retryPage(): Promise<boolean> {
 
 // ---------- Từ điển phần từ ít gặp ----------
 
-const DICT_URL = './data/dict-ext.json';
+const DICT_URL = './data/dict-ext-2.json';
+/** Bản cũ đã tải trước 5.5.0, thiếu loại từ. */
+const OLD_DICT_URL = './data/dict-ext.json';
 const DICT_CACHE = 'dict-ext'; // trùng cacheName trong vite.config.ts
 
 export async function checkDict(): Promise<void> {
   if (isNative || typeof caches === 'undefined' || get().dict === 'loading') return;
-  set({ dict: (await caches.match(DICT_URL, { cacheName: DICT_CACHE })) ? 'ready' : 'none' });
+  const ready = !!(await caches.match(DICT_URL, { cacheName: DICT_CACHE }));
+  set({ dict: ready ? 'ready' : 'none' });
+  if (ready) void caches.open(DICT_CACHE).then((c) => c.delete(OLD_DICT_URL));
 }
 
 export async function downloadDict(): Promise<boolean> {

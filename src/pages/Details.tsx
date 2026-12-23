@@ -9,6 +9,8 @@ import { Editable, useEdits } from '../features/edits/edits';
 import { grammarMeaning, kanjiMeaning, wordMeaning } from '../features/quiz/questions';
 import { addToReview, rateItem } from '../features/review/srs';
 import { grammarFlag, setFlag } from '../features/course/course';
+import { ConjugationTable } from '../components/ConjugationTable';
+import { posLabels } from '../features/dict/conjugate';
 import { HanViet, KanjiBreakdown } from '../components/KanjiBreakdown';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Rating, State } from 'ts-fsrs';
@@ -18,7 +20,7 @@ import { StrokePractice } from '../features/writing/StrokePractice';
 import { shuffle } from '../features/quiz/quiz';
 import { relativeTime } from '../lib/format';
 
-function Back({ title }: { title?: string }) {
+export function Back({ title }: { title?: string }) {
   const navigate = useNavigate();
   return (
     <div className="flex items-center gap-2 px-3 pt-4">
@@ -51,7 +53,7 @@ function ReviewButton({ cardId, make }: { cardId: string; make: () => Parameters
   );
 }
 
-function ExampleList({ list }: { list: Example[] }) {
+export function ExampleList({ list }: { list: Example[] }) {
   return (
     <div className="space-y-2">
       {list.map((e, i) => (
@@ -101,7 +103,7 @@ export function WordPage() {
         </div>
         <p className="text-sm text-muted">
           EN: {word.en}
-          {word.pos.length > 0 && ` · ${word.pos.join(', ')}`}
+          {posLabels(word.pos).length > 0 && ` · ${posLabels(word.pos).join(', ')}`}
         </p>
         <KanjiBreakdown word={word.w} className="!justify-start" />
         {word.p && (
@@ -112,6 +114,7 @@ export function WordPage() {
           </Card>
         )}
         {word.ex.length > 0 && <ExampleList list={word.ex} />}
+        <ConjugationTable word={word.w} pos={word.pos} />
         <ReviewButton cardId={`word:${word.id}`} make={() => ({ kind: 'word', cardId: `word:${word.id}`, deck: `vocab-${lv}`, level: lv as Level, word })} />
       </div>
     </div>
@@ -359,7 +362,7 @@ export function WritePage() {
   );
 }
 
-function NotFound() {
+export function NotFound() {
   return (
     <div>
       <Back />

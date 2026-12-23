@@ -236,6 +236,8 @@ async function main() {
   const tatoeba = await loadTatoeba();
   const { TOPIC_ORDER } = await import('../src/data/topics.ts');
   const topics = readTsv('../topics.tsv');
+  const grammarGroups = readTsv('../grammar-groups.tsv');
+  const vocabExtra = JSON.parse(readFileSync(join(CONTENT, 'vocab-extra.json'), 'utf8'));
   const sentencesVi = readTsv('sentences.tsv');
   /** Câu dịch: ưu tiên bản người dịch ở Tatoeba, rồi tới bản trong content/. */
   const exVi = (e) => tatoeba.get(e.tatoeba_id) ?? sentencesVi.get(e.ja);
@@ -310,7 +312,13 @@ async function main() {
     const grammarVi = readTsv(`grammar-${lv}.tsv`);
     const grammarNoteVi = readTsv(`grammar-notes-${lv}.tsv`);
 
-    const vocabSrc = json(await cached(`openjlpt/vocab/${lv}.json`, `${SOURCES.openjlpt}/vocab/${lv}.json`));
+    // Từ cơ bản mà OpenJLPT bỏ sót (父, 母, 顔, tên các tháng).
+    const extra = vocabExtra.filter((v) => v.level === lv.toUpperCase());
+    for (const v of extra) {
+      vocabVi.set(v.id, v.vi);
+      topics.set(v.id, v.topic);
+    }
+    const vocabSrc = [...json(await cached(`openjlpt/vocab/${lv}.json`, `${SOURCES.openjlpt}/vocab/${lv}.json`)), ...extra];
     const kanjiSrc = json(await cached(`openjlpt/kanji/${lv}.json`, `${SOURCES.openjlpt}/kanji/${lv}.json`));
     const grammarSrc = json(await cached(`openjlpt/grammar/${lv}.json`, `${SOURCES.openjlpt}/grammar/${lv}.json`));
 
@@ -318,11 +326,11 @@ async function main() {
     const vocab = vocabSrc
       .filter((v) => (ids.has(v.id) ? false : ids.add(v.id)))
       .map((v) => {
-        const pitch = pitchOf(v.word, v.reading);
+        const pitch = pitchOf(v.kanji ?? v.word, v.reading);
         report.pitchTotal++;
         if (pitch) report.pitch++;
         if (vocabVi.has(v.id)) report.viVocab++;
-        const examples = (v.examples ?? []).slice(0, 2).map((e) => ex(e, exVi(e)));
+        const examples = (v.examples ?? []).slice(0, 2).map((e) => ex(e, e.vi ?? exVi(e)));
         allWords.push(v.word);
         return {
           id: v.id,
@@ -336,7 +344,10 @@ async function main() {
           ...(pitch ? { p: pitch } : {}),
         };
       });
-    const ordered = orderByTopic(vocab, TOPIC_ORDER);
+    // Từ bổ sung đặt sau từ cuối cùng cùng chủ đề, để các bài đã học không bị chia lại.
+    const extraIds = new Set(extra.map((v) => v.id));
+    const ordered = orderByTopic(vocab.filter((w) => !extraIds.has(w.id)), TOPIC_ORDER);
+    for (const w of vocab) if (extraIds.has(w.id)) ordered.splice(ordered.findLastIndex((x) => x.t === w.t) + 1, 0, w);
 
     const kanjiStrokes = {};
     const kanji = kanjiSrc.map((k) => {
@@ -394,6 +405,11 @@ async function main() {
       report.viGrammar++;
     }
 
+    for (const g of grammar) {
+      g.t = grammarGroups.get(`${lv}/${g.id}`);
+      if (!g.t) throw new Error(`Ngữ pháp chưa xếp nhóm trong content/grammar-groups.tsv: ${lv}/${g.id}`);
+    }
+
     report.vocab[lv] = vocab.length;
     report.kanji[lv] = kanji.length;
     report.grammar[lv] = grammar.length;
@@ -405,7 +421,7 @@ async function main() {
     write(`strokes/${lv}.json`, kanjiStrokes);
   }
 
-  // Từ điển: JMdict đầy đủ. Từ thông dụng để riêng một file cho nhanh, từ ít gặp ở dict-ext.json.
+  // Từ điển: JMdict đầy đủ. Từ thông dụng để riêng một file cho nhanh, từ ít gặp ở dict-ext-2.json (đổi số khi đổi cấu trúc, vì máy người dùng giữ bản đã tải).
   const jm = unzipSync(await cached('jmdict-eng-20261221.json.zip', SOURCES.jmdict));
   const jmName = Object.keys(jm).find((n) => n.endsWith('.json'));
   const jmData = JSON.parse(strFromU8(jm[jmName]));
@@ -421,11 +437,14 @@ async function main() {
       .slice(0, 3)
       .map((s) => s.gloss.slice(0, 3).map((g) => g.text).join('; '))
       .join(' | '),
+    [...new Set(w.sense.slice(0, 3).flatMap((s) => s.partOfSpeech))].filter((p) => p !== 'unc').join(' '),
+    ...(dictVi.has(w.id) ? [dictVi.get(w.id)] : []),
   ];
+  const dictVi = readTsv('dict.tsv');
   const dict = jmData.words.filter(isCommon).map(entry);
   const dictExt = jmData.words.filter((w) => !isCommon(w)).map(entry);
   write('dict.json', dict);
-  write('dict-ext.json', dictExt);
+  write('dict-ext-2.json', dictExt);
   write('kanji-index.json', kanjiIndex);
 
   write('mnemonics.json', JSON.parse(readFileSync(join(CONTENT, 'mnemonics.json'), 'utf8')));
