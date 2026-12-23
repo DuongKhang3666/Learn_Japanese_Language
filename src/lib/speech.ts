@@ -1,11 +1,11 @@
 import { Capacitor } from '@capacitor/core';
 import { TextToSpeech } from '@capacitor-community/text-to-speech';
+import { isOnline } from './offline';
 import { getSettings } from '../store/settings';
 
 // Web/iPhone: Web Speech API. APK Android: plugin TTS (WebView Android không có speechSynthesis ổn định).
 
 const native = Capacitor.isNativePlatform();
-let jaVoice: SpeechSynthesisVoice | null | undefined;
 
 /** Các giọng tiếng Nhật có trên máy (bản web). */
 export function japaneseVoices(): SpeechSynthesisVoice[] {
@@ -13,20 +13,32 @@ export function japaneseVoices(): SpeechSynthesisVoice[] {
   return window.speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().replace('_', '-').startsWith('ja'));
 }
 
-function pickVoice(): SpeechSynthesisVoice | null {
-  const want = getSettings().voice;
-  if (jaVoice !== undefined && (!want || jaVoice?.name === want)) return jaVoice;
-  const voices = japaneseVoices();
-  if (!voices.length) return null; // danh sách giọng có thể chưa nạp xong
-  jaVoice = (want && voices.find((v) => v.name === want)) || voices.find((v) => v.lang === 'ja-JP') || voices[0];
-  return jaVoice;
+type Voice = Pick<SpeechSynthesisVoice, 'name' | 'lang' | 'localService'>;
+
+/** Chọn giọng: theo cài đặt, rồi tới giọng nằm sẵn trên máy. Khi mất mạng thì bỏ qua giọng cần mạng nếu còn giọng khác. */
+export function chooseVoice<V extends Voice>(voices: V[], want: string, online: boolean): V | null {
+  const local = voices.filter((v) => v.localService);
+  const usable = !online && local.length ? local : voices;
+  const pool = local.length ? local : usable;
+  return usable.find((v) => want && v.name === want) ?? pool.find((v) => v.lang.replace('_', '-') === 'ja-JP') ?? pool[0] ?? null;
 }
 
-if (!native && typeof window !== 'undefined' && 'speechSynthesis' in window) {
-  window.speechSynthesis.addEventListener?.('voiceschanged', () => {
-    jaVoice = undefined;
-    pickVoice();
-  });
+// Danh sách giọng có thể nạp sau, nên hỏi lại mỗi lần đọc.
+const pickVoice = () => chooseVoice(japaneseVoices(), getSettings().voice, isOnline());
+
+// Gọi trước một lần để trình duyệt bắt đầu nạp danh sách giọng.
+if (!native && typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.getVoices();
+
+let trouble = () => {};
+let told = false;
+/** Gọi khi giọng đọc không phát được vì mất mạng. Chỉ báo một lần cho tới khi có mạng lại. */
+export function onVoiceTrouble(f: () => void): void {
+  trouble = f;
+  window.addEventListener('online', () => (told = false));
+}
+function tell() {
+  if (!told) trouble();
+  told = true;
 }
 
 export function speechSupported(): boolean {
@@ -70,15 +82,22 @@ function utter(text: string, rate: number, opt: { pitch?: number; voice?: Speech
   if (!speechSupported()) return Promise.resolve();
   const synth = window.speechSynthesis;
   synth.cancel();
+  const voice = opt.voice ?? pickVoice();
+  if (voice && !voice.localService && !isOnline()) {
+    tell();
+    return Promise.resolve();
+  }
   return new Promise((resolve) => {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'ja-JP';
     u.rate = rate;
     u.pitch = opt.pitch ?? 1;
-    const voice = opt.voice ?? pickVoice();
     if (voice) u.voice = voice;
     u.onend = () => resolve();
-    u.onerror = () => resolve();
+    u.onerror = (e) => {
+      if (/network|unavailable/.test(e.error)) tell();
+      resolve();
+    };
     synth.speak(u);
   });
 }
@@ -105,7 +124,11 @@ export async function speakParts(
 ): Promise<boolean> {
   const mine = ++turn;
   const main = pickVoice();
-  const other = japaneseVoices().find((v) => v.name !== main?.name);
+  const other = japaneseVoices().find((v) => v.name !== main?.name && (v.localService || isOnline()));
+  if (main && !main.localService && !isOnline()) {
+    tell();
+    return true;
+  }
   for (const [i, p] of parts.entries()) {
     if (mine !== turn) return false;
     onPart?.(i);

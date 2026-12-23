@@ -38,9 +38,14 @@ Thêm khoảng 16.000 lượt câu ví dụ và từ điển 219.544 mục. Mọ
 - **Thi thử JLPT** tự sinh, bản rút gọn hoặc bản đầy đủ đúng thời gian đề thật, đạt từ 60%, lưu điểm cao nhất. Đáp án nhiễu kiểu đề thật (thừa/thiếu trường âm, âm đục, âm ngắt).
 
 ### Công cụ
-- **Tra cứu** bằng tiếng Việt, romaji, kana hoặc kanji trong mọi cấp. Từ điển 219.544 mục (22.685 từ thông dụng có sẵn; phần còn lại tải ở lần tra đầu tiên rồi dùng được offline). **Từ của tôi**: thêm từ gặp ngoài đời vào ôn tập (gợi ý cách đọc, nghĩa từ từ điển).
+- **Tra cứu** bằng tiếng Việt, romaji, kana hoặc kanji trong mọi cấp. Từ điển 219.544 mục (22.685 từ thông dụng có sẵn; phần còn lại tải một lần rồi dùng được khi không có mạng). **Từ của tôi**: thêm từ gặp ngoài đời vào ôn tập (gợi ý cách đọc, nghĩa từ từ điển).
 - **Tiến độ**: chuỗi ngày, **XP và cấp độ**, **tỉ lệ nhớ thực tế** kèm lời khuyên, biểu đồ, 36 huy hiệu.
 - Cài đặt: số mục mới, mức ghi nhớ, chiều hỏi, **chọn giọng đọc**, **giao diện** theo máy / sáng / tối (nền tối có 2 kiểu: Bảng đen, Đen tuyền), **giảm chuyển động**, nhắc học (Android), sao lưu (trang chủ nhắc sau 7 ngày).
+
+### Khi không có mạng
+- Lần đầu mở, app tải khoảng 8 MB về máy; trang chủ hiện phần trăm rồi báo "Đã sẵn sàng". Mất mạng giữa chừng thì có mạng lại tự tải tiếp. Sau đó học, ôn, đọc, thi thử đều không cần mạng.
+- Cần mạng: phần từ ít gặp của từ điển (6 MB, tải một lần trong Cài đặt), chấm phát âm bằng nhận dạng giọng nói trên web (tự chuyển sang ghi âm và tự chấm), giọng đọc không cài sẵn trên máy.
+- Bản mới tải ngầm và chỉ thay khi không có bài đang làm: lúc mở lại app, lúc rời app, hoặc bấm **Cập nhật** trong Cài đặt. Xử lý ở `src/lib/offline.ts`.
 
 ### Giao diện
 - Khung giống [app học tiếng Trung](https://github.com/DuongKhang3666/Learn_Chinese_Language_App): 5 tab **Trang chủ, Lộ trình, Ôn tập, Tra cứu, Thêm**. Thanh tab chỉ hiện ở 5 màn này; trang con có nút quay lại.

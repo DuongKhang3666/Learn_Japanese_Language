@@ -18,7 +18,9 @@ export default defineConfig({
     react(),
     tailwindcss(),
     VitePWA({
-      registerType: 'autoUpdate',
+      // Bản mới tải xong thì chờ, src/lib/offline.ts chọn lúc thay để không cắt ngang bài đang làm.
+      registerType: 'prompt',
+      injectRegister: null,
       includeAssets: ['favicon.ico', 'apple-touch-icon-180x180.png', 'icon.svg'],
       manifest: {
         name: 'Nihongo',
@@ -38,6 +40,7 @@ export default defineConfig({
         ],
       },
       workbox: {
+        clientsClaim: true, // lần mở đầu tiên cũng dùng được ngay khi tải xong
         // Lưu sẵn cả public/data để dùng offline. Từ điển phần từ ít gặp (nặng) chỉ lưu sau lần tra đầu tiên.
         globPatterns: ['**/*.{js,css,html,svg,png,ico,json,woff2}'],
         globIgnores: ['data/dict-ext.json'],

@@ -66,15 +66,19 @@ export function kanaPath(): PathItem[] {
 
 const levelCache = new Map<Level, Promise<PathItem[]>>();
 export function levelPath(lv: Level): Promise<PathItem[]> {
-  if (!levelCache.has(lv)) levelCache.set(lv, buildLevelPath(lv));
+  if (!levelCache.has(lv)) {
+    const p = buildLevelPath(lv);
+    p.catch(() => levelCache.delete(lv)); // mất mạng thì lần sau thử lại
+    levelCache.set(lv, p);
+  }
   return levelCache.get(lv)!;
 }
 
 async function buildLevelPath(lv: Level): Promise<PathItem[]> {
   const [data, readingIndex, dialogues] = await Promise.all([
     loadLevel(lv),
-    loadReadingIndex().catch(() => [] as ReadingInfo[]),
-    loadDialogues().catch(() => [] as Dialogue[]),
+    loadReadingIndex(),
+    loadDialogues(),
   ]);
 
   // Dữ liệu đã xếp theo chủ đề lúc dựng: các từ liền nhau cùng chủ đề là một chương.

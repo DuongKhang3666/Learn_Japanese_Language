@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Card, Cells, DrawnIcon, Progress, Ring, SectionTitle, SkillIcon, primaryBtn, type Skill } from '../components/ui';
+import { OfflineStrip } from '../components/Offline';
 import { Icon, type IconName } from '../components/Icon';
 import { ThemeToggle } from '../components/ThemePicker';
 import { db } from '../db';
@@ -113,6 +114,7 @@ export default function Home() {
       </header>
 
       {next && <NextCard next={next.item} known={next.known} first={data.done.size === 0} newToday={data.newToday} goal={goal} due={data.due} />}
+      <OfflineStrip />
       <TodayCard newToday={data.newToday} goal={goal} due={data.due} week={data.week} xp={data.xp} />
 
       {!isNative && isIOS && !isStandalone && !s.installHintDismissed && (

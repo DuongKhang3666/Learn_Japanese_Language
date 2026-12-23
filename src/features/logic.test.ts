@@ -25,6 +25,8 @@ import { charMarks } from './speaking/speaking';
 import { Rating } from 'ts-fsrs';
 import { moras, patternOf, pitchLevels } from '../lib/pitch';
 import { resample, scoreStroke, type Pt } from './writing/scoring';
+import { isIdlePath } from '../lib/offline';
+import { chooseVoice } from '../lib/speech';
 import { resolveTheme } from '../lib/theme';
 import { DEFAULT_SETTINGS } from '../store/settings';
 
@@ -167,6 +169,24 @@ describe('quiz', () => {
     expect(grammarCores('〜ないでください')).toEqual(['ないでください']);
     expect(grammarCores('〜が（subject）')).toEqual(['が']);
     expect(grammarCores('〜ではありません / 〜じゃない')).toEqual(['ではありません', 'じゃない']);
+  });
+});
+
+describe('dùng khi không có mạng', () => {
+  it('chỉ tự cập nhật ở màn hình không có bài đang làm', () => {
+    for (const h of ['', '#/', '#/course', '#/more', '#/lookup?tab=dict&q=a', '#/exam', '#/stats']) expect(isIdlePath(h), h).toBe(true);
+    for (const h of ['#/lesson/n5-w-1', '#/study', '#/quiz', '#/exam/n5', '#/review', '#/sentences', '#/speak', '#/write/a', '#/add', '#/settings', '#/reading/n5-1'])
+      expect(isIdlePath(h), h).toBe(false);
+  });
+
+  it('ưu tiên giọng nằm sẵn trên máy, mất mạng thì bỏ giọng cần mạng', () => {
+    const net = { name: 'Mạng', lang: 'ja-JP', localService: false };
+    const own = { name: 'Máy', lang: 'ja_JP', localService: true };
+    expect(chooseVoice([net, own], '', true)).toBe(own);
+    expect(chooseVoice([net, own], 'Mạng', true)).toBe(net);
+    expect(chooseVoice([net, own], 'Mạng', false)).toBe(own);
+    expect(chooseVoice([net], '', false)).toBe(net);
+    expect(chooseVoice([], '', true)).toBeNull();
   });
 });
 

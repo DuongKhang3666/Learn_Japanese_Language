@@ -5,7 +5,7 @@ import { Sheet, toast } from '../components/overlay';
 import { Comprehension } from '../components/Comprehension';
 import { Icon } from '../components/Icon';
 import { LEVELS, loadReadings, type Level, splitRuby, type Reading } from '../data/content';
-import { lookupExact, type DictResult } from '../features/dict/search';
+import { extMissing, lookupExact, type DictResult } from '../features/dict/search';
 import { addToReview } from '../features/review/srs';
 import { readingFlag, setFlag } from '../features/course/course';
 import { speakParts, splitSentences, stopSpeaking } from '../lib/speech';
@@ -16,7 +16,7 @@ export default function ReadingPage() {
   const navigate = useNavigate();
   const [r, setR] = useState<Reading | null | undefined>(undefined);
   const { furigana, speechRate, update } = useSettings();
-  const [sel, setSel] = useState<{ i: number; res: DictResult | null } | null>(null);
+  const [sel, setSel] = useState<{ i: number; res: DictResult | null | undefined } | null>(null);
   const [showVi, setShowVi] = useState(false);
 
   useEffect(() => {
@@ -56,7 +56,7 @@ export default function ReadingPage() {
   const tap = async (i: number) => {
     const t = r.tokens[i];
     if (t.x) return;
-    setSel({ i, res: null });
+    setSel({ i, res: undefined });
     const res = (t.b && (await lookupExact(t.b))) || (await lookupExact(t.s));
     setSel({ i, res });
   };
@@ -126,7 +126,7 @@ export default function ReadingPage() {
   );
 }
 
-function WordPopup({ token, res, onClose }: { token: Reading['tokens'][number]; res: DictResult | null; onClose: () => void }) {
+function WordPopup({ token, res, onClose }: { token: Reading['tokens'][number]; res: DictResult | null | undefined; onClose: () => void }) {
   return (
     <Sheet label="Nghĩa của từ" scrim={false} onClose={onClose}>
       <div className="pb-4">
@@ -143,7 +143,7 @@ function WordPopup({ token, res, onClose }: { token: Reading['tokens'][number]; 
                   {res.meaning}
                 </>
               ) : (
-                <span className="text-muted">Đang tra… (hoặc không có trong từ điển)</span>
+                <span className="text-muted">{res === undefined ? 'Đang tra…' : extMissing ? 'Chưa có trong phần từ điển đã tải. Cần mạng để tra từ ít gặp.' : 'Không có trong từ điển'}</span>
               )}
             </div>
           </div>

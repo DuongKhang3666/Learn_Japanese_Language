@@ -6,8 +6,10 @@ import { LEVELS, loadLevel, type Level } from '../data/content';
 import { db } from '../db';
 import { wordMeaning } from '../features/quiz/questions';
 import { shuffle } from '../features/quiz/quiz';
-import { charMarks, judgeSpeech, recognitionAvailable, recognizeOnce, ShadowRecorder } from '../features/speaking/speaking';
+import { charMarks, judgeSpeech, NEEDS_NET, recognitionAvailable, recognizeOnce, ShadowRecorder } from '../features/speaking/speaking';
 import { kanaOfFurigana } from '../data/content';
+import { useOffline } from '../lib/offline';
+import { isNative } from '../lib/platform';
 import { speak } from '../lib/speech';
 
 interface Target {
@@ -23,7 +25,10 @@ export default function SpeakPage() {
   const [targets, setTargets] = useState<Target[]>([]);
   const [i, setI] = useState(0);
   const [canRecognize, setCanRecognize] = useState<boolean | null>(null);
-  const [mode, setMode] = useState<'recognition' | 'shadowing'>('shadowing');
+  const [picked, setMode] = useState<'recognition' | 'shadowing'>('shadowing');
+  // Bản web gửi giọng nói lên máy chủ để nhận dạng, nên mất mạng thì chỉ còn shadowing.
+  const offline = useOffline((s) => !s.online) && !isNative;
+  const mode = offline ? 'shadowing' : picked;
   const [status, setStatus] = useState<string | null>(null);
   const [heard, setHeard] = useState<string[] | null>(null);
   const [passed, setPassed] = useState<boolean | null>(null);
@@ -75,7 +80,9 @@ export default function SpeakPage() {
       setStatus(null);
       record(judgeSpeech(res, t, kind));
     } catch (e) {
-      setStatus(e instanceof Error ? e.message : 'Không nhận dạng được.');
+      const msg = e instanceof Error ? e.message : 'Không nhận dạng được.';
+      if (msg === NEEDS_NET) setMode('shadowing');
+      setStatus(msg === NEEDS_NET ? `${msg} Đã chuyển sang ghi âm: nghe mẫu, ghi giọng mình rồi tự chấm.` : msg);
     }
   };
 
@@ -119,7 +126,8 @@ export default function SpeakPage() {
           { value: 'sentence', label: 'Câu' },
         ]}
       />
-      {canRecognize && (
+      {canRecognize && offline && <p className="text-xs text-muted">Đang không có mạng nên chưa chấm bằng nhận dạng giọng nói được. Hãy nghe mẫu, ghi âm giọng mình, nghe xen kẽ rồi tự chấm.</p>}
+      {canRecognize && !offline && (
         <Segmented
           label="Cách luyện"
           value={mode}

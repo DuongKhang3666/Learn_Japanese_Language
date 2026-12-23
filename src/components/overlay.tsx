@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { useLocation } from 'react-router-dom';
 import { create } from 'zustand';
 import { useLeave } from '../lib/leave';
-import { Icon } from './Icon';
+import { Icon, type IconName } from './Icon';
 import { primaryBtn, secondaryBtn } from './ui';
 
 /** Thanh hành động ghim đáy màn hình. Đặt ngoài trang để không bị lệch khi trang đang trượt. */
@@ -63,7 +63,7 @@ type Ask =
   | { kind: 'confirm'; title: string; text?: string; ok: string; danger?: boolean; done: (v: boolean) => void }
   | { kind: 'text'; title: string; text?: string; value: string; done: (v: string | null) => void };
 
-const useOverlay = create<{ ask: Ask | null; toast: { id: number; text: string } | null }>(() => ({ ask: null, toast: null }));
+const useOverlay = create<{ ask: Ask | null; toast: { id: number; text: string; icon: IconName } | null }>(() => ({ ask: null, toast: null }));
 
 /** Hỏi xác nhận, thay cho hộp thoại mặc định của trình duyệt. */
 export const askConfirm = (o: { title: string; text?: string; ok: string; danger?: boolean }) =>
@@ -74,9 +74,9 @@ export const askText = (o: { title: string; text?: string; value: string }) => n
 
 let toastId = 0;
 /** Báo ngắn ở đáy màn hình, tự ẩn. */
-export function toast(text: string) {
+export function toast(text: string, icon: IconName = 'check') {
   const id = ++toastId;
-  useOverlay.setState({ toast: { id, text } });
+  useOverlay.setState({ toast: { id, text, icon } });
   setTimeout(() => useOverlay.setState((s) => (s.toast?.id === id ? { toast: null } : s)), 2600);
 }
 
@@ -90,7 +90,7 @@ export function OverlayHost() {
       {ask && <AskSheet ask={ask} />}
       {createPortal(
         <div className="pointer-events-none fixed inset-x-0 bottom-[calc(5.4rem+env(safe-area-inset-bottom))] z-50 flex justify-center px-5" role="status">
-          {t && <ToastBubble key={t.id} text={t.text} />}
+          {t && <ToastBubble key={t.id} text={t.text} icon={t.icon} />}
         </div>,
         document.body,
       )}
@@ -98,12 +98,12 @@ export function OverlayHost() {
   );
 }
 
-function ToastBubble({ text }: { text: string }) {
+function ToastBubble({ text, icon }: { text: string; icon: IconName }) {
   const box = useRef<HTMLDivElement>(null);
   useLeave(box, 'fade', 50);
   return (
     <div ref={box} className="pop-in flex items-center gap-2 rounded-2xl bg-(--toast) px-4 py-3 text-sm font-medium text-(--toast-ink) shadow-lg">
-      <Icon name="check" className="h-4 w-4" width={2.6} />
+      <Icon name={icon} className="h-4 w-4 shrink-0" width={2.6} />
       {text}
     </div>
   );

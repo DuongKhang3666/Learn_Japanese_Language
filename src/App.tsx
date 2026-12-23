@@ -2,6 +2,7 @@ import { lazy, Suspense, useRef } from 'react';
 import { HashRouter, Navigate, NavLink, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Icon, type IconName } from './components/Icon';
+import { MissingNotice, PageGuard } from './components/Offline';
 import { OverlayHost } from './components/overlay';
 import { ScrollManager } from './components/ScrollManager';
 import { db } from './db';
@@ -9,6 +10,7 @@ import Home, { Onboarding } from './pages/Home';
 import Course, { LessonPage } from './pages/Course';
 import Review from './pages/Review';
 import { useLeave } from './lib/leave';
+import { useOffline } from './lib/offline';
 import { useSettings } from './store/settings';
 
 // Các trang ít mở hơn được tách riêng để app khởi động nhanh. Service worker vẫn lưu sẵn mọi phần nên chạy offline được.
@@ -87,6 +89,7 @@ function Tabs({ at, due }: { at: number; due: number }) {
 /** Chuyển trang: đi tới, quay lại và đổi tab có hướng trượt khác nhau. */
 function View({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation();
+  const epoch = useOffline((s) => s.epoch);
   const type = useNavigationType();
   const prev = useRef(pathname);
   const mode = useRef('view-tab');
@@ -96,8 +99,10 @@ function View({ children }: { children: React.ReactNode }) {
     prev.current = pathname;
   }
   return (
-    <div key={pathname} className={mode.current}>
-      {children}
+    <div key={`${pathname}#${epoch}`} className={mode.current}>
+      <PageGuard>
+        <Suspense fallback={<div className="min-h-dvh" />}>{children}</Suspense>
+      </PageGuard>
     </div>
   );
 }
@@ -109,8 +114,8 @@ export default function App() {
     <HashRouter>
       <ScrollManager />
       <div className="pt-safe mx-auto min-h-dvh max-w-md overflow-x-clip">
-        <Suspense fallback={<div className="min-h-dvh" />}>
-          <View>
+        <MissingNotice />
+        <View>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/course" element={<Course />} />
@@ -144,8 +149,7 @@ export default function App() {
             <Route path="/reminder" element={<ReminderGuide />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
-          </View>
-        </Suspense>
+        </View>
       </div>
       <TabBar />
       <OverlayHost />

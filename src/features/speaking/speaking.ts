@@ -61,12 +61,23 @@ export async function recognitionAvailable(): Promise<boolean> {
   return webSRClass() !== null;
 }
 
+export const NEEDS_NET = 'Nhận dạng giọng nói cần có mạng.';
+const SR_ERROR: Record<string, string> = {
+  'not-allowed': 'Chưa cấp quyền micro.',
+  'service-not-allowed': 'Chưa cấp quyền micro.',
+  'audio-capture': 'Không mở được micro.',
+  'no-speech': 'Chưa nghe thấy gì, hãy nói lại.',
+  network: NEEDS_NET,
+};
+
 /** Nghe một lần, trả về các phương án văn bản. */
 export async function recognizeOnce(): Promise<string[]> {
   if (isNative) {
     const perm = await NativeSR.requestPermissions();
     if (perm.speechRecognition !== 'granted') throw new Error('Chưa cấp quyền micro.');
-    const res = await NativeSR.start({ language: 'ja-JP', maxResults: 5, popup: false, partialResults: false });
+    const res = await NativeSR.start({ language: 'ja-JP', maxResults: 5, popup: false, partialResults: false }).catch((e) => {
+      throw new Error(/network/i.test(String(e?.message ?? e)) ? NEEDS_NET : 'Không nhận dạng được, hãy thử lại.');
+    });
     return res.matches ?? [];
   }
   const SR = webSRClass();
@@ -81,7 +92,7 @@ export async function recognizeOnce(): Promise<string[]> {
       const first = e.results[0];
       got = Array.from({ length: first.length }, (_, i) => first[i].transcript);
     };
-    r.onerror = (e) => reject(new Error(e.error === 'not-allowed' ? 'Chưa cấp quyền micro.' : `Lỗi nhận dạng: ${e.error}`));
+    r.onerror = (e) => reject(new Error(SR_ERROR[e.error] ?? 'Không nhận dạng được, hãy thử lại.'));
     r.onend = () => resolve(got);
     r.start();
     setTimeout(() => r.stop(), 6000);

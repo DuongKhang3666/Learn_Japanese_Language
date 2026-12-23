@@ -1,5 +1,6 @@
 // Dữ liệu theo cấp trong public/data (dựng bằng scripts/build-data.mjs), tải khi cần rồi giữ trong bộ nhớ.
 // Workbox cache các file này nên vẫn dùng được khi offline.
+import { useOffline } from '../lib/offline';
 
 export const LEVELS = ['n5', 'n4', 'n3', 'n2', 'n1'] as const;
 export type Level = (typeof LEVELS)[number];
@@ -111,14 +112,18 @@ export type DictEntry = [string[], string[], string];
 
 const cache = new Map<string, Promise<unknown>>();
 
-export function loadJson<T>(path: string): Promise<T> {
+/** quiet: thiếu tệp này trang vẫn dùng được, nên không báo lên đầu trang. */
+export function loadJson<T>(path: string, quiet = false): Promise<T> {
   let p = cache.get(path);
   if (!p) {
     p = fetch(`./data/${path}`).then((r) => {
       if (!r.ok) throw new Error(`Không tải được dữ liệu ${path}`);
       return r.json();
     });
-    p.catch(() => cache.delete(path));
+    p.catch(() => {
+      cache.delete(path);
+      if (!quiet) useOffline.setState({ missing: true });
+    });
     cache.set(path, p);
   }
   return p as Promise<T>;
@@ -126,13 +131,13 @@ export function loadJson<T>(path: string): Promise<T> {
 
 export const loadLevel = (lv: Level) => loadJson<LevelData>(`${lv}.json`);
 export const loadStrokes = (name: Level | 'kana') => loadJson<Record<string, string[]>>(`strokes/${name}.json`);
-export const loadMnemonics = () => loadJson<Mnemonics>('mnemonics.json');
+export const loadMnemonics = () => loadJson<Mnemonics>('mnemonics.json', true);
 export const loadReadingIndex = () => loadJson<ReadingInfo[]>('readings/index.json');
 export const loadReadings = (lv: Level) => loadJson<Reading[]>(`readings/${lv}.json`);
 export const loadDialogues = () => loadJson<Dialogue[]>('dialogues.json');
 export const loadDict = () => loadJson<DictEntry[]>('dict.json');
 /** Phần từ ít gặp của JMdict, chỉ tải khi người dùng tra từ điển. */
-export const loadDictExt = () => loadJson<DictEntry[]>('dict-ext.json');
+export const loadDictExt = () => loadJson<DictEntry[]>('dict-ext.json', true);
 
 export async function loadAllLevels(): Promise<Record<Level, LevelData>> {
   const all = await Promise.all(LEVELS.map(loadLevel));
@@ -170,7 +175,7 @@ export const LEVEL_LABEL = (lv: Level) => lv.toUpperCase();
 
 /** Bảng tra kanji gọn: chữ → [Hán Việt, nghĩa, cấp, số nét]. */
 export type KanjiIndex = Record<string, [string, string, Level, number]>;
-export const loadKanjiIndex = () => loadJson<KanjiIndex>('kanji-index.json');
+export const loadKanjiIndex = () => loadJson<KanjiIndex>('kanji-index.json', true);
 
 /** Cách đọc toàn câu bằng kana, lấy từ furigana: "{私|わたし}は" → "わたしは". */
 export const kanaOfFurigana = (f: string) => parseFurigana(f).map((s) => s.ruby ?? s.text).join('');

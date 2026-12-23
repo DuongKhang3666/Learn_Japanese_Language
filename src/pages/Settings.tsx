@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { BackButton, Card, Header, Segmented, secondaryBtn, smallBtn } from '../components/ui';
 import { askConfirm } from '../components/overlay';
 import { Icon } from '../components/Icon';
+import { OfflineCard } from '../components/Offline';
 import { ThemePicker } from '../components/ThemePicker';
 import { downloadBackup, resetAll, restoreFromFile } from '../features/backup/backup';
 import { scheduleDailyReminder } from '../features/reminders/reminders';
@@ -10,6 +11,9 @@ import { formatDate } from '../lib/format';
 import { isNative } from '../lib/platform';
 import { hasJapaneseVoice, japaneseVoices, speak, speechSupported } from '../lib/speech';
 import { useSettings, type QuizMode, type ReviewDirection, type Settings } from '../store/settings';
+
+const VOICE_GUIDE =
+  'iPhone: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → thêm Tiếng Nhật. Android: Cài đặt → Ngôn ngữ → Chuyển văn bản thành giọng nói → cài dữ liệu giọng Nhật cho “Dịch vụ lời nói của Google”.';
 
 export default function SettingsPage() {
   const s = useSettings();
@@ -161,14 +165,18 @@ export default function SettingsPage() {
               {voices.map((v) => (
                 <option key={v.name} value={v.name}>
                   {v.name}
+                  {v.localService ? '' : ' (cần mạng)'}
                 </option>
               ))}
             </select>
           </Row>
         )}
+        {voiceOk && voices.length > 0 && !voices.some((v) => v.localService) && (
+          <p className="rounded-xl bg-warn-soft px-3 py-2 text-sm text-warn">Giọng tiếng Nhật hiện có cần mạng nên sẽ im lặng khi mất mạng. {VOICE_GUIDE}</p>
+        )}
         {voiceOk === false && (
           <p className="rounded-xl bg-warn-soft px-3 py-2 text-sm text-warn">
-            Máy chưa có giọng đọc tiếng Nhật. iPhone: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → thêm Tiếng Nhật. Android: Cài đặt → Ngôn ngữ → Chuyển văn bản thành giọng nói → cài dữ liệu giọng Nhật cho “Dịch vụ lời nói của Google”.
+            Máy chưa có giọng đọc tiếng Nhật. {VOICE_GUIDE}
           </p>
         )}
       </Card>
@@ -209,6 +217,8 @@ export default function SettingsPage() {
           </Link>
         )}
       </Card>
+
+      {!isNative && <OfflineCard />}
 
       <Card className="space-y-3">
         <h2 className="font-semibold">Sao lưu</h2>

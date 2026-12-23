@@ -87,13 +87,20 @@ function pushDict(e: DictEntry, push: (r: DictResult) => void) {
   push({ key: `${word}|${reading}`, word, reading, meaning: e[2], lang: 'en' });
 }
 
+/** Lần tra gần nhất không có phần từ ít gặp (chưa tải về máy và đang mất mạng). */
+export let extMissing = false;
+
 /**
  * Tìm thêm trong phần từ ít gặp của JMdict (gần 200.000 mục). Tách riêng vì file nặng, chỉ tải khi tra từ điển lần đầu.
  */
 export async function searchDictExt(query: string, limit = 60): Promise<DictResult[]> {
   const q = query.trim();
   if (!q) return [];
-  const dict = await loadDictExt();
+  const dict = await loadDictExt().catch((e) => {
+    extMissing = true;
+    throw e;
+  });
+  extMissing = false;
   const { jpForms, latin } = formsOf(q);
   const exact: DictEntry[] = [];
   const starts: DictEntry[] = [];

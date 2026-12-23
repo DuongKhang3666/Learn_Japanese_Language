@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Card, EnTag, LevelTabs, Loading, PageTitle, Segmented, secondaryBtn, smallBtn } from '../components/ui';
 import { LEVELS, loadLevel, type Level, type LevelData } from '../data/content';
+import { DictButton } from '../components/Offline';
+import { checkDict, useOffline } from '../lib/offline';
 import { formsOf, searchDict, searchDictExt, viRank, type DictResult } from '../features/dict/search';
 import { useEdits } from '../features/edits/edits';
 import { grammarMeaning, kanjiMeaning, wordMeaning } from '../features/quiz/questions';
@@ -148,6 +150,10 @@ function LevelList({ tab, level, query }: { tab: Exclude<Tab, 'dict'>; level: Le
 function DictTab({ query }: { query: string }) {
   const [res, setRes] = useState<DictResult[] | null>(null);
   const [more, setMore] = useState(false);
+  const [partial, setPartial] = useState(false);
+  const [round, setRound] = useState(0);
+  const dict = useOffline((s) => s.dict);
+  useEffect(() => void checkDict(), []);
   useEffect(() => {
     if (!query.trim()) return setRes(null);
     let alive = true;
@@ -157,31 +163,39 @@ function DictTab({ query }: { query: string }) {
       setRes(first);
       setMore(true);
       // Từ ít gặp tìm sau, nối vào cuối danh sách.
-      const rest = await searchDictExt(query).catch(() => []);
+      const rest = await searchDictExt(query).catch(() => null);
       if (!alive) return;
+      setPartial(rest === null);
+      setMore(false);
+      if (!rest) return;
       const seen = new Set(first.map((r) => r.key));
       setRes([...first, ...rest.filter((r) => !seen.has(r.key))].slice(0, 100));
-      setMore(false);
     }, 180);
     return () => {
       alive = false;
       clearTimeout(t);
     };
-  }, [query]);
+  }, [query, round]);
 
   if (!res)
     return (
       <p className="py-6 text-center text-sm text-muted">
         Hơn 219.000 mục từ. Gõ được <i>taberu</i>, 食べる hoặc <i>ăn</i>.
         <br />
-        Lần đầu cần mạng để tải phần từ ít gặp, sau đó tra được khi không có mạng.
+        {dict === 'ready' ? 'Tra được cả khi không có mạng.' : 'Khi không có mạng tra được 22.685 từ thông dụng. Tải thêm phần từ ít gặp trong Cài đặt.'}
       </p>
     );
   return (
     <>
       <p className="text-xs text-muted">
-        {res.length ? `${res.length} kết quả` : more ? 'Đang tìm trong từ điển đầy đủ…' : 'Không tìm thấy từ nào'}
+        {res.length ? `${res.length} kết quả` : more ? 'Đang tìm trong từ điển đầy đủ…' : partial ? 'Không có trong 22.685 từ thông dụng' : 'Không tìm thấy từ nào'}
       </p>
+      {partial && !more && (
+        <Card className="space-y-3 text-sm">
+          <p>Mới tìm trong từ thông dụng. Phần từ ít gặp chưa có trên máy, cần mạng để tải một lần.</p>
+          <DictButton onDone={() => setRound((n) => n + 1)} />
+        </Card>
+      )}
       {res.length > 0 && <Card className="page-in divide-y divide-line overflow-hidden !p-0">
         {res.map((r) => {
           const inner = (
