@@ -25,9 +25,29 @@ const ReadingList = lazy(() => import('./pages/Library').then((m) => ({ default:
 const DialogueList = lazy(() => import('./pages/Library').then((m) => ({ default: m.DialogueList })));
 const DialoguePage = lazy(() => import('./pages/DialoguePage'));
 const ExamPage = lazy(() => import('./pages/ExamPage'));
-const SpeakPage = lazy(() => import('./pages/SpeakPage'));
+const ExamDrill = lazy(() => import('./pages/ExamDrill'));
+const ConjList = lazy(() => import('./pages/Conjugate').then((m) => ({ default: m.ConjList })));
+const ConjPage = lazy(() => import('./pages/Conjugate').then((m) => ({ default: m.ConjPage })));
+const NumberList = lazy(() => import('./pages/Numbers').then((m) => ({ default: m.NumberList })));
+const NumberPage = lazy(() => import('./pages/Numbers').then((m) => ({ default: m.NumberPage })));
+const ListenPage = lazy(() => import('./pages/Listen'));
+const ListenList = lazy(() => import('./pages/Library').then((m) => ({ default: m.ListenList })));
+const RadicalList = lazy(() => import('./pages/Radicals').then((m) => ({ default: m.RadicalList })));
+const RadicalPage = lazy(() => import('./pages/Radicals').then((m) => ({ default: m.RadicalPage })));
+const RadicalQuiz = lazy(() => import('./pages/Radicals').then((m) => ({ default: m.RadicalQuiz })));
+const ConfuseList = lazy(() => import('./pages/Confuse').then((m) => ({ default: m.ConfuseList })));
+const ConfusePage = lazy(() => import('./pages/Confuse').then((m) => ({ default: m.ConfusePage })));
+const ConfuseMix = lazy(() => import('./pages/Confuse').then((m) => ({ default: m.ConfuseMix })));
+const MistakeList = lazy(() => import('./pages/Confuse').then((m) => ({ default: m.MistakeList })));
+const MistakeRunner = lazy(() => import('./pages/Confuse').then((m) => ({ default: m.MistakeRunner })));
+const RolePlay = lazy(() => import('./pages/RolePlay'));
+const SpeakTestList = lazy(() => import('./pages/SpeakTest').then((m) => ({ default: m.SpeakTestList })));
+const SpeakTestPage = lazy(() => import('./pages/SpeakTest').then((m) => ({ default: m.SpeakTestPage })));
+const Guide = lazy(() => import('./pages/Guide'));
 const Stats = lazy(() => import('./pages/Stats'));
-const Quiz = lazy(() => import('./pages/Quiz'));
+const SetHub = lazy(() => import('./pages/Sets').then((m) => ({ default: m.SetHub })));
+const SetList = lazy(() => import('./pages/Sets').then((m) => ({ default: m.SetList })));
+const SetRunner = lazy(() => import('./pages/Sets').then((m) => ({ default: m.SetRunner })));
 const SettingsPage = lazy(() => import('./pages/Settings'));
 const ReminderGuide = lazy(() => import('./pages/Settings').then((m) => ({ default: m.ReminderGuide })));
 const WordPage = lazy(() => import('./pages/Details').then((m) => ({ default: m.WordPage })));
@@ -35,8 +55,6 @@ const EntryPage = lazy(() => import('./pages/Entry'));
 const KanjiPage = lazy(() => import('./pages/Details').then((m) => ({ default: m.KanjiPage })));
 const GrammarPage = lazy(() => import('./pages/Details').then((m) => ({ default: m.GrammarPage })));
 const WritePage = lazy(() => import('./pages/Details').then((m) => ({ default: m.WritePage })));
-const SentencePractice = lazy(() => import('./pages/Sentences').then((m) => ({ default: m.SentencePractice })));
-const SentenceWriting = lazy(() => import('./pages/Sentences').then((m) => ({ default: m.SentenceWriting })));
 const WritingIndex = lazy(() => import('./pages/Tools').then((m) => ({ default: m.WritingIndex })));
 const MyWords = lazy(() => import('./pages/Tools').then((m) => ({ default: m.MyWords })));
 const AddWord = lazy(() => import('./pages/Tools').then((m) => ({ default: m.AddWord })));
@@ -137,12 +155,36 @@ export default function App() {
             <Route path="/readings" element={<ReadingList />} />
             <Route path="/dialogues" element={<DialogueList />} />
             <Route path="/dialogue/:id" element={<DialoguePage />} />
-            <Route path="/quiz" element={<Quiz />} />
-            <Route path="/sentences" element={<SentencePractice />} />
-            <Route path="/sentence-writing" element={<SentenceWriting />} />
+            <Route path="/quiz" element={<SetHub tool="quiz" />} />
+            <Route path="/sentences" element={<SetHub tool="sent" />} />
+            <Route path="/sentence-writing" element={<SetHub tool="write" />} />
+            <Route path="/dictation" element={<SetHub tool="dict" />} />
+            <Route path="/grammar-drill" element={<SetHub tool="gram" />} />
+            <Route path="/sets/:tool" element={<SetHub />} />
+            <Route path="/sets/:tool/:lv/:by/:key" element={<SetList />} />
+            <Route path="/sets/:tool/:lv/:by/:key/:no" element={<SetRunner />} />
             <Route path="/reading/:id" element={<ReadingPage />} />
             <Route path="/exam/:lv" element={<ExamPage />} />
-            <Route path="/speak" element={<SpeakPage />} />
+            <Route path="/exam/:lv/:kind" element={<ExamDrill />} />
+            <Route path="/speak" element={<SetHub tool="speak" />} />
+            <Route path="/listen" element={<ListenList />} />
+            <Route path="/listen/:id" element={<ListenPage />} />
+            <Route path="/radicals" element={<RadicalList />} />
+            <Route path="/radicals/:no" element={<RadicalQuiz />} />
+            <Route path="/radical/:n" element={<RadicalPage />} />
+            <Route path="/confuse" element={<ConfuseList />} />
+            <Route path="/conjugate" element={<ConjList />} />
+            <Route path="/conjugate/:id" element={<ConjPage />} />
+            <Route path="/numbers" element={<NumberList />} />
+            <Route path="/numbers/:id" element={<NumberPage />} />
+            <Route path="/confuse/:id" element={<ConfusePage />} />
+            <Route path="/confuse/:lv/mix" element={<ConfuseMix />} />
+            <Route path="/mistakes" element={<MistakeList />} />
+            <Route path="/mistakes/:topic/:no" element={<MistakeRunner />} />
+            <Route path="/role/:id/:role" element={<RolePlay />} />
+            <Route path="/speak-test" element={<SpeakTestList />} />
+            <Route path="/speak-test/:id" element={<SpeakTestPage />} />
+            <Route path="/guide" element={<Guide />} />
             <Route path="/stats" element={<Stats />} />
             <Route path="/mywords" element={<MyWords />} />
             <Route path="/add" element={<AddWord />} />

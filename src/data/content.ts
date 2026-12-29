@@ -11,6 +11,10 @@ export interface Example {
   f: string;
   en: string;
   vi?: string;
+  /** Độ dài từng mảnh khi cắt câu thành các ô chữ để ghép (tính lúc dựng). */
+  c?: number[];
+  /** Câu một mệnh đề: các cụm có trợ từ đổi chỗ cho nhau vẫn đúng. */
+  o?: 1;
 }
 
 export interface Word {
@@ -36,6 +40,8 @@ export interface KanjiEntry {
   kun: string[];
   s: number;
   words: string[];
+  /** Từ đi kèm ngoài danh sách JLPT: [từ, cách đọc, nghĩa Việt]. */
+  more?: [string, string, string][];
 }
 
 export interface GrammarPoint {
@@ -66,6 +72,10 @@ export interface ReadingInfo {
   titleVi: string;
   /** Số chữ. */
   n: number;
+  /** Thể loại. */
+  g: string;
+  /** info: thông báo, bảng tin để tìm thông tin; long: bài dài. Hai loại này đọc thêm, không nằm trong lộ trình. */
+  k?: 'info' | 'long';
 }
 
 export interface Reading {
@@ -75,9 +85,17 @@ export interface Reading {
   titleVi: string;
   text: string;
   vi: string;
+  k?: 'info' | 'long';
   questions: { q: string; options: string[]; answer: number }[];
   /** Tách từ lúc build (kuromoji): s = chữ, b = thể gốc, f = cách đọc (hiragana), x = trợ từ/dấu câu. */
   tokens: { s: string; b?: string; f?: string; x?: 1 }[];
+}
+
+/** Một câu có furigana và bản dịch. */
+export interface Line {
+  ja: string;
+  f: string;
+  vi: string;
 }
 
 /** Hội thoại ngắn hai người (hoặc hơn), có câu hỏi nghe hiểu. */
@@ -86,6 +104,8 @@ export interface Dialogue {
   level: Level;
   title: string;
   titleVi: string;
+  /** Bối cảnh nhập vai: vai người nói trước, vai người nói sau, chuyện gì đang xảy ra, mẫu câu dùng được. */
+  scene: { a: string; b: string; place: string; say: Line[] };
   /** s: người nói; f: câu có furigana. */
   lines: { s: string; ja: string; f: string; vi: string }[];
   questions: { q: string; options: string[]; answer: number }[];
@@ -183,3 +203,76 @@ export const loadKanjiIndex = () => loadJson<KanjiIndex>('kanji-index.json', tru
 export const kanaOfFurigana = (f: string) => parseFurigana(f).map((s) => s.ruby ?? s.text).join('');
 
 export const isKanji = (ch: string) => /[一-鿿々]/.test(ch);
+
+/** Bộ thủ: số, chữ, biến thể, số nét, tên tiếng Nhật, Hán Việt, nghĩa, gợi ý về nhóm chữ. */
+export interface Radical {
+  n: number;
+  c: string;
+  v: string[];
+  s: number;
+  ja: string[];
+  hv: string;
+  vi: string;
+  hint?: string;
+}
+export const loadRadicals = () => loadJson<Radical[]>('radicals.json');
+/** k: chữ → [số bộ thủ, các phần; phần có dấu ! ở cuối là phần gợi âm]. x: âm Hán Việt của phần không phải kanji JLPT. */
+export interface KanjiParts {
+  k: Record<string, [number, ...string[]]>;
+  x: Record<string, string>;
+}
+export const loadKanjiParts = () => loadJson<KanjiParts>('kanji-parts.json');
+
+/** Nhóm từ dễ nhầm. g: mã bài ngữ pháp liên quan ("n5/wa"). */
+export interface Confuse {
+  id: string;
+  level: Level;
+  words: string[];
+  tip: string;
+  items: { w: string; note: string }[];
+  ex: Example[];
+  /** q: câu có ___; a: từ đúng; no: từ sai; f: câu đủ có furigana. */
+  qs: { q: string; a: string; no: string[]; f: string; vi: string }[];
+  g?: string[];
+}
+export const loadConfuse = () => loadJson<Confuse[]>('confuse.json');
+
+/** Câu tìm chỗ sai. t: các ô chữ, i: ô sai, fix: phần đúng (rỗng = bỏ đi). */
+export interface Mistake {
+  lv: Level;
+  t: string[];
+  i: number;
+  tail: string;
+  fix: string;
+  f: string;
+  ja: string;
+  vi: string;
+  why: string;
+}
+export const loadMistakes = () => loadJson<{ id: string; title: string; items: Mistake[] }[]>('mistakes.json');
+
+/** Câu theo dạng đề JLPT, tự soạn. Trong o, đáp án đúng đứng đầu; lúc ra đề mới xáo. */
+export interface ExamBank {
+  /** 言い換え: chọn cách nói gần nghĩa nhất với phần trong [ ]. */
+  same: { q: string; o: string[]; vi: string }[];
+  /** 用法: chọn câu dùng đúng từ w (nghĩa m). */
+  use: { w: string; m: string; o: string[] }[];
+  /** 文の組み立て: a + bốn mảnh theo đúng thứ tự + b, hỏi mảnh thứ ba (★). */
+  star: { a: string; o: string[]; b: string; vi: string }[];
+  /** 即時応答: nghe một câu, chọn câu đáp. */
+  reply: { q: string; vi: string; o: string[]; ovi: string }[];
+  /** 文章の文法: đoạn văn có các ô (1) (2)… */
+  cloze: { id: string; title: string; text: string; vi: string; qs: { o: string[]; x: string }[] }[];
+}
+export const loadExamBank = () => loadJson<Record<Level, ExamBank>>('exam-bank.json');
+
+export interface SpeakTest {
+  id: string;
+  level: Level;
+  title: string;
+  repeat: Line[];
+  pictures: (Line & { pic: string; ask: string })[];
+  answers: { q: Line; a: Line }[];
+  retell: Line;
+}
+export const loadSpeakTests = () => loadJson<SpeakTest[]>('speak.json');

@@ -122,7 +122,7 @@ export function DictButton({ onDone }: { onDone?: () => void }) {
 }
 
 /** Cài đặt: trạng thái dùng khi không có mạng. */
-export function OfflineCard() {
+export function OfflineStatus() {
   const { app, percent, update, dict } = useOffline();
   const [updating, setUpdating] = useState(false);
   useEffect(() => void checkDict(), []);
@@ -133,8 +133,7 @@ export function OfflineCard() {
     ready: 'Bài học, ôn tập, bài đọc và thi thử đều dùng được khi không có mạng.',
   }[app];
   return (
-    <Card className="space-y-3">
-      <h2 className="font-semibold">Dùng khi không có mạng</h2>
+    <div className="space-y-3">
       <Status ok={app === 'ready'}>{line}</Status>
       {update && (
         <button
@@ -150,7 +149,7 @@ export function OfflineCard() {
       )}
       <Status ok={dict === 'ready'}>{dict === 'ready' ? 'Từ điển đầy đủ đã nằm trên máy.' : 'Từ điển trên máy có 22.685 từ thông dụng, chưa có phần từ ít gặp.'}</Status>
       {dict !== 'ready' && <DictButton />}
-    </Card>
+    </div>
   );
 }
 

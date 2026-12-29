@@ -11,8 +11,8 @@ export function reducedMotion(): boolean {
 export const motionMs = (ms: number) => (reducedMotion() ? 0 : ms);
 
 /** Số chạy dần tới giá trị mới. */
-export function useCountUp(value: number, ms = 600): number {
-  const [shown, setShown] = useState(() => (reducedMotion() ? value : 0));
+export function useCountUp(value: number, ms = 600, start = 0): number {
+  const [shown, setShown] = useState(() => (reducedMotion() ? value : start));
   const from = useRef(shown);
   useEffect(() => {
     const a = from.current;

@@ -33,7 +33,7 @@ export default function ReadingPage() {
   const sentenceOf = useMemo(() => {
     const ends: number[] = [];
     let n = 0;
-    for (const s of sentences) ends.push((n += s.length));
+    for (const s of sentences) ends.push((n = r!.text.indexOf(s, n) + s.length));
     let at = 0;
     return (r?.tokens ?? []).map((t) => {
       const k = ends.findIndex((e) => at < e);
@@ -86,8 +86,8 @@ export default function ReadingPage() {
             <Icon name="slow" /> Chậm
           </button>
         </div>
-        <p className="font-jp text-[1.3rem] leading-[2.3] !font-normal" lang="ja">
-          {r.tokens.map((t, i) => (
+        <p className={`font-jp !font-normal ${r.k === 'info' ? 'rounded-2xl border border-line bg-card px-4 py-3 text-lg leading-[2.1]' : 'text-[1.3rem] leading-[2.3]'}`} lang="ja">
+          {r.tokens.map((t, i) => t.s === '\n' ? <span key={i} className={`block ${r.k === 'info' ? 'my-1 border-t border-line' : 'h-4'}`} /> : (
             <span
               key={i}
               onClick={() => void tap(i)}
@@ -114,7 +114,7 @@ export default function ReadingPage() {
           {showVi ? 'Ẩn bản dịch' : 'Xem bản dịch'}
         </button>
         <Collapse open={showVi}>
-          <Card className="leading-relaxed">{r.vi}</Card>
+          <Card className="leading-relaxed whitespace-pre-line">{r.vi}</Card>
         </Collapse>
 
         <h2 className="pt-2 font-semibold">Câu hỏi</h2>

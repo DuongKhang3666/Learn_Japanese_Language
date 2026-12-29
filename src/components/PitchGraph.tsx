@@ -17,15 +17,14 @@ export function PitchGraph({ reading, accents }: { reading: string; accents: num
               <polyline
                 points={lv.map((h, i) => `${i * step + step / 2},${y(h)}`).join(' ')}
                 fill="none"
-                stroke="var(--accent)"
+                stroke="var(--muted)"
                 strokeWidth={2}
-                strokeDasharray={undefined}
               />
               {lv.map((h, i) => (
-                <circle key={i} cx={i * step + step / 2} cy={y(h)} r={5} fill={i === m.length ? 'var(--card)' : 'var(--accent)'} stroke="var(--accent)" strokeWidth={2} />
+                <circle key={i} cx={i * step + step / 2} cy={y(h)} r={5} fill={i === m.length ? 'var(--card)' : h ? 'var(--pitch-high)' : 'var(--pitch-low)'} stroke={h ? 'var(--pitch-high)' : 'var(--pitch-low)'} strokeWidth={2} />
               ))}
               {m.map((mo, i) => (
-                <text key={i} x={i * step + step / 2} y={58} textAnchor="middle" fontSize={15} fill="var(--ink)" className="font-jp">
+                <text key={i} x={i * step + step / 2} y={58} textAnchor="middle" fontSize={15} fill={lv[i] ? 'var(--pitch-high)' : 'var(--pitch-low)'} className="font-jp">
                   {mo}
                 </text>
               ))}

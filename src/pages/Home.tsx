@@ -5,11 +5,13 @@ import { Card, Cells, DrawnIcon, Progress, Ring, SectionTitle, SkillIcon, primar
 import { OfflineStrip } from '../components/Offline';
 import { Icon, type IconName } from '../components/Icon';
 import { ThemeToggle } from '../components/ThemePicker';
+import { TOPIC_HUE } from '../data/topics';
 import { db } from '../db';
 import { xpOf, type XpInfo } from '../features/achievements/achievements';
 import { downloadBackup } from '../features/backup/backup';
 import { doneIds, itemHead, itemRoute, lessonItems, levelPath, nextItem, type PathItem } from '../features/course/course';
 import { computeStreak, startOfDay } from '../features/review/srs';
+import { useCountUp } from '../lib/motion';
 import { isIOS, isNative, isStandalone } from '../lib/platform';
 import { hasJapaneseVoice, speechSupported } from '../lib/speech';
 import { useSettings } from '../store/settings';
@@ -33,19 +35,25 @@ function weekOf(times: number[], now: number) {
 }
 
 const PRACTICE: { to: string; icon: IconName; label: string; skill: Skill }[] = [
-  { to: '/quiz', icon: 'quiz', label: 'Trắc nghiệm', skill: 'word' },
-  { to: '/write', icon: 'pen', label: 'Viết chữ', skill: 'word' },
   { to: '/chart', icon: 'grid', label: 'Bảng chữ', skill: 'word' },
-  { to: '/mywords', icon: 'star', label: 'Từ của tôi', skill: 'word' },
+  { to: '/write', icon: 'pen', label: 'Viết chữ', skill: 'word' },
+  { to: '/radicals', icon: 'brain', label: 'Bộ thủ', skill: 'word' },
+  { to: '/quiz', icon: 'quiz', label: 'Trắc nghiệm', skill: 'word' },
   { to: '/sentences', icon: 'puzzle', label: 'Luyện câu', skill: 'grammar' },
+  { to: '/sentence-writing', icon: 'note', label: 'Viết câu', skill: 'grammar' },
+  { to: '/confuse', icon: 'target', label: 'Từ dễ nhầm', skill: 'grammar' },
   { to: '/speak', icon: 'mic', label: 'Luyện nói', skill: 'grammar' },
+  { to: '/dictation', icon: 'repeat', label: 'Nghe chép', skill: 'text' },
+  { to: '/listen', icon: 'sound', label: 'Nghe đoạn', skill: 'text' },
   { to: '/readings', icon: 'book', label: 'Bài đọc', skill: 'text' },
   { to: '/dialogues', icon: 'chat', label: 'Hội thoại', skill: 'text' },
 ];
 
 const WIDE: { to: string; icon: IconName; label: string }[] = [
   { to: '/exam', icon: 'trophy', label: 'Thi thử JLPT' },
-  { to: '/add', icon: 'plus', label: 'Thêm từ mới' },
+  { to: '/conjugate', icon: 'repeat', label: 'Chia từ' },
+  { to: '/numbers', icon: 'grid', label: 'Số đếm' },
+  { to: '/mywords', icon: 'star', label: 'Từ của tôi' },
 ];
 
 export default function Home() {
@@ -53,10 +61,11 @@ export default function Home() {
   const data = useLiveQuery(async () => {
     const now = Date.now();
     const t0 = startOfDay(now);
-    const [times, lessons, flags, due, newToday, anyCard] = await Promise.all([
+    const [times, lessons, flags, scores, due, newToday, anyCard] = await Promise.all([
       db.reviews.orderBy('at').keys() as Promise<number[]>,
       db.lessons.toArray(),
       db.flags.toArray(),
+      db.scores.toArray(),
       db.cards.where('due').belowOrEqual(now).filter((c) => !c.suspended).count(),
       db.cards.where('introducedAt').aboveOrEqual(t0).filter((c) => c.type === 'word').count(),
       db.cards.count(),
@@ -64,7 +73,7 @@ export default function Home() {
     return {
       streak: computeStreak(times, now),
       reviewsToday: times.filter((t) => t >= t0).length,
-      xp: xpOf(times, lessons, flags, now),
+      xp: xpOf(times, lessons, flags, scores, now),
       due,
       newToday,
       week: weekOf(times, now),
@@ -109,7 +118,7 @@ export default function Home() {
         <ThemeToggle />
         <Link to="/stats" aria-label={`Chuỗi ${data.streak} ngày học liên tiếp, mở tiến độ`} className={`tap flex min-h-11 shrink-0 items-center gap-1 rounded-full pr-3 pl-2.5 text-sm whitespace-nowrap ${data.reviewsToday ? 'bg-warn-soft text-warn' : 'bg-line/60 text-muted'}`}>
           <Icon name="flame" className="h-5 w-5" />
-          <b className="text-base tabular-nums">{data.streak}</b> ngày
+          <b className="text-base"><SinceLast id="streak" value={data.streak} /></b> ngày
         </Link>
       </header>
 
@@ -145,7 +154,7 @@ export default function Home() {
       )}
 
       {noVoice && (
-        <Link to="/settings" className="tap flex items-center gap-2 rounded-2xl border border-warn/40 bg-warn-soft px-4 py-3 text-sm text-warn">
+        <Link to="/settings?mo=sound" className="tap flex items-center gap-2 rounded-2xl border border-warn/40 bg-warn-soft px-4 py-3 text-sm text-warn">
           <span className="flex-1">Máy chưa có giọng đọc tiếng Nhật nên chưa nghe được phát âm. Xem cách cài</span>
           <Icon name="next" className="h-4 w-4" />
         </Link>
@@ -170,6 +179,14 @@ export default function Home() {
       </div>
     </div>
   );
+}
+
+const lastSeen = new Map<string, number>();
+/** Số chạy từ giá trị lần trước nhìn thấy tới giá trị mới, để thấy mình vừa thêm được bao nhiêu. */
+function SinceLast({ id, value }: { id: string; value: number }) {
+  const [from] = useState(() => lastSeen.get(id) ?? value);
+  useEffect(() => void lastSeen.set(id, value), [id, value]);
+  return <span className="tabular-nums">{useCountUp(value, 900, from)}</span>;
 }
 
 /** Việc nên làm tiếp: bảng đen với một nút lớn duy nhất, đứng đầu trang. */
@@ -199,7 +216,7 @@ function NextCard({ next, known, first, newToday, goal, due }: { next: PathItem;
   return <Hero {...h} sub={rest ? 'Đã đủ từ mới hôm nay. Học thêm hay để mai đều được.' : h.sub} cta={rest ? 'Học thêm' : 'Học tiếp'} to={itemRoute(next)} />;
 }
 
-function Hero({ where, title, sub, char, jpTitle, cta, to, children }: { where: string; title: string; sub: string; char: string; jpTitle?: boolean; cta: string; to: string; children?: ReactNode }) {
+function Hero({ where, title, sub, char, jpTitle, topic, cta, to, children }: { topic?: string; where: string; title: string; sub: string; char: string; jpTitle?: boolean; cta: string; to: string; children?: ReactNode }) {
   return (
     <section className={`board px-5 pt-5 ${children ? 'pb-2' : 'pb-5'}`}>
       <div className="flex items-start gap-3.5">
@@ -210,7 +227,9 @@ function Hero({ where, title, sub, char, jpTitle, cta, to, children }: { where: 
           </h2>
           <p className="mt-1 line-clamp-2 text-sm text-board-muted">{sub}</p>
         </div>
-        <Cells text={char} max={char.length > 1 ? 54 : 76} />
+        <span data-hue={topic && TOPIC_HUE[topic]}>
+          <Cells text={char} max={char.length > 1 ? 54 : 76} />
+        </span>
       </div>
       <Link to={to} className="btn btn-chalk mt-4">
         {cta}
@@ -227,13 +246,13 @@ function TodayCard({ newToday, goal, due, week, xp }: { newToday: number; goal: 
       <div className="flex items-center gap-4">
         <Ring value={newToday / goal} size={92} width={9} label={`Hôm nay đã học ${newToday} trên ${goal} từ mới`}>
           <span className="text-lg font-bold tabular-nums">
-            {newToday}/{goal}
+            <SinceLast id="new" value={newToday} />/{goal}
           </span>
           <span className="mt-1 text-xs text-muted">từ mới</span>
         </Ring>
         <div className="min-w-0 flex-1">
           <p className="text-muted">
-            <span className="text-xl font-bold text-ink tabular-nums">{due}</span> thẻ cần ôn
+            <span className="text-xl font-bold text-ink tabular-nums"><SinceLast id="due" value={due} /></span> thẻ cần ôn
           </p>
           {due > 0 ? (
             <Link to="/review" className="tap mt-2 flex min-h-11 items-center justify-center rounded-[14px] bg-accent-soft font-semibold text-accent">
@@ -277,14 +296,14 @@ export function Onboarding() {
     <div className="mx-auto max-w-md space-y-5 page-in px-6 pt-10 pb-10">
       <div className="board flex justify-center py-7"><Cells text="日本語" max={84} /></div>
       <h1 className="text-center text-2xl font-bold">Học tiếng Nhật</h1>
-      <p className="text-center text-muted">Từ bảng chữ cái tới JLPT N1: 7.800 từ, 2.400 kanji có âm Hán Việt, 906 mẫu ngữ pháp, 360 bài đọc và 72 hội thoại. Mọi nghĩa đều có tiếng Việt. Chạy offline.</p>
+      <p className="text-center text-muted">Từ bảng chữ cái tới JLPT N1: 8.000 từ, 2.400 kanji có âm Hán Việt, 906 mẫu ngữ pháp, 386 bài đọc và 80 hội thoại. Mọi nghĩa đều có tiếng Việt. Chạy offline.</p>
       <Card>
         <div className="mb-2 font-semibold">Cách học</div>
         <ol className="list-decimal space-y-1 pl-5 text-sm">
           <li>Học Hiragana, Katakana trước: nền móng để đọc.</li>
           <li>Mỗi ngày học số từ mới bạn chọn, theo lộ trình N5 → N1.</li>
           <li>Ôn tập mỗi ngày: app xếp lịch ôn đúng lúc bạn sắp quên.</li>
-          <li>Luyện viết theo nét, luyện câu, luyện nói, thi thử.</li>
+          <li>Luyện viết theo nét, luyện câu, nghe, nói, thi thử. Cần xem lại cách dùng thì mở Thêm, Hướng dẫn.</li>
         </ol>
       </Card>
       <Card>

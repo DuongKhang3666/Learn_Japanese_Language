@@ -1,0 +1,130 @@
+// Tìm chỗ sai: những lỗi người Việt hay mắc, tự soạn. Thêm câu mới vào cuối chủ đề để giữ điểm đã lưu.
+// #mã|tên chủ đề
+// cấp | câu có [chỗ sai] | sửa lại phần đó | nghĩa | lý do
+#particle|Trợ từ
+n5 | バス[を]乗ります。 | に | Tôi lên xe buýt. | 乗る đi với に: nơi mình bước vào.
+n5 | 友達[を]会いました。 | に | Tôi đã gặp bạn. | 会う đi với に, không dùng を như "gặp ai" trong tiếng Việt.
+n5 | 図書館[に]勉強します。 | で | Tôi học ở thư viện. | Nơi diễn ra hành động dùng で.
+n5 | 東京[で]住んでいます。 | に | Tôi sống ở Tokyo. | 住む chỉ nơi có mặt nên dùng に.
+n5 | 私は犬[を]好きです。 | が | Tôi thích chó. | 好き là tính từ, thứ được thích đi với が.
+n5 | 電車[に]降ります。 | を | Tôi xuống tàu. | Nơi rời khỏi đi với を.
+n5 | 七時[で]起きます。 | に | Tôi dậy lúc bảy giờ. | Thời điểm có số đi với に.
+n5 | 誰[は]来ましたか。 | が | Ai đã đến? | Từ để hỏi làm chủ ngữ luôn đi với が.
+n5 | 日本語[を]分かります。 | が | Tôi hiểu tiếng Nhật. | 分かる đi với が.
+n5 | はし[に]食べます。 | で | Tôi ăn bằng đũa. | Phương tiện, dụng cụ dùng で.
+n5 | 私は車[を]欲しいです。 | が | Tôi muốn có xe ô tô. | 欲しい là tính từ nên dùng が.
+n5 | 部屋[を]入ります。 | に | Tôi vào phòng. | Điểm đi vào dùng に.
+n4 | 母[が]料理を習いました。 | に | Tôi học nấu ăn từ mẹ. | Người dạy đi với に. Dùng が thì thành mẹ đi học.
+n4 | 五時[まで]宿題を出してください。 | までに | Hãy nộp bài trước năm giờ. | Hạn chót dùng までに, まで là kéo dài tới lúc đó.
+n4 | 窓から山[を]見えます。 | が | Từ cửa sổ nhìn thấy núi. | 見える đi với が.
+n4 | 私は先生[が]ほめられました。 | に | Tôi được thầy khen. | Trong câu bị động, người gây ra hành động đi với に.
+n4 | 橋[で]渡って、右に曲がります。 | を | Qua cầu rồi rẽ phải. | Nơi đi qua dùng を.
+n3 | この映画は子供[について]難しすぎる。 | にとって | Phim này quá khó với trẻ em. | Đánh giá từ vị trí của ai thì dùng にとって.
+n3 | 客[にとって]丁寧に話してください。 | に対して | Hãy nói lịch sự với khách. | Thái độ hướng tới ai thì dùng に対して.
+#order|Trật tự và nối từ
+n5 | [本日本語]を買いました。 | 日本語の本 | Tôi mua sách tiếng Nhật. | Phần bổ nghĩa đứng trước và nối bằng の, ngược với tiếng Việt.
+n5 | これは[友達私の]です。 | 私の友達 | Đây là bạn tôi. | Người sở hữu đứng trước: 私の友達.
+n5 | [きれいの]花ですね。 | きれいな | Hoa đẹp nhỉ. | Tính từ đuôi な nối danh từ bằng な.
+n5 | [赤いの]かばんを買いました。 | 赤い | Tôi mua cái cặp đỏ. | Tính từ đuôi い nối thẳng với danh từ, không thêm の.
+n5 | りんごを[二]買いました。 | 二つ | Tôi mua hai quả táo. | Số lượng phải có từ đếm, đứng sau を.
+n4 | [昨日買ったの]本はおもしろい。 | 昨日買った | Quyển sách mua hôm qua hay. | Mệnh đề bổ nghĩa đứng thẳng trước danh từ, không có の.
+n4 | これは母が[作りました]ケーキです。 | 作った | Đây là bánh mẹ tôi làm. | Động từ bổ nghĩa cho danh từ phải ở thể thường.
+n4 | 私が[住んでいますの]町は静かです。 | 住んでいる | Thị trấn tôi sống yên tĩnh. | Mệnh đề bổ nghĩa dùng thể thường và không có の.
+n3 | 漢字を[読む方]がわからない。 | 読み方 | Tôi không biết cách đọc chữ Hán. | "Cách làm" là V-ます bỏ ます + 方.
+#adjective|Tính từ
+n5 | 昨日は[寒いでした]。 | 寒かったです | Hôm qua trời lạnh. | Quá khứ của tính từ い là かった.
+n5 | このかばんは[高いじゃない]です。 | 高くない | Cái cặp này không đắt. | Phủ định của tính từ い là くない.
+n5 | 部屋は[静かくて]、きれいです。 | 静かで | Phòng yên tĩnh và sạch. | Tính từ な nối bằng で.
+n5 | この町は[きれくない]です。 | きれいじゃない | Thị trấn này không đẹp. | きれい là tính từ な dù kết thúc bằng い.
+n5 | 今日は天気が[いくない]です。 | よくない | Hôm nay thời tiết không tốt. | いい chia theo よい: よくない, よかった.
+n5 | この料理は[安いで]おいしいです。 | 安くて | Món này rẻ và ngon. | Tính từ い nối bằng くて.
+n5 | 旅行は[楽しいでした]。 | 楽しかったです | Chuyến đi vui. | Tính từ い tự chia quá khứ, です giữ nguyên.
+n4 | 字を[大きい]書いてください。 | 大きく | Hãy viết chữ to lên. | Bổ nghĩa cho động từ thì đổi い thành く.
+n4 | もっと[静かく]してください。 | 静かに | Hãy yên lặng hơn. | Tính từ な bổ nghĩa động từ bằng に.
+n4 | この荷物は[重いすぎます]。 | 重すぎます | Hành lý này nặng quá. | Bỏ い rồi thêm すぎる.
+n4 | 妹はお菓子を[欲しいです]。 | 欲しがっています | Em gái tôi muốn có kẹo. | Nói về mong muốn của người thứ ba dùng 欲しがっている.
+#verb|Chia động từ
+n5 | 昨日、映画を[見ます]。 | 見ました | Hôm qua tôi xem phim. | Có 昨日 thì động từ phải ở quá khứ, tiếng Việt thường bỏ "đã".
+n5 | 今、雨が[降ります]。 | 降っています | Bây giờ trời đang mưa. | Việc đang diễn ra dùng ている.
+n5 | ここで写真を[撮るて]もいいですか。 | 撮って | Tôi chụp ảnh ở đây được không? | Động từ nhóm 1 đuôi る: thể て là って.
+n5 | 毎日日本語を[勉強しって]います。 | 勉強して | Hằng ngày tôi học tiếng Nhật. | Thể て của する là して.
+n5 | 早く[帰て]ください。 | 帰って | Hãy về sớm. | 帰る là động từ nhóm 1 dù kết thúc bằng える: 帰って.
+n5 | まだ昼ご飯を[食べませんでした]。 | 食べていません | Tôi chưa ăn trưa. | "Chưa" là まだ〜ていません.
+n5 | 日本へ[行くたい]です。 | 行きたい | Tôi muốn đi Nhật. | V-ます bỏ ます + たい.
+n5 | 学校へ[行いて]、勉強します。 | 行って | Tôi đến trường rồi học. | 行く là ngoại lệ: 行って.
+n5 | 父は銀行で[働きます]。今は五十歳です。 | 働いています | Bố tôi làm ở ngân hàng. Giờ ông năm mươi tuổi. | Nghề nghiệp, tình trạng hiện tại dùng ている.
+n5 | 姉は[結婚します]。子供が二人います。 | 結婚しています | Chị tôi đã có gia đình. Chị có hai con. | Trạng thái đã kết hôn là 結婚している.
+n4 | ピアノを[弾くことができるます]。 | 弾くことができます | Tôi chơi được piano. | できる đổi sang できます, không giữ る.
+n4 | 朝早く[起きれば]ください。 | 起きて | Hãy dậy sớm vào buổi sáng. | Nhờ, yêu cầu dùng V-て + ください.
+n4 | 財布を[盗みました]。困っています。 | 盗まれました | Tôi bị trộm ví. Tôi đang gặp rắc rối. | Mình là nạn nhân nên dùng bị động.
+n4 | 日本へ[行った]とき、パスポートを取りました。 | 行く | Trước khi đi Nhật tôi đã làm hộ chiếu. | Việc sau 〜とき xảy ra trước lúc đi nên dùng thể từ điển.
+n4 | 寝る前に電気を[消えて]ください。 | 消して | Hãy tắt đèn trước khi ngủ. | Có を và người làm thì dùng tha động từ 消す.
+n4 | ドアが[開けました]。 | 開きました | Cửa đã mở ra. | Vật tự mở, đi với が, dùng tự động từ 開く.
+n4 | 明日は[早く起きる]と思っています。 | 早く起きよう | Tôi định mai dậy sớm. | Ý định của mình: thể ý chí + と思っています.
+#tense|Thể văn và mệnh đề
+n5 | 泳ぐ[の後で]、シャワーを浴びます。 | 前に | Trước khi bơi tôi tắm vòi sen. | Sau thể từ điển là 前に. "Sau khi" phải là 泳いだ後で.
+n5 | 暑い[だから]、窓を開けます。 | から | Vì nóng nên tôi mở cửa sổ. | Tính từ い nối thẳng với から, không có だ.
+n5 | 今日は日曜日[から]、休みです。 | だから | Hôm nay chủ nhật nên được nghỉ. | Sau danh từ phải có だ: 日曜日だから.
+n4 | 明日は休み[ので]、家にいます。 | なので | Mai được nghỉ nên tôi ở nhà. | Danh từ và tính từ な đi với なので.
+n4 | 明日は雨が[降りますと]思います。 | 降ると | Tôi nghĩ mai trời mưa. | Trước と思う dùng thể thường.
+n4 | 彼が来る[か]わかりません。 | かどうか | Tôi không biết anh ấy có đến hay không. | Câu hỏi có hay không lồng vào câu khác dùng かどうか.
+n4 | どこへ行く[かどうか]決めましたか。 | か | Bạn đã quyết định đi đâu chưa? | Đã có từ để hỏi thì chỉ dùng か.
+n4 | 春になる[なら]、桜が咲きます。 | と | Hễ đến xuân là hoa anh đào nở. | Kết quả tự nhiên, luôn đúng dùng と.
+n3 | 高い[のに]、買いましょう。 | けど | Đắt nhưng mình mua đi. | Vế sau là lời rủ thì không dùng のに.
+n3 | お金がない[なのに]、旅行に行った。 | のに | Không có tiền mà vẫn đi du lịch. | Sau ない dùng thẳng のに. なのに dành cho danh từ và tính từ な.
+n3 | 彼は来ない[はずではない]。約束したから。 | はずがない | Không lý nào anh ấy không đến. Anh ấy đã hứa rồi. | "Không lý nào" là はずがない.
+#word|Chọn từ
+n5 | 庭に猫が[あります]。 | います | Trong vườn có con mèo. | Người và con vật dùng いる.
+n5 | 冬は[冷たい]ですね。 | 寒い | Mùa đông lạnh nhỉ. | Thời tiết lạnh là 寒い, 冷たい là lạnh khi chạm.
+n5 | 毎朝、薬を[食べます]。 | 飲みます | Sáng nào tôi cũng uống thuốc. | Thuốc dùng 飲む.
+n5 | 帽子を[着ています]。 | かぶっています | Tôi đang đội mũ. | Mũ dùng かぶる, áo dùng 着る, giày và quần dùng 履く.
+n5 | 紙を三[本]ください。 | 枚 | Cho tôi ba tờ giấy. | Vật mỏng phẳng đếm bằng 枚.
+n5 | 友達に本を[貸りました]。 | 借りました | Tôi mượn sách của bạn. | Mượn về là 借りる, cho mượn là 貸す.
+n5 | 「結婚していますか。」「いいえ、[しません]。」 | していません | "Bạn có gia đình chưa?" "Chưa." | Trả lời về trạng thái thì vẫn giữ ている.
+n5 | 私は兄が[三つ]います。 | 三人 | Tôi có ba anh trai. | Đếm người dùng 人.
+n5 | シャワーを[します]。 | 浴びます | Tôi tắm vòi sen. | Cụm cố định là シャワーを浴びる.
+n5 | 電話を[呼びます]。 | かけます | Tôi gọi điện. | Gọi điện là 電話をかける hoặc 電話する.
+n4 | 昨日、風邪を[取りました]。 | 引きました | Hôm qua tôi bị cảm. | Bị cảm là 風邪を引く.
+n4 | 先生に質問を[聞きました]。 | しました | Tôi đã hỏi thầy. | Đặt câu hỏi là 質問をする.
+n4 | 友達が私に本を[あげました]。 | くれました | Bạn cho tôi quyển sách. | Người khác cho mình dùng くれる.
+n4 | 私は上手に料理が[できるなりました]。 | できるようになりました | Tôi đã nấu ăn giỏi lên. | Trở nên làm được là 〜ようになる.
+n4 | 夢を[作りました]。 | 見ました | Tôi đã nằm mơ. | Nằm mơ là 夢を見る.
+n4 | 傘を[開けて]歩きます。 | さして | Tôi che ô đi bộ. | Che ô là 傘をさす.
+n3 | 時計を直したい。先生、[治してください]。 | 直してください | Tôi muốn sửa đồng hồ. Thầy sửa giúp em. | Đồ vật dùng 直す, bệnh dùng 治す.
+n3 | 大雨の[おかげで]、試合が中止になった。 | せいで | Tại mưa to mà trận đấu bị huỷ. | Kết quả xấu dùng せいで.
+n3 | 会議の[最中で]、電話が鳴った。 | 最中に | Đúng lúc đang họp thì điện thoại reo. | 最中 đi với に.
+n2 | 参加者が千人を[越えた]。 | 超えた | Người tham gia vượt một nghìn. | Vượt số lượng viết 超える, vượt núi viết 越える.
+n2 | 父は銀行に[努めている]。 | 勤めている | Bố tôi làm ở ngân hàng. | Làm việc ở đâu là 勤める, nỗ lực là 努める.
+#negative|Phủ định và mức độ
+n5 | 日本語があまり[上手です]。 | 上手じゃないです | Tôi không giỏi tiếng Nhật lắm. | あまり đi với phủ định.
+n5 | 冷蔵庫に何も[あります]。 | ありません | Trong tủ lạnh không có gì. | 何も đi với phủ định.
+n5 | 昨日は誰にも[会いました]。 | 会いませんでした | Hôm qua tôi không gặp ai. | 誰にも đi với phủ định.
+n5 | 私は[とても]わかりません。 | 全然 | Tôi hoàn toàn không hiểu. | "Hoàn toàn không" là 全然〜ない.
+n4 | 百円しか[あります]。 | ありません | Tôi chỉ có một trăm yên. | しか luôn đi với phủ định.
+n4 | [百円だけありません]。もっと欲しい。 | 百円しかありません | Tôi chỉ có trăm yên. Muốn có thêm. | Ý "chỉ có ít thế" là しか〜ない.
+n4 | 今年は去年[ほど暑いです]。 | ほど暑くないです | Năm nay không nóng bằng năm ngoái. | So sánh kém là 〜ほど〜ない.
+n4 | 薬を[飲まないで]ほうがいいです。 | 飲まない | Không nên uống thuốc. | Khuyên không nên: V-ない + ほうがいい.
+n3 | 高いからといって、いいとは[限る]。 | 限らない | Không phải cứ đắt là tốt. | 〜とは限らない luôn ở phủ định.
+n3 | 彼はめったに[怒る]。 | 怒らない | Anh ấy hiếm khi nổi giận. | めったに đi với phủ định.
+n3 | 決して[忘れます]。 | 忘れません | Tôi tuyệt đối không quên. | 決して đi với phủ định.
+#polite|Kính ngữ và lịch sự
+n5 | 私の[お父さん]は医者です。 | 父 | Bố tôi là bác sĩ. | Nói về người nhà mình với người ngoài dùng 父, 母, 兄.
+n5 | 私はリン[さん]です。 | - | Tôi là Linh. | Không thêm さん vào tên mình.
+n5 | 先生、[あなた]の本ですか。 | 先生 | Thưa thầy, sách của thầy ạ? | Không gọi người trên là あなた, dùng chức danh hoặc tên.
+n4 | 先生はもう[お帰りしました]。 | お帰りになりました | Thầy đã về rồi. | Nâng người trên: お〜になる. お〜する là hạ mình.
+n4 | 私がかばんを[お持ちになります]。 | お持ちします | Để tôi xách cặp cho. | Việc mình làm cho người trên dùng お〜する.
+n4 | 社長は何を[食べますか]。 | 召し上がりますか | Giám đốc dùng gì ạ? | Kính ngữ của 食べる là 召し上がる.
+n4 | 先生に手伝って[あげました]。 | いただきました | Tôi được thầy giúp. | Nhận sự giúp đỡ từ người trên là 〜ていただく.
+n3 | 父は今[いらっしゃいません]。 | おりません | Bố tôi bây giờ không có nhà. | Nói về người nhà với người ngoài dùng khiêm nhường おる.
+n2 | 部長が[おっしゃられました]。 | おっしゃいました | Trưởng phòng đã nói. | Không chồng hai lớp kính ngữ.
+n2 | 父が先生によろしくと[おっしゃっていました]。 | 申しておりました | Bố tôi gửi lời chào thầy. | Kể lại lời người nhà mình với người trên thì dùng khiêm nhường 申す.
+#advanced|Mẫu câu N3 đến N1
+n3 | 電気を[つけながら]寝てしまった。 | つけたまま | Tôi để đèn rồi ngủ quên. | Giữ nguyên trạng thái là V-た + まま, ながら là hai việc cùng làm.
+n2 | 事故を起こし[かねる]運転だ。 | かねない | Kiểu lái xe dễ gây tai nạn. | Nguy cơ xấu là かねない, かねる là khó mà làm.
+n2 | 雨[にもかかわって]、{大勢|おおぜい}の人が集まった。 | にもかかわらず | Mặc dù mưa, rất đông người tụ tập. | Cụm cố định là にもかかわらず.
+n2 | 泣か[ずには得ない]。 | ずにはいられない | Không thể không khóc. | Không kìm được là ずにはいられない, buộc phải là ざるを得ない.
+n2 | 契約した[ことには]、守る義務がある。 | 以上は | Đã ký hợp đồng thì có nghĩa vụ tuân thủ. | "Một khi đã" là 以上は hoặc からには.
+n1 | 子供が転んで泥[ずくめ]になった。 | まみれ | Đứa bé ngã, dính đầy bùn. | Dính đầy chất bẩn là まみれ, ずくめ là toàn một thứ.
+n1 | 彼の無念は想像に[かたい]。 | かたくない | Không khó hình dung nỗi tiếc nuối của anh ấy. | Cụm cố định là 想像にかたくない.
+n1 | 企業の責任を[追求]する声が高まった。 | 追及 | Ngày càng nhiều tiếng nói truy cứu trách nhiệm công ty. | Truy trách nhiệm viết 追及, theo đuổi lợi ích viết 追求.
+n1 | 片付ける[や否や]、子供がまた散らかす。 | そばから | Dọn đến đâu con lại bày ra đến đó. | Việc lặp đi lặp lại dùng そばから.

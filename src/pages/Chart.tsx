@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { loadMnemonics, type Mnemonics } from '../data/content';
 import { Editable, useEdits } from '../features/edits/edits';
 import { Header, Segmented, SpeakButton, primaryBtn, secondaryBtn } from '../components/ui';
+import { Fold, Folds } from '../components/Folds';
 import { Sheet } from '../components/overlay';
 import { GROUP_LABEL, chartRows, groupsOf, kanaOf, type Kana, type Script } from '../data/kana';
 import { kanaCardId } from '../db';
@@ -52,41 +53,44 @@ export default function Chart() {
           ))}
         </div>
 
-        {groupsOf(script).map((group) => {
-          const rows = chartRows(script, group);
-          const cols = rows[0].cells.length === 3 ? 'grid-cols-3' : 'grid-cols-5';
-          return (
-            <section key={group} className="mt-6">
-              <h2 className="mb-2 text-[1.05rem] font-semibold">{GROUP_LABEL[group]}</h2>
-              <div className={`grid ${cols} gap-1.5`}>
-                {rows.flatMap(({ row, cells }) =>
-                  cells.map((k, col) => {
-                    if (!k) return <div key={`${row}-${col}`} aria-hidden />;
-                    const m = map?.get(kanaCardId(k.id))?.mastery ?? 'new';
-                    return (
-                      <button
-                        key={k.id}
-                        onClick={() => {
-                          setSelected(k);
-                          speak(k.char);
-                        }}
-                        aria-label={`${k.char}, ${k.romaji}, ${MASTERY_LABEL[m]}`}
-                        className={`flex aspect-square flex-col items-center justify-center rounded-xl border-[1.5px] tap ${TONE[m]}`}
-                      >
-                        <span className={`font-jp leading-none ${k.char.length > 1 ? 'text-xl' : 'text-2xl'}`}>{k.char}</span>
-                        <span className="mt-1 text-[11px] text-muted">{k.romaji}</span>
-                      </button>
-                    );
-                  }),
-                )}
-              </div>
-              {group === 'extended' && <p className="mt-2 text-xs text-muted">Âm dùng cho từ mượn, theo quy tắc 外来語の表記 (1991).</p>}
-            </section>
-          );
-        })}
+        <div className="mt-4">
+          <Folds key={script} id={`chart.${script}`} first="basic">
+            {groupsOf(script).map((group) => {
+              const rows = chartRows(script, group);
+              const all = kanaOf(script).filter((k) => k.group === group);
+              const cols = rows[0].cells.length === 3 ? 'grid-cols-3' : 'grid-cols-5';
+              return (
+                <Fold key={group} id={group} title={GROUP_LABEL[group]} sub={<span lang="ja" className="font-jp">{all.slice(0, 4).map((k) => k.char).join(' ')} …</span>} right={`${all.filter((k) => map?.get(kanaCardId(k.id))?.mastery === 'known').length}/${all.length}`}>
+                  <div className={`grid ${cols} gap-1.5`}>
+                    {rows.flatMap(({ row, cells }) =>
+                      cells.map((k, col) => {
+                        if (!k) return <div key={`${row}-${col}`} aria-hidden />;
+                        const m = map?.get(kanaCardId(k.id))?.mastery ?? 'new';
+                        return (
+                          <button
+                            key={k.id}
+                            onClick={() => {
+                              setSelected(k);
+                              speak(k.char);
+                            }}
+                            aria-label={`${k.char}, ${k.romaji}, ${MASTERY_LABEL[m]}`}
+                            className={`flex aspect-square flex-col items-center justify-center rounded-xl border-[1.5px] tap ${TONE[m]}`}
+                          >
+                            <span className={`font-jp leading-none ${k.char.length > 1 ? 'text-xl' : 'text-2xl'}`}>{k.char}</span>
+                            <span className="mt-1 text-[11px] text-muted">{k.romaji}</span>
+                          </button>
+                        );
+                      }),
+                    )}
+                  </div>
+                  {group === 'extended' && <p className="mt-2 text-xs text-muted">Âm dùng cho từ mượn, theo quy tắc 外来語の表記 (1991).</p>}
+                </Fold>
+              );
+            })}
+            <Rules />
+          </Folds>
+        </div>
       </div>
-
-      <Rules />
       {selected && <KanaSheet kana={selected} info={map?.get(kanaCardId(selected.id))} onClose={() => setSelected(null)} />}
     </div>
   );
@@ -148,10 +152,9 @@ function Rules() {
   }, []);
   if (!mn) return null;
   return (
-    <section className="mt-8 space-y-2 px-5">
-      <h2 className="text-[1.05rem] font-semibold">Quy tắc cần nhớ</h2>
+    <Fold id="rules" title="Quy tắc cần nhớ" sub="Âm ngắt, âm dài, trợ từ đọc khác" right={mn.rules.length} flush>
       {mn.rules.map((r) => (
-        <div key={r.t} className="flex gap-3 rounded-2xl border border-line bg-card px-4 py-3">
+        <div key={r.t} className="flex gap-3 px-4 py-3">
           <span className="font-jp text-2xl text-accent">{r.e}</span>
           <div>
             <div className="font-semibold">{r.t}</div>
@@ -159,6 +162,6 @@ function Rules() {
           </div>
         </div>
       ))}
-    </section>
+    </Fold>
   );
 }

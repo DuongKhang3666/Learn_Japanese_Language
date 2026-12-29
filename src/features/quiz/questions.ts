@@ -4,7 +4,8 @@ import { stripFurigana, type GrammarPoint, type KanjiEntry, type Word } from '..
 import { moras, patternOf, PATTERN_LABEL, type PitchPattern } from '../../lib/pitch';
 import type { QuizMode } from '../../store/settings';
 import type { StudyItem } from '../decks/decks';
-import { kanjiDecoys, sameMeaning, wordDecoys } from './decoys';
+import { sayOf } from '../../lib/voice';
+import { kanjiDecoys, readingDecoys, sameMeaning, wordDecoys } from './decoys';
 import { makeQuestion, shuffle, type Rng } from './quiz';
 import { isRomajiCorrect } from './romaji';
 
@@ -23,7 +24,7 @@ export interface GQ {
   answerId: string;
   typing?: { check: (s: string) => boolean; ime: boolean; placeholder: string };
   /** Hiện sau khi trả lời. */
-  reveal: { main: string; jp?: boolean; detail?: string };
+  reveal: { main: string; jp?: boolean; detail?: string; /** Có trọng âm thì hiện cách đọc tô màu ở dòng riêng. */ word?: Word };
   speak?: string;
 }
 
@@ -38,7 +39,7 @@ function pick<T>(pool: T[], n: number, exclude: (t: T) => boolean, rng: Rng): T[
   return shuffle(pool.filter((t) => !exclude(t)), rng).slice(0, n);
 }
 
-function choiceOptions(correct: Option, others: Option[], rng: Rng): Option[] {
+export function choiceOptions(correct: Option, others: Option[], rng: Rng): Option[] {
   const seen = new Set([correct.label]);
   const uniq = others.filter((o) => (seen.has(o.label) ? false : (seen.add(o.label), true))).slice(0, 3);
   return shuffle([correct, ...uniq], rng);
@@ -50,6 +51,47 @@ export function grammarCores(p: string): string[] {
     .split(/\s*\/\s*/)
     .map((s) => s.replace(/（[^）]*）|\([^)]*\)/g, '').replace(/[〜～]/g, '').trim())
     .filter((s) => s.length >= 1);
+}
+
+/** Dạng câu hỏi từ vựng. read-choice: chọn cách đọc, reading: gõ cách đọc. */
+export type WordQ = 'word-meaning' | 'meaning-word' | 'listen' | 'reading' | 'read-choice';
+
+export function wordGQ(w: Word, words: Word[], type: WordQ, edits: Edits, rng: Rng = Math.random): GQ {
+  const meaning = wordMeaning(w, edits);
+  const reveal = { main: w.w !== w.r && !w.p ? `${w.w}（${w.r}）` : w.w, jp: true, detail: meaning, word: w };
+  const speak = sayOf(w);
+  if (type === 'reading')
+    return {
+      instruction: 'Gõ cách đọc (romaji tự đổi thành kana)',
+      prompt: { text: w.w, jp: true, sub: meaning },
+      options: [],
+      answerId: w.id,
+      typing: { check: (s) => toHiragana(s.trim().toLowerCase()) === toHiragana(w.r) || s.trim() === w.r, ime: true, placeholder: 'ví dụ: taberu' },
+      reveal,
+      speak,
+    };
+  if (type === 'read-choice')
+    return {
+      instruction: 'Từ này đọc thế nào?',
+      prompt: { text: w.w, jp: true, sub: meaning },
+      options: choiceOptions({ id: w.id, label: w.r, jp: true }, readingDecoys(w, words, rng).map((r, i) => ({ id: `x${i}`, label: r, jp: true })), rng),
+      answerId: w.id,
+      reveal,
+      speak,
+    };
+  const others = wordDecoys(w, words, 8, rng);
+  if (type === 'word-meaning')
+    return {
+      instruction: 'Từ này nghĩa là gì?',
+      prompt: { text: w.w, jp: true },
+      options: choiceOptions({ id: w.id, label: meaning }, others.map((o) => ({ id: o.id, label: wordMeaning(o, edits) })), rng),
+      answerId: w.id,
+      reveal,
+      speak,
+    };
+  const options = choiceOptions({ id: w.id, label: w.w, jp: true }, others.map((o) => ({ id: o.id, label: o.w, jp: true })), rng);
+  if (type === 'listen') return { instruction: 'Nghe và chọn từ đúng', prompt: { text: '', audio: speak }, options, answerId: w.id, reveal, speak };
+  return { instruction: 'Chọn từ có nghĩa này', prompt: { text: meaning }, options, answerId: w.id, reveal, speak };
 }
 
 export function makeGQ(item: StudyItem, pool: StudyItem[], mode: QuizMode, edits: Edits, rng: Rng = Math.random): GQ {
@@ -82,36 +124,10 @@ export function makeGQ(item: StudyItem, pool: StudyItem[], mode: QuizMode, edits
     case 'word': {
       const w = item.word;
       const words = pool.flatMap((p) => (p.kind === 'word' ? [p.word] : []));
-      const meaning = wordMeaning(w, edits);
       const hasKanji = w.w !== w.r;
-      const reveal = { main: hasKanji ? `${w.w}（${w.r}）` : w.w, jp: true, detail: meaning };
       const r = rng();
-      const types = ['word-meaning', 'meaning-word', 'listen', ...(hasKanji && mode !== 'choice' ? ['reading', 'reading'] : [])];
-      const type = mode === 'typing' && hasKanji ? 'reading' : types[Math.floor(r * types.length)];
-      const others = wordDecoys(w, words, 8, rng);
-      if (type === 'reading')
-        return {
-          instruction: 'Gõ cách đọc (romaji tự đổi thành kana)',
-          prompt: { text: w.w, jp: true, sub: meaning },
-          options: [],
-          answerId: w.id,
-          typing: { check: (s) => toHiragana(s.trim().toLowerCase()) === toHiragana(w.r) || s.trim() === w.r, ime: true, placeholder: 'ví dụ: taberu' },
-          reveal,
-          speak: w.r,
-        };
-      if (type === 'word-meaning')
-        return {
-          instruction: 'Từ này nghĩa là gì?',
-          prompt: { text: w.w, jp: true },
-          options: choiceOptions({ id: w.id, label: meaning }, others.map((o) => ({ id: o.id, label: wordMeaning(o, edits) })), rng),
-          answerId: w.id,
-          reveal,
-          speak: w.r,
-        };
-      const opts = choiceOptions({ id: w.id, label: w.w, jp: true }, others.map((o) => ({ id: o.id, label: o.w, jp: true })), rng);
-      if (type === 'listen')
-        return { instruction: 'Nghe và chọn từ đúng', prompt: { text: '', audio: w.r }, options: opts, answerId: w.id, reveal, speak: w.r };
-      return { instruction: 'Chọn từ có nghĩa này', prompt: { text: meaning }, options: opts, answerId: w.id, reveal, speak: w.r };
+      const types: WordQ[] = ['word-meaning', 'meaning-word', 'listen', ...(hasKanji && mode !== 'choice' ? (['reading', 'reading'] as const) : [])];
+      return wordGQ(w, words, mode === 'typing' && hasKanji ? 'reading' : types[Math.floor(r * types.length)], edits, rng);
     }
 
     case 'kanji': {
@@ -179,7 +195,7 @@ export function makeGQ(item: StudyItem, pool: StudyItem[], mode: QuizMode, edits
         options,
         answerId: answer,
         reveal: { main: `${w.w}（${w.r}）`, jp: true, detail: `${PATTERN_LABEL[answer].jp} ${PATTERN_LABEL[answer].vi} [${w.p!.join(', ')}]` },
-        speak: w.r,
+        speak: sayOf(w),
       };
     }
   }

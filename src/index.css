@@ -105,6 +105,7 @@
  * data-theme / data-dark do theme.ts đặt trên <html>; đặt lên thẻ con thì chỉ khối đó đổi màu (hình xem trước trong Cài đặt).
  * Mỗi màu một việc: accent = bấm được / đang chọn, good = đúng / đã xong, bad = sai / xoá, warn = cần chú ý.
  * Ô biểu tượng và lộ trình tô theo kỹ năng: accent = chữ và từ, warn = ngữ pháp và câu, plum = đọc và nghe.
+ * Màu chủ đề (tint, theo data-hue) chỉ tô ô chữ và nhãn của chủ đề từ vựng; màu trọng âm (pitch-high, pitch-low) chỉ tô cách đọc.
  * seal (mực đỏ của giáo viên) chỉ dùng cho hoa 花丸 khi học xong.
  */
 :root,
@@ -127,6 +128,14 @@
   --warn-soft: #fceec7;
   --plum: #75449a;
   --plum-soft: #f1e6f8;
+  /* Màu chủ đề: cùng độ sáng, chỉ khác góc màu, nên màu nào cũng đọc rõ như nhau. */
+  --tint-l: 0.46;
+  --tint-c: 0.115;
+  --tint-soft-l: 0.94;
+  --tint-soft-c: 0.042;
+  /* Trọng âm: mora đọc cao và mora đọc thấp. */
+  --pitch-high: #a3286f;
+  --pitch-low: #1f6a70;
   --cell-line: #b4c9bb;
   --seal: #d9432f;
   --board: #24483b;
@@ -161,6 +170,12 @@
   --warn-soft: #3f3418;
   --plum: #d9b3f2;
   --plum-soft: #402b53;
+  --tint-l: 0.84;
+  --tint-c: 0.095;
+  --tint-soft-l: 0.33;
+  --tint-soft-c: 0.055;
+  --pitch-high: #ff9fd0;
+  --pitch-low: #82cdd3;
   --cell-line: #4c685b;
   --seal: #ff7d67;
   --board: #264e3d;
@@ -189,12 +204,44 @@
   --bad-soft: #3d1d18;
   --warn-soft: #332a10;
   --plum-soft: #331f45;
+  --tint-soft-l: 0.27;
   --cell-line: #3f554a;
   --board: #17382b;
   --board-line: #305847;
   --ledge: #73532f;
   --scrim: rgb(0 0 0 / 0.7);
   --toast: #2c3d36;
+}
+
+[data-hue] {
+  --tint: oklch(var(--tint-l) var(--tint-c) var(--hue));
+  --tint-soft: oklch(var(--tint-soft-l) var(--tint-soft-c) var(--hue));
+  /* Phấn màu trên bảng, hai chế độ sáng tối dùng chung. */
+  --chalk-tint: oklch(0.89 0.085 var(--hue));
+}
+[data-hue='rose'] {
+  --hue: 12;
+}
+[data-hue='orange'] {
+  --hue: 50;
+}
+[data-hue='olive'] {
+  --hue: 100;
+}
+[data-hue='leaf'] {
+  --hue: 135;
+}
+[data-hue='teal'] {
+  --hue: 190;
+}
+[data-hue='sky'] {
+  --hue: 235;
+}
+[data-hue='indigo'] {
+  --hue: 280;
+}
+[data-hue='orchid'] {
+  --hue: 325;
 }
 
 @theme inline {
@@ -216,6 +263,8 @@
   --color-plum: var(--plum);
   --color-plum-soft: var(--plum-soft);
   --color-seal: var(--seal);
+  --color-tint: var(--tint);
+  --color-tint-soft: var(--tint-soft);
   --color-board: var(--board);
   --color-board-ink: var(--board-ink);
   --color-board-muted: var(--board-muted);
@@ -441,6 +490,31 @@ input[type='range'] {
   .board .cell {
     --cell-line: rgb(255 255 255 / 0.38);
   }
+  .board [data-hue] .cell {
+    color: var(--chalk-tint);
+  }
+
+  /* Trọng âm trên chữ kana: gạch trên mora đọc cao, gạch gập xuống ở chỗ hạ giọng. */
+  .kana-pitch {
+    display: inline-block;
+  }
+  .mora {
+    display: inline-block;
+    padding-top: 0.12em;
+    border-top: 0.09em solid transparent;
+    color: var(--pitch-low);
+    line-height: 1.25;
+  }
+  .mora[data-high] {
+    border-top-color: currentColor;
+    color: var(--pitch-high);
+  }
+  .mora[data-drop] {
+    border-right: 0.09em solid currentColor;
+    border-top-right-radius: 0.2em;
+    padding-right: 0.04em;
+    margin-right: 0.08em;
+  }
 
   /* Chồng thẻ ôn: hai mép thẻ ló ra bên dưới. */
   .deck {
@@ -477,6 +551,122 @@ input[type='range'] {
   }
   .trail[data-done='true'] + .trail::before {
     background: color-mix(in srgb, var(--good) 60%, var(--card));
+  }
+
+  /* Ghép câu: khung nét đứt và các ô chữ kéo được. */
+  .tiles {
+    position: relative;
+  }
+  .tiles-tray {
+    position: absolute;
+    inset: 0 0 auto;
+    border-radius: 18px;
+    border: 2px dashed var(--line);
+    background: color-mix(in srgb, var(--card) 60%, transparent);
+    transition: border-color 200ms, background-color 200ms;
+  }
+  .tiles-tray.good {
+    border-color: var(--good);
+    background: var(--good-soft);
+  }
+  .tiles-tray.bad {
+    border-color: var(--bad);
+    background: var(--bad-soft);
+  }
+  .tiles-hint {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 8px 14px;
+    text-align: center;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    color: var(--muted);
+    transition: opacity 200ms;
+  }
+  .tiles-tail {
+    position: absolute;
+    left: -2px;
+    top: -2px;
+    display: grid;
+    place-items: center;
+    font-size: 1.35rem;
+    transition: opacity 200ms;
+  }
+  .tiles .off {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .tiles-slot {
+    position: absolute;
+    border: 1.5px dashed var(--line);
+    border-radius: 12px;
+  }
+  .tile {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1;
+    max-width: calc(100% - 24px);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .tiles.ready .tile {
+    transition: transform 240ms var(--ease-out);
+  }
+  .tile.top {
+    z-index: 2;
+  }
+  .tiles .tile.drag {
+    z-index: 3;
+    transition: none;
+  }
+  .tile button {
+    min-height: 44px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+    padding: 5px 13px;
+    font-size: 1.2rem;
+    line-height: 1.35;
+    color: var(--ink);
+    box-shadow: 0 3px 0 var(--line);
+    transition: scale 160ms var(--ease-out), background-color 160ms, border-color 160ms, box-shadow 160ms;
+  }
+  .tile.placed button {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 35%, var(--card));
+  }
+  .tile.drag button {
+    scale: 1.07;
+    cursor: grabbing;
+    box-shadow: 0 10px 20px rgb(0 0 0 / 0.2);
+  }
+
+  /* Ô chọn bài trong một nhóm. */
+  .set-tile {
+    position: relative;
+    display: flex;
+    min-height: 68px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    background: var(--card);
+  }
+  .set-tile[data-state='done'] {
+    border-color: color-mix(in srgb, var(--good) 45%, var(--card));
+    background: var(--good-soft);
+  }
+  .set-tile[data-state='next'] {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
   }
 
   .chip {

@@ -4,7 +4,8 @@ import { Card, CloseButton, CountUp, Header, Loading, Progress, Segmented, Speak
 import { Hanamaru } from '../components/Hanamaru';
 import { Step } from '../components/Step';
 import { askConfirm, toast } from '../components/overlay';
-import { LEVELS, loadDialogues, loadLevel, loadReadings, type Level } from '../data/content';
+import { Marked } from '../components/Marked';
+import { LEVELS, loadDialogues, loadExamBank, loadLevel, loadReadings, type Level } from '../data/content';
 import { db } from '../db';
 import { generateExam, type Exam, type ExamSize } from '../features/exam/generate';
 import { addToReview } from '../features/review/srs';
@@ -30,7 +31,7 @@ function ExamRun() {
   const startAt = useRef(0);
 
   useEffect(() => {
-    void Promise.all([loadLevel(level), loadReadings(level), loadDialogues()]).then(([d, r, t]) => setExam(generateExam(level, d, r, t, size)));
+    void Promise.all([loadLevel(level), loadReadings(level), loadDialogues(), loadExamBank()]).then(([d, r, t, b]) => setExam(generateExam(level, d, r, t, b[level], size)));
   }, [level, size]);
 
   const total = exam ? exam.sections.reduce((n, s) => n + s.minutes, 0) * 60 : 0;
@@ -157,12 +158,12 @@ function ExamRun() {
             {wrong.map(({ x, n }) => (
               <Card key={n} className="space-y-1 text-sm">
                 <div className="text-xs text-muted">{x.kind}</div>
-                <div className={x.jp ? 'font-jp text-base' : ''}>{x.audio ?? x.prompt}</div>
+                <div className={x.jp || x.audio ? 'font-jp text-base' : ''}>{x.audio ?? <Marked text={x.prompt} />}</div>
                 <div className="text-good">
                   Đáp án: <span className={x.optionsJp ? 'font-jp' : ''}>{x.options[x.answer]}</span>
                 </div>
                 {answers[n] !== undefined && <div className="text-bad">Bạn chọn: {x.options[answers[n]]}</div>}
-                <div className="text-muted">{x.explain}</div>
+                <div className="whitespace-pre-line text-muted">{x.explain}</div>
               </Card>
             ))}
           </>
@@ -196,8 +197,8 @@ function ExamRun() {
       </div>
       {passage && (
         <Card className="mt-4 max-h-64 overflow-auto font-jp !text-lg leading-loose !font-normal">
-          <div className="mb-1 !font-semibold">{passage.title}</div>
-          {passage.text}
+          {passage.title && <div className="mb-1 !font-semibold">{passage.title}</div>}
+          <div className="whitespace-pre-line">{passage.text}</div>
         </Card>
       )}
       <Step order={i}>
@@ -206,7 +207,9 @@ function ExamRun() {
         {q!.audio || talk ? (
           <SpeakButton big text={q!.audio ?? ''} className="mt-3" play={async () => (talk ? playTalk() : speak(q!.audio!))} />
         ) : null}
-        <p className={`mt-3 ${q!.jp ? 'font-jp text-2xl' : 'text-lg font-medium'}`}>{q!.prompt}</p>
+        <p className={`mt-3 ${q!.jp ? 'font-jp text-2xl leading-relaxed' : 'text-lg font-medium'}`}>
+          <Marked text={q!.prompt} />
+        </p>
       </div>
       <div className="space-y-2.5">
         {q!.options.map((o, oi) => (

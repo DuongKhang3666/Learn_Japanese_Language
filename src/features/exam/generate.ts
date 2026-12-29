@@ -1,4 +1,4 @@
-import type { Dialogue, LevelData, Level, Reading, Word } from '../../data/content';
+import type { Dialogue, ExamBank, LevelData, Level, Reading, Word } from '../../data/content';
 import type { StudyItem } from '../decks/decks';
 import { grammarCores, wordMeaning } from '../quiz/questions';
 import { readingDecoys, wordDecoys } from '../quiz/decoys';
@@ -20,19 +20,21 @@ export interface ExamQuestion {
   item?: StudyItem;
 }
 
+export type Passage = Pick<Reading, 'id' | 'text'> & { title?: string; k?: Reading['k'] };
+
 export interface Exam {
   level: Level;
   sections: { name: string; minutes: number }[];
   questions: ExamQuestion[];
-  passages: Reading[];
+  passages: Passage[];
   dialogues: Dialogue[];
 }
 
 export type ExamSize = 'short' | 'full';
 /** Số câu từng dạng. Bản đầy đủ gần với số câu của đề thật. */
-const SIZE: Record<ExamSize, { read: number; write: number; context: number; grammar: number; passages: number; listen: number; talks: number }> = {
-  short: { read: 5, write: 5, context: 5, grammar: 8, passages: 1, listen: 4, talks: 1 },
-  full: { read: 10, write: 8, context: 14, grammar: 18, passages: 5, listen: 10, talks: 5 },
+const SIZE: Record<ExamSize, { read: number; write: number; context: number; same: number; use: number; grammar: number; star: number; cloze: number; passages: number; info: number; long: number; listen: number; talks: number; reply: number }> = {
+  short: { read: 4, write: 3, context: 4, same: 2, use: 1, grammar: 5, star: 2, cloze: 0, passages: 1, info: 1, long: 0, listen: 3, talks: 1, reply: 3 },
+  full: { read: 8, write: 6, context: 9, same: 5, use: 5, grammar: 12, star: 5, cloze: 1, passages: 3, info: 1, long: 1, listen: 6, talks: 5, reply: 8 },
 };
 
 /** Thời gian (phút) theo cấu trúc đề JLPT chính thức: từ vựng / ngữ pháp + đọc / nghe. N2, N1 gộp phần đầu. */
@@ -52,14 +54,46 @@ function choices(correct: string, pool: string[], rng: Rng): { options: string[]
   return { options, answer: options.indexOf(correct) };
 }
 
+export const BANK_KINDS = ['same', 'use', 'star', 'cloze', 'info', 'reply'] as const;
+export type BankKind = (typeof BANK_KINDS)[number];
+
+/** Mọi câu của một dạng trong ngân hàng, đã xáo lựa chọn. Đoạn văn đi kèm nằm ở passages. */
+export function bankQuestions(kind: BankKind, bank: ExamBank, readings: Reading[], section: number, rng: Rng = Math.random): { questions: ExamQuestion[]; passages: Passage[] } {
+  const mix = (o: string[]) => {
+    const options = shuffle(o, rng);
+    return { options, answer: options.indexOf(o[0]) };
+  };
+  const passages: Passage[] = [];
+  const questions: ExamQuestion[] = [];
+  if (kind === 'same') for (const x of bank.same) questions.push({ section, kind: 'Gần nghĩa', prompt: x.q, jp: true, ...mix(x.o), optionsJp: true, explain: x.vi });
+  if (kind === 'use') for (const x of bank.use) questions.push({ section, kind: 'Cách dùng từ', prompt: `「${x.w}」 dùng đúng ở câu nào?`, jp: true, ...mix(x.o), optionsJp: true, explain: `${x.w}: ${x.m}` });
+  if (kind === 'star')
+    for (const x of bank.star) {
+      const c = mix(x.o);
+      questions.push({ section, kind: 'Xếp câu, chọn mảnh ở ★', prompt: `${x.a} ＿＿ ＿＿ ★ ＿＿ ${x.b}`, jp: true, options: c.options, answer: c.options.indexOf(x.o[2]), optionsJp: true, explain: `${x.a}${x.o.join('')}${x.b} — ${x.vi}` });
+    }
+  if (kind === 'reply') for (const x of bank.reply) questions.push({ section, kind: 'Đáp nhanh', prompt: 'Nghe rồi chọn câu đáp hợp nhất', audio: x.q, ...mix(x.o), optionsJp: true, explain: `${x.vi} — ${x.ovi}` });
+  if (kind === 'cloze')
+    for (const x of bank.cloze) {
+      passages.push({ id: x.id, text: x.text.replace(/\((\d)\)/g, '（$1）') });
+      x.qs.forEach((c, i) => questions.push({ section, kind: 'Ngữ pháp trong đoạn văn', prompt: `Ô （${i + 1}） điền gì?`, passageId: x.id, ...mix(c.o), optionsJp: true, explain: c.x }));
+    }
+  if (kind === 'info')
+    for (const r of readings.filter((x) => x.k === 'info')) {
+      passages.push(r);
+      for (const c of r.questions) questions.push({ section, kind: 'Tìm thông tin', prompt: c.q, passageId: r.id, options: c.options, answer: c.answer, explain: r.vi });
+    }
+  return { questions, passages };
+}
+
 /**
- * Sinh đề thi thử từ dữ liệu sẵn có (không dùng đề chính thức):
- *  1. Từ vựng: đọc kanji, cách viết, chọn từ hợp ngữ cảnh.
- *  2. Ngữ pháp và đọc hiểu: điền mẫu ngữ pháp, các bài đọc của cấp.
- *  3. Nghe: nghe câu chọn nghĩa, nghe hội thoại trả lời câu hỏi.
+ * Sinh đề thi thử từ dữ liệu sẵn có và ngân hàng câu tự soạn (không dùng đề chính thức), theo các dạng câu của JLPT:
+ *  1. Từ vựng: đọc kanji, cách viết, chọn từ hợp ngữ cảnh, gần nghĩa, cách dùng từ.
+ *  2. Ngữ pháp và đọc hiểu: điền mẫu ngữ pháp, xếp câu ★, ngữ pháp trong đoạn văn, bài ngắn, bài dài, tìm thông tin.
+ *  3. Nghe: nghe câu chọn nghĩa, hội thoại, đáp nhanh.
  * Bản rút gọn chia thời gian theo tỉ lệ đề thật; bản đầy đủ dùng đúng thời gian đề thật.
  */
-export function generateExam(level: Level, data: LevelData, readings: Reading[], talks: Dialogue[] = [], size: ExamSize = 'short', rng: Rng = Math.random): Exam {
+export function generateExam(level: Level, data: LevelData, readings: Reading[], talks: Dialogue[], bank: ExamBank, size: ExamSize = 'short', rng: Rng = Math.random): Exam {
   const N = SIZE[size];
   const qs: ExamQuestion[] = [];
   const kanjiWords = data.vocab.filter((w) => hasKanji(w.w) && w.w !== w.r);
@@ -85,6 +119,19 @@ export function generateExam(level: Level, data: LevelData, readings: Reading[],
     qs.push({ section: 0, kind: 'Ngữ cảnh', prompt: ex.ja.replace(w.w, '（　　）'), jp: true, ...c, optionsJp: true, explain: `${ex.ja} — ${ex.vi ?? ex.en}`, item: wItem(w) });
   }
 
+  const passages: Passage[] = [];
+  /** Lấy n câu của một dạng; dạng có đoạn văn thì lấy n đoạn cùng mọi câu hỏi của nó. */
+  const fromBank = (kind: BankKind, n: number, section: number) => {
+    const b = bankQuestions(kind, bank, mine, section, rng);
+    if (!b.passages.length) return void qs.push(...shuffle(b.questions, rng).slice(0, n));
+    const pick = shuffle(b.passages, rng).slice(0, n);
+    passages.push(...pick);
+    for (const p of pick) qs.push(...b.questions.filter((q) => q.passageId === p.id));
+  };
+  const mine = readings.filter((r) => r.level === level);
+  fromBank('same', N.same, 0);
+  fromBank('use', N.use, 0);
+
   // 2a. Ngữ pháp
   const gram = shuffle(data.grammar, rng);
   let gCount = 0;
@@ -108,10 +155,15 @@ export function generateExam(level: Level, data: LevelData, readings: Reading[],
     gCount++;
   }
   // 2b. Đọc hiểu
-  const passages = shuffle(readings.filter((r) => r.level === level), rng).slice(0, N.passages);
-  for (const r of passages)
+  fromBank('star', N.star, 1);
+  fromBank('cloze', N.cloze, 1);
+  const texts = [...shuffle(mine.filter((r) => !r.k), rng).slice(0, N.passages), ...shuffle(mine.filter((r) => r.k === 'long'), rng).slice(0, N.long)];
+  passages.push(...texts);
+  for (const r of texts)
     for (const rq of r.questions)
       qs.push({ section: 1, kind: 'Đọc hiểu', prompt: rq.q, passageId: r.id, options: rq.options, answer: rq.answer, explain: r.vi });
+
+  fromBank('info', N.info, 1);
 
   // 3. Nghe
   const listen = shuffle(data.vocab.filter((w) => w.ex[0] && (w.ex[0].vi || w.ex[0].en)), rng).slice(0, N.listen);
@@ -126,6 +178,8 @@ export function generateExam(level: Level, data: LevelData, readings: Reading[],
   for (const d of dialogues)
     for (const dq of d.questions)
       qs.push({ section: 2, kind: 'Nghe hội thoại', prompt: dq.q, dialogueId: d.id, options: dq.options, answer: dq.answer, explain: d.lines.map((l) => `${l.s}：${l.ja}`).join(' ') });
+
+  fromBank('reply', N.reply, 2);
 
   const [m1, m2, m3] = JLPT_MINUTES[level];
   const counts = [0, 1, 2].map((s) => qs.filter((q) => q.section === s).length);

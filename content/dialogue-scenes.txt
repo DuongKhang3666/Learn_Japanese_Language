@@ -1,0 +1,323 @@
+// Bối cảnh nhập vai của từng hội thoại, tự soạn.
+// #mã hội thoại|vai người nói trước|vai người nói sau|bối cảnh
+// các dòng sau: mẫu câu dùng được trong cảnh này | nghĩa
+#n5-d1|Tanaka, người Nhật|Linh, du học sinh Việt Nam|Buổi đầu ở lớp, hai người chào và giới thiệu mình.
+ベトナムから来ました。|Tôi đến từ Việt Nam.
+どうぞよろしくお願いします。|Rất mong được giúp đỡ.
+お仕事は何ですか。|Bạn làm nghề gì?
+#n5-d2|Nhân viên quán|Khách|Bạn vào quán cà phê và gọi đồ uống.
+コーヒーを一つください。|Cho tôi một cà phê.
+冷たいのをお願いします。|Cho tôi loại lạnh.
+会計をお願いします。|Tính tiền giúp tôi.
+#n5-d3|Linh, người hỏi đường|Người đàn ông qua đường|Bạn lạc đường và muốn tới nhà ga.
+この近くに駅はありますか。|Gần đây có nhà ga không?
+まっすぐ行って、右に曲がってください。|Đi thẳng rồi rẽ phải.
+歩いて何分ぐらいですか。|Đi bộ mất khoảng mấy phút?
+#n5-d4|Khách|Nhân viên cửa hàng|Bạn chọn áo ở cửa hàng quần áo.
+もう少し小さいのはありますか。|Có cái nhỏ hơn một chút không?
+着てみてもいいですか。|Tôi mặc thử được không?
+これをください。|Tôi lấy cái này.
+#n5-d5|Mai|Ken|Mai rủ Ken cuối tuần đi xem phim.
+一緒に行きませんか。|Đi cùng nhau không?
+すみません、その日はちょっと…。|Xin lỗi, hôm đó thì hơi…
+何時に会いましょうか。|Mấy giờ gặp nhau?
+#n5-d6|Bác sĩ|Bệnh nhân|Bạn đau bụng và đi khám.
+頭が痛いです。|Tôi đau đầu.
+昨日から熱があります。|Tôi bị sốt từ hôm qua.
+この薬は一日に何回飲みますか。|Thuốc này uống ngày mấy lần?
+#n5-d7|Người bạn|Linh|Hai người xem ảnh gia đình của Linh.
+何人家族ですか。|Gia đình bạn có mấy người?
+父は会社で働いています。|Bố tôi làm ở công ty.
+弟は大学生です。|Em trai tôi là sinh viên.
+#n5-d8|Khách|Nhân viên bưu điện|Bạn gửi một thùng hàng về Việt Nam.
+この手紙を送りたいです。|Tôi muốn gửi lá thư này.
+何日ぐらいかかりますか。|Mất khoảng mấy ngày?
+いくらですか。|Bao nhiêu tiền?
+#n5-d9|Nhân viên nhà hàng|Khách|Bạn gọi điện đặt bàn.
+予約をお願いします。|Tôi muốn đặt chỗ.
+四人です。|Bốn người.
+お名前をお願いします。|Xin cho biết tên.
+#n5-d10|Học sinh|Giáo viên|Bạn để quên ô ở lớp và hỏi thầy cô.
+傘を忘れました。|Tôi để quên ô.
+青くて、小さいかばんです。|Cái cặp nhỏ màu xanh.
+ありがとうございました。|Cảm ơn thầy cô.
+#n5-d11|Satou|Nam|Hai người làm quen và hỏi sở thích.
+趣味は何ですか。|Sở thích của bạn là gì?
+本を読むのが好きです。|Tôi thích đọc sách.
+今度一緒にしませんか。|Lần tới chơi cùng nhau nhé?
+#n5-d12|Khách|Nhân viên nhà ga|Bạn mua vé tàu ở quầy.
+大阪まで一枚ください。|Cho tôi một vé đi Osaka.
+次の電車は何時ですか。|Chuyến tiếp theo mấy giờ?
+何番線ですか。|Đường ray số mấy?
+#n5-d13|Yamada|Mai|Hai người hàng xóm gặp nhau và nói về thời tiết.
+今日は暑いですね。|Hôm nay nóng nhỉ.
+雨が降りそうですね。|Trời có vẻ sắp mưa nhỉ.
+気をつけてください。|Bạn cẩn thận nhé.
+#n5-d14|Nhân viên nhà đất|Sinh viên|Bạn tìm thuê phòng gần trường.
+家賃はいくらですか。|Tiền nhà bao nhiêu?
+駅から近いですか。|Có gần ga không?
+部屋を見てもいいですか。|Tôi xem phòng được không?
+#n5-d15|Giáo viên|Nam|Thầy hỏi bạn về món ăn Nhật.
+食べたことがあります。|Tôi đã từng ăn.
+辛いものは苦手です。|Tôi không ăn được đồ cay.
+今度食べてみます。|Lần tới tôi sẽ ăn thử.
+#n5-d16|Ken|Linh|Hết giờ học, Ken rủ Linh cùng về.
+手伝いましょうか。|Tôi giúp nhé?
+先に帰ってください。|Bạn cứ về trước đi.
+また明日。|Hẹn mai gặp.
+#n4-d1|Linh, đang lạc|Ken, chỉ đường|Linh gọi điện cho Ken vì không tìm được lối ra.
+今、駅の前にいるんだけど。|Bây giờ tớ đang ở trước ga.
+大きい建物が見えると思う。|Tớ nghĩ cậu sẽ thấy một toà nhà lớn.
+着いたら、また電話して。|Đến nơi thì gọi lại nhé.
+#n4-d2|Cửa hàng trưởng|Mai, người xin việc|Mai phỏng vấn làm thêm ở nhà hàng.
+週に三日ぐらい働けます。|Tôi làm được khoảng ba ngày một tuần.
+働いたことはありますか。|Bạn đã từng đi làm chưa?
+頑張りますので、よろしくお願いします。|Tôi sẽ cố gắng, mong được giúp đỡ.
+#n4-d3|Satou|Nam, bị cảm|Satou thấy Nam mặt đỏ và lo lắng.
+顔色が悪いよ。|Sắc mặt cậu không tốt đâu.
+早く帰って寝たほうがいいよ。|Nên về ngủ sớm đi.
+心配してくれてありがとう。|Cảm ơn cậu đã lo cho tớ.
+#n4-d4|Mai|Yamada|Mai hỏi ý kiến về chuyến đi Hokkaido.
+どこがおすすめですか。|Bạn gợi ý chỗ nào?
+早く予約したほうがいいですよ。|Nên đặt sớm đấy.
+電車で行くことにします。|Tôi quyết định đi tàu.
+#n4-d5|Linh, người thuê|Chủ nhà|Linh báo hàng xóm mở nhạc ồn ban đêm.
+音がうるさくて眠れません。|Ồn quá tôi không ngủ được.
+注意していただけませんか。|Bác nhắc họ giúp tôi được không ạ?
+私から話しておきます。|Để tôi nói với họ.
+#n4-d6|Ken|Mai|Hai người bàn quà sinh nhật cho Tanaka.
+何をあげたら喜ぶかな。|Tặng gì thì cậu ấy vui nhỉ.
+ケーキは私が作るよ。|Bánh thì để tớ làm.
+田中さんには秘密だよ。|Bí mật với Tanaka nhé.
+#n4-d7|Khách|Nhân viên cửa hàng|Điện thoại của bạn rơi xuống nước.
+電源が入らないんです。|Máy không lên nguồn.
+直すのにいくらかかりますか。|Sửa hết bao nhiêu tiền?
+来週までに直りますか。|Trước tuần sau có xong không?
+#n4-d8|Mai|Bà|Bà dạy Mai nấu món hầm.
+次は何を入れますか。|Tiếp theo cho gì vào ạ?
+弱い火で二十分ぐらい煮てね。|Hầm lửa nhỏ khoảng hai mươi phút nhé.
+味はどうですか。|Vị thế nào ạ?
+#n4-d9|Giáo viên|Nam, đi muộn|Nam đến lớp muộn và xin lỗi.
+遅れてすみません。|Xin lỗi em đến muộn.
+バスがなかなか来なくて。|Mãi mà xe buýt không đến.
+これからは早く家を出るようにします。|Từ nay em sẽ cố ra khỏi nhà sớm.
+#n4-d10|Ken, người giúp|Linh, chuyển nhà|Ken giúp Linh khiêng đồ sang nhà mới.
+この箱、どこに置く？|Cái hộp này để đâu?
+重いから気をつけて。|Nặng đấy, cẩn thận.
+手伝ってくれて助かったよ。|Cậu giúp tớ đỡ quá.
+#n4-d11|Khách|Nhân viên phục vụ|Món bạn gọi mãi chưa ra.
+注文したものと違うんですが。|Món này không giống món tôi gọi.
+あとどのくらいかかりますか。|Còn khoảng bao lâu nữa?
+大変お待たせいたしました。|Xin lỗi đã để quý khách đợi lâu.
+#n4-d12|Nam|Mai|Hai bạn lo cho kỳ thi tuần sau.
+一緒に勉強しようか。|Mình học chung nhé?
+毎日少しずつ覚えればいいよ。|Mỗi ngày nhớ một chút là được.
+なんだか自信が出てきた。|Tự nhiên thấy tự tin hơn rồi.
+#n4-d13|Khách|Nhân viên ngân hàng|Bạn mở tài khoản đầu tiên ở Nhật.
+口座を作りたいんですが。|Tôi muốn mở tài khoản.
+ここに住所を書けばいいですか。|Tôi viết địa chỉ vào đây phải không?
+カードはいつ届きますか。|Khi nào thẻ tới?
+#n4-d14|Bác sĩ thú y|Chủ con vật|Con chó của bạn không chịu ăn.
+昨日から元気がないんです。|Từ hôm qua nó không khoẻ.
+注射をしておきましょう。|Để tôi tiêm cho nó.
+何に気をつければいいですか。|Tôi cần chú ý điều gì?
+#n4-d15|Mai|Người đi trước trong công ty|Mai mượn đồ dùng văn phòng.
+貸していただけませんか。|Cho em mượn được không ạ?
+使い終わったら戻しておいて。|Dùng xong thì để lại chỗ cũ nhé.
+もう少し借りていてもいいですか。|Em mượn thêm một lúc được không ạ?
+#n4-d16|Tanaka|Linh, sắp về nước|Linh chào Tanaka trước khi về nước.
+いろいろお世話になりました。|Cảm ơn vì đã giúp đỡ nhiều.
+また会えるといいですね。|Mong được gặp lại nhau.
+体に気をつけてください。|Giữ gìn sức khoẻ nhé.
+#n3-d1|Nhân viên|Trưởng phòng|Bạn gửi nhầm số tiền trong báo giá.
+申し訳ありません。私の確認不足です。|Tôi xin lỗi. Do tôi kiểm tra chưa kỹ.
+すぐに先方に電話します。|Tôi sẽ gọi cho bên kia ngay.
+二度としないように気をつけます。|Tôi sẽ chú ý để không lặp lại.
+#n3-d2|Vợ|Chồng|Hai vợ chồng chia lại việc nhà.
+週末は僕が料理するよ。|Cuối tuần anh nấu cho.
+私ばかりやっている気がする。|Em thấy toàn em làm.
+交代でやることにしよう。|Mình làm luân phiên đi.
+#n3-d3|Satou|Nam|Hai người trong phòng cảm nhận nhiệt độ khác nhau.
+少し寒くないですか。|Bạn không thấy hơi lạnh à?
+温度を上げてもかまいませんか。|Tôi tăng nhiệt độ được chứ?
+私は暑がりなんです。|Tôi là người hay thấy nóng.
+#n3-d4|Khách|Chủ tiệm|Bạn trả giá một chiếc xe đạp cũ.
+もう少し安くなりませんか。|Bớt chút được không ạ?
+これが精一杯です。|Đây là hết mức rồi.
+その値段なら買います。|Giá đó thì tôi mua.
+#n3-d5|Giáo viên|Học sinh|Thầy trò bàn chuyện sau khi tốt nghiệp.
+まだ迷っているんです。|Em vẫn đang phân vân.
+両親とよく話し合ってみてください。|Em hãy bàn kỹ với bố mẹ.
+自分で決めたいと思います。|Em muốn tự quyết định.
+#n3-d6|Linh, khách trọ|Lễ tân|Linh hỏi cách ra sân bay sáng sớm.
+何時に出れば間に合いますか。|Mấy giờ đi thì kịp?
+タクシーを呼んでいただけますか。|Gọi taxi giúp tôi được không?
+渋滞するかもしれません。|Có thể sẽ tắc đường.
+#n3-d7|Ken|Mai|Ken xin lỗi vì đã phản đối ý kiến của Mai.
+きつい言い方をしてごめん。|Xin lỗi vì nói nặng lời.
+言ってくれてよかった。|May mà cậu nói ra.
+別の方法を考えてみよう。|Mình thử nghĩ cách khác đi.
+#n3-d8|Lễ tân phòng gym|Khách|Bạn tập thử ở phòng gym.
+運動は久しぶりなんです。|Lâu rồi tôi mới vận động.
+無理をしないでくださいね。|Đừng cố quá nhé.
+会員になるにはどうすればいいですか。|Muốn thành hội viên thì làm thế nào?
+#n3-d9|Nam|Satou|Nam hỏi nên mang quà gì tới nhà trưởng phòng.
+つまらないものですが、どうぞ。|Chút quà mọn, xin nhận cho.
+手ぶらで行くのは失礼ですか。|Đi tay không có thất lễ không?
+気持ちが大切だよ。|Tấm lòng mới quan trọng.
+#n3-d10|Người quản lý|Người thuê nhà|Tầng dưới phàn nàn tiếng chân của con bạn.
+ご迷惑をおかけしてすみません。|Xin lỗi vì đã làm phiền.
+マットを敷くようにします。|Tôi sẽ trải thảm.
+私からも伝えておきます。|Tôi cũng sẽ nhắn lại.
+#n3-d11|Khách|Nhân viên hỗ trợ|Đôi giày giao đến sai cỡ.
+注文したものと違います。|Không đúng món tôi đặt.
+交換していただけますか。|Đổi cho tôi được không?
+送料はこちらで負担いたします。|Phí gửi do chúng tôi chịu.
+#n3-d12|Mai|Người phụ trách|Mai muốn đăng ký làm tình nguyện.
+経験がなくても大丈夫ですか。|Không có kinh nghiệm cũng được chứ?
+何を準備すればいいですか。|Tôi cần chuẩn bị gì?
+喜んで参加します。|Tôi rất vui được tham gia.
+#n3-d13|Ken|Satou, bạn cũ|Hai người bạn cấp ba tình cờ gặp lại.
+久しぶり！元気だった？|Lâu rồi không gặp! Khoẻ không?
+今、何をしているの？|Giờ cậu làm gì?
+今度ゆっくり話そう。|Hôm nào nói chuyện thong thả nhé.
+#n3-d14|Bác sĩ|Bệnh nhân|Bác sĩ giải thích kết quả khám.
+何か運動をしていますか。|Anh có tập gì không?
+塩分を控えるようにしてください。|Hãy hạn chế muối.
+薬を飲まなければいけませんか。|Tôi có phải uống thuốc không?
+#n3-d15|Thợ mộc|Chủ nhà|Bạn bàn việc sửa căn nhà cũ.
+どのくらいかかりますか。|Mất khoảng bao nhiêu?
+傷んだ所だけ直してください。|Chỉ sửa chỗ hỏng thôi.
+見積もりを出していただけますか。|Cho tôi xin báo giá được không?
+#n3-d16|Linh|Ken|Ken đăng ảnh có mặt người lạ lên mạng.
+勝手に載せないほうがいいよ。|Không nên tự ý đăng.
+すぐに消すよ。|Tớ xoá ngay.
+先に聞いてほしかった。|Tớ muốn cậu hỏi trước.
+#n2-d1|Nhân viên kinh doanh|Đối tác|Hai bên thương lượng ngày giao hàng.
+その条件では難しいかと存じます。|Tôi e điều kiện đó khó.
+半分だけ先に納品するのはいかがでしょうか。|Giao trước một nửa thì sao ạ?
+一度持ち帰って検討いたします。|Tôi xin mang về cân nhắc.
+#n2-d2|Nhân viên|Trưởng phòng|Bạn xin nghỉ việc để nối nghiệp gia đình.
+退職させていただきたいと考えております。|Tôi muốn xin nghỉ việc.
+引き継ぎはきちんと行います。|Tôi sẽ bàn giao đầy đủ.
+残念だが、応援しているよ。|Tiếc nhưng tôi ủng hộ.
+#n2-d3|Người thuê|Công ty quản lý|Bạn không đồng ý tăng tiền nhà.
+値上げの根拠を教えてください。|Hãy cho biết căn cứ tăng giá.
+修理が先ではないでしょうか。|Chẳng phải nên sửa trước sao?
+大家と相談の上、ご連絡いたします。|Tôi sẽ bàn với chủ nhà rồi liên lạc.
+#n2-d4|Người dẫn chương trình|Chuyên gia|Chương trình bàn về trẻ ở nhà một mình.
+先生のご意見を伺えますか。|Xin được nghe ý kiến của ông.
+一概には言えません。|Không thể nói chung chung được.
+具体的な例を挙げていただけますか。|Ông có thể nêu ví dụ cụ thể không?
+#n2-d5|Khách|Nhân viên hỗ trợ|Máy tạo ẩm hỏng do dùng sai cách.
+保証の対象になりますか。|Có được bảo hành không?
+説明書に書いてありましたか。|Trong sách hướng dẫn có ghi không?
+今回に限り、無償で交換いたします。|Riêng lần này chúng tôi đổi miễn phí.
+#n2-d6|Trưởng phòng|Nhân viên|Cuộc họp bàn cách quảng cáo sản phẩm.
+予算の範囲内で考え直します。|Tôi sẽ nghĩ lại trong phạm vi ngân sách.
+若者の目を引く工夫が必要だ。|Cần cách thu hút giới trẻ.
+来週までに案をまとめます。|Tôi sẽ tổng hợp phương án trước tuần sau.
+#n2-d7|Chị gái|Em trai|Hai chị em lo cho mẹ già hay quên.
+一度病院で診てもらおう。|Đưa mẹ đi khám một lần đi.
+姉さんに任せきりで悪かった。|Xin lỗi vì phó mặc hết cho chị.
+交代で様子を見に行こう。|Mình thay nhau qua xem mẹ.
+#n2-d8|Giáo sư|Sinh viên|Giáo sư góp ý cho luận văn.
+結論の根拠が弱いですね。|Căn cứ của kết luận còn yếu.
+調査の対象を増やしてみます。|Em sẽ mở rộng đối tượng khảo sát.
+書き直して、再提出します。|Em sẽ viết lại và nộp lại.
+#n2-d9|Khách|Bà chủ lữ quán|Phòng nhận được không giống phòng đã đặt.
+海側の部屋を予約したはずですが。|Tôi nhớ đã đặt phòng hướng biển.
+ほかに空いている部屋はありませんか。|Không còn phòng trống nào khác sao?
+お詫びに夕食を無料にいたします。|Để tạ lỗi, bữa tối xin được miễn phí.
+#n2-d10|Chồng|Vợ|Người chồng được đề nghị chuyển công tác.
+単身で行くことも考えている。|Anh cũng tính đi một mình.
+子供の学校はどうするの？|Trường của con thì sao?
+急いで決めなくてもいいと思う。|Em nghĩ không cần quyết vội.
+#n2-d11|Khách|Chủ tiệm sách cũ|Bạn mang sách của ông nội đi bán.
+値段をつけていただけますか。|Ông định giá giúp tôi được không?
+やはり手元に置いておきます。|Thôi tôi giữ lại vậy.
+大切になさってください。|Xin hãy giữ gìn nó.
+#n2-d12|Người phụ trách|Nhân viên|Rút kinh nghiệm sau buổi diễn tập sơ tán.
+原因は何だと思いますか。|Theo bạn nguyên nhân là gì?
+案内の表示を増やすべきです。|Nên tăng biển chỉ dẫn.
+次回までに改善します。|Chúng tôi sẽ cải thiện trước lần tới.
+#n2-d13|Người phỏng vấn|Ứng viên|Buổi phỏng vấn xin chuyển việc, bạn giải thích lý do nghỉ công ty cũ.
+企画に関わりたいと考えております。|Tôi mong muốn được tham gia lên kế hoạch.
+差し支えなければ教えてください。|Nếu không phiền thì xin cho tôi biết.
+前職で身についたことを生かしたいです。|Tôi muốn phát huy điều học được ở công việc trước.
+#n2-d14|Chủ nhà|Nhân viên công ty sửa nhà|Báo giá sửa nhà cao hơn dự kiến, hai bên tìm cách cắt bớt.
+予算は動かせないんです。|Ngân sách của tôi không xê dịch được.
+この際、直しておいたほうがいいですよ。|Nhân dịp này nên sửa luôn thì hơn.
+照明は後回しにします。|Phần đèn tôi để lại sau.
+#n2-d15|Phóng viên|Giám đốc thư viện|Phóng viên hỏi vì sao thư viện đông khách trở lại.
+何を変えたんですか。|Anh chị đã thay đổi gì?
+来てもらわないことには始まりません。|Người ta không đến thì chẳng bắt đầu được gì.
+場所をはっきり分けました。|Chúng tôi đã tách rõ từng khu.
+#n2-d16|Khách đặt chỗ|Nhân viên nhà hàng|Gọi điện cho nhà hàng vì có thể có bão đúng ngày đã đặt.
+予約を取り消したいんですが。|Tôi muốn huỷ đặt chỗ.
+日にちを変えることはできますか。|Tôi đổi ngày được không?
+前日までにご連絡ください。|Xin liên lạc trước một ngày.
+#n1-d1|Giám đốc|Thành viên hội đồng quản trị|Cuộc họp căng thẳng vì lợi nhuận giảm.
+率直に申し上げます。|Tôi xin nói thẳng.
+ご指摘のとおりです。|Đúng như ông chỉ ra.
+具体的な対策をお示しください。|Hãy nêu biện pháp cụ thể.
+#n1-d2|Học trò|Người thầy|Học trò đưa thầy xem chiếc bát mình làm.
+どこが足りないのでしょうか。|Còn thiếu ở đâu ạ?
+整っているだけでは人の心は動かない。|Chỉ chỉn chu thì không lay động lòng người.
+もう一度やり直してみます。|Con sẽ làm lại lần nữa.
+#n1-d3|Phóng viên|Người phát ngôn|Họp báo về sản phẩm lỗi.
+公表が遅れた理由をお聞かせください。|Xin cho biết lý do công bố muộn.
+深くお詫び申し上げます。|Chúng tôi thành thật xin lỗi.
+現在、調査を進めております。|Hiện chúng tôi đang điều tra.
+#n1-d4|Bác sĩ|Người con trai|Bàn về việc chữa trị cho người cha.
+本人の意思を尊重したいと思います。|Tôi muốn tôn trọng ý nguyện của ông.
+ほかに方法はないのでしょうか。|Không còn cách nào khác sao?
+家族で話し合う時間をください。|Xin cho gia đình thời gian bàn bạc.
+#n1-d5|Biên tập viên|Nhà văn|Biên tập viên góp ý phần kết truyện.
+この部分は削ってもよいかと存じます。|Tôi nghĩ có thể bỏ phần này.
+作者の意図が伝わりにくいのでは。|E là khó truyền đạt ý tác giả.
+もう一晩考えさせてくれ。|Cho tôi nghĩ thêm một đêm.
+#n1-d6|Cán bộ thành phố|Chủ tiệm|Bàn về việc phá dỡ khu phố trước ga.
+納得のいく説明をお願いします。|Mong được giải thích thoả đáng.
+住民の声を反映させてください。|Xin hãy đưa tiếng nói người dân vào.
+ご意見として承ります。|Chúng tôi xin ghi nhận ý kiến.
+#n1-d7|Người phỏng vấn|Nhà ngôn ngữ học|Phỏng vấn về sự thay đổi của tiếng Nhật.
+先生はどうお考えですか。|Ông nghĩ thế nào?
+言葉は常に変化するものです。|Ngôn ngữ luôn thay đổi.
+なるほど、そういう見方もあるのですね。|Ra vậy, cũng có cách nhìn như thế.
+#n1-d8|Khách hàng|Luật sư|Bạn nhờ luật sư xem hợp đồng.
+この条項はどういう意味ですか。|Điều khoản này nghĩa là gì?
+署名する前に交渉すべきです。|Nên thương lượng trước khi ký.
+修正を求めることはできますか。|Tôi có thể yêu cầu sửa không?
+#n1-d9|Đạo diễn|Diễn viên|Buổi tập trước đêm diễn.
+もっと抑えた演技を見せてくれ。|Cho tôi xem lối diễn kìm nén hơn.
+この人物の気持ちがつかめません。|Tôi chưa nắm được tâm trạng nhân vật.
+もう一度、頭からやらせてください。|Cho tôi làm lại từ đầu.
+#n1-d10|Trợ lý|Giáo sư|Trợ lý lo kết quả nghiên cứu bị dùng sai.
+悪用されるおそれはありませんか。|Không có nguy cơ bị lợi dụng sao?
+科学者にも責任があると思います。|Tôi nghĩ nhà khoa học cũng có trách nhiệm.
+公開しないほうが危険な場合もある。|Có khi không công bố lại nguy hiểm hơn.
+#n1-d11|Người cha|Con gái|Người cha định đóng cửa xưởng rượu.
+私に継がせてください。|Hãy để con nối nghiệp.
+苦労をさせたくないんだ。|Bố không muốn con khổ.
+海外に売る道もあるはずよ。|Chắc còn đường bán ra nước ngoài mà.
+#n1-d12|Sinh viên|Giáo sư|Câu chuyện cuối cùng trong ngày tốt nghiệp.
+四年間、ありがとうございました。|Cảm ơn thầy vì bốn năm qua.
+学び続けることを忘れないでください。|Đừng quên tiếp tục học hỏi.
+いつでも研究室に来てください。|Cứ đến phòng nghiên cứu bất cứ lúc nào.
+#n1-d13|Nhân viên trẻ|Trưởng phòng|Bàn xem có nên ghi lại thất bại trong cuốn lịch sử công ty.
+触れないほうが無難ではないでしょうか。|Không nhắc đến thì an toàn hơn chăng?
+都合の悪いことこそ書くべきだ。|Chính điều bất lợi mới nên viết.
+議事録を洗い直してみます。|Tôi sẽ rà lại biên bản họp.
+#n1-d14|Phiên dịch trẻ|Đàn chị|Sau một cuộc đàm phán căng thẳng, hai phiên dịch viên nói về cách dịch lời khó nghe.
+{角|かど}が立たないように訳しました。|Tôi đã dịch sao cho khỏi gây gắt.
+判断するのは当事者です。|Người phán đoán là người trong cuộc.
+一言添えたほうがいい。|Nên thêm một câu.
+#n1-d15|Chuyên viên bảo tàng|Giám đốc bảo tàng|Bàn việc cắt bớt lời giới thiệu cạnh các bức tranh.
+思い切って半分に削りませんか。|Ta mạnh dạn cắt còn một nửa nhé?
+それは耳が痛い話だ。|Nghe mà chột dạ thật.
+出口で配るのはいかがでしょう。|Phát ở lối ra thì thế nào ạ?
+#n1-d16|Thị trưởng|Người dân|Họp bàn số phận nhà ga không còn nhân viên.
+本末転倒ではありませんか。|Chẳng phải lẫn lộn gốc ngọn sao?
+使い道を先に決めましょう。|Hãy quyết định công dụng trước.
+維持費がかなりかかります。|Phí duy trì khá tốn.

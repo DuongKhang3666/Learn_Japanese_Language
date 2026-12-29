@@ -7,3 +7,6 @@ scripts/.cache
 .env*
 *.jks
 *.keystore
+
+# APK build trên máy
+apk/

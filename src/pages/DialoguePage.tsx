@@ -1,16 +1,19 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-import { Header, Segmented, primaryBtn } from '../components/ui';
+import { useEffect, useMemo, useState } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Card, Header, Segmented, SpeakButton, primaryBtn } from '../components/ui';
 import { Dock } from '../components/overlay';
 import { Comprehension } from '../components/Comprehension';
 import { Furigana } from '../components/Furigana';
 import { Icon } from '../components/Icon';
 import { loadDialogues, type Dialogue } from '../data/content';
+import { db } from '../db';
 import { dialogueFlag, setFlag } from '../features/course/course';
 import { speakParts, stopSpeaking } from '../lib/speech';
 import { useSettings } from '../store/settings';
 
 type Mode = 'read' | 'listen' | 'role';
+
 
 /** Hội thoại: đọc có dịch, nghe không nhìn chữ, hoặc nhập vai một người. */
 export default function DialoguePage() {
@@ -19,12 +22,10 @@ export default function DialoguePage() {
   const { speechRate } = useSettings();
   const [d, setD] = useState<Dialogue | null | undefined>(undefined);
   const [mode, setMode] = useState<Mode>('listen');
-  const [role, setRole] = useState(0);
+  const best = useLiveQuery(async () => (await db.scores.get(`vai:${id}`))?.best, [id]);
   const [active, setActive] = useState<number | null>(null);
   const [slow, setSlow] = useState(false);
   const [open, setOpen] = useState<Set<number>>(new Set());
-  const resume = useRef<(() => void) | null>(null);
-  const [yourTurn, setYourTurn] = useState(false);
 
   useEffect(() => void loadDialogues().then((l) => setD(l.find((x) => x.id === id) ?? null)), [id]);
   const speakers = useMemo(() => [...new Set(d?.lines.map((l) => l.s) ?? [])], [d]);
@@ -33,8 +34,6 @@ export default function DialoguePage() {
 
   const stop = () => {
     stopSpeaking();
-    resume.current = null;
-    setYourTurn(false);
     setActive(null);
   };
   const rate = slow ? Math.max(0.4, speechRate * 0.75) : speechRate;
@@ -43,15 +42,7 @@ export default function DialoguePage() {
   const play = async () => {
     for (let i = 0; i < d.lines.length; i++) {
       setActive(i);
-      if (mode === 'role' && speakers.indexOf(d.lines[i].s) === role) {
-        // Tới lượt mình: chờ người học tự nói rồi bấm tiếp.
-        setYourTurn(true);
-        const go = await new Promise<boolean>((r) => {
-          resume.current = () => r(true);
-        });
-        setYourTurn(false);
-        if (!go) return;
-      } else if (!(await say(i))) return;
+      if (!(await say(i))) return;
       await new Promise((r) => setTimeout(r, 300));
     }
     setActive(null);
@@ -79,22 +70,15 @@ export default function DialoguePage() {
         ]}
       />
       {mode === 'listen' && <p className="text-sm text-muted">Nghe trước, chưa nhìn chữ. Chạm vào một câu để xem câu đó.</p>}
-      {mode === 'role' && (
-        <div className="flex items-center gap-2 text-sm">
-          <span className="text-muted">Bạn đóng vai</span>
-          {speakers.map((s, i) => (
-            <button key={s} onClick={() => (stop(), setRole(i))} aria-pressed={i === role} className={'chip tap font-jp'}>
-              {s}
-            </button>
-          ))}
-        </div>
-      )}
 
+      {mode === 'role' ? (
+        <Scene d={d} speakers={speakers} best={best} />
+      ) : (
+        <>
       <ol className="space-y-3">
         {d.lines.map((l, i) => {
           const right = speakers.indexOf(l.s) % 2 === 1;
-          const mine = mode === 'role' && speakers.indexOf(l.s) === role;
-          const hidden = (mode === 'listen' || mine) && !open.has(i);
+          const hidden = mode === 'listen' && !open.has(i);
           return (
             <li key={i} className={`flex flex-col ${right ? 'items-end' : 'items-start'}`}>
               <span className="px-2 font-jp text-xs text-muted">{l.s}</span>
@@ -106,7 +90,7 @@ export default function DialoguePage() {
                 className={`tap max-w-[88%] rounded-2xl border-[1.5px] px-4 py-2.5 text-left ${right ? 'rounded-tr-md' : 'rounded-tl-md'} ${active === i ? 'border-accent bg-accent-soft' : right ? 'border-line bg-line/40' : 'border-line bg-card'}`}
               >
                 {hidden ? (
-                  <span className="text-sm text-muted">{mine ? l.vi : '･･･'}</span>
+                  <span className="text-sm text-muted">･･･</span>
                 ) : (
                   <>
                     <Furigana f={l.f} className="text-lg" />
@@ -127,11 +111,45 @@ export default function DialoguePage() {
           <button onClick={() => setSlow(!slow)} aria-pressed={slow} className={`btn btn-plain flex !w-auto shrink-0 items-center gap-1.5 ${slow ? '!border-accent !bg-accent-soft !text-accent' : ''}`}>
             <Icon name="slow" /> Chậm
           </button>
-          <button className={primaryBtn} onClick={() => (yourTurn ? resume.current?.() : active !== null ? stop() : void play())}>
-            {yourTurn ? 'Tôi nói xong, tiếp' : active !== null ? 'Dừng' : mode === 'role' ? 'Bắt đầu nhập vai' : 'Nghe cả đoạn'}
+          <button className={primaryBtn} onClick={() => (active !== null ? stop() : void play())}>
+            {active !== null ? 'Dừng' : 'Nghe cả đoạn'}
           </button>
         </div>
       </Dock>
+        </>
+      )}
+    </div>
+  );
+}
+
+/** Bối cảnh trước khi nhập vai: chuyện gì đang xảy ra, mẫu câu dùng được, chọn vai. */
+function Scene({ d, speakers, best }: { d: Dialogue; speakers: string[]; best?: number }) {
+  return (
+    <div className="page-in space-y-4">
+      <p className="text-lg">{d.scene.place}</p>
+      <h3 className="font-semibold">Mẫu câu dùng được</h3>
+      <Card className="space-y-3">
+        {d.scene.say.map((l) => (
+          <div key={l.ja} className="flex items-start gap-3">
+            <div className="min-w-0 flex-1">
+              <Furigana f={l.f} className="text-lg" />
+              <p className="text-sm text-muted">{l.vi}</p>
+            </div>
+            <SpeakButton text={l.ja} />
+          </div>
+        ))}
+      </Card>
+      <h3 className="font-semibold">Bạn đóng vai nào?</h3>
+      {[d.scene.a, d.scene.b].map((who, i) => (
+        <Link key={who} to={`/role/${d.id}/${i}`} className="tap flex items-center gap-3 rounded-2xl border-[1.5px] border-line bg-card px-4 py-3">
+          <span className="min-w-0 flex-1">
+            <span lang="ja" className="block font-jp text-lg">{speakers[i]}</span>
+            <span className="block text-sm text-muted">{who}</span>
+          </span>
+          <Icon name="next" className="h-4 w-4 text-muted" />
+        </Link>
+      ))}
+      {best !== undefined && <p className="text-center text-sm text-muted">Lần nhập vai cao nhất: {best}%</p>}
     </div>
   );
 }

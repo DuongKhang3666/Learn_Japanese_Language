@@ -4,28 +4,35 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import Dexie from 'dexie';
 import { createEmptyCard } from 'ts-fsrs';
 import { ALL_KANA, HIRAGANA, KATAKANA, readingsOf, type Kana } from '../data/kana';
-import { LEVELS, loadDialogues, loadLevel, loadReadingIndex, loadReadings, splitRuby, parseFurigana } from '../data/content';
+import { LEVELS, loadDialogues, loadExamBank, loadLevel, loadReadingIndex, loadReadings, splitRuby, parseFurigana } from '../data/content';
 import { searchDict, searchDictExt, viRank } from './dict/search';
 import { misreadings, readingDecoys, sameMeaning } from './quiz/decoys';
 import { buildSteps } from './course/lesson';
-import { TOPICS } from '../data/topics';
+import { GRAMMAR_GROUPS, SHELVES, TOPICS, TOPIC_HUE, TOPIC_LABEL } from '../data/topics';
 import { annotateNumbers } from '../../scripts/readings-fix.mjs';
 import { createDb, type NihongoDB } from '../db';
+import { loadConfuse, loadKanjiParts, loadMistakes, loadRadicals, loadSpeakTests, stripFurigana } from '../data/content';
+import { sameOrder, tilesOf } from './practice/chunks';
+import { gapsOf } from '../pages/Listen';
+import { turnsOf } from '../pages/RolePlay';
 import type { StudyItem } from './decks/decks';
 import { addToReview, buildSession, computeStreak, longestStreak, masteryOf, recordAnswer, type Limits } from './review/srs';
 import { makeQuestion, pickDistractors } from './quiz/quiz';
 import { grammarCores, makeGQ } from './quiz/questions';
 import { exportBackup, importBackup } from './backup/backup';
 import { generateExam } from './exam/generate';
+import { CONJ_LESSONS, conjQuestions } from './conj/lessons';
+import { C, NUM_TOPICS, numQuestions, readDate, readNumber, readTime, readYen, wrongReadings } from './numbers/numbers';
 import { judgeSpeech, similarity } from './speaking/speaking';
 import { badgesOf, levelOfXp, xpForLevel, xpOf } from './achievements/achievements';
 import { completeLesson, doneIds, itemHead, itemRow, kanaPath, lessonItems, levelPath, nextItem } from './course/course';
 import { leeches, rateItem, retentionAdvice, undoRating } from './review/srs';
-import { charMarks } from './speaking/speaking';
+import { charMarks, markDictation } from './speaking/speaking';
 import { Rating } from 'ts-fsrs';
 import { moras, patternOf, pitchLevels } from '../lib/pitch';
 import { resample, scoreStroke, type Pt } from './writing/scoring';
-import { grammarGroups, kanjiGroups, wordGroups, wordType, type Group } from './dict/groups';
+import { grammarGroups, kanjiGroups, wordGroups, type Group } from './dict/groups';
+import { PASS, nextSet, saveScore, splitSets, wordClass } from './sets/sets';
 import { isIdlePath } from '../lib/offline';
 import { chooseVoice } from '../lib/speech';
 import { resolveTheme } from '../lib/theme';
@@ -205,18 +212,19 @@ describe('tra cứu theo nhóm', () => {
   });
 
   it('nhận loại từ', () => {
-    expect(['v1', 'v5r', 'vs-s', 'vk'].map((p) => wordType([p, 'vt']))).toEqual(['verb', 'verb', 'verb', 'verb']);
-    expect(wordType(['n', 'vs', 'vt'])).toBe('noun');
-    expect(wordType(['adj-na', 'n'])).toBe('adj');
-    expect(wordType(['n', 'adj-no'])).toBe('noun');
-    expect(wordType(['adv'])).toBe('other');
+    expect(['v1', 'v5r', 'vs-s', 'vk'].map((p) => wordClass([p, 'vt']))).toEqual(['v2', 'v1', 'v3', 'v3']);
+    expect(wordClass(['n', 'vs', 'vt'])).toBe('s');
+    expect(wordClass(['adj-na', 'n'])).toBe('na');
+    expect(wordClass(['adj-i'])).toBe('i');
+    expect(wordClass(['n', 'adj-no'])).toBe('n');
+    expect(wordClass(['adv'])).toBe('adv');
   });
 });
 
 describe('dùng khi không có mạng', () => {
   it('chỉ tự cập nhật ở màn hình không có bài đang làm', () => {
-    for (const h of ['', '#/', '#/course', '#/more', '#/lookup?tab=dict&q=a', '#/exam', '#/stats']) expect(isIdlePath(h), h).toBe(true);
-    for (const h of ['#/lesson/n5-w-1', '#/study', '#/quiz', '#/exam/n5', '#/review', '#/sentences', '#/speak', '#/write/a', '#/add', '#/settings', '#/reading/n5-1'])
+    for (const h of ['', '#/', '#/course', '#/more', '#/lookup?tab=dict&q=a', '#/exam', '#/stats', '#/quiz', '#/listen', '#/confuse', '#/conjugate', '#/numbers']) expect(isIdlePath(h), h).toBe(true);
+    for (const h of ['#/lesson/n5-w-1', '#/study', '#/sets/quiz/n5/T/time/1', '#/exam/n5', '#/review', '#/listen/n5-1', '#/speak-test/n5-s1', '#/role/n5-d1/0', '#/mistakes/particle/1', '#/write/a', '#/add', '#/settings', '#/reading/n5-1'])
       expect(isIdlePath(h), h).toBe(false);
   });
 
@@ -233,7 +241,7 @@ describe('dùng khi không có mạng', () => {
 
 describe('dữ liệu đã dựng', () => {
   it('đủ số lượng, mọi mục có nghĩa và câu dịch tiếng Việt', async () => {
-    const counts = { n5: [689, 84, 135], n4: [630, 169, 152], n3: [1659, 387, 186], n2: [1778, 398, 213], n1: [3070, 1345, 220] } as const;
+    const counts = { n5: [724, 84, 135], n4: [675, 169, 152], n3: [1689, 387, 186], n2: [1792, 398, 213], n1: [3078, 1345, 220] } as const;
     const topics = new Set<string>(TOPICS.map(([k]) => k));
     const grammarIds: string[] = [];
     for (const lv of LEVELS) {
@@ -253,17 +261,19 @@ describe('dữ liệu đã dựng', () => {
 
   it('bài đọc và hội thoại: đủ số lượng, câu hỏi hợp lệ', async () => {
     const index = await loadReadingIndex();
-    expect(index).toHaveLength(360);
+    expect(index).toHaveLength(386);
     const all: { id: string; questions: { options: string[]; answer: number }[] }[] = [];
     for (const lv of LEVELS) {
       const list = await loadReadings(lv);
-      expect(list).toHaveLength(72);
+      expect(list.filter((x) => !x.k)).toHaveLength(72);
+      expect(list.filter((x) => x.k === 'info').length).toBeGreaterThanOrEqual(2);
+      expect(list.filter((x) => x.k === 'long').length).toBeGreaterThanOrEqual(2);
       for (const x of list) expect(x.tokens.map((t) => t.s).join('')).toBe(x.text);
       all.push(...list);
     }
     expect(all.map((x) => x.id).sort()).toEqual(index.map((x) => x.id).sort());
     const talks = await loadDialogues();
-    expect(talks).toHaveLength(72);
+    expect(talks).toHaveLength(80);
     for (const d of talks) for (const l of d.lines) expect(parseFurigana(l.f).map((x) => x.text).join('')).toBe(l.ja);
     all.push(...talks);
     for (const x of all)
@@ -275,6 +285,10 @@ describe('dữ liệu đã dựng', () => {
     const pos = [0, 0, 0, 0];
     for (const x of all) for (const q of x.questions) pos[q.answer]++;
     expect(Math.max(...pos)).toBeLessThan(2 * Math.min(...pos));
+    // Không đoán được đáp án nhờ độ dài: hiếm khi đáp án đúng dài hơn hẳn các lựa chọn khác.
+    const qs = all.flatMap((x) => x.questions);
+    const longest = qs.filter((q) => q.options[q.answer].length > 1.35 * Math.max(...q.options.filter((_, k) => k !== q.answer).map((o) => o.length)));
+    expect(longest.length / qs.length).toBeLessThan(0.1);
   });
 
   it('đọc số kèm từ đếm', () => {
@@ -310,11 +324,11 @@ describe('trọng âm', () => {
 
 describe('thi thử', () => {
   it('sinh đề mọi cấp, đáp án hợp lệ; đề đầy đủ dài hơn đề ngắn', async () => {
-    const talks = await loadDialogues();
+    const [talks, bank] = [await loadDialogues(), await loadExamBank()];
     for (const lv of LEVELS) {
       const [data, readings] = [await loadLevel(lv), await loadReadings(lv)];
       const sizes = (['short', 'full'] as const).map((size) => {
-        const exam = generateExam(lv, data, readings, talks, size);
+        const exam = generateExam(lv, data, readings, talks, bank[lv], size);
         for (const q of exam.questions) {
           expect(q.options[q.answer]).toBeTruthy();
           expect(new Set(q.options).size).toBe(q.options.length);
@@ -325,6 +339,34 @@ describe('thi thử', () => {
       expect(sizes[0]).toBeGreaterThan(20);
       expect(sizes[1]).toBeGreaterThan(sizes[0]);
     }
+  });
+});
+
+describe('chia từ và số đếm', () => {
+  it('mỗi bài đủ 10 câu, đáp án đúng và không trùng lựa chọn', async () => {
+    const vocab = [...(await loadLevel('n5')).vocab, ...(await loadLevel('n4')).vocab];
+    for (let k = 0; k < 20; k++) {
+      const all = [...CONJ_LESSONS.map((l) => [l.id, conjQuestions(l, vocab)] as const), ...NUM_TOPICS.map((t) => [t.id, numQuestions(t)] as const)];
+      for (const [id, qs] of all) {
+        expect(qs.length, id).toBe(10);
+        for (const q of qs) {
+          expect(q.options.length, `${id} ${q.right}`).toBe(id === 'nhom' ? 3 : 4);
+          expect(new Set(q.options).size, `${id} ${q.options}`).toBe(q.options.length);
+          expect(q.options[q.answer]).toBeTruthy();
+        }
+      }
+    }
+  });
+  it('đọc số, giờ, ngày', () => {
+    expect([300, 1600, 3800, 10000, 25000, 12000000].map(readNumber)).toEqual(['さんびゃく', 'せんろっぴゃく', 'さんぜんはっぴゃく', 'いちまん', 'にまんごせん', 'せんにひゃくまん']);
+    expect(readYen(1004)).toBe('せんよえん');
+    expect([readTime(4, 0), readTime(9, 30), readTime(7, 14)]).toEqual(['よじ', 'くじさんじゅっぷん', 'しちじじゅうよんぷん']);
+    expect([readDate(4, 20), readDate(9, 14), readDate(12, 19)]).toEqual(['しがつはつか', 'くがつじゅうよっか', 'じゅうにがつじゅうくにち']);
+  });
+  it('không đưa cách đọc đúng làm lựa chọn sai', () => {
+    expect(wrongReadings(C['本'], 2)).toEqual(expect.arrayContaining(['さんほん', 'さんぽん']));
+    expect(wrongReadings(C['時'], 3)).toEqual(expect.arrayContaining(['よんじ', 'しじ']));
+    for (const [c, i, x] of [['階', 2, 'さんかい'], ['階', 7, 'はちかい'], ['人', 6, 'ななにん'], ['時間', 6, 'ななじかん'], ['年', 6, 'しちねん']] as const) expect(wrongReadings(C[c], i)).not.toContain(x);
   });
 });
 
@@ -382,7 +424,7 @@ describe('lộ trình', () => {
   it('cấp N5: đủ từ, kanji, ngữ pháp, bài đọc; bài từ vựng đứng đầu', async () => {
     const p = await levelPath('n5');
     const words = p.flatMap((x) => (x.kind === 'vocab' ? x.words : []));
-    expect(words).toHaveLength(689);
+    expect(words).toHaveLength(724);
     expect(p.filter((x) => x.kind === 'kanji').flatMap((x) => (x.kind === 'kanji' ? x.kanji : []))).toHaveLength(84);
     expect(p.filter((x) => x.kind === 'grammar')).toHaveLength(135);
     expect(p.filter((x) => x.kind === 'reading').length).toBeGreaterThan(20);
@@ -479,6 +521,7 @@ describe('sao lưu', () => {
     await db.lessons.put({ id: 'n5-v1', completedAt: 1, bestScore: 80 });
     await db.flags.put({ id: 'g:n5:x', at: 1 });
     await db.custom.add({ w: '寿司', r: 'すし', meaning: 'sushi', note: '', at: 1 });
+    await saveScore('quiz:n5-Ttime-1', 80, db);
     const backup = await exportBackup(db, DEFAULT_SETTINGS);
     const other = createDb(`test-restore-${n++}`);
     await recordAnswer(kanaItem(KATAKANA[0]), true, now, other);
@@ -491,6 +534,8 @@ describe('sao lưu', () => {
     expect(again.lessons).toEqual(backup.lessons);
     expect(again.flags).toEqual(backup.flags);
     expect(again.custom).toEqual(backup.custom);
+    expect(again.scores).toEqual(backup.scores);
+    expect(again.scores!.length).toBeGreaterThan(0);
     expect((await other.cards.get('kana:h-a'))!.fsrs.due).toBeInstanceOf(Date);
   });
 
@@ -571,5 +616,146 @@ describe('khung trang chủ và lộ trình', () => {
       expect([...h.char].length, p.id).toBe(p.kind === 'kana' ? [...p.items[0].char].length : 1); // âm ghép như きゃ chiếm hai ô
       for (const text of [h.where, h.title, h.sub, r.title, r.sub]) expect(text?.trim(), p.id).toBeTruthy();
     }
+  });
+});
+
+describe('bài luyện cố định', () => {
+  it('giữ điểm cao nhất và ngày đạt lần đầu', async () => {
+    await saveScore('x', 40, db, 1);
+    await saveScore('x', 90, db, 2);
+    await saveScore('x', 50, db, 3);
+    expect(await db.scores.get('x')).toEqual({ id: 'x', best: 90, at: 2, n: 3 });
+  });
+
+  it('chia bài đều và gợi ý bài nên làm tiếp', () => {
+    const sets = splitSets(Array.from({ length: 47 }, (_, i) => i));
+    expect(sets.map((x) => x.length)).toEqual([9, 9, 10, 9, 10]);
+    expect(sets.flat()).toHaveLength(47);
+    expect(nextSet([PASS, 30, -1])).toBe(2);
+    expect(nextSet([90, 75, 100])).toBe(2);
+  });
+
+  it('bài đạt được cộng XP một lần', () => {
+    const row = (best: number, at: number) => ({ id: `${best}${at}`, best, at, n: 5 });
+    expect(xpOf([], [], [], [row(80, 1), row(69, 2)]).total).toBe(10);
+  });
+
+  it('ghép câu: đổi chỗ cụm có trợ từ vẫn đúng, đổi trợ từ thì sai', () => {
+    const t = ['公園', 'で', '友達', 'と', '遊びました'];
+    expect(sameOrder(t, t)).toBe('exact');
+    const swapped = ['友達', 'と', '公園', 'で', '遊びました'];
+    expect(sameOrder(t, swapped, true)).toBe('free');
+    expect(sameOrder(t, swapped, false)).toBe(false);
+    expect(sameOrder(t, ['友達', 'で', '公園', 'と', '遊びました'], true)).toBe(false);
+    expect(sameOrder(t, ['遊びました', '公園', 'で', '友達', 'と'], true)).toBe(false);
+  });
+
+  it('nghe chép chấm cả khi viết toàn kana', () => {
+    const target = { ja: '学生です。', kana: 'がくせいです。' };
+    expect(markDictation(target, '学生です').percent).toBe(100);
+    expect(markDictation(target, 'がくせいです').percent).toBe(100);
+    expect(markDictation(target, 'がくせです').percent).toBeLessThan(100);
+  });
+});
+
+describe('nội dung luyện thêm', () => {
+  it('các ô chữ ghép lại đúng câu gốc', async () => {
+    for (const lv of LEVELS) for (const g of (await loadLevel(lv)).grammar) for (const e of g.ex) {
+      const { tokens, tail } = tilesOf(e);
+      expect(tokens.join('') + tail).toBe(e.ja);
+    }
+  });
+
+  it('từ dễ nhầm: câu có một chỗ trống, đáp án khác các phương án sai', async () => {
+    const all = await loadConfuse();
+    expect(new Set(all.map((g) => g.id)).size).toBe(all.length);
+    for (const lv of LEVELS) expect(all.filter((g) => g.level === lv).length, lv).toBeGreaterThan(5);
+    for (const g of all) {
+      expect(g.items.length, g.id).toBeGreaterThan(1);
+      for (const q of g.qs) {
+        expect(q.q.split('___'), g.id).toHaveLength(2);
+        expect(q.no, g.id).not.toContain(q.a);
+        expect(stripFurigana(q.f), g.id).toBe(q.q.replace('___', q.a));
+        expect(q.no.length, g.id).toBeGreaterThan(0);
+        expect(JSON.stringify(q)).not.toMatch(/\{\{|\}\}\}/);
+      }
+      for (const link of g.g ?? []) {
+        const [lv, id] = link.split('/') as ['n5', string];
+        expect((await loadLevel(lv)).grammar.some((x) => x.id === id), link).toBe(true);
+      }
+    }
+  });
+
+  it('tìm chỗ sai: thay ô sai bằng phần sửa thì ra câu đúng', async () => {
+    for (const t of await loadMistakes())
+      for (const m of t.items) {
+        expect(m.t[m.i], m.ja).toBeTruthy();
+        expect(m.fix).not.toBe(m.t[m.i]);
+        expect(m.t.map((x, i) => (i === m.i ? m.fix : x)).join('') + m.tail).toBe(m.ja);
+        expect(stripFurigana(m.f)).toBe(m.ja);
+        expect(m.why.length).toBeGreaterThan(10);
+      }
+  });
+
+  it('bộ thủ: đủ 214 bộ, mọi kanji trỏ tới bộ có thật', async () => {
+    const [rads, parts] = await Promise.all([loadRadicals(), loadKanjiParts()]);
+    expect(rads.map((r) => r.n)).toEqual(Array.from({ length: 214 }, (_, i) => i + 1));
+    for (const r of rads) expect(r.hv && r.vi && r.ja.length, r.c).toBeTruthy();
+    for (const lv of LEVELS) for (const k of (await loadLevel(lv)).kanji) expect(parts.k[k.c]?.[0], k.c).toBeGreaterThan(0);
+  });
+
+  it('nghe đoạn: từ bỏ trống nằm đúng chỗ, có 4 lựa chọn khác nhau', async () => {
+    let made = 0;
+    for (const lv of LEVELS)
+      for (const r of await loadReadings(lv)) {
+        for (const q of gapsOf(r)) {
+          if (q.kind !== 'gap') continue;
+          made++;
+          expect(q.sentence.slice(q.at, q.at + q.word.length), r.id).toBe(q.word);
+          expect(q.options[q.answer]).toBe(q.word);
+          expect(new Set(q.options).size).toBe(4);
+          expect(stripFurigana(q.f), r.id).toBe(q.sentence);
+        }
+      }
+    expect(made).toBeGreaterThan(1000);
+  });
+
+  it('nhập vai: mỗi vai có lượt nói, đủ bối cảnh', async () => {
+    for (const d of await loadDialogues()) {
+      expect(d.scene.a && d.scene.b && d.scene.place, d.id).toBeTruthy();
+      expect(d.scene.say.length, d.id).toBeGreaterThan(1);
+      const [a, b] = [turnsOf(d, 0), turnsOf(d, 1)];
+      expect(a.length + b.length, d.id).toBe(d.lines.length);
+      expect(Math.min(a.length, b.length), d.id).toBeGreaterThan(1);
+    }
+  });
+
+  it('thi nói: mỗi cấp hai đề đủ bốn phần', async () => {
+    const all = await loadSpeakTests();
+    for (const lv of LEVELS) expect(all.filter((t) => t.level === lv)).toHaveLength(2);
+    for (const t of all) expect(Math.min(t.repeat.length, t.pictures.length, t.answers.length, t.retell.ja.length), t.id).toBeGreaterThan(1);
+  });
+
+  it('màu chủ đề: chủ đề nào cũng có màu, hai chương liền nhau không trùng màu', async () => {
+    const css = readFileSync('src/index.css', 'utf8');
+    for (const [code] of TOPICS) expect(css, code).toContain(`[data-hue='${TOPIC_HUE[code]}']`);
+    for (const lv of LEVELS) {
+      const order = (await loadLevel(lv)).vocab.map((w) => w.t ?? 'z').filter((t, i, a) => t !== a[i - 1]);
+      order.forEach((t, i) => i && expect(TOPIC_HUE[t], `${lv}: ${order[i - 1]} → ${t}`).not.toBe(TOPIC_HUE[order[i - 1]]));
+    }
+  });
+
+  it('trọng âm chính của mọi từ nằm trong số mora của cách đọc', async () => {
+    for (const lv of LEVELS) for (const w of (await loadLevel(lv)).vocab) if (w.p) expect(w.p[0], `${lv} ${w.w} ${w.r}`).toBeLessThanOrEqual(moras(w.r).length);
+  });
+
+  it('bài đọc nào cũng có thể loại', async () => {
+    expect((await loadReadingIndex()).every((r) => !!r.g)).toBe(true);
+  });
+
+  it('Tra cứu: mỗi nhóm nằm trong đúng một mục lớn', () => {
+    const ids = (k: 'vocab' | 'grammar') => SHELVES[k].map(([, x]) => x).join('').split('').sort();
+    expect(ids('vocab')).toEqual([...TOPIC_LABEL.keys()].sort());
+    expect(ids('grammar')).toEqual(GRAMMAR_GROUPS.map(([id]) => id as string).sort());
   });
 });

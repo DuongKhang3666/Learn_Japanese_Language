@@ -33,19 +33,3 @@ export function kanjiGroups(d: LevelData): Group<KanjiEntry>[] {
 }
 
 export const grammarGroups = (d: LevelData): Group<GrammarPoint>[] => collect(d.grammar, (g) => g.t, GRAMMAR_GROUPS.map((g) => [...g]));
-
-export type WordType = 'noun' | 'verb' | 'adj' | 'other';
-export const WORD_TYPES: [WordType, string][] = [
-  ['noun', 'Danh từ'],
-  ['verb', 'Động từ'],
-  ['adj', 'Tính từ'],
-  ['other', 'Từ khác'],
-];
-
-/** Loại từ theo nhãn của JMdict. Danh từ ghép する (勉強) tính là danh từ. */
-export function wordType(pos: string[]): WordType {
-  if (pos.some((p) => /^adj-(i|na|t|ix|nari)$/.test(p))) return 'adj';
-  if (pos.some((p) => /^v(1|5|k|z|s-)/.test(p))) return 'verb';
-  if (pos.some((p) => /^(n|pn|num|ctr)$/.test(p))) return 'noun';
-  return 'other';
-}

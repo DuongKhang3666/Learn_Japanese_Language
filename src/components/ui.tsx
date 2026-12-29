@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { speak } from '../lib/speech';
+import { plainSay } from '../lib/voice';
+import { TOPIC_CHAR, TOPIC_HUE } from '../data/topics';
 import { useCountUp } from '../lib/motion';
 import { Icon, type IconName } from './Icon';
 
@@ -30,6 +32,15 @@ export function SkillIcon({ icon, skill, className = 'h-11 w-11 rounded-[14px]' 
   return (
     <span className={`flex shrink-0 items-center justify-center ${SKILL_CLS[skill]} ${className}`}>
       <Icon name={icon} className="h-[22px] w-[22px]" />
+    </span>
+  );
+}
+
+/** Ô chữ đại diện của một chủ đề từ vựng, tô màu riêng của chủ đề đó. */
+export function TopicMark({ topic, char, className = 'h-11 w-11 rounded-[14px] text-2xl' }: { topic: string; char?: string; className?: string }) {
+  return (
+    <span lang="ja" aria-hidden data-hue={TOPIC_HUE[topic] ?? 'olive'} className={`flex shrink-0 items-center justify-center bg-tint-soft font-jp text-tint ${className}`}>
+      {char ?? TOPIC_CHAR[topic]}
     </span>
   );
 }
@@ -139,7 +150,7 @@ export function SpeakButton({ text, className = '', big = false, play }: { text:
           if (alive.current) setOn(false);
         });
       }}
-      aria-label={big ? 'Nghe lại' : `Nghe ${text}`}
+      aria-label={big ? 'Nghe lại' : `Nghe ${plainSay(text)}`}
       className={`tap relative inline-flex shrink-0 items-center justify-center rounded-full ${big ? 'h-28 w-28 bg-accent-soft' : 'h-11 w-11 bg-accent-soft'} text-accent ${className}`}
     >
       {on && <span aria-hidden className="ring-out absolute inset-0 rounded-full bg-accent-soft" />}

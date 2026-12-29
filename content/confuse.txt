@@ -1,0 +1,675 @@
+// Từ dễ nhầm, tự soạn. Không đổi mã nhóm đã có.
+// #mã|cấp|các từ|mẹo một dòng
+// = từ | giải thích        - câu | nghĩa        ? câu có ___ | từ đúng (/ sai / sai) | nghĩa        > n5/mã-ngữ-pháp …
+// Không ghi từ sai thì các từ còn lại của nhóm là phương án sai.
+#wa-ga|n5|は が|は nói tiếp về điều đã biết, が chỉ ra ai, cái gì
+= は | Nêu chủ đề đã biết rồi nói thêm về nó. Phần quan trọng nằm sau は.
+= が | Chỉ ra ai, cái gì, hoặc nêu thứ vừa thấy lần đầu. Từ để hỏi (誰, 何) luôn đi với が.
+- 私は学生です。 | Tôi là học sinh.
+- あ、雨が降っています。 | A, trời đang mưa.
+? 誰___来ましたか。 | が | Ai đã đến?
+? あそこに猫___います。 | が / は / を | Đằng kia có con mèo.
+? これは本です。この本___高いです。 | は / が / を | Đây là quyển sách. Quyển sách này đắt.
+> n5/wa n5/ga-subject n5/x5-wa-ga
+#ni-de|n5|に で|に là nơi có mặt, で là nơi làm việc gì
+= に | Nơi người, vật có mặt (いる, ある, 住む) hoặc điểm đến.
+= で | Nơi diễn ra hành động (食べる, 勉強する, 買う).
+- 図書館に本があります。 | Trong thư viện có sách.
+- 図書館で本を読みます。 | Tôi đọc sách ở thư viện.
+? 食堂___昼ご飯を食べます。 | で | Tôi ăn trưa ở nhà ăn.
+? 父は今、東京___います。 | に | Bố tôi bây giờ ở Tokyo.
+? 大阪___住んでいます。 | に | Tôi sống ở Osaka.
+? 公園___写真を撮りました。 | で | Tôi đã chụp ảnh ở công viên.
+> n5/ni-location n5/de-place
+#ni-wo-place|n5|に を|に là vào, tới; を là rời khỏi hoặc đi qua
+= に | Điểm tới: 電車に乗る, 部屋に入る.
+= を | Nơi rời khỏi hoặc đi qua: 電車を降りる, 部屋を出る, 橋を渡る.
+- 七時に家を出て、電車に乗ります。 | Tôi ra khỏi nhà lúc bảy giờ rồi lên tàu.
+? 次の駅で電車___降ります。 | を | Tôi xuống tàu ở ga sau.
+? 駅の前でバス___乗ります。 | に | Tôi lên xe buýt trước ga.
+? あの橋___渡ってください。 | を | Hãy đi qua cây cầu kia.
+> n5/x5-ni-verbs n5/x5-wo-leave n5/x5-wo-pass
+#aru-iru|n5|ある いる|いる cho người và con vật, ある cho đồ vật và cây cối
+= ある | Đồ vật, cây cối, sự kiện, thời gian.
+= いる | Người và con vật, những thứ tự di chuyển được.
+- 庭に犬がいます。木もあります。 | Trong vườn có con chó. Cũng có cây nữa.
+? 教室に学生が___。 | います / あります | Trong lớp có học sinh.
+? 机の上に鍵が___。 | あります / います | Trên bàn có chìa khoá.
+? 明日テストが___。 | あります / います | Ngày mai có bài kiểm tra.
+> n5/ga-aru-ga-iru
+#kara-node|n5|から ので|から nêu lý do thẳng, ので mềm và lịch sự hơn
+= から | Lý do theo ý người nói, hay dùng trước lời rủ, lời nhờ. Sau danh từ: だから, ですから.
+= ので | Lý do khách quan, giọng nhẹ, hợp khi xin lỗi hoặc xin phép. Sau danh từ và tính từ な: なので.
+- 暑いから、窓を開けて。 | Nóng quá, mở cửa sổ đi.
+- 熱があるので、休んでもいいですか。 | Vì tôi bị sốt nên tôi xin nghỉ được không ạ?
+? 明日は休みな___、家にいます。 | ので | Vì mai được nghỉ nên tôi ở nhà.
+? 今日は日曜日だ___、銀行は休みだ。 | から | Hôm nay chủ nhật nên ngân hàng nghỉ.
+> n5/kara-reason n4/node
+#suki-hoshii|n5|好き 欲しい したい|好き là thích, 欲しい là muốn có, したい là muốn làm
+= 好き | Thích nói chung. N + が好き.
+= 欲しい | Muốn có một vật. N + が欲しい.
+= したい | Muốn làm việc gì. V-ます bỏ ます + たい.
+- 新しい靴が欲しいです。 | Tôi muốn có đôi giày mới.
+- 日本へ旅行したいです。 | Tôi muốn đi du lịch Nhật.
+? 誕生日に時計が___です。 | 欲しい / したい / 行きたい | Sinh nhật tôi muốn có cái đồng hồ.
+? 明日は買い物を___です。 | したい / 欲しい / 好き | Ngày mai tôi muốn đi mua sắm.
+? 私は犬より猫の{方|ほう}が___です。 | 好き / したい / 見たい | Tôi thích mèo hơn chó.
+> n5/tai n5/ga-hoshii n5/ga-suki-ga-kirai
+#jouzu-tokui|n5|上手 得意|Khen người khác dùng 上手, nói về mình dùng 得意
+= 上手 | Giỏi, theo đánh giá của người ngoài. Tự nói mình 上手 nghe khoe khoang.
+= 得意 | Tự thấy mình giỏi và thích làm. Trái nghĩa là 苦手.
+- 田中さんは歌が上手ですね。 | Anh Tanaka hát hay nhỉ.
+- 私は料理が得意です。 | Tôi nấu ăn khá.
+? 「わあ、日本語が___ですね。」「いいえ、まだまだです。」 | 上手 / 苦手 / 下手 | "Ồ, bạn giỏi tiếng Nhật quá." "Không, còn kém lắm."
+? 数学は苦手ですが、英語は___です。 | 得意 / 下手 / 苦手 | Tôi kém toán nhưng khá tiếng Anh.
+> n5/ga-jouzu-ga-heta
+#mou-mada|n5|もう まだ|もう là đã, まだ là chưa hoặc vẫn còn
+= もう | もう + quá khứ: đã rồi. もう + ない: không còn nữa.
+= まだ | まだ + ていない: chưa. まだ + ている: vẫn đang.
+- 宿題はもう終わりました。 | Bài tập đã xong rồi.
+- 昼ご飯はまだ食べていません。 | Tôi chưa ăn trưa.
+? 「映画は___見ましたか。」「はい、見ました。」 | もう | "Bạn đã xem phim chưa?" "Rồi, tôi xem rồi."
+? 弟は___寝ています。起こしてください。 | まだ | Em trai vẫn đang ngủ. Hãy gọi nó dậy.
+? お金が___ありません。全部使いました。 | もう | Tôi hết tiền rồi. Tiêu hết cả.
+> n5/mou-ta n5/mada-te-inai n5/x5-mada-teiru n5/x5-mou-nai
+#kono-kore|n5|これ この ここ|これ đứng một mình, この đứng trước danh từ, ここ là nơi chốn
+= これ | Cái này. Đứng một mình như danh từ.
+= この | Này. Phải có danh từ ngay sau.
+= ここ | Chỗ này.
+- これは私の本です。この本は面白いです。 | Đây là sách của tôi. Quyển sách này hay.
+? ___傘は誰のですか。 | この | Cái ô này của ai?
+? ___はいくらですか。 | これ / この / この本 | Cái này bao nhiêu tiền?
+? ___で待っていてください。 | ここ / この / これ | Xin hãy đợi ở đây.
+> n5/kore-sore-are-dore n5/kono-sono-ano-dono n5/koko-soko-asoko-doko
+#sore-are|n5|それ あれ|それ ở gần người nghe, あれ ở xa cả hai
+= それ | Vật ở gần người nghe, hoặc điều người nghe vừa nói.
+= あれ | Vật ở xa cả hai, hoặc điều cả hai cùng biết.
+- 「それは何ですか。」「これは辞書です。」 | "Cái đó là gì vậy?" "Đây là từ điển."
+? 「___は何ですか。」「これはベトナムのお茶です。」 | それ | "Cái đó là gì?" "Đây là trà Việt Nam."
+? ずっと向こうの山を見てください。___は富士山です。 | あれ | Hãy nhìn ngọn núi tít đằng kia. Đó là núi Phú Sĩ.
+> n5/kore-sore-are-dore
+#akeru-aku|n5|開ける 開く|開ける là người mở, 開く là tự mở
+= 開ける | Ai đó mở vật gì. Có を.
+= 開く | Vật tự mở. Vật đi với が.
+- 窓を開けます。 | Tôi mở cửa sổ.
+- ドアが開きました。 | Cửa mở ra rồi.
+? 暑いですね。窓を___ましょう。 | 開け / 開き | Nóng nhỉ. Mở cửa sổ đi.
+? この店は九時に___ます。 | 開き / 開け | Cửa hàng này mở cửa lúc chín giờ.
+> n4/x4-jidoushi
+#kiru-haku|n5|着る 履く かぶる|着る từ vai xuống, 履く từ chân lên, かぶる trên đầu
+= 着る | Áo, váy liền, kimono.
+= 履く | Quần, váy, tất, giày.
+= かぶる | Mũ.
+- 帽子をかぶって、コートを着ます。 | Tôi đội mũ rồi mặc áo khoác.
+? 赤いシャツを___います。 | 着て / 履いて / かぶって | Tôi đang mặc áo sơ mi đỏ.
+? 新しい靴を___出かけました。 | 履いて / 着て / かぶって | Tôi đi giày mới ra ngoài.
+? 外は暑いから、帽子を___ください。 | かぶって / 着て / 履いて | Ngoài trời nóng nên hãy đội mũ vào.
+#kariru-kasu|n5|借りる 貸す 返す|借りる là mượn về, 貸す là cho mượn, 返す là trả lại
+= 借りる | Mượn của người khác. Người に 借りる.
+= 貸す | Cho người khác mượn. Người に 貸す.
+= 返す | Trả lại vật đã mượn.
+- 友達に本を借りました。 | Tôi mượn sách của bạn.
+- 妹に傘を貸しました。 | Tôi cho em gái mượn ô.
+? すみません、ペンを___ください。 | 貸して / 借りて / 返して | Xin lỗi, cho tôi mượn cây bút.
+? 図書館で本を三冊___ました。 | 借り / 貸し | Tôi mượn ba quyển sách ở thư viện.
+? 先週借りた本を図書館に___ました。 | 返し / 貸し / 借り | Tôi đã trả thư viện quyển sách mượn tuần trước.
+#shiru-wakaru|n5|知る 分かる|知る là biết thông tin, 分かる là hiểu
+= 知る | Có thông tin. "Tôi biết" là 知っています, "không biết" là 知りません.
+= 分かる | Hiểu nội dung, nhận ra. Đi với が.
+- あの人を知っていますか。 | Bạn có biết người kia không?
+- 日本語が少し分かります。 | Tôi hiểu một chút tiếng Nhật.
+? この漢字の意味が___ません。 | 分かり / 知り合い / 知って | Tôi không hiểu nghĩa chữ Hán này.
+? 田中さんの電話番号を___いますか。 | 知って / 分かり / 知り | Bạn có biết số điện thoại của anh Tanaka không?
+> n5/x5-wakaru
+#iku-kuru|n5|行く 来る 帰る|Rời chỗ người nói là 行く, tới chỗ người nói là 来る
+= 行く | Đi từ chỗ người nói tới nơi khác.
+= 来る | Tới chỗ người nói đang ở.
+= 帰る | Về nhà, về nước, về nơi mình thuộc về.
+- 明日、私の家に来てください。 | Ngày mai mời bạn đến nhà tôi.
+? 「早く来て。」「はい、今___ます。」 | 行き / 来 | "Đến nhanh lên." "Vâng, tôi đến ngay."
+? 仕事が終わって、六時に家へ___ました。 | 帰り / 行き | Xong việc, sáu giờ tôi về nhà.
+#nan-nani|n5|なん なに|なん trước です, の, で, từ đếm; なに trước が, を, も
+= なん | 何 đọc なん trước d, t, n và từ đếm: 何ですか, 何の本, 何時, 何人.
+= なに | 何 đọc なに trước が, を, も và khi đứng một mình: 何が, 何を.
+- それは{何|なん}ですか。 | Cái đó là gì?
+? お名前は___ですか。 | なん | Tên bạn là gì?
+? 朝ご飯に___を食べましたか。 | なに | Bữa sáng bạn đã ăn gì?
+> n5/x5-nani n5/x5-nan-counter
+#goro-gurai|n5|ごろ ぐらい|ごろ cho thời điểm, ぐらい cho số lượng, độ dài
+= ごろ | Khoảng một thời điểm: 七時ごろ.
+= ぐらい | Khoảng một lượng: 二時間ぐらい, 百人ぐらい.
+- 十時ごろ寝ます。八時間ぐらい寝ます。 | Tôi ngủ lúc khoảng mười giờ. Ngủ khoảng tám tiếng.
+? 駅まで歩いて十分___かかります。 | ぐらい | Đi bộ đến ga mất khoảng mười phút.
+? 七月___、とても暑くなります。 | ごろ | Khoảng tháng bảy trời rất nóng.
+> n5/goro n5/kurai-gurai
+#mae-ato|n5|前に 後で てから|Trước 前に là thể từ điển, trước 後で là thể た
+= 前に | Trước khi. V-る + 前に, N + の前に.
+= 後で | Sau khi. V-た + 後で, N + の後で.
+= てから | Làm xong việc này rồi mới làm việc kia. V-て + から.
+- 寝る前に、歯を磨きます。 | Trước khi ngủ tôi đánh răng.
+- 食べた後で、薬を飲みます。 | Sau khi ăn tôi uống thuốc.
+? 泳ぐ___、体操をします。 | 前に / 後で / から | Trước khi bơi tôi khởi động.
+? 授業が終わった___、友達と話しました。 | 後で / 前に / てから | Sau khi tan học tôi nói chuyện với bạn.
+> n5/mae-ni n5/ato-de n5/te-kara
+#isu-counter|n5|枚 本 冊 個|Mỏng là 枚, dài là 本, sách là 冊, nhỏ gọn là 個
+= 枚 | Vật mỏng, phẳng: giấy, áo sơ mi, đĩa, vé.
+= 本 | Vật dài: bút, ô, chai, cây.
+= 冊 | Sách, vở, tạp chí.
+= 個 | Vật nhỏ, tròn hoặc thành cục: táo, trứng, bánh.
+- 切符を二枚買いました。 | Tôi mua hai vé.
+? 鉛筆を三___ください。 | 本 | Cho tôi ba cây bút chì.
+? 図書館で本を二___借りました。 | 冊 | Tôi mượn hai quyển sách ở thư viện.
+? 紙が一___あります。 | 枚 | Có một tờ giấy.
+> n5/x5-josuushi n5/x5-tsu
+#samui-tsumetai|n5|寒い 冷たい|寒い cho thời tiết, 冷たい cho vật chạm vào
+= 寒い | Lạnh cả người vì không khí, thời tiết.
+= 冷たい | Lạnh khi chạm hoặc uống. Cũng chỉ người lạnh lùng.
+- 今朝はとても寒いです。 | Sáng nay rất lạnh.
+? 冬は___ですから、コートを着ます。 | 寒い | Mùa đông lạnh nên tôi mặc áo khoác.
+? ___水を一杯ください。 | 冷たい | Cho tôi một cốc nước lạnh.
+#atsui|n5|暑い 熱い 厚い|Trời nóng là 暑い, vật nóng là 熱い, dày là 厚い
+= 暑い | Thời tiết nóng.
+= 熱い | Vật nóng: trà, nồi, nước.
+= 厚い | Dày: sách, áo, tường.
+- 熱いお茶を飲みます。 | Tôi uống trà nóng.
+? 今年の夏は去年より___です。 | 暑い / 熱い / 厚い | Mùa hè năm nay nóng hơn năm ngoái.
+? この辞書はとても___です。 | 厚い / 熱い / 暑い | Quyển từ điển này rất dày.
+? ___スープを飲んで、舌が痛いです。 | 熱い / 暑い / 厚い | Uống canh nóng nên lưỡi đau.
+#narau-manabu|n5|勉強する 習う|勉強する tự học cũng được, 習う là có người dạy
+= 勉強する | Học bài, học môn học, tự học hoặc ở trường.
+= 習う | Học một kỹ năng từ người dạy. Thầy に 習う.
+- 毎晩二時間勉強します。 | Mỗi tối tôi học hai tiếng.
+? 母に料理を___ました。 | 習い / 勉強し | Tôi học nấu ăn từ mẹ.
+? 明日テストだから、一人で___ます。 | 勉強し / 習い | Mai kiểm tra nên tôi học một mình.
+#kikoeru|n4|聞こえる 聞ける 聞く|聞こえる là tiếng tự lọt vào tai, 聞ける là có điều kiện để nghe
+= 聞く | Nghe có chủ ý, hoặc hỏi.
+= 聞こえる | Âm thanh tự đến tai. Đi với が.
+= 聞ける | Có khả năng, có dịp để nghe.
+- 隣の部屋からピアノの音が聞こえます。 | Nghe thấy tiếng đàn piano từ phòng bên.
+? 風の音が___ます。 | 聞こえ / 聞き | Nghe thấy tiếng gió.
+? このアプリで日本のラジオが___ます。 | 聞け / 聞き | Với ứng dụng này có thể nghe đài Nhật.
+> n4/x4-mieru
+#mieru|n4|見える 見られる 見る|見える là tự lọt vào mắt, 見られる là có dịp xem
+= 見る | Nhìn, xem có chủ ý.
+= 見える | Tự lọt vào tầm mắt. Đi với が.
+= 見られる | Có cơ hội, điều kiện để xem.
+- 窓から海が見えます。 | Từ cửa sổ nhìn thấy biển.
+? 晴れた日は、ここから富士山が___。 | 見えます / 見ます | Ngày nắng, từ đây nhìn thấy núi Phú Sĩ.
+? 動物園へ行けば、パンダが___。 | 見られます / 見ます | Đến sở thú thì xem được gấu trúc.
+> n4/x4-mieru
+#ageru-kureru|n4|あげる くれる もらう|Cho ra ngoài là あげる, cho về phía tôi là くれる, nhận là もらう
+= あげる | Tôi hoặc ai đó cho người khác.
+= くれる | Người khác cho tôi hoặc người nhà tôi.
+= もらう | Người nhận là chủ ngữ. Người cho đi với に hoặc から.
+- 友達が私に本をくれました。 | Bạn cho tôi quyển sách.
+? 父が私に時計を___。 | くれました | Bố cho tôi cái đồng hồ.
+? 私は母に花を___。 | あげました / くれました / くださいました | Tôi tặng mẹ hoa.
+? 私は先輩から古い教科書を___。 | もらいました / くれました / あげました | Tôi nhận sách giáo khoa cũ từ anh khoá trên.
+> n4/ageru-kureru-morau n4/te-ageru n4/te-kureru n4/te-morau
+#teiru-tearu|n4|ている てある ておく|ている là đang ở trạng thái, てある là ai đó đã làm sẵn, ておく là làm sẵn
+= ている | Tự động từ + ている: trạng thái, không nói ai làm. 電気がついている.
+= てある | Tha động từ + てある: có người cố ý làm và để đó. 電気がつけてある.
+= ておく | Làm trước để chuẩn bị.
+- 壁に地図が貼ってあります。 | Trên tường có dán bản đồ.
+? あ、財布が落ち___。 | ています / てあります / ておきます | A, có cái ví rơi kìa.
+? 冷蔵庫に飲み物が入れ___。どうぞ飲んでください。 | てあります / ています / ておきます | Đồ uống đã để sẵn trong tủ lạnh. Mời bạn uống.
+? 客が来る前に、部屋を掃除し___。 | ておきます / てあります | Trước khi khách đến, tôi dọn phòng sẵn.
+> n4/te-aru n4/te-oku n4/x4-te-iru-state
+#tara-ba-to|n4|たら ば と なら|と là luôn luôn, たら là khi xong, ば là điều kiện, なら là theo điều vừa nghe
+= と | Hễ thì, kết quả tự nhiên. Vế sau không được là lời nhờ, ý muốn.
+= たら | Nếu, sau khi. Dùng rộng nhất, vế sau tự do.
+= ば | Chỉ cần điều kiện đó thì có kết quả tốt.
+= なら | Theo điều người kia vừa nói, đưa lời khuyên.
+- 春になると、桜が咲きます。 | Hễ đến xuân là hoa anh đào nở.
+- 駅に着いたら、電話してください。 | Khi đến ga thì gọi cho tôi nhé.
+? 「京都へ行きたいんです。」「京都へ行く___、春がいいですよ。」 | なら / と / ば | "Tôi muốn đi Kyoto." "Nếu đi Kyoto thì mùa xuân đẹp đấy."
+? このボタンを押す___、お茶が出ます。 | と / たら / ば | Hễ bấm nút này thì trà chảy ra.
+? 家に帰っ___、すぐ電話してください。 | たら / と / ば | Về đến nhà thì gọi điện ngay nhé.
+> n4/to n4/tara n4/ba n4/nara
+#sou-you-rashii|n4|そうだ ようだ らしい|Nhìn là đoán: V-ます + そう. Nghe kể: thể thường + そうだ. Suy từ dấu hiệu: ようだ
+= そうだ | V-ます bỏ ます, bỏ い + そうだ: nhìn vẻ ngoài đoán. Thể thường + そうだ: nghe nói lại.
+= ようだ | Tự suy ra từ điều mình cảm thấy, quan sát.
+= らしい | Đoán theo điều nghe, đọc được. N + らしい còn là "đúng chất N".
+- このケーキ、おいしそうですね。 | Cái bánh này trông ngon nhỉ.
+- 天気予報によると、明日は雨だそうです。 | Theo dự báo thời tiết, ngày mai mưa.
+? わあ、このりんごは甘___ですね。 | そう / らしい / いよう | Ồ, quả táo này trông ngọt nhỉ.
+? ニュースによると、昨日大きな地震があった___です。 | そう / ようにする / つもり | Theo tin tức, hôm qua có động đất lớn.
+? 誰もいない___ですね。電気が消えています。 | よう / 予定 / つもり | Có vẻ không có ai. Đèn tắt cả.
+> n4/sou-da-appearance n4/sou-da-hearsay n4/you-da n4/rashii
+#tameni-youni|n4|ために ように|ために với việc mình chủ động làm, ように với kết quả mong đạt được
+= ために | Mục đích do ý chí mình: V-る (việc làm được) + ために. N + のために.
+= ように | Mong tới được trạng thái: đi với thể khả năng, ない, tự động từ.
+- 留学するために、お金を貯めています。 | Tôi để dành tiền để đi du học.
+- 忘れないように、メモします。 | Tôi ghi lại để khỏi quên.
+? 家を買う___、働いています。 | ために | Tôi làm việc để mua nhà.
+? 日本語が話せる___、毎日練習しています。 | ように | Tôi luyện mỗi ngày để nói được tiếng Nhật.
+? 風邪をひかない___、手を洗います。 | ように | Tôi rửa tay để không bị cảm.
+> n4/tame-ni n4/you-ni
+#koto-ni|n4|ことにする ことになる|する là tôi quyết, なる là việc được quyết định
+= ことにする | Chính mình quyết định.
+= ことになる | Người khác hoặc hoàn cảnh quyết định, hoặc nói giảm cho khiêm tốn.
+- たばこをやめることにしました。 | Tôi đã quyết định bỏ thuốc.
+? 健康のために、毎朝走ることに___。 | しました / なりました | Vì sức khoẻ, tôi quyết định chạy mỗi sáng.
+? 会社の都合で、大阪へ転勤することに___。 | なりました / しました | Do việc công ty, tôi được chuyển đến Osaka.
+> n4/koto-ni-suru n4/koto-ni-naru
+#aida-aidani|n4|間 間に|間 là suốt khoảng đó, 間に là một lúc trong khoảng đó
+= 間 | Suốt cả khoảng thời gian. Vế sau kéo dài: ずっと, ている.
+= 間に | Tại một lúc trong khoảng đó. Vế sau là việc xảy ra một lần.
+- 夏休みの間、ずっと国にいました。 | Suốt kỳ nghỉ hè tôi ở quê.
+? 留守の___、泥棒が入りました。 | 間に / 間 | Trong lúc vắng nhà, trộm đã vào.
+? 母が料理をしている___、私はずっと本を読んでいました。 | 間 / 間に | Suốt lúc mẹ nấu ăn, tôi đọc sách.
+> n4/aida-aida-ni
+#made-madeni|n4|まで までに|まで là kéo dài tới, までに là hạn chót
+= まで | Hành động kéo dài tới lúc đó.
+= までに | Làm xong trước hạn đó. Hành động xảy ra một lần.
+- 五時まで働きます。 | Tôi làm việc đến năm giờ.
+? レポートは金曜日___出してください。 | までに | Hãy nộp báo cáo trước hạn thứ sáu.
+? 昨日は夜十二時___起きていました。 | まで | Hôm qua tôi thức đến mười hai giờ đêm.
+> n4/made-ni n5/made
+#shika-dake|n4|しか だけ|しか luôn đi với ない, tỏ ý ít; だけ chỉ nói con số
+= しか | Chỉ có, ít hơn mong muốn. Vị ngữ phải phủ định.
+= だけ | Chỉ, đúng chừng đó. Vị ngữ khẳng định.
+- 千円しかありません。 | Tôi chỉ có một nghìn yên.
+? 朝はパン___食べませんでした。 | しか / だけを | Buổi sáng tôi chỉ ăn mỗi bánh mì.
+? 一つ___ください。 | だけ / しか | Cho tôi một cái thôi.
+> n4/shika-nai n5/dake
+#bakari-tokoro|n4|たばかり たところ|たところ là vừa mới xong tức thì, たばかり là mới đây theo cảm giác
+= たところ | Vừa xong ngay lúc này.
+= たばかり | Mới làm, theo cảm giác người nói, có thể đã vài tháng.
+- 今、家に着いたところです。 | Tôi vừa về đến nhà.
+? 去年結婚し___なのに、もう別れました。 | たばかり / たところ | Mới cưới năm ngoái mà đã chia tay.
+? 「もしもし、今いい？」「うん、ちょうど仕事が終わっ___だよ。」 | たところ / ている | "Alo, nói chuyện được không?" "Ừ, tớ vừa xong việc đấy."
+> n4/ta-bakari n4/x4-ta-tokoro
+#kawaru-naru|n4|直す 治す 直る|Đồ vật, lỗi sai là 直す; bệnh là 治す
+= 直す | Sửa đồ hỏng, sửa lỗi.
+= 治す | Chữa bệnh, vết thương.
+= 直る | Tự động từ của 直す: được sửa xong, khỏi hỏng.
+- 壊れた時計を直しました。 | Tôi đã sửa cái đồng hồ hỏng.
+? 早く風邪を___てください。 | 治し / 直し / 直り | Mong bạn mau khỏi cảm.
+? 先生が作文の間違いを___てくれました。 | 直し / 治し / 直り | Thầy đã sửa lỗi trong bài văn cho tôi.
+#wasureru-nakusu|n4|忘れる 無くす 落とす|忘れる là quên, 無くす là mất hẳn, 落とす là đánh rơi
+= 忘れる | Quên, để quên ở đâu đó. Nơi に 忘れる.
+= 無くす | Làm mất, tìm không ra.
+= 落とす | Đánh rơi.
+- 電車に傘を忘れました。 | Tôi để quên ô trên tàu.
+? 皿を床に___、割ってしまいました。 | 落として / 忘れて / 無くして | Tôi làm rơi đĩa xuống sàn, vỡ mất rồi.
+? 鍵を___、どこを探してもありません。 | 無くして / 覚えて / 直して | Tôi làm mất chìa khoá, tìm đâu cũng không thấy.
+? 宿題を家に___しまいました。 | 忘れて / 無くして / 落として | Tôi để quên bài tập ở nhà mất rồi.
+#omou-kangaeru|n4|思う 考える|思う là cảm thấy, 考える là suy nghĩ kỹ
+= 思う | Cảm nhận, ý kiến nảy ra. Câu + と思う.
+= 考える | Dùng đầu óc phân tích, tính toán.
+- 明日は晴れると思います。 | Tôi nghĩ ngày mai trời nắng.
+? 答えを出す前に、よく___ください。 | 考えて / 思って | Trước khi trả lời hãy suy nghĩ kỹ.
+? この映画は面白いと___。 | 思います / 考えます | Tôi thấy phim này hay.
+> n4/to-omou n4/you-to-omou
+#sodatsu|n4|育てる 育つ|育てる là nuôi, trồng; 育つ là tự lớn
+= 育てる | Nuôi, trồng. Có を.
+= 育つ | Lớn lên. Đi với が.
+- 庭で野菜を育てています。 | Tôi trồng rau trong vườn.
+? 祖母が私を___くれました。 | 育てて / 育って | Bà đã nuôi tôi lớn.
+? この花は寒い所でもよく___。 | 育ちます / 育てます | Hoa này lớn tốt cả ở nơi lạnh.
+> n4/x4-jidoushi
+#tomeru|n4|止まる 泊まる 止める|止まる là dừng, 泊まる là trọ lại, 止める là làm cho dừng
+= 止まる | Tự dừng lại. Đi với が.
+= 止める | Làm dừng, đỗ xe. Có を.
+= 泊まる | Ngủ lại qua đêm.
+- 電車が急に止まりました。 | Tàu đột ngột dừng lại.
+? 今夜は駅の近くのホテルに___。 | 泊まります / 止まります / 止めます | Tối nay tôi nghỉ ở khách sạn gần ga.
+? ここに車を___ください。 | 止めないで / 止まらないで / 泊まらないで | Xin đừng đỗ xe ở đây.
+#kyuu-suddenly|n4|きっと たぶん 必ず|Chắc chắn giảm dần: 必ず, きっと, たぶん
+= 必ず | Nhất định, luôn đúng. Dùng cho lời hứa, quy tắc.
+= きっと | Tin chắc theo cảm nhận.
+= たぶん | Có lẽ, thường đi với でしょう, と思う.
+- 薬は必ず食事の後に飲んでください。 | Thuốc nhất định phải uống sau bữa ăn.
+? 約束の時間は___守ってください。 | 必ず / たぶん / もし | Hãy nhất định đúng giờ hẹn.
+? はっきりわかりませんが、___彼は来ないでしょう。 | たぶん / 必ず / ぜひ | Tôi không rõ, nhưng có lẽ anh ấy không đến.
+> n4/x4-kitto
+#zehi-kitto|n4|ぜひ 必ず|ぜひ là mong muốn, lời mời; 必ず là chắc chắn
+= ぜひ | Đi với たい, ください: rất mong, nhất định mời.
+= 必ず | Không có ngoại lệ, phải làm.
+- ぜひ遊びに来てください。 | Nhất định đến chơi nhé.
+? 日本へ来たら、___私の町にも来てください。待っています。 | ぜひ / たぶん / なかなか | Sang Nhật thì nhất định ghé thị trấn của tôi nhé. Tôi đợi.
+? 人は___死にます。 | 必ず / ぜひ | Con người ai rồi cũng chết.
+#yatto|n4|やっと とうとう|やっと là vui vì cuối cùng cũng được, とうとう dùng cả cho kết quả xấu
+= やっと | Mong đợi, vất vả rồi mới được. Kết quả tốt.
+= とうとう | Sau một thời gian dài, cuối cùng xảy ra. Tốt hay xấu đều được.
+- やっと宿題が終わりました。 | Cuối cùng cũng xong bài tập.
+? 一時間待って、___バスが来ました。よかった。 | やっと / もうすぐ | Đợi một tiếng, cuối cùng xe buýt cũng đến. May quá.
+? 長く飼っていた犬が、___死んでしまいました。 | とうとう / やっと | Con chó nuôi đã lâu cuối cùng cũng chết.
+> n4/x4-yatto
+#te-iku-kuru|n4|ていく てくる|てくる là tới nay hoặc về phía mình, ていく là từ nay hoặc ra xa
+= てくる | Thay đổi từ trước tới nay; đi rồi quay lại.
+= ていく | Thay đổi từ nay về sau; rời khỏi đây.
+- 最近、寒くなってきました。 | Dạo này trời lạnh dần lên.
+? これからも日本語を勉強し___つもりです。 | ていく / てくる | Từ nay tôi vẫn định tiếp tục học tiếng Nhật.
+? ちょっと飲み物を買っ___ね。ここで待っていて。 | てくる / てしまう | Tớ đi mua đồ uống một chút rồi về. Đợi ở đây nhé.
+> n4/te-iku n4/te-kuru
+#noni-kedo|n4|のに けど|のに chứa sự bất ngờ, tiếc, trách; けど chỉ nối hai ý trái nhau
+= のに | Trái với mong đợi. Vế sau không được là lời nhờ, ý định.
+= けど | Nhưng, trung tính. Vế sau tự do.
+- 薬を飲んだのに、治りません。 | Đã uống thuốc mà không khỏi.
+? 日曜日な___、仕事に行かなければならない。 | のに / けど | Chủ nhật mà vẫn phải đi làm.
+? 高い___、買いましょう。 | けど / のに | Đắt nhưng mình mua đi.
+> n4/noni-although n4/kedo-keredomo
+#kowareru|n4|壊れる 割れる 折れる 破れる|Máy móc 壊れる, kính 割れる, cành 折れる, giấy 破れる
+= 壊れる | Hỏng, không dùng được: máy móc, đồ đạc.
+= 割れる | Vỡ thành mảnh: kính, đĩa, trứng.
+= 折れる | Gãy: cành cây, bút chì, xương.
+= 破れる | Rách: giấy, quần áo.
+- 台風で木の枝が折れました。 | Cành cây gãy vì bão.
+? テレビが___、映りません。 | 壊れて / 折れて / 破れて | Tivi hỏng, không lên hình.
+? ボールが当たって、窓ガラスが___。 | 割れた / 折れた / 破れた | Bóng trúng làm vỡ kính cửa sổ.
+? 紙の袋が___、りんごが落ちた。 | 破れて / 割れて / 折れて | Túi giấy rách nên táo rơi ra.
+#uchi-ni-aida|n3|うちに 間に|うちに là tranh thủ trước khi thay đổi, 間に chỉ nói khoảng thời gian
+= うちに | Làm trước khi tình trạng thay đổi. Hay đi với ない, 若い, 温かい.
+= 間に | Trong khoảng có đầu có cuối rõ ràng.
+- 温かいうちに食べてください。 | Hãy ăn khi còn nóng.
+? 忘れない___、メモしておこう。 | うちに / 間に | Ghi lại trước khi quên nào.
+? 九時から十時までの___、一度来てください。 | 間に / うちに | Trong khoảng từ chín đến mười giờ, hãy đến một lần.
+> n3/uchi-ni n4/aida-aida-ni
+#ni-yotte-yoruto|n3|によって によると|によって là tuỳ theo, bởi; によると là theo nguồn tin
+= によって | Tuỳ theo; bằng cách; bởi ai (câu bị động).
+= によると | Theo nguồn tin. Câu kết thúc bằng そうだ, ということだ.
+- 国によって習慣が違います。 | Phong tục khác nhau tuỳ nước.
+? 天気予報___、明日は雪だそうだ。 | によると / によって | Theo dự báo thời tiết, mai có tuyết.
+? 人___考え方が違う。 | によって / によると | Cách nghĩ khác nhau tuỳ người.
+> n3/ni-yotte-ni-yoru n3/ni-yoru-to-ni-yoreba
+#ni-tsuite-taishite|n3|について に対して にとって|Nói về gì, hướng tới ai, đối với ai thì thấy sao
+= について | Về đề tài gì.
+= に対して | Thái độ, hành động hướng tới đối tượng; hoặc so hai bên.
+= にとって | Xét từ vị trí của ai. Vế sau là đánh giá: 大切だ, 難しい.
+- 日本の歴史について調べています。 | Tôi đang tìm hiểu về lịch sử Nhật.
+? 私___、家族は一番大切です。 | にとって | Đối với tôi, gia đình là quan trọng nhất.
+? 客___失礼な言い方をしてはいけない。 | に対して / にとって / によって | Không được nói năng thất lễ với khách.
+? この問題___、もう一度話し合いましょう。 | について / にとって / によって | Hãy bàn lại về vấn đề này.
+> n3/ni-tsuite n3/ni-taishite n3/ni-totte
+#okage-sei|n3|おかげで せいで|Nhờ có là おかげで, tại vì là せいで
+= おかげで | Kết quả tốt, có ý biết ơn.
+= せいで | Kết quả xấu, có ý trách.
+- 先生のおかげで合格できました。 | Nhờ thầy mà tôi đỗ.
+? 台風の___、飛行機が飛ばなかった。 | せいで | Tại bão mà máy bay không cất cánh.
+? 友達が手伝ってくれた___、早く終わった。 | おかげで | Nhờ bạn giúp mà xong sớm.
+> n3/okage-de n3/sei-de
+#wake|n3|わけがない わけではない わけにはいかない|Không thể nào, không hẳn là, không được phép
+= わけがない | Chắc chắn không thể có chuyện đó.
+= わけではない | Không hẳn là vậy, phủ định một phần.
+= わけにはいかない | Vì lý do xã hội, đạo lý nên không thể làm.
+- 高ければいいというわけではない。 | Không phải cứ đắt là tốt.
+? 嫌いな___が、あまり食べない。 | わけではない / わけがない / わけにはいかない | Không hẳn là ghét, nhưng tôi ít ăn.
+? 明日は大事な試験だから、休む___。 | わけにはいかない / わけではない | Mai có kỳ thi quan trọng nên không thể nghỉ được.
+? 一日で漢字を千字も覚えられる___。 | わけがない / わけにはいかない | Không đời nào nhớ được cả nghìn chữ Hán trong một ngày.
+> n3/wake-ga-nai n3/wake-de-wa-nai n3/wake-ni-wa-ikanai
+#hazu-beki|n3|はずだ べきだ|はず là đoán có căn cứ, べき là nên làm
+= はずだ | Theo căn cứ thì chắc là vậy.
+= べきだ | Theo lẽ phải thì nên làm.
+- 荷物は今日届くはずだ。 | Hàng chắc hôm nay sẽ tới.
+? 約束は守る___。 | べきだ / はずだった / らしい | Nên giữ lời hứa.
+? 彼は昨日出発したから、もう着いている___。 | はずだ / べきだ | Hôm qua anh ấy đã đi nên chắc giờ đã tới.
+> n4/hazu-da n3/beki-da-beki-de-wa-nai
+#tsurete|n3|につれて に従って とともに|Cùng thay đổi: につれて; theo mệnh lệnh: に従って
+= につれて | A thay đổi thì B thay đổi theo. Không dùng cho ý định của mình.
+= に従って | Thay đổi theo, hoặc làm theo chỉ dẫn, quy tắc.
+= とともに | Cùng với ai; cùng lúc.
+- 時間がたつにつれて、悲しみは薄れた。 | Thời gian trôi, nỗi buồn vơi dần.
+? 係員の指示___避難してください。 | に従って / につれて / とともに | Hãy sơ tán theo chỉ dẫn của nhân viên.
+? 家族___正月を迎えた。 | とともに / につれて / に従って | Tôi đón năm mới cùng gia đình.
+> n3/ni-tsurete n3/ni-shitagatte n3/to-tomo-ni
+#gachi-gimi|n3|がち 気味 っぽい|Hay bị: がち; hơi hơi: 気味; có vẻ như: っぽい
+= がち | Hay rơi vào tình trạng xấu, nhiều lần.
+= 気味 | Hiện có cảm giác hơi như thế.
+= っぽい | Có tính chất giống như: 子供っぽい, 忘れっぽい.
+- 彼は最近休みがちだ。 | Dạo này anh ấy hay nghỉ.
+? 今日はちょっと風邪___で、頭が重い。 | 気味 / がち / だらけ | Hôm nay hơi có vẻ cảm, đầu nặng.
+? 冬は運動不足になり___だ。 | がち / 気味 / っぽい | Mùa đông hay bị thiếu vận động.
+? 三十歳なのに、考え方が子供___。 | っぽい / がちだ / 気味だ | Ba mươi tuổi mà suy nghĩ như trẻ con.
+> n3/gachi n3/gimi n3/ppoi
+#kesshite|n3|決して めったに ちっとも|Tuyệt đối không, hiếm khi, không chút nào
+= 決して | Tuyệt đối không. Lời hứa, lời cấm.
+= めったに | Hiếm khi.
+= ちっとも | Một chút cũng không.
+- 父はめったに怒りません。 | Bố tôi hiếm khi nổi giận.
+? このことは___忘れません。 | 決して / めったに / 大変 | Chuyện này tôi tuyệt đối không quên.
+? 雪は___降らないが、去年は一度降った。 | めったに / 決して / ちっとも | Hiếm khi có tuyết, nhưng năm ngoái có một lần.
+? この映画は___面白くなかった。 | ちっとも / めったに / ぜひ | Bộ phim này chẳng hay chút nào.
+> n3/x3-kesshite n3/x3-mettani n3/x3-chittomo
+#kaeru-variants|n3|変える 替える 帰る 返る|Đổi tính chất 変える, thay cái khác 替える
+= 変える | Làm cho khác đi: kế hoạch, ý kiến, tóc.
+= 替える | Thay bằng cái cùng loại: pin, quần áo, tiền.
+= 帰る | Người về nhà, về nước.
+= 返る | Vật trở lại chủ, trở lại trạng thái cũ.
+- 電池を新しいのに替えた。 | Tôi đã thay pin mới.
+? 予定を___ことはできますか。 | 変える / 替える / 帰る | Có thể đổi kế hoạch không?
+? 銀行で円をドルに___。 | 替えた / 帰った / 返った | Tôi đổi yên sang đô la ở ngân hàng.
+? 貸したお金がやっと___きた。 | 返って / 帰って / 変えて | Tiền cho vay cuối cùng cũng về lại.
+#hakaru|n3|測る 量る 計る|Độ dài 測る, cân nặng 量る, thời gian 計る
+= 測る | Chiều dài, độ cao, nhiệt độ, diện tích.
+= 量る | Trọng lượng, thể tích.
+= 計る | Thời gian, số lượng.
+- 熱を測りましょう。 | Đo nhiệt độ nào.
+? はかりで荷物の重さを___。 | 量る / 計る / 測る | Cân trọng lượng hành lý bằng cái cân.
+? 百メートルを走る時間を___。 | 計る / 量る / 測る | Đo thời gian chạy một trăm mét.
+#sekkaku|n3|せっかく わざわざ|せっかく là tiếc công, わざわざ là cất công
+= せっかく | Dịp hiếm, công sức bỏ ra, nếu bỏ phí thì tiếc.
+= わざわざ | Cất công làm việc vốn không cần làm.
+- せっかく作ったのに、誰も食べない。 | Đã cất công nấu mà chẳng ai ăn.
+? お忙しいのに、___来てくださってありがとうございます。 | わざわざ / せっかく | Anh bận mà còn cất công đến, cảm ơn anh.
+? ___の休みだから、どこかへ行こう。 | せっかく / わざわざ | Ngày nghỉ hiếm hoi nên đi đâu đó đi.
+> n3/x3-sekkaku
+#suru-naru-toori|n3|とおりに ように みたいに|とおりに là y hệt, ように là giống như
+= とおりに | Làm đúng y như: 言うとおりに, 説明書のとおりに.
+= ように | Giống như (văn viết và nói). N + のように.
+= みたいに | Giống như (văn nói). N + みたいに.
+- 私が言うとおりに書いてください。 | Hãy viết đúng như tôi nói.
+? 地図の___歩いたが、道に迷った。 | とおりに / みたいに | Tôi đi đúng theo bản đồ mà vẫn lạc.
+? 彼女は歌手___歌がうまい。 | みたいに / とおりに / のみたいに | Cô ấy hát hay như ca sĩ.
+> n3/toori-ni-doori-ni n3/you-na-you-ni-like n4/mitai
+#kekka-genin|n3|原因 理由 わけ|Nguyên nhân của sự việc là 原因, lý do của người là 理由
+= 原因 | Cái gây ra sự việc: tai nạn, bệnh, hỏng hóc.
+= 理由 | Lý do ai đó làm hoặc nghĩ.
+= わけ | Lý do, tình cảnh, trong văn nói.
+- 事故の原因を調べる。 | Điều tra nguyên nhân tai nạn.
+? 会社を辞めた___を教えてください。 | 理由 / 原因 / 結果 | Hãy cho biết lý do nghỉ việc.
+? 火事の___はたばこの火だった。 | 原因 / 理由 / 目的 | Nguyên nhân vụ cháy là tàn thuốc.
+#keiken|n3|経験 体験|経験 là vốn tích luỹ, 体験 là một lần trải qua
+= 経験 | Kinh nghiệm, kỹ năng tích luỹ được.
+= 体験 | Việc tự mình trải qua, một lần cụ thể.
+- 彼は教師として十年の経験がある。 | Anh ấy có mười năm kinh nghiệm làm giáo viên.
+? 仕事の___がある人を募集しています。 | 経験 / 体験 | Tuyển người có kinh nghiệm làm việc.
+? ジムの無料___に申し込んだ。 | 体験 / 経験 | Tôi đăng ký tập thử miễn phí ở phòng gym.
+#shuukan|n3|習慣 慣習 癖|Thói quen có ích là 習慣, tật vô thức là 癖
+= 習慣 | Thói quen của người, hoặc tập quán của vùng.
+= 慣習 | Lệ của cộng đồng, giới nghề. Văn viết.
+= 癖 | Tật, làm mà không để ý.
+- 早起きの習慣をつけたい。 | Tôi muốn tạo thói quen dậy sớm.
+? 考えるとき、髪を触る___がある。 | 癖 / 慣習 | Tôi có tật sờ tóc khi suy nghĩ.
+? 毎晩日記を書く___がある。 | 習慣 / 慣習 | Tôi có thói quen viết nhật ký mỗi tối.
+#tochuu|n3|最中 途中|最中 là đúng lúc đang làm, 途中 là giữa chừng
+= 最中 | Ngay lúc cao điểm, thường bị việc khác xen vào.
+= 途中 | Giữa đường, giữa chừng, chưa xong.
+- 会議の最中に電話が鳴った。 | Điện thoại reo đúng lúc đang họp.
+? 学校へ行く___で、友達に会った。 | 途中 / 最中 | Trên đường tới trường tôi gặp bạn.
+? 試験をしている___に、地震が起きた。 | 最中 / 途端 | Đúng lúc đang thi thì động đất.
+> n3/saichuu-ni n3/x3-tochuu-de
+#kaneru|n2|かねる かねない|かねる là khó mà làm được, かねない là e rằng sẽ
+= かねる | Khó có thể làm. Lời từ chối lịch sự.
+= かねない | Có nguy cơ xảy ra việc xấu.
+- その質問にはお答えしかねます。 | Tôi khó có thể trả lời câu hỏi đó.
+? そんな運転では、事故を起こし___。 | かねない / かねる | Lái xe kiểu đó e là gây tai nạn.
+? 申し訳ございませんが、返金は致し___。 | かねます / かねません | Rất xin lỗi, chúng tôi không thể hoàn tiền.
+> n2/kaneru n2/kanenai
+#uenide|n2|上で 上に 以上は|Sau khi 上で, hơn nữa 上に, một khi đã 以上は
+= 上で | V-た + 上で: làm xong rồi mới. V-る + 上で: khi, trong việc.
+= 上に | Thêm vào đó, cùng chiều tốt hoặc xấu.
+= 以上は | Một khi đã vậy thì phải.
+- 家族と相談した上で決めます。 | Tôi sẽ quyết sau khi bàn với gia đình.
+? この店は安い___、味もいい。 | 上に / 上で / 以上は | Quán này đã rẻ lại còn ngon.
+? 約束した___、守らなければならない。 | 以上は / 上に | Một khi đã hứa thì phải giữ lời.
+? 内容をよく確認した___、署名してください。 | 上で / 上に / 以上は | Hãy ký sau khi đã xem kỹ nội dung.
+> n2/ue-de n2/ue-ni n2/ijou-wa
+#ageku|n2|あげく 末に|あげく luôn ra kết quả xấu, 末に thì tốt xấu đều được
+= あげく | Sau bao nhiêu công sức, kết quả đáng tiếc.
+= 末に | Sau quá trình dài, đi tới kết quả.
+- 散々迷ったあげく、何も買わなかった。 | Phân vân mãi, rốt cuộc chẳng mua gì.
+? 長年の努力の___、ついに夢を実現した。 | 末に / あげく | Sau nhiều năm nỗ lực, cuối cùng đã thực hiện được ước mơ.
+? さんざん待たされた___、店は閉まってしまった。 | あげく / おかげ | Phải chờ dài cổ, rốt cuộc cửa hàng đóng mất.
+> n2/ageku n2/sue-ni
+#kiri-ppanashi|n2|きり っぱなし まま|まま chỉ nói trạng thái, っぱなし có ý trách, きり là từ đó không nữa
+= まま | Giữ nguyên trạng thái.
+= っぱなし | Bỏ mặc không dọn, không tắt.
+= きり | V-た + きり: từ đó tới nay không có nữa.
+- 電気をつけっぱなしで寝てしまった。 | Tôi ngủ quên mà để đèn sáng.
+? 彼とは三年前に会った___だ。 | きり / まま / っぱなし | Tôi gặp anh ấy ba năm trước rồi thôi.
+? 靴をはいた___、部屋に入らないで。 | まま / きり / っぱなし | Đừng đi nguyên giày vào phòng.
+? 水を出し___にしないで。 | っぱなし / まま / きり | Đừng để nước chảy mãi thế.
+> n2/kiri n2/ppanashi n3/mama
+#zaruwoenai|n2|ざるを得ない わけにはいかない ずにはいられない|Buộc phải, không thể làm, không nhịn được
+= ざるを得ない | Không muốn nhưng buộc phải.
+= わけにはいかない | Vì đạo lý nên không thể.
+= ずにはいられない | Không kìm được mình.
+- 雨なので、試合は中止せざるを得ない。 | Trời mưa nên buộc phải huỷ trận đấu.
+? あの映画を見ると、泣か___。 | ずにはいられない / わけにはいかない | Xem phim đó là không cầm được nước mắt.
+? 上司の命令なら、行か___。 | ざるを得ない / ずじまいだ | Sếp ra lệnh thì đành phải đi.
+> n2/zaru-o-enai n2/zu-ni-wa-irarenai n3/wake-ni-wa-ikanai
+#ni-motozuite|n2|に基づいて に沿って をもとに|Căn cứ vào, đi theo đường, lấy làm chất liệu
+= に基づいて | Dựa trên căn cứ: luật, dữ liệu.
+= に沿って | Men theo đường, đi theo kế hoạch, phương châm.
+= をもとに | Lấy làm chất liệu để tạo ra cái mới.
+- 調査の結果に基づいて判断する。 | Phán đoán dựa trên kết quả điều tra.
+? 川___桜の木が並んでいる。 | に沿って / に基づいて / をもとに | Hàng anh đào chạy dọc theo sông.
+? 実際の事件___映画が作られた。 | をもとに / に沿って / に応じて | Phim được làm từ vụ việc có thật.
+? 法律___処罰される。 | に基づいて / をこめて / をもとにした | Bị xử phạt căn cứ theo luật.
+> n2/ni-motozuite n2/ni-sotte n2/o-moto-ni
+#mushiro|n2|むしろ かえって|むしろ là đúng hơn thì, かえって là phản tác dụng
+= むしろ | So hai cách nói, cách sau đúng hơn.
+= かえって | Kết quả ngược với mong đợi.
+- 彼は学者というより、むしろ芸術家だ。 | Anh ấy là nghệ sĩ thì đúng hơn là học giả.
+? 薬を飲んだら、___具合が悪くなった。 | かえって / むしろ | Uống thuốc xong lại thấy tệ hơn.
+? 寒いというより、___痛いくらいだ。 | むしろ / かえって | Không phải lạnh nữa, phải nói là buốt đến đau.
+> n2/x2-mushiro n2/x2-kaette
+#sasuga|n2|さすが やはり|さすが là khen đúng danh tiếng, やはり là đúng như đã nghĩ
+= さすが | Khen: quả không hổ danh. さすが〜だけあって.
+= やはり | Kết quả đúng như dự đoán; rốt cuộc vẫn.
+- さすがプロだ。仕上がりが違う。 | Đúng là dân chuyên. Thành phẩm khác hẳn.
+? ___犯人は彼だった。最初から怪しいと思っていた。 | やはり / さすが | Quả nhiên thủ phạm là anh ta. Tôi nghi từ đầu rồi.
+? ___元選手だけあって、足が速い。 | さすが / まさか | Quả không hổ là cựu vận động viên, chạy nhanh thật.
+> n2/x2-sasuga n3/x3-yahari
+#kagiri|n2|限り に限り に限らず|Chừng nào còn, chỉ riêng, không chỉ
+= 限り | Chừng nào tình trạng đó còn.
+= に限り | Chỉ riêng trường hợp đó được.
+= に限らず | Không chỉ, mà cả.
+- 生きている限り、忘れない。 | Còn sống thì tôi còn nhớ.
+? 本日___、半額です。 | に限り / に限らず / 限りでは | Chỉ riêng hôm nay giảm nửa giá.
+? このアニメは子供___、大人にも人気がある。 | に限らず / に限り / の限り | Phim hoạt hình này không chỉ trẻ em mà người lớn cũng thích.
+? 体が動く___、働き続けたい。 | 限り / に限らず / に限って | Chừng nào còn khoẻ, tôi còn muốn làm việc.
+> n2/kagiri n2/ni-kagiri n2/ni-kagirazu
+#seikaku|n2|正確 確実 明確|Đúng số liệu, chắc chắn, rõ ràng
+= 正確 | Chính xác, không lệch: thời gian, số liệu.
+= 確実 | Chắc chắn sẽ xảy ra, đáng tin.
+= 明確 | Rõ ràng, dễ hiểu: mục đích, câu trả lời.
+- この時計は正確だ。 | Đồng hồ này chính xác.
+? 今の点数なら、合格は___だ。 | 確実 / 正確 | Với điểm này thì đỗ là chắc chắn.
+? 目標を___にしてから始めよう。 | 明確 / 正直 | Hãy làm rõ mục tiêu rồi bắt đầu.
+#kaizen|n2|改善 改良 改正|Tình trạng 改善, sản phẩm 改良, luật lệ 改正
+= 改善 | Làm tình trạng, quan hệ tốt lên.
+= 改良 | Cải tiến sản phẩm, giống cây, máy móc.
+= 改正 | Sửa luật, quy định.
+- 生活習慣を改善する。 | Cải thiện thói quen sinh hoạt.
+? 法律が___され、税率が変わった。 | 改正 / 改良 / 改善 | Luật được sửa đổi, thuế suất thay đổi.
+? 品種を___して、寒さに強い米を作った。 | 改良 / 改正 | Cải tiến giống, tạo ra loại lúa chịu lạnh tốt.
+? 労働条件の___を求める。 | 改善 / 改良 / 改造 | Yêu cầu cải thiện điều kiện lao động.
+#tsutomeru|n2|勤める 務める 努める|Làm ở đâu, giữ vai trò gì, cố gắng
+= 勤める | Làm việc ở công ty. Nơi に 勤める.
+= 務める | Giữ vai trò: 司会を務める.
+= 努める | Nỗ lực. N に 努める.
+- 父は銀行に勤めている。 | Bố tôi làm ở ngân hàng.
+? 会議で議長を___。 | 務めた / 勤めた / 努めた | Tôi làm chủ toạ cuộc họp.
+? サービスの向上に___まいります。 | 努めて / 勤めて / 務めて | Chúng tôi sẽ nỗ lực nâng cao dịch vụ.
+#koeru|n2|越える 超える|Vượt qua nơi chốn 越える, vượt mức 超える
+= 越える | Vượt núi, biên giới, thời điểm.
+= 超える | Vượt một con số, mức độ, giới hạn.
+- 山を越えて隣の村へ行く。 | Vượt núi sang làng bên.
+? 参加者は千人を___。 | 超えた / 越えた | Người tham gia vượt một nghìn.
+? 国境を___旅をする。 | 越えて / 超えて | Đi du lịch qua biên giới.
+#nozomu|n2|望む 臨む|Mong muốn 望む, đối mặt 臨む
+= 望む | Mong muốn; nhìn ra xa.
+= 臨む | Bước vào dịp quan trọng; quay mặt ra (biển).
+- 平和を望む。 | Mong hoà bình.
+? 万全の準備をして試合に___。 | 臨む / 望む | Chuẩn bị thật kỹ rồi bước vào trận đấu.
+? 親は子の幸せを___ものだ。 | 望む / 臨む | Cha mẹ nào cũng mong con hạnh phúc.
+#nagara-mo-iedomo|n1|といえども とはいえ とあって|Dù là, tuy nói vậy, vì là dịp
+= といえども | Dù là người, vật đặc biệt cũng không ngoại lệ.
+= とはいえ | Tuy nói thế nhưng thực tế khác một phần.
+= とあって | Vì là hoàn cảnh đặc biệt nên dĩ nhiên.
+- 春とはいえ、まだ寒い。 | Nói là xuân nhưng vẫn còn lạnh.
+? 専門家___、間違えることはある。 | といえども / とあって | Dù là chuyên gia cũng có lúc sai.
+? 三連休___、観光地はどこも混んでいる。 | とあって / といえども | Vì là kỳ nghỉ ba ngày nên điểm du lịch nào cũng đông.
+> n1/to-iedomo n1/to-wa-ie n1/to-atte
+#yainaya|n1|や否や なり そばから|Vừa xong là ngay, vừa xong liền lạ, làm rồi lại hỏng
+= や否や | V-る + や否や: gần như cùng lúc. Văn viết.
+= なり | V-る + なり: vừa xong liền có hành động bất ngờ, cùng chủ ngữ.
+= そばから | Vừa làm xong lại bị như cũ, lặp đi lặp lại.
+- ベルが鳴るや否や、学生たちは教室を飛び出した。 | Chuông vừa reo, học sinh đã ùa ra khỏi lớp.
+? 片付ける___、子供が散らかす。 | そばから / や否や / なり | Dọn đến đâu con bày bừa đến đó.
+? 彼は部屋に入る___、泣き出した。 | なり / そばから | Anh ấy vừa vào phòng là bật khóc.
+> n1/ya-ina-ya n1/nari n1/soba-kara
+#katawara|n1|かたわら がてら ついでに|Song song nghề, nhân tiện cả hai, tiện thể
+= かたわら | Bên cạnh việc chính, làm việc khác lâu dài.
+= がてら | Một hành động được cả hai mục đích: 散歩がてら.
+= ついでに | Nhân làm việc chính thì làm thêm việc phụ.
+- 会社に勤めるかたわら、小説を書いている。 | Bên cạnh việc đi làm, anh ấy viết tiểu thuyết.
+? 散歩___、パンを買ってきた。 | がてら / かたわら | Đi dạo tiện mua bánh mì về.
+? 彼女は教師をする___、作家としても活躍している。 | かたわら / がてら | Bên cạnh nghề giáo, cô ấy còn hoạt động như một nhà văn.
+> n1/katawara n1/gatera n3/tsuide-ni
+#nikataku|n1|にかたくない に堪えない に足る|Dễ hình dung, không chịu nổi, đáng để
+= にかたくない | Không khó để hình dung: 想像にかたくない.
+= に堪えない | Không đáng để xem, nghe; hoặc vô cùng (感謝に堪えない).
+= に足る | Đáng, đủ để: 信頼に足る.
+- 両親の悲しみは想像にかたくない。 | Không khó hình dung nỗi đau của cha mẹ.
+? 彼は信頼する___人物だ。 | に足る / に堪えない / にかたくない | Anh ấy là người đáng tin cậy.
+? あの悪口は聞く___。 | に{堪|た}えない / に足る / にかたくない | Những lời nói xấu đó nghe không nổi.
+> n1/ni-kataku-nai n1/ni-taeru-ni-taenai n1/ni-taru
+#zukume|n1|ずくめ まみれ だらけ|Toàn là, dính đầy, đầy rẫy
+= ずくめ | Toàn một thứ, tốt cũng được: 黒ずくめ, いいことずくめ.
+= まみれ | Dính đầy chất bẩn: 泥まみれ, 血まみれ.
+= だらけ | Đầy thứ không hay: 間違いだらけ.
+- 今年はいいことずくめだった。 | Năm nay toàn chuyện tốt.
+? 雨の中で遊んで、子供が泥___になった。 | まみれ / ずくめ | Chơi dưới mưa, đứa bé dính đầy bùn.
+? この作文は間違い___だ。 | だらけ / まみれ / ずくめ | Bài văn này đầy lỗi.
+? 上から下まで黒___の男。 | ずくめ / まみれ / だらけ | Người đàn ông đen từ đầu đến chân.
+> n1/zukume n1/mamire n3/darake
+#temae|n1|手前 以上 からには|Đã trót nói trước mặt người ta, một khi đã
+= 手前 | Vì thể diện với người khác nên phải.
+= 以上 | Một khi đã, vế sau là nghĩa vụ. Trung tính.
+= からには | Một khi đã, vế sau là quyết tâm, mệnh lệnh.
+- やると言った手前、今さら断れない。 | Đã trót nói sẽ làm, giờ không thể từ chối.
+? 子供に約束した___、行かないわけにはいかない。 | 手前 / とたん / 途中 | Đã hứa với con thì không thể không đi.
+? 試合に出る___、勝ちたい。 | からには / 手前に / あげく | Đã ra sân thì phải thắng.
+> n1/temae n2/ijou-wa n2/kara-ni-wa
+#tekisei|n1|適性 適正 適切|Có tố chất, đúng mức, phù hợp
+= 適性 | Tố chất hợp với nghề, việc.
+= 適正 | Đúng mức, hợp lý: 適正価格.
+= 適切 | Phù hợp với tình huống: 適切な処置.
+- パイロットの適性を調べる。 | Kiểm tra tố chất phi công.
+? ___な価格で販売する。 | 適正 / 適性 / 敵性 | Bán với giá hợp lý.
+? 医師の___な処置で助かった。 | 適切 / 適性 / 適応 | Được cứu nhờ xử trí phù hợp của bác sĩ.
+#hoshou|n1|保証 保障 補償|Cam đoan chất lượng, bảo vệ quyền, đền bù
+= 保証 | Bảo đảm, cam đoan: 品質保証, 保証人.
+= 保障 | Bảo vệ quyền, an ninh: 社会保障.
+= 補償 | Đền bù thiệt hại: 損害補償.
+- この時計は一年の保証が付いている。 | Đồng hồ này bảo hành một năm.
+? 事故の被害者に___金を支払う。 | 補償 / 保障 / 保証 | Trả tiền bồi thường cho nạn nhân tai nạn.
+? 国民の権利を___する。 | 保障 / 補償 | Bảo đảm quyền của người dân.
+#tsuikyuu|n1|追求 追及 追究|Theo đuổi lợi ích, truy trách nhiệm, tìm chân lý
+= 追求 | Theo đuổi: 利益を追求する.
+= 追及 | Truy cứu: 責任を追及する.
+= 追究 | Tìm hiểu đến cùng: 真理を追究する.
+- 幸福を追求する権利がある。 | Có quyền mưu cầu hạnh phúc.
+? 記者が大臣の責任を___した。 | 追及 / 追究 / 追求 | Phóng viên truy trách nhiệm của bộ trưởng.
+? 学者は真理を___する。 | 追究 / 追及 | Học giả tìm tòi chân lý.
+#okasu|n1|犯す 侵す 冒す|Phạm tội, xâm phạm, bất chấp
+= 犯す | Phạm tội, phạm lỗi: 罪を犯す.
+= 侵す | Xâm phạm lãnh thổ, quyền: 権利を侵す.
+= 冒す | Bất chấp nguy hiểm: 危険を冒す.
+- 同じ過ちを犯してはならない。 | Không được phạm cùng một sai lầm.
+? 危険を___救助に向かった。 | 冒して / 犯して / 侵して | Bất chấp nguy hiểm đi cứu người.
+? 他人の権利を___はならない。 | 侵して / 冒して | Không được xâm phạm quyền của người khác.

@@ -1,0 +1,397 @@
+// Bài đọc dài và bài tìm thông tin (AI viết). Mỗi dòng "=" là một đoạn hoặc một hàng tiếng Nhật, "~" là bản dịch, "?" là câu hỏi (đáp án đúng đứng đầu).
+// #mã|tiêu đề|tiêu đề tiếng Việt. Mã …-t là tìm thông tin, …-l là bài dài.
+#n5-t1|図書館のお知らせ|Thông báo của thư viện
+=さくら図書館　休みのお知らせ
+={開|あ}いている時間：火曜日～金曜日　午前九時～午後七時
+=土曜日・日曜日　午前十時～午後五時
+=休みの日：毎週月曜日
+=本は一人五冊まで、二週間借りることができます。
+=ＤＶＤは一人二枚まで、一週間です。
+=図書館の中で食べ物を食べないでください。飲み物はいいです。
+~Thư viện Sakura, thông báo ngày nghỉ
+~Giờ mở cửa: thứ Ba đến thứ Sáu, 9 giờ sáng đến 7 giờ tối
+~Thứ Bảy, Chủ nhật: 10 giờ sáng đến 5 giờ chiều
+~Ngày nghỉ: thứ Hai hằng tuần
+~Mỗi người mượn tối đa năm cuốn sách trong hai tuần.
+~DVD mỗi người tối đa hai đĩa trong một tuần.
+~Không ăn trong thư viện. Đồ uống thì được.
+?Có thể đến thư viện lúc nào?|Thứ Bảy, 11 giờ sáng|Thứ Hai, 10 giờ sáng|Chủ nhật, 6 giờ chiều|Thứ Tư, 8 giờ tối
+?Trong thư viện được làm gì?|Uống trà|Ăn bánh mì|Mượn ba đĩa DVD|Mượn sách một tháng
+#n5-t2|レストランのランチ|Bữa trưa nhà hàng
+=レストラン「みどり」　ランチ（十一時～二時）
+=Ａランチ　カレーとサラダ　七百円
+=Ｂランチ　魚とご飯とみそ汁　八百円
+=Ｃランチ　ハンバーグとパン　九百円
+=飲み物（コーヒー・紅茶・ジュース）はランチと一緒に百円です。
+=水曜日はＡランチが六百円です。
+=子どものランチは五百円で、ジュースがあります。
+~Nhà hàng "Midori", bữa trưa (11 giờ đến 2 giờ)
+~Suất A: cà ri và salad, 700 yên
+~Suất B: cá, cơm và canh miso, 800 yên
+~Suất C: thịt viên và bánh mì, 900 yên
+~Đồ uống (cà phê, hồng trà, nước ép) gọi kèm bữa trưa giá 100 yên.
+~Thứ Tư suất A còn 600 yên.
+~Suất trẻ em 500 yên, có sẵn nước ép.
+?Thứ Sáu ăn suất B và uống cà phê thì hết bao nhiêu?|900 yên|800 yên|700 yên|1.000 yên
+?Ai không phải trả thêm tiền nước ép?|Trẻ em gọi suất trẻ em|Người gọi suất C|Người đến vào thứ Tư|Người đến trước 11 giờ
+#n5-t3|日本語クラスの案内|Giới thiệu lớp tiếng Nhật
+=日本語クラス　生徒を待っています！
+=①朝のクラス　{月|げつ}・{水|すい}・{金|きん}　九時～十時半　初めての人
+=②夜のクラス　{火|か}・{木|もく}　七時～八時半　ひらがなが読める人
+=③土曜日のクラス　十時～十二時　会話の練習
+=場所：市民センター二階
+=お金：一か月三千円（③は二千円）
+=初めの日は無料です。電話で名前を言ってください。
+~Lớp tiếng Nhật đang chờ học viên!
+~① Lớp sáng: thứ Hai, Tư, Sáu, 9 giờ đến 10 rưỡi, cho người mới bắt đầu
+~② Lớp tối: thứ Ba, Năm, 7 giờ đến 8 rưỡi, cho người đọc được hiragana
+~③ Lớp thứ Bảy: 10 giờ đến 12 giờ, luyện hội thoại
+~Địa điểm: tầng hai Trung tâm thị dân
+~Học phí: một tháng 3.000 yên (lớp ③ 2.000 yên)
+~Buổi đầu miễn phí. Hãy gọi điện báo tên.
+?Người ban ngày đi làm và đọc được hiragana nên chọn lớp nào?|Lớp ②|Lớp ①|Cả ① và ③|Không có lớp nào
+?Muốn học thử thì phải làm gì?|Gọi điện báo tên|Trả 2.000 yên|Đến thẳng tầng hai|Viết thư cho giáo viên
+#n5-l1|初めての一人旅|Chuyến đi một mình đầu tiên
+=先月、私は一人で京都へ行きました。初めての一人旅でした。朝六時に起きて、七時の新幹線に乗りました。窓から富士山がきれいに見えました。
+=京都駅に着いて、バスでお寺へ行きました。でも、バスを間違えました。知らない町で降りて、とても困りました。その時、おばあさんが「どこへ行きますか」と聞きました。私が地図を見せると、おばあさんは一緒にバス停まで歩いてくれました。
+=お寺は静かで、とてもきれいでした。昼は豆腐の料理を食べました。少し高かったですが、おいしかったです。
+=帰る前に、おばあさんに手紙を書きたいと思いました。でも、名前を聞きませんでした。次は、名前を聞きます。
+~Tháng trước tôi đi Kyoto một mình. Đó là chuyến đi một mình đầu tiên. Tôi dậy lúc sáu giờ sáng và lên tàu Shinkansen bảy giờ. Từ cửa sổ thấy núi Phú Sĩ rất đẹp.
+~Đến ga Kyoto, tôi đi xe buýt tới chùa. Nhưng tôi lên nhầm xe. Tôi xuống ở một khu lạ và rất bối rối. Lúc đó một bà cụ hỏi "Cháu đi đâu?". Tôi đưa bản đồ ra, bà đi bộ cùng tôi đến tận bến xe.
+~Chùa yên tĩnh và rất đẹp. Trưa tôi ăn món đậu phụ. Hơi đắt nhưng ngon.
+~Trước khi về, tôi muốn viết thư cho bà. Nhưng tôi đã không hỏi tên. Lần sau tôi sẽ hỏi.
+?Vì sao người viết bối rối?|Đi nhầm xe buýt|Để quên bản đồ|Chùa đóng cửa|Không đủ tiền
+?Bà cụ đã làm gì?|Đi cùng đến bến xe|Vẽ lại bản đồ cho|Cho đi nhờ ô tô|Mời ăn đậu phụ
+?Người viết tiếc điều gì?|Không hỏi tên bà cụ|Món ăn quá đắt|Không thấy núi Phú Sĩ|Dậy quá muộn
+#n5-l2|母の誕生日のカレー|Món cà ri mừng sinh nhật mẹ
+=昨日は母の誕生日でした。母は毎日仕事をして、晩ご飯も作ります。だから、昨日は私と弟がカレーを作りました。
+=学校の後で、二人でスーパーへ行きました。肉と野菜を買いました。弟はお菓子も買いたいと言いましたが、買いませんでした。お金があまりありませんでしたから。
+=家で私が野菜を切って、弟がご飯を作りました。でも、弟は水をたくさん入れました。ご飯はとてもやわらかくなりました。
+=七時に母が帰りました。母はカレーを食べて、「世界でいちばんおいしい」と言いました。弟は笑いましたが、私は少し泣きました。
+~Hôm qua là sinh nhật mẹ tôi. Mẹ ngày nào cũng đi làm rồi còn nấu bữa tối. Vì vậy hôm qua tôi và em trai nấu cà ri.
+~Sau giờ học, hai chị em đi siêu thị mua thịt và rau. Em tôi muốn mua cả bánh kẹo nhưng chúng tôi không mua, vì không có nhiều tiền.
+~Về nhà, tôi thái rau còn em nấu cơm. Nhưng em cho quá nhiều nước nên cơm rất nhão.
+~Bảy giờ mẹ về. Mẹ ăn cà ri và nói "Ngon nhất thế giới". Em tôi cười, còn tôi thì khóc một chút.
+?Vì sao không mua bánh kẹo?|Có ít tiền|Mẹ không thích|Siêu thị hết hàng|Em không muốn ăn
+?Cơm bị làm sao?|Nhão vì nhiều nước|Cháy vì để lâu|Cứng vì ít nước|Chưa chín kịp
+#n4-t1|ごみの出し方|Cách đổ rác
+=【みどり町　ごみの出し方】
+=燃えるごみ：{月|げつ}・{木|もく}　朝八時まで
+=燃えないごみ：第二水曜日
+=プラスチック：火曜日（洗ってから出してください）
+=紙・段ボール：第一・第三土曜日（ひもで結んでください）
+=大きいごみ（家具など）：電話で予約が必要です。一つ五百円から。
+=※前の日の夜に出さないでください。動物が集まります。
+=※決められた袋を使ってください。スーパーの袋は使えません。
+~[Phố Midori, cách đổ rác]
+~Rác đốt được: thứ Hai, thứ Năm, trước 8 giờ sáng
+~Rác không đốt được: thứ Tư tuần thứ hai của tháng
+~Nhựa: thứ Ba (hãy rửa trước khi đổ)
+~Giấy, bìa: thứ Bảy tuần thứ nhất và thứ ba (hãy buộc dây)
+~Rác lớn (đồ gỗ v.v.): phải gọi điện đặt trước. Từ 500 yên một món.
+~※ Không đổ từ tối hôm trước, động vật sẽ kéo đến.
+~※ Dùng đúng loại túi quy định. Không dùng túi siêu thị.
+?Muốn bỏ một cái tủ cũ thì làm thế nào?|Gọi điện đặt trước|Để ra ngoài sáng thứ Tư|Buộc dây, đổ thứ Bảy|Bỏ vào túi quy định
+?Việc nào làm đúng quy định?|Rửa chai nhựa rồi đổ vào thứ Ba|Đổ rác đốt được tối Chủ nhật|Dùng túi siêu thị đựng rác|Đổ rác đốt được lúc 9 giờ sáng
+#n4-t2|アルバイト募集|Tuyển người làm thêm
+=①カフェ「ひかり」　時給千百円　週二日から　土日に働ける人　経験はなくてもよい
+=②スーパー「まる」　時給千五十円　朝六時～九時　週三日以上　重い物を運びます
+=③引っ越しセンター　一日一万二千円　三月と四月だけ　十八歳以上
+=④日本語学校の事務　時給千二百円　平日の午後　日本語と英語ができる人
+=どの仕事も交通費が出ます。
+=興味のある方は、電話で面接の日を決めてください。
+~① Quán cà phê "Hikari": 1.100 yên/giờ, từ hai ngày mỗi tuần, người làm được cuối tuần, không cần kinh nghiệm
+~② Siêu thị "Maru": 1.050 yên/giờ, 6 đến 9 giờ sáng, từ ba ngày mỗi tuần, phải bê đồ nặng
+~③ Trung tâm chuyển nhà: 12.000 yên/ngày, chỉ tháng Ba và tháng Tư, từ 18 tuổi
+~④ Văn phòng trường tiếng Nhật: 1.200 yên/giờ, chiều ngày thường, người biết tiếng Nhật và tiếng Anh
+~Việc nào cũng có tiền đi lại.
+~Ai quan tâm hãy gọi điện hẹn ngày phỏng vấn.
+?An học cả ngày từ thứ Hai đến thứ Sáu, bắt đầu lúc 8 giờ, chưa từng đi làm. Việc nào hợp nhất?|Việc ①|Việc ②|Việc ③|Việc ④
+?Điều gì đúng với cả bốn việc?|Có tiền đi lại|Cần kinh nghiệm|Làm từ sáng sớm|Phải đủ 18 tuổi
+#n4-t3|バスツアーの案内|Giới thiệu tour xe buýt
+=秋の日帰りバスツアー
+=Ａコース　りんご狩り　六千円（昼ご飯つき）
+=Ｂコース　温泉と紅葉　七千五百円（昼ご飯つき）
+=Ｃコース　動物園　四千円（昼ご飯は自分で）
+=集まる場所：駅の西口　朝七時半（Ｃコースは九時）
+=子ども（十二歳以下）は半分の料金です。
+=申し込みは三日前まで。前の日にやめる場合は、料金の半分をいただきます。
+=雨の日も出発しますが、台風の場合は中止して、お金を全部返します。
+~Tour xe buýt mùa thu đi về trong ngày
+~Tuyến A: hái táo, 6.000 yên (có bữa trưa)
+~Tuyến B: suối nước nóng và lá đỏ, 7.500 yên (có bữa trưa)
+~Tuyến C: vườn thú, 4.000 yên (tự lo bữa trưa)
+~Nơi tập trung: cửa Tây nhà ga, 7 giờ 30 sáng (tuyến C 9 giờ)
+~Trẻ em (12 tuổi trở xuống) nửa giá.
+~Đăng ký trước ba ngày. Huỷ vào hôm trước thì mất nửa giá.
+~Trời mưa vẫn đi, nhưng nếu có bão thì huỷ và hoàn toàn bộ tiền.
+?Một người lớn và một bé 8 tuổi đi tuyến A hết bao nhiêu?|9.000 yên|12.000 yên|6.000 yên|7.500 yên
+?Trường hợp nào được trả lại toàn bộ tiền?|Có bão|Trời mưa|Bị ốm hôm trước|Đến muộn giờ tập trung
+#n4-l1|声をかける勇気|Can đảm lên tiếng
+=日本に来て半年たったころ、私はコンビニでアルバイトを始めた。最初は、お客さんの日本語が速くて、半分も聞き取れなかった。失敗するたびに「やめたい」と思った。
+=ある日、おじいさんが店の中で長い間、棚を見ていた。困っているようだったが、私は自分の日本語に自信がなくて、声をかけられなかった。しばらくして、おじいさんは何も買わずに出ていった。その晩、私はずっとそのことを考えていた。
+=次の週、おじいさんがまた来た。私は思い切って「何かお探しですか」と聞いた。おじいさんは「電池はどこかな。字が小さくて読めないんだよ」と言って笑った。難しい日本語ではなかった。
+=それから、おじいさんは店に来ると、必ず私に話しかけてくれるようになった。今では、私の日本語の先生のような人だ。上手に話せるようになってから声をかけるのではなく、声をかけるから話せるようになるのだと、私はおじいさんに教えてもらった。
+~Khi sang Nhật được nửa năm, tôi bắt đầu làm thêm ở cửa hàng tiện lợi. Lúc đầu tiếng Nhật của khách nhanh quá, tôi nghe chưa được một nửa. Cứ mỗi lần sai tôi lại muốn bỏ việc.
+~Một hôm có một ông cụ đứng nhìn kệ hàng rất lâu. Ông có vẻ đang lúng túng, nhưng tôi không tự tin vào tiếng Nhật của mình nên không dám hỏi. Một lúc sau ông ra về mà không mua gì. Tối đó tôi nghĩ mãi về chuyện ấy.
+~Tuần sau ông lại đến. Tôi lấy hết can đảm hỏi "Ông đang tìm gì ạ?". Ông cười nói "Pin ở đâu nhỉ? Chữ nhỏ quá ông không đọc được". Đó không phải tiếng Nhật khó.
+~Từ đó, hễ đến cửa hàng là ông lại bắt chuyện với tôi. Giờ ông giống như thầy tiếng Nhật của tôi. Không phải nói giỏi rồi mới bắt chuyện, mà nhờ bắt chuyện nên mới nói được: ông cụ đã dạy tôi điều đó.
+?Lần đầu, vì sao người viết không hỏi ông cụ?|Không tự tin tiếng Nhật|Đang bận với khách khác|Nghĩ ông không cần giúp|Sếp dặn không nói chuyện
+?Vì sao ông cụ không tìm được pin?|Chữ nhỏ không đọc được|Cửa hàng đã bán hết|Kệ hàng ở quá cao|Không nhớ tên món hàng
+?Người viết rút ra điều gì?|Cứ bắt chuyện thì sẽ nói được|Phải nói giỏi rồi mới bắt chuyện|Làm thêm chỉ tốn thời gian|Người già thường nói chậm
+#n4-l2|自転車で学んだこと|Điều học được từ chiếc xe đạp
+=私は会社まで電車で通っていたが、去年の春から自転車に変えた。理由は簡単で、電車代を節約したかったからだ。
+=始めてみると、思ったより大変だった。家から会社まで十二キロもあるし、途中に長い坂がある。最初の一週間は足が痛くて、会社に着くと何もしたくなかった。同僚には「すぐやめるよ」と言われた。
+=しかし、一か月たつと、坂も楽に上れるようになった。それに、電車の中では気がつかなかったことに気がつくようになった。パン屋から来るいいにおい、川の上を飛ぶ白い鳥、毎朝同じ場所で会う犬。町がこんなに生きているとは知らなかった。
+=節約したお金は、実は自転車の修理やかっこいいかばんに使ってしまった。だから、お金はほとんどたまっていない。それでも、私は自転車をやめるつもりはない。もっと大切なものを手に入れたと思うからだ。
+~Trước đây tôi đi làm bằng tàu, nhưng từ mùa xuân năm ngoái tôi đổi sang xe đạp. Lý do đơn giản: tôi muốn tiết kiệm tiền tàu.
+~Bắt đầu rồi mới thấy vất vả hơn tôi nghĩ. Từ nhà đến công ty tận 12 cây số, giữa đường lại có con dốc dài. Tuần đầu chân tôi đau, đến công ty là chẳng muốn làm gì. Đồng nghiệp bảo "rồi cũng bỏ ngay thôi".
+~Nhưng sau một tháng, tôi leo dốc đã nhẹ nhàng. Tôi còn nhận ra những điều ngồi trên tàu không để ý: mùi thơm từ tiệm bánh, chim trắng bay trên sông, con chó sáng nào cũng gặp ở một chỗ. Tôi không biết thị trấn lại sống động đến thế.
+~Tiền tiết kiệm được thật ra tôi đã tiêu vào sửa xe và chiếc cặp đẹp. Vì vậy hầu như chẳng để dành được đồng nào. Dù thế tôi không định bỏ xe đạp, vì tôi thấy mình đã có được thứ quý hơn.
+?Ban đầu vì sao người viết đi xe đạp?|Để bớt tiền tàu|Để giảm cân|Vì tàu quá đông|Vì đồng nghiệp rủ
+?"Thứ quý hơn" là gì?|Nhìn thấy vẻ sống động của thị trấn|Một chiếc cặp thật đẹp để đi làm|Số tiền để dành được sau một năm|Một đôi chân khoẻ để thi đấu
+?Tiền tiết kiệm được đã đi đâu?|Sửa xe và mua cặp|Gửi hết vào ngân hàng|Mua bánh mỗi sáng|Trả tiền thuê nhà
+#n3-t1|市民プールの利用案内|Hướng dẫn dùng bể bơi thành phố
+=【市民プール　利用案内】
+=利用時間：午前九時～午後九時（受付は午後八時まで）
+=休館日：毎週火曜日（祝日の場合は翌日）
+=料金：大人五百円、中学生以下二百円、六十五歳以上三百円
+=回数券：大人十一回分五千円（有効期限は六か月）
+=・三歳未満のお子さんは利用できません。
+=・{小学|しょうがく}{三年生|さんねんせい}以下のお子さんは、大人と一緒に入ってください。
+=・帽子は必ずかぶってください。受付で貸し出しています（百円）。
+=・市外にお住まいの方は、料金が二百円高くなります。
+~[Bể bơi thành phố, hướng dẫn sử dụng]
+~Giờ mở cửa: 9 giờ sáng đến 9 giờ tối (nhận khách đến 8 giờ tối)
+~Ngày nghỉ: thứ Ba hằng tuần (nếu trùng ngày lễ thì nghỉ hôm sau)
+~Giá: người lớn 500 yên, học sinh cấp hai trở xuống 200 yên, từ 65 tuổi 300 yên
+~Vé tập: người lớn 11 lượt 5.000 yên (hạn sáu tháng)
+~- Trẻ dưới 3 tuổi không được vào.
+~- Học sinh lớp 3 trở xuống phải vào cùng người lớn.
+~- Bắt buộc đội mũ bơi. Có cho thuê ở quầy (100 yên).
+~- Người sống ngoài thành phố trả thêm 200 yên.
+?Một người lớn sống ngoài thành phố, không có mũ, phải trả bao nhiêu?|800 yên|700 yên|600 yên|500 yên
+?Ai vào được bể bơi?|Bé lớp 2 đi cùng bố lúc 7 giờ tối|Bé 2 tuổi đi cùng mẹ lúc 10 giờ sáng|Bé lớp 3 đi một mình buổi chiều|Người lớn đến lúc 8 giờ 30 tối
+?Thứ Ba là ngày lễ thì sao?|Mở cửa, thứ Tư nghỉ|Nghỉ cả thứ Ba và thứ Tư|Mở cửa cả hai ngày|Chỉ mở buổi sáng
+#n3-t2|語学学校のコース表|Bảng khoá học của trường ngoại ngữ
+=夏の短期集中コース（七月二十日～八月十日）
+=Ａ　会話中心　週五日　午前　四万円　初級の方
+=Ｂ　試験対策　週三日　午後　三万五千円　中級以上の方
+=Ｃ　ビジネス日本語　土日のみ　三万円　働いている方
+=Ｄ　オンライン　週二回　夜八時から　一万八千円　どなたでも
+=＊六月{末|まつ}までに申し込むと、一割引きになります。
+=＊二つ以上のコースを受ける方は、教科書代が無料です。
+=＊Ｄ以外のコースは、初日にクラス分けテストがあります。
+~Khoá cấp tốc mùa hè (20/7 đến 10/8)
+~A: chú trọng hội thoại, 5 ngày/tuần, buổi sáng, 40.000 yên, cho sơ cấp
+~B: luyện thi, 3 ngày/tuần, buổi chiều, 35.000 yên, từ trung cấp
+~C: tiếng Nhật thương mại, chỉ cuối tuần, 30.000 yên, cho người đi làm
+~D: trực tuyến, 2 buổi/tuần, từ 8 giờ tối, 18.000 yên, ai cũng học được
+~* Đăng ký trước cuối tháng 6 được giảm 10%.
+~* Học từ hai khoá trở lên được miễn tiền giáo trình.
+~* Trừ khoá D, các khoá đều có bài xếp lớp vào ngày đầu.
+?Đăng ký khoá C ngày 15/6 thì trả bao nhiêu?|27.000 yên|30.000 yên|33.000 yên|24.000 yên
+?Khoá nào không có bài xếp lớp?|Khoá D|Khoá A|Khoá B|Khoá C
+#n3-t3|社内メール|Email trong công ty
+=件名：健康診断のお知らせ
+=社員の皆様
+=総務部の森です。今年の健康診断について、次の通りお知らせします。
+=日時：十月五日（{月|げつ}）～九日（{金|きん}）　場所：本社三階　会議室
+=・希望の日時を九月十八日までに、総務部へメールで連絡してください。
+=・診断の前日は、午後九時以降、水以外のものを口にしないでください。
+=・当日は、記入した問診票を持ってきてください。
+=・都合が悪い方は、十月中に近くの病院で受けることもできます。その場合は、領収書を総務部に出してください。後日、会社が費用を払います。
+~Tiêu đề: Thông báo khám sức khoẻ
+~Gửi toàn thể nhân viên
+~Tôi là Mori, phòng Hành chính. Tôi xin thông báo về đợt khám sức khoẻ năm nay như sau.
+~Thời gian: thứ Hai 5/10 đến thứ Sáu 9/10. Địa điểm: phòng họp tầng ba trụ sở chính
+~- Hãy gửi email cho phòng Hành chính ngày giờ mong muốn trước 18/9.
+~- Hôm trước ngày khám, sau 9 giờ tối không ăn uống gì ngoài nước.
+~- Hôm khám hãy mang theo phiếu hỏi bệnh đã điền.
+~- Ai không thu xếp được có thể khám ở bệnh viện gần nhà trong tháng 10. Khi đó hãy nộp hoá đơn cho phòng Hành chính. Công ty sẽ trả chi phí sau.
+?Trước 18/9 nhân viên phải làm gì?|Báo ngày giờ muốn khám|Nộp phiếu hỏi bệnh|Nộp hoá đơn bệnh viện|Đến phòng họp tầng ba
+?Người khám ở bệnh viện gần nhà thì sao?|Nộp hoá đơn để công ty trả|Tự chịu toàn bộ chi phí|Phải khám trong tháng 9|Không cần báo cho ai
+#n3-l1|「いただきます」の意味|Ý nghĩa của "itadakimasu"
+=日本人は食事の前に「いただきます」と言う。外国の友人に「どういう意味か」と聞かれて、私はうまく答えられなかった。「食べます」のていねいな言い方だと言ってみたが、友人は納得しない顔をしていた。
+=家に帰って祖母に聞くと、こう教えてくれた。「野菜も魚も、もとは生きていたものだろう。その命を『いただく』から、いただきますなんだよ。それに、作ってくれた人や運んでくれた人への感謝も入っている。」私は二十五年間、毎日言っていながら、一度も考えたことがなかった。
+=次の日、私は友人にその話をした。友人は「私の国では、食事の前に神様に感謝する。相手は違うけれど、気持ちは似ているね」と言った。それから、友人は日本料理でなくても「いただきます」と言うようになった。
+=おもしろいのは、変わったのが友人だけではなかったことだ。私は、残っていた野菜を捨てるとき、手が止まるようになった。言葉は、意味を知らなくても使える。だが、意味を知った後では、同じ言葉でも少し重く感じられるのである。
+~Người Nhật nói "itadakimasu" trước bữa ăn. Khi một người bạn nước ngoài hỏi nghĩa là gì, tôi không trả lời được cho ra hồn. Tôi thử nói đó là cách nói lịch sự của "tôi ăn", nhưng bạn có vẻ chưa thoả mãn.
+~Về nhà hỏi bà, bà bảo: "Rau hay cá vốn đều là vật sống. Ta 'nhận' lấy mạng sống ấy nên mới nói itadakimasu. Trong đó còn có lòng biết ơn người nấu và người vận chuyển nữa." Suốt 25 năm ngày nào tôi cũng nói mà chưa một lần nghĩ đến.
+~Hôm sau tôi kể cho bạn. Bạn nói: "Ở nước mình, trước bữa ăn người ta cảm ơn Chúa. Đối tượng khác nhau nhưng tấm lòng giống nhau nhỉ." Từ đó, dù không phải món Nhật bạn cũng nói "itadakimasu".
+~Điều thú vị là không chỉ bạn tôi thay đổi. Mỗi khi định bỏ chỗ rau thừa, tay tôi khựng lại. Không biết nghĩa thì vẫn dùng được từ. Nhưng khi đã biết nghĩa, cũng từ ấy mà ta thấy nặng hơn một chút.
+?Ban đầu vì sao người bạn chưa thoả mãn?|Câu trả lời không rõ|Người viết từ chối nói|Từ đó quá khó phát âm|Bạn đã biết nghĩa rồi
+?Theo người bà, "nhận" cái gì?|Mạng sống của thức ăn|Tiền công của người nấu|Lời chúc của thần linh|Món quà từ khách
+?Người viết đã thay đổi ra sao?|Ngần ngại khi bỏ thức ăn|Không còn nói câu đó nữa|Chỉ ăn món Nhật|Bắt đầu theo đạo
+#n3-l2|予定のない休日|Ngày nghỉ không kế hoạch
+=私は長い間、休みの日に予定がないと不安になる人間だった。手帳が白いままだと、時間をむだにしているような気がしたのだ。だから、友人と会い、買い物をし、映画を見て、休みが終わるころにはかえって疲れていた。
+=ところが、去年の秋、足をけがして、一か月ほど出かけられなくなった。最初の週は退屈で、一日が長くてたまらなかった。窓の外を見るくらいしか、することがなかったのである。
+=二週目に入ると、不思議なことに気がついた。向かいの家のおばあさんは、毎朝同じ時間に花に水をやる。三時になると、小学生が歌いながら帰ってくる。夕方の光は、部屋の壁を毎日少しずつ違う色にする。何もない日だと思っていたのに、そこにはいつも何かがあった。
+=けがは治ったが、私は月に一度、わざと予定を入れない日を作っている。友人には「もったいない」と言われる。確かに、何も生み出さない一日かもしれない。しかし、その日があるおかげで、ほかの日を急がずに過ごせるようになった。空いている時間は、足りない時間ではないのだと思う。
+~Suốt một thời gian dài, tôi là người hễ ngày nghỉ không có kế hoạch là bất an. Sổ tay để trắng khiến tôi thấy như mình đang phí thời gian. Vì thế tôi gặp bạn, mua sắm, xem phim, để rồi hết ngày nghỉ lại còn mệt hơn.
+~Thế rồi mùa thu năm ngoái tôi bị thương ở chân, khoảng một tháng không ra ngoài được. Tuần đầu chán không chịu nổi, ngày dài lê thê. Tôi chẳng có gì làm ngoài nhìn ra cửa sổ.
+~Sang tuần thứ hai, tôi nhận ra những điều lạ. Bà cụ nhà đối diện sáng nào cũng tưới hoa đúng giờ ấy. Ba giờ thì bọn trẻ tiểu học vừa hát vừa đi về. Ánh chiều mỗi ngày nhuộm bức tường phòng một màu hơi khác. Tưởng là ngày chẳng có gì mà lúc nào cũng có gì đó.
+~Chân đã lành, nhưng mỗi tháng tôi vẫn cố ý để một ngày không xếp lịch. Bạn bè bảo "phí quá". Có thể đó đúng là một ngày không làm ra gì. Nhưng nhờ có ngày ấy, tôi sống những ngày khác mà không vội vã. Tôi nghĩ thời gian trống không phải là thời gian bị thiếu.
+?Trước đây vì sao người viết xếp kín lịch?|Sợ phí thời gian|Bạn bè ép đi chơi|Công việc quá nhiều|Muốn tiết kiệm tiền
+?Trong tháng bị thương, người viết nhận ra gì?|Ngày "trống" vẫn đầy những điều nhỏ|Hàng xóm không thân thiện như mình tưởng|Ở nhà tốn tiền hơn là đi ra ngoài|Mình cần đổi sang một căn phòng sáng hơn
+?Nhờ có ngày không kế hoạch mà người viết thế nào?|Sống không vội ở những ngày khác|Làm ra nhiều thứ hơn mỗi ngày|Gặp được nhiều bạn mới|Không bao giờ bị thương nữa
+#n3-l3|安い服の値段|Giá của quần áo rẻ
+=先日、五百円のＴシャツを買った。コーヒー一杯と同じ値段である。得をしたと思って喜んでいたら、大学で環境を勉強している妹が「どうしてそんなに安いのか、考えたことある？」と聞いてきた。
+=妹によると、Ｔシャツ一枚を作るためには、約二千七百リットルの水が必要だという。人が二年以上飲める量だ。また、安く作るために、工場で働く人の給料が低くおさえられている場合もある。五百円という値段の中には、書かれていないものがたくさんあるのだ。
+=では、高い服を買えばよいのだろうか。妹は首を振った。「高くても、一度しか着なければ同じだよ。大切なのは、長く着ること。」そう言って見せてくれた上着は、母が若いころに着ていたものだった。ボタンだけが新しい。
+=私は五百円のＴシャツを捨てなかった。捨てれば、使われた水も働いた人の時間も、本当にむだになってしまう。その代わり、次に服を買う前に、少なくとも三十回着るかどうか自分に聞くことにした。すると、買いたい服は驚くほど少なくなった。
+~Hôm nọ tôi mua một chiếc áo thun 500 yên, bằng giá một cốc cà phê. Đang mừng vì được món hời thì em gái tôi, đang học về môi trường ở đại học, hỏi: "Chị có bao giờ nghĩ vì sao nó rẻ thế không?"
+~Theo em tôi, để làm một chiếc áo thun cần khoảng 2.700 lít nước, đủ cho một người uống hơn hai năm. Để làm rẻ, có khi tiền lương công nhân nhà máy cũng bị ép thấp. Trong cái giá 500 yên có nhiều thứ không được ghi ra.
+~Vậy có nên mua quần áo đắt không? Em tôi lắc đầu. "Đắt mà chỉ mặc một lần thì cũng thế thôi. Quan trọng là mặc lâu." Nói rồi em cho tôi xem chiếc áo khoác mẹ mặc hồi trẻ. Chỉ có cúc áo là mới.
+~Tôi không vứt chiếc áo 500 yên. Vứt đi thì nước đã dùng và thời gian của người làm ra nó mới thật sự thành lãng phí. Thay vào đó, trước khi mua đồ mới tôi quyết định tự hỏi liệu mình có mặc ít nhất ba mươi lần không. Thế là số đồ muốn mua ít đi đến ngạc nhiên.
+?"Những thứ không được ghi" trong giá áo là gì?|Nước và công sức người làm|Tiền thuế và phí vận chuyển|Tên nhà máy và nước sản xuất|Cách giặt và loại vải
+?Theo em gái, điều quan trọng là gì?|Mặc được lâu|Mua đồ đắt tiền|Tự may quần áo|Không mua áo thun
+?Vì sao người viết không vứt chiếc áo?|Vứt thì mọi thứ thành lãng phí thật|Vì nó là quà của em gái tặng|Vì vứt quần áo phải trả tiền|Vì định bán lại cho người khác
+#n2-t1|マンション管理組合からのお知らせ|Thông báo của ban quản trị chung cư
+=【断水及びエレベーター停止のお知らせ】
+=居住者各位
+=設備点検のため、下記の通り断水及びエレベーターの停止を行います。ご不便をおかけしますが、ご理解とご協力をお願いいたします。
+=一、断水：六月十二日（{木|もく}）　午前十時～午後三時　全戸
+=二、エレベーター停止：六月十三日（{金|きん}）　午前九時～正午（東側）、午後一時～四時（西側）
+=・断水中はトイレも使用できません。事前に水をくみ置きしてください。
+=・断水終了後、水が濁ることがあります。しばらく流してからご使用ください。
+=・雨天の場合、断水は予定通り行いますが、エレベーターの点検は翌週に延期します。
+=・お体の不自由な方で、停止中に外出される方は、前日までに管理人室へご相談ください。
+~[Thông báo cắt nước và dừng thang máy]
+~Kính gửi các cư dân
+~Để kiểm tra thiết bị, chúng tôi sẽ cắt nước và dừng thang máy như dưới đây. Mong quý vị thông cảm và hợp tác.
+~1. Cắt nước: thứ Năm 12/6, 10 giờ sáng đến 3 giờ chiều, tất cả các hộ
+~2. Dừng thang máy: thứ Sáu 13/6, 9 giờ sáng đến 12 giờ trưa (phía Đông), 1 giờ đến 4 giờ chiều (phía Tây)
+~- Khi cắt nước cũng không dùng được nhà vệ sinh. Hãy trữ nước trước.
+~- Sau khi có nước lại, nước có thể đục. Hãy xả một lúc rồi dùng.
+~- Nếu trời mưa, việc cắt nước vẫn theo lịch, còn kiểm tra thang máy lùi sang tuần sau.
+~- Người đi lại khó khăn muốn ra ngoài lúc thang dừng, hãy báo phòng quản lý chậm nhất hôm trước.
+?Nếu ngày 12 và 13 đều mưa thì sao?|Vẫn cắt nước, thang máy lùi lại|Cả hai việc đều lùi sang tuần sau|Lùi cắt nước, thang vẫn dừng|Cả hai việc vẫn theo lịch
+?Hai giờ chiều thứ Sáu, trời nắng, điều gì đúng?|Thang phía Đông chạy bình thường|Thang phía Tây chạy bình thường|Cả hai thang cùng dừng|Cả toà nhà bị cắt nước
+?Có nước lại thì nên làm gì trước?|Xả nước một lúc|Báo phòng quản lý|Đun sôi để uống|Trữ nước vào chậu
+#n2-t2|助成金の募集要項|Thể lệ xét trợ cấp
+=地域活動助成金　募集要項
+=対象：市内で活動する五人以上の団体（営利を目的とするものを除く）
+=助成額：一団体につき上限三十万円（活動費の三分の二まで）
+=応募期間：四月一日～五月十五日（当日消印有効）
+=選考：書類審査の後、六月に面接を行う
+=・過去に二回以上助成を受けた団体は応募できない。
+=・飲食費及び備品の購入費は対象外とする。
+=・活動終了後一か月以内に報告書を提出すること。提出がない場合、助成金の返還を求めることがある。
+~Trợ cấp hoạt động địa phương, thể lệ
+~Đối tượng: nhóm từ năm người hoạt động trong thành phố (trừ nhóm vì lợi nhuận)
+~Mức trợ cấp: tối đa 300.000 yên mỗi nhóm (không quá hai phần ba kinh phí)
+~Thời hạn: 1/4 đến 15/5 (tính theo dấu bưu điện)
+~Xét chọn: sau vòng hồ sơ, phỏng vấn vào tháng Sáu
+~- Nhóm đã nhận trợ cấp từ hai lần trở lên không được đăng ký.
+~- Không tính chi phí ăn uống và mua thiết bị.
+~- Nộp báo cáo trong vòng một tháng sau khi kết thúc. Không nộp thì có thể phải trả lại tiền.
+?Hoạt động tốn 360.000 yên thì nhận tối đa bao nhiêu?|240.000 yên|300.000 yên|360.000 yên|180.000 yên
+?Nhóm nào đăng ký được?|Nhóm 6 người đã nhận một lần|Nhóm 4 người mới lập|Công ty muốn quảng bá sản phẩm|Nhóm 10 người đã nhận hai lần
+?Khoản nào được tính vào trợ cấp?|Tiền thuê hội trường|Tiền cơm hộp|Tiền mua máy ảnh|Tiền nước uống
+#n2-l1|便利さと記憶|Tiện lợi và trí nhớ
+=友人の電話番号をいくつ覚えているだろうか。二十年前なら、十や二十はすらすら言えた人も多かったはずだ。今では、家族の番号さえあやしい。必要な情報は手の中の機械がすべて覚えていてくれるからである。
+=こうした現象を「記憶の外部化」と呼ぶ研究者がいる。ある実験では、参加者に多くの文章を入力してもらい、半数には「データは保存される」、残りの半数には「データは消える」と伝えた。すると、消えると言われた人たちのほうが、内容をはるかによく覚えていたという。どうやら脳は、後で調べられるとわかっているものを、初めから覚えようとしないらしい。
+=これを能力の低下と嘆く声は多い。しかし、記憶を外に預けること自体は、新しいことではない。文字が発明されたときも、人々は記憶力が衰えると心配した。だが、文字のおかげで空いた頭を使って、人間は考えることを深めてきたのである。
+=問題は、外に預けたことではなく、空いたところに何を入れるかではないだろうか。覚える手間が省けた分、考える時間が増えたのならよい。だが、その時間を次々に流れてくる情報を眺めることに費やしているとしたら、私たちは記憶も思考も、両方手放してしまったことになる。
+~Bạn nhớ được bao nhiêu số điện thoại của bạn bè? Hai mươi năm trước, hẳn nhiều người đọc vanh vách mười, hai mươi số. Giờ thì đến số của người nhà cũng không chắc. Vì mọi thông tin cần thiết đã có chiếc máy trong tay nhớ hộ.
+~Có nhà nghiên cứu gọi hiện tượng này là "đưa trí nhớ ra bên ngoài". Trong một thí nghiệm, người ta cho người tham gia gõ nhiều câu, nói với một nửa là "dữ liệu sẽ được lưu" và nửa kia là "dữ liệu sẽ bị xoá". Kết quả là nhóm được bảo sẽ bị xoá nhớ nội dung tốt hơn hẳn. Có vẻ não không cố nhớ ngay từ đầu những gì nó biết sau này tra được.
+~Nhiều người than đó là sự suy giảm năng lực. Nhưng gửi trí nhớ ra ngoài không phải chuyện mới. Khi chữ viết ra đời, người ta cũng lo trí nhớ sẽ kém đi. Thế mà chính nhờ chữ viết, con người dùng phần đầu óc được rảnh để suy nghĩ sâu hơn.
+~Vấn đề có lẽ không phải ở chỗ gửi ra ngoài, mà ở chỗ ta cho gì vào khoảng trống. Nếu bớt được công ghi nhớ mà có thêm thời gian suy nghĩ thì tốt. Nhưng nếu dùng thời gian ấy để nhìn những thông tin trôi qua không ngừng, thì ta đã buông cả trí nhớ lẫn suy nghĩ.
+?Thí nghiệm cho thấy điều gì?|Biết tra lại được thì não không cố nhớ|Gõ máy giúp nhớ lâu hơn viết tay|Người trẻ nhớ tốt hơn người lớn tuổi|Dữ liệu lưu trong máy hay bị mất
+?Vì sao tác giả nhắc đến chữ viết?|Gửi trí nhớ ra ngoài vốn không mới|Chữ viết làm hỏng trí nhớ con người|Nên quay lại viết tay như xưa|Chữ viết khó học hơn dùng máy
+?Tác giả cho rằng vấn đề nằm ở đâu?|Dùng khoảng trống trong đầu vào việc gì|Máy móc ngày càng đắt và khó dùng|Không còn ai nhớ số của gia đình|Các nhà nghiên cứu hiểu sai về não
+#n2-l2|断る力、頼る力|Khả năng từ chối, khả năng nhờ cậy
+=新人のころ、私は頼まれた仕事を一度も断らなかった。断れば評価が下がると思っていたし、何より「できません」と言うのが恥ずかしかった。その結果、ある大きな企画で締め切りに間に合わず、チーム全体に迷惑をかけてしまった。
+=上司は怒らなかった。ただ、こう言った。「君が引き受けた時点で、私はできると信じて予定を立てた。無理なら、そのとき言ってほしかった。」私はそれまで、断ることを相手への裏切りだと考えていた。だが、できないことを黙っているほうが、よほど大きな裏切りだったのである。
+=それ以来、仕事を頼まれたら、まず自分の予定を見せて相談することにしている。「今週は難しいですが、来週の水曜ならできます」「この部分だけなら引き受けられます」。そう答えると、意外なことに、相手はたいてい安心した顔をする。相手が知りたいのは、引き受けるかどうかよりも、いつ、何ができるのかということだったのだ。
+=もう一つ、わかったことがある。断れない人は、人に頼むのも下手だということだ。自分が無理をしているから、相手も無理をするだろうと思い込んでしまう。断る力と頼る力は、実は同じ根から育つ。自分にも相手にも限りがあると認めることである。
+~Hồi mới đi làm, tôi chưa từng từ chối việc nào được nhờ. Tôi nghĩ từ chối thì bị đánh giá thấp, và hơn hết, nói "tôi không làm được" thật xấu hổ. Kết quả là ở một dự án lớn tôi trễ hạn, làm phiền cả nhóm.
+~Sếp không giận. Chị chỉ nói: "Lúc em nhận lời, chị đã tin là em làm được và lên kế hoạch. Nếu không kham nổi thì chị mong em nói lúc đó." Trước nay tôi vẫn coi từ chối là phản bội đối phương. Nhưng im lặng về điều mình không làm được mới là phản bội lớn hơn nhiều.
+~Từ đó, hễ được nhờ việc, trước tiên tôi đưa lịch của mình ra để bàn. "Tuần này khó, nhưng thứ Tư tuần sau thì được." "Riêng phần này thì tôi nhận được." Trả lời như vậy, lạ thay, đối phương thường tỏ ra yên tâm. Điều họ muốn biết không phải là nhận hay không, mà là khi nào và làm được gì.
+~Tôi còn hiểu ra một điều nữa. Người không biết từ chối thì cũng vụng nhờ vả. Vì bản thân đang gắng quá sức nên đinh ninh rằng người khác cũng phải gắng quá sức. Khả năng từ chối và khả năng nhờ cậy thật ra mọc từ cùng một gốc: thừa nhận rằng cả mình lẫn người đều có giới hạn.
+?Theo lời sếp, lỗi của người viết là gì?|Không báo sớm là mình không kham nổi|Đã nhận việc của người khác trong nhóm|Từ chối quá nhiều việc được giao|Lập kế hoạch thay cho cấp trên
+?Vì sao đối phương thấy yên tâm?|Biết được khi nào, làm được gì|Người viết luôn nhận mọi việc|Không phải tự làm việc nữa|Được xem lịch của cả công ty
+?"Cùng một gốc" là gì?|Thừa nhận giới hạn của mình và người|Tin rằng cố gắng thì việc gì cũng xong|Sợ bị cấp trên đánh giá là kém|Muốn giữ quan hệ tốt với mọi người
+#n2-l3|町の「色」を決めるもの|Điều quyết định "màu" của thị trấn
+=海外から帰ってきた建築家が、日本の駅前はどこも同じに見えると言った。同じ看板、同じ店、同じ広場。効率を考えれば、成功した形をまねるのが確実である。しかし、その結果、降りた駅を間違えても気がつかない町が増えてしまった。
+=ある地方都市は、これとは反対の道を選んだ。古い倉庫が並ぶ川沿いを壊して駐車場にする計画があったが、市は住民と二年かけて話し合い、倉庫を残すことにした。改装には新築より費用がかかった。反対意見も少なくなかったという。
+=ところが、十年後、この川沿いは市で最も人が集まる場所になっていた。若者が倉庫で小さな店を始め、それを見に観光客が来る。注目すべきは、市が店を選んだわけではないことだ。家賃を低くおさえ、外壁の色と高さだけを決め、あとは使う人に任せた。
+=町の個性は、設計図の上で作れるものではない。だが、個性が育つ余地を残すことならできる。何を建てるかを決めるより、何を壊さないかを決めるほうが、時には難しく、そして価値があるのである。
+~Một kiến trúc sư từ nước ngoài về nói rằng khu trước ga ở Nhật chỗ nào trông cũng giống nhau. Cùng biển hiệu, cùng cửa hàng, cùng quảng trường. Xét về hiệu quả, bắt chước mẫu đã thành công là chắc ăn. Nhưng hậu quả là ngày càng nhiều thị trấn mà xuống nhầm ga cũng chẳng nhận ra.
+~Một thành phố địa phương chọn con đường ngược lại. Đã có kế hoạch phá dãy nhà kho cũ ven sông để làm bãi đỗ xe, nhưng thành phố bỏ ra hai năm bàn với người dân và quyết định giữ lại. Cải tạo tốn hơn xây mới. Nghe nói ý kiến phản đối cũng không ít.
+~Thế mà mười năm sau, khu ven sông này là nơi đông người nhất thành phố. Người trẻ mở cửa hàng nhỏ trong nhà kho, du khách đến xem. Đáng chú ý là thành phố không hề chọn cửa hàng. Họ chỉ giữ tiền thuê thấp, quy định màu tường ngoài và chiều cao, còn lại giao cho người sử dụng.
+~Cá tính của một thị trấn không thể vẽ ra trên bản thiết kế. Nhưng chừa khoảng trống cho cá tính lớn lên thì làm được. Quyết định không phá cái gì đôi khi khó hơn, và có giá trị hơn, quyết định xây cái gì.
+?Vì sao các khu trước ga giống nhau?|Bắt chước mẫu đã thành công|Do cùng một kiến trúc sư vẽ|Luật quy định phải giống nhau|Người dân yêu cầu như vậy
+?Thành phố kia đã làm gì với dãy nhà kho?|Cho thuê rẻ, chỉ quy định vài điều|Tự chọn cửa hàng nổi tiếng vào|Phá đi rồi xây lại y như cũ|Biến thành bảo tàng của thành phố
+?Tác giả coi trọng điều gì?|Quyết định không phá cái gì|Xây công trình thật độc đáo|Vẽ bản thiết kế thật chi tiết|Thu hút khách bằng bãi đỗ xe
+#n1-t1|研究発表会の募集要項|Thể lệ hội nghị báo cáo nghiên cứu
+=第二十回　研究発表大会　発表者募集要項
+=応募資格：本学会の会員で、当該年度の会費を納入済みの者。共同研究の場合、筆頭発表者が会員であればよい。
+=発表形式：口頭発表（発表二十分、質疑応答{十分|じゅっぷん}）又はポスター発表
+=提出物：要旨（八百字以内）を電子媒体で提出。未発表の内容に限る。
+=締め切り：八月三十一日正午必着。締め切り後の差し替えには一切応じない。
+=審査結果：九月下旬に通知。発表形式については、希望に沿えない場合がある。
+=なお、採択後に発表を辞退した場合、翌年度の応募を認めないことがある。
+~Hội nghị báo cáo nghiên cứu lần thứ 20, thể lệ đăng ký báo cáo
+~Điều kiện: hội viên đã đóng hội phí năm nay. Nghiên cứu chung thì chỉ cần người báo cáo chính là hội viên.
+~Hình thức: báo cáo miệng (trình bày 20 phút, hỏi đáp 10 phút) hoặc áp phích
+~Hồ sơ: tóm tắt (tối đa 800 chữ) nộp bản điện tử. Chỉ nhận nội dung chưa công bố.
+~Hạn chót: phải đến nơi trước 12 giờ trưa 31/8. Sau hạn tuyệt đối không nhận thay bản khác.
+~Kết quả: báo vào cuối tháng 9. Có trường hợp không theo được hình thức mong muốn.
+~Ngoài ra, nếu rút báo cáo sau khi được nhận thì năm sau có thể không được đăng ký.
+?Nghiên cứu chung thì cần điều kiện gì?|Người báo cáo chính là hội viên|Mọi thành viên đều là hội viên|Có ít nhất hai hội viên|Không cần ai là hội viên
+?Phát hiện lỗi trong tóm tắt vào ngày 1/9 thì sao?|Không thay được nữa|Gửi bản sửa trước cuối tháng 9|Xin đổi sang áp phích|Nộp kèm đơn giải thích
+?Điều nào có thể xảy ra?|Muốn báo cáo miệng nhưng bị xếp áp phích|Được báo cáo nội dung đã công bố|Nhận kết quả vào cuối tháng 8|Nộp bản giấy qua bưu điện
+#n1-t2|賃貸契約の解約条項|Điều khoản chấm dứt hợp đồng thuê
+=第十二条（解約）
+=一　借主が本契約を解約しようとするときは、少なくとも一か月前までに、書面により貸主に通知しなければならない。
+=二　前項の規定にかかわらず、借主は、一か月分の賃料に相当する額を支払うことにより、直ちに本契約を解約することができる。
+=三　契約開始から一年未満で解約する場合、借主は違約金として賃料の一か月分を支払うものとする。ただし、転勤その他やむを得ない事由による場合は、この限りでない。
+=第十三条（原状回復）
+=借主は、通常の使用に伴う損耗を除き、自己の責任により生じた損傷を修復しなければならない。
+~Điều 12 (Chấm dứt)
+~1. Khi bên thuê muốn chấm dứt hợp đồng này, phải thông báo bằng văn bản cho bên cho thuê trước ít nhất một tháng.
+~2. Bất kể quy định ở khoản trên, bên thuê có thể chấm dứt ngay bằng cách trả số tiền tương đương một tháng tiền thuê.
+~3. Nếu chấm dứt khi chưa đủ một năm kể từ khi bắt đầu, bên thuê trả một tháng tiền thuê làm tiền phạt. Tuy nhiên không áp dụng khi chuyển công tác hoặc lý do bất khả kháng khác.
+~Điều 13 (Khôi phục nguyên trạng)
+~Trừ hao mòn do sử dụng thông thường, bên thuê phải sửa chữa hư hỏng do lỗi của mình.
+?Thuê được 8 tháng, trả nhà ngay vì muốn đổi chỗ ở, phải trả mấy tháng tiền thuê?|Hai tháng|Một tháng|Không phải trả|Ba tháng
+?Thuê được 8 tháng, bị chuyển công tác, báo trước hai tháng thì sao?|Không phải trả thêm|Trả một tháng tiền thuê|Trả hai tháng tiền thuê|Không được trả nhà
+?Cái nào bên thuê không phải sửa?|Tường bạc màu do nắng|Kính bị con làm vỡ|Sàn cháy do đánh rơi thuốc lá|Cửa thủng do đấm
+#n1-l1|記録と記憶のあいだ|Giữa ghi chép và ký ức
+=災害の被災地に、語り部と呼ばれる人たちがいる。自らの体験を、訪れる人に語り続ける人々である。映像も数値も残っているのだから、わざわざ人の口を通す必要があるのか、という問いは当然あり得よう。現に、語られる内容は年月とともに少しずつ形を変え、記録と食い違うことさえある。
+=だが、ある語り部の言葉が忘れられない。「正確さなら、機械にかないません。私が渡しているのは、事実ではなくて、事実に触れた人間の震えなんです。」なるほど、津波の高さが何メートルであったかは、調べればすぐにわかる。しかし、その数字を前にして立ちすくむ感覚は、立ちすくんだ者からしか受け取れない。
+=とはいえ、記憶には危うさもつきまとう。繰り返し語るうちに、聞き手の期待に沿うよう整えられ、いつしか美しい物語へと傾いていく。涙を誘う話ばかりが残り、語るに値しないと思われた失敗や醜さは、静かにこぼれ落ちる。そうして出来上がった「教訓」が、果たして次の災害で人を救えるのだろうか。
+=記録は冷たいが、裏切らない。記憶は温かいが、うつろう。どちらか一方を選ぶのではなく、互いに問い質し合う関係に置くこと。語りを聞いた後に数字を確かめ、数字を見た後に声を聞く。その往復の手間を惜しまないことこそが、過去を受け継ぐという営みの、地味ではあるが確かな中身なのだと思う。
+~Ở vùng từng chịu thiên tai có những người được gọi là "người kể chuyện". Họ không ngừng kể lại trải nghiệm của mình cho người đến thăm. Đã có hình ảnh và số liệu rồi, đâu cần phải qua miệng người, câu hỏi ấy hẳn là chính đáng. Thực tế, nội dung được kể đổi dần theo năm tháng, có khi còn lệch với ghi chép.
+~Nhưng tôi không quên lời một người kể chuyện: "Nói về chính xác thì tôi không bằng máy. Thứ tôi trao không phải là sự thật, mà là cơn run của con người đã chạm vào sự thật." Quả vậy, sóng thần cao bao nhiêu mét thì tra là biết ngay. Nhưng cảm giác chết lặng trước con số ấy thì chỉ nhận được từ người từng chết lặng.
+~Dẫu vậy, ký ức cũng luôn kèm sự bấp bênh. Kể đi kể lại, nó được gọt cho hợp mong đợi của người nghe, rồi dần nghiêng về một câu chuyện đẹp. Chỉ những chuyện gây nước mắt còn lại, còn thất bại và sự xấu xí bị cho là không đáng kể thì lặng lẽ rơi rụng. Liệu "bài học" làm nên như thế có cứu được người trong thiên tai tới?
+~Ghi chép lạnh lùng nhưng không phản bội. Ký ức ấm áp nhưng đổi thay. Đừng chọn một trong hai, mà hãy đặt chúng vào thế chất vấn lẫn nhau. Nghe kể xong thì kiểm lại con số, xem con số xong thì lắng nghe tiếng người. Không tiếc công đi lại giữa hai bên, đó mới là nội dung tuy giản dị mà chắc chắn của việc kế thừa quá khứ.
+?"Cơn run" mà người kể chuyện trao là gì?|Cảm giác của người từng trải qua|Số liệu chính xác về thiên tai|Nỗi sợ được phóng đại lên|Lời khuyên về cách chạy thoát
+?Tác giả thấy ký ức nguy hiểm ở chỗ nào?|Bị gọt thành chuyện đẹp, bỏ mất cái xấu|Tốn nhiều tiền để lưu giữ lâu dài|Làm người nghe quá sợ mà bỏ đi|Trùng lặp hoàn toàn với ghi chép
+?Tác giả đề nghị điều gì?|Để ghi chép và ký ức kiểm chứng nhau|Chỉ tin vào ghi chép vì nó chính xác|Chỉ nghe người kể vì nó ấm áp|Dừng việc kể lại khi đã có số liệu
+#n1-l2|選ばないという選択|Lựa chọn không lựa chọn
+=選択の自由は、近代が人間に贈った最も輝かしい財産の一つであると言われてきた。職業も、住む土地も、伴侶も、かつては生まれによって定められていたものが、今や個人の意思に委ねられている。それを疑う者は、時代に逆行する者とみなされかねない。
+=にもかかわらず、私たちは選ぶことに疲れ果てている。昼食一つ決めるにも評価を比べ、選んだ後もなお、選ばなかったものの影に悩まされる。選択肢が増えるほど満足度が下がるという調査結果も、もはや目新しいものではない。自由が増したはずなのに、なぜ息苦しいのか。
+=思うに、選択の自由には、失敗の責任を個人に引き受けさせるという裏面がある。自分で選んだのだから、不幸もまた自業自得だ、というわけだ。環境や運に左右された部分まで「選んだ結果」と呼び換えられるとき、自由は励ましではなく、突き放す言葉に変わる。
+=だからといって、昔に戻れと言いたいのではない。ただ、すべてを吟味し、最良を選び取らねばならないという強迫からは、降りてもよいのではないか。行きつけの店でいつもの品を頼む。縁あって出会った仕事を、とりあえず続けてみる。それは怠惰ではなく、選ぶ力を本当に必要な場面のために取っておく、一つの知恵であろう。選ばないことを選ぶ余白があって初めて、選択は自由の名に値するのである。
+~Người ta vẫn nói tự do lựa chọn là một trong những tài sản rực rỡ nhất mà thời hiện đại tặng cho con người. Nghề nghiệp, nơi ở, bạn đời, những thứ xưa kia do xuất thân định đoạt, nay được giao cho ý chí cá nhân. Ai nghi ngờ điều đó dễ bị coi là kẻ đi ngược thời đại.
+~Vậy mà chúng ta kiệt sức vì phải chọn. Quyết một bữa trưa thôi cũng so sánh đánh giá, chọn xong rồi vẫn bị bóng của thứ không chọn ám ảnh. Kết quả khảo sát rằng càng nhiều lựa chọn thì mức hài lòng càng giảm cũng không còn mới. Tự do đáng lẽ tăng lên, sao lại ngột ngạt?
+~Theo tôi, tự do lựa chọn có mặt trái là bắt cá nhân gánh trách nhiệm cho thất bại. Đã tự mình chọn thì bất hạnh cũng là tự làm tự chịu. Khi cả phần do hoàn cảnh hay may rủi cũng bị gọi thành "kết quả của lựa chọn", tự do không còn là lời động viên mà thành lời phủi tay.
+~Nói thế không phải tôi muốn quay về thời xưa. Chỉ là, có lẽ ta được phép bước xuống khỏi nỗi ám ảnh rằng phải cân nhắc mọi thứ và chọn cái tốt nhất. Gọi món quen ở quán quen. Cứ tạm làm tiếp công việc có duyên gặp được. Đó không phải lười biếng mà là một kiểu khôn ngoan, để dành sức lựa chọn cho những lúc thật sự cần. Chỉ khi có khoảng trống để chọn việc không chọn thì lựa chọn mới xứng với tên tự do.
+?Mặt trái của tự do lựa chọn là gì?|Cá nhân phải gánh mọi trách nhiệm|Xuất thân lại quyết định tất cả|Hàng hoá ngày càng đắt đỏ|Không ai chịu đưa ra đánh giá
+?"Lời phủi tay" chỉ điều gì?|Coi bất hạnh là do tự mình chọn|Khuyên người khác quay về thời xưa|Từ chối bán hàng cho khách quen|Không cho người khác được lựa chọn
+?Tác giả đánh giá việc gọi món quen thế nào?|Một cách khôn ngoan để giữ sức chọn|Một thói lười biếng cần phải sửa|Một biểu hiện của việc mất tự do|Một cách tiết kiệm tiền hiệu quả
+#n1-l3|余所者の効用|Ích lợi của người ngoài
+=過疎に悩む山村が、都会から来た若者を受け入れて再生したという話は、今や珍しくない。もっとも、成功譚として語られる際、若者の行動力ばかりが持ち上げられるのには、いささか違和感を覚える。ある村を訪ねたとき、私が目にしたのは、もっと静かな変化だった。
+=移り住んだ女性が最初にしたのは、村の年寄りに質問することだった。なぜ石垣の角だけ丸いのか。なぜ祭りの夜に戸を開けておくのか。村の者にとっては当たり前すぎて、問われたことすらない事柄である。答えに詰まった老人たちは、寄り合いのたびに記憶を持ち寄るようになった。
+=つまり彼女は、何かを持ち込んだのではない。すでにそこにあったものに、村人の目を向けさせたのである。余所者の値打ちは、知識や技術にあるのではなく、知らないということ自体にある。内側にいる者がとうに見なくなったものを、知らぬ者だけが不思議がることができるのだ。
+=ただし、この効用には期限がある。三年も暮らせば、石垣の角は彼女にとっても当たり前になる。それを惜しむ私に、彼女は笑って言った。「そうなったら、次に来る人の質問に困る側に回ります。」村が生き延びるとは、案外、こうして問う者と問われる者が入れ替わり続けることなのかもしれない。
+~Chuyện một làng núi thưa dân hồi sinh nhờ đón người trẻ từ thành phố nay không còn hiếm. Có điều, khi nó được kể như chuyện thành công, người ta chỉ tâng bốc sức hành động của người trẻ, tôi thấy hơi gợn. Khi thăm một ngôi làng, điều tôi thấy là một thay đổi lặng lẽ hơn.
+~Việc đầu tiên người phụ nữ chuyển đến làm là đặt câu hỏi cho người già trong làng. Sao chỉ góc tường đá là tròn? Sao đêm hội lại để ngỏ cửa? Với người làng, đó là những điều hiển nhiên đến mức chưa từng bị hỏi. Các cụ bí câu trả lời, thế là mỗi lần họp làng lại góp nhau ký ức.
+~Nghĩa là chị không mang gì đến. Chị khiến người làng nhìn vào thứ vốn đã ở đó. Giá trị của người ngoài không nằm ở kiến thức hay kỹ thuật, mà ở chính việc không biết. Chỉ kẻ không biết mới có thể lấy làm lạ trước những thứ người trong cuộc đã thôi nhìn từ lâu.
+~Có điều, ích lợi này có thời hạn. Sống ba năm thì góc tường đá với chị cũng thành hiển nhiên. Tôi tiếc điều đó, chị cười bảo: "Khi ấy em sẽ chuyển sang phe lúng túng trước câu hỏi của người đến sau." Một ngôi làng sống sót, có khi chính là người hỏi và người bị hỏi cứ thay phiên nhau như thế.
+?Tác giả thấy gợn về điều gì?|Chỉ ca ngợi sức hành động của người trẻ|Người trẻ rời làng sau vài năm|Người già không chịu trả lời|Làng tốn quá nhiều tiền quảng bá
+?Người phụ nữ đã làm thay đổi gì?|Khiến dân làng nhìn lại điều quen thuộc|Đưa kỹ thuật mới của thành phố vào|Sửa lại bức tường đá đã cũ|Bỏ những tập tục lỗi thời của lễ hội
+?"Phe lúng túng" nghĩa là gì?|Trở thành người trong cuộc, bị hỏi|Không tìm được việc làm trong làng|Phản đối những người mới chuyển đến|Quay về thành phố để học thêm

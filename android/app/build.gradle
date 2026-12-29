@@ -26,21 +26,10 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
-    // Khoá ký lấy từ biến môi trường (GitHub Secrets). Không có thì bản release không được ký.
-    def ksFile = System.getenv('ANDROID_KEYSTORE_FILE')
-    signingConfigs {
-        release {
-            if (ksFile) {
-                storeFile file(ksFile)
-                storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
-                keyAlias System.getenv('ANDROID_KEY_ALIAS')
-                keyPassword System.getenv('ANDROID_KEY_PASSWORD')
-            }
-        }
-    }
     buildTypes {
         release {
-            if (ksFile) signingConfig signingConfigs.release
+            // App cá nhân: ký bằng khoá debug của máy build (~/.android/debug.keystore), không cần khoá riêng.
+            signingConfig signingConfigs.debug
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }

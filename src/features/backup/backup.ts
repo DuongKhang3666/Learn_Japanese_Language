@@ -1,16 +1,16 @@
 import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
-import { db as defaultDb, userTables, type AchievementRow, type CardRow, type CustomWordRow, type EditRow, type ExamRow, type FlagRow, type LessonRow, type NihongoDB, type ReviewRow, type SpeakingRow } from '../../db';
+import { db as defaultDb, userTables, type AchievementRow, type CardRow, type CustomWordRow, type EditRow, type ExamRow, type FlagRow, type LessonRow, type NihongoDB, type ReviewRow, type ScoreRow, type SpeakingRow } from '../../db';
 import { isNative } from '../../lib/platform';
 import { settingsSnapshot, useSettings, type Settings } from '../../store/settings';
 
 /**
  * Định dạng file sao lưu:
  *  1 (MVP): cards, reviews, edits · 2 (v1): thẻ có deck · 3 (v2): exams · 4 (v3): speaking, achievements
- *  5 (v4): lessons, flags, custom.
+ *  5 (v4): lessons, flags, custom · 6 (v6): scores.
  * Bản mới luôn đọc được file cũ.
  */
-export const BACKUP_FORMAT = 5;
+export const BACKUP_FORMAT = 6;
 
 export interface BackupFile {
   app: 'nihongo';
@@ -26,6 +26,7 @@ export interface BackupFile {
   lessons?: LessonRow[];
   flags?: FlagRow[];
   custom?: CustomWordRow[];
+  scores?: ScoreRow[];
 }
 
 export async function exportBackup(db: NihongoDB = defaultDb, settings: Settings = settingsSnapshot()): Promise<BackupFile> {
@@ -43,6 +44,7 @@ export async function exportBackup(db: NihongoDB = defaultDb, settings: Settings
     lessons: await db.lessons.toArray(),
     flags: await db.flags.toArray(),
     custom: await db.custom.toArray(),
+    scores: await db.scores.toArray(),
   };
 }
 
@@ -72,6 +74,7 @@ export async function importBackup(json: string, db: NihongoDB = defaultDb): Pro
     await db.lessons.bulkPut(data.lessons ?? []);
     await db.flags.bulkPut(data.flags ?? []);
     await db.custom.bulkPut(data.custom ?? []);
+    await db.scores.bulkPut(data.scores ?? []);
     await db.reviews.bulkPut(data.reviews ?? []);
     await db.edits.bulkPut(data.edits ?? []);
     await db.exams.bulkPut(data.exams ?? []);

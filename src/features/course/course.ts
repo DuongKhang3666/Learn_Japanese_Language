@@ -113,7 +113,7 @@ async function buildLevelPath(lv: Level): Promise<PathItem[]> {
   talks.forEach((d, i) => add(spread(i, talks.length), { kind: 'dialogue', id: dialogueFlag(d.id), level: lv, dialogue: d }));
 
   // Mỗi chương một bài đọc, chọn đều từ danh sách (đã xếp dễ trước, khó sau).
-  const readings = readingIndex.filter((x) => x.level === lv);
+  const readings = readingIndex.filter((x) => x.level === lv && !x.k);
   const ends = vocab.flatMap((v, i) => (v.unitEnd ? [i + 1] : []));
   const n = Math.min(readings.length, ends.length);
   for (let i = 0; i < n; i++) {
@@ -240,7 +240,7 @@ export function itemRow(p: PathItem): { title: string; sub: string; jpTitle?: bo
 const HAN = /\p{Script=Han}/u;
 
 /** Nội dung thẻ "học tiếp" ở trang chủ. `known`: id các thẻ đã vào lịch ôn. */
-export function itemHead(p: PathItem, known: ReadonlySet<string> = new Set()): { where: string; title: string; sub: string; char: string; jpTitle?: boolean } {
+export function itemHead(p: PathItem, known: ReadonlySet<string> = new Set()): { where: string; title: string; sub: string; char: string; jpTitle?: boolean; /** Mã chủ đề, để tô màu. */ topic?: string } {
   const items = lessonItems(p);
   const fresh = items.filter((it) => !known.has(it.cardId));
   const count = (unit: string) => {
@@ -254,7 +254,7 @@ export function itemHead(p: PathItem, known: ReadonlySet<string> = new Set()): {
     case 'kana':
       return { where: 'Bảng chữ cái', title: p.title.replace(' · ', ': '), sub: count('chữ'), char: (fresh[0]?.kind === 'kana' ? fresh[0].kana : p.items[0]).char };
     case 'vocab':
-      return { where: `${lv}, bài ${p.lesson}`, title: TOPIC_LABEL.get(p.topic) ?? 'Từ khác', sub: count('từ'), char: pick(fresh.map((it) => (it.kind === 'word' ? it.word.w : '')).join('') || p.words[0].w) };
+      return { where: `${lv}, bài ${p.lesson}`, title: TOPIC_LABEL.get(p.topic) ?? 'Từ khác', topic: p.topic, sub: count('từ'), char: pick(fresh.map((it) => (it.kind === 'word' ? it.word.w : '')).join('') || p.words[0].w) };
     case 'kanji':
       return { where: `${lv}, kanji bài ${p.lesson}`, title: `Kanji ${p.kanji.map((k) => k.c).join('・')}`, sub: count('chữ'), char: (fresh[0]?.kind === 'kanji' ? fresh[0].kanji : p.kanji[0]).c };
     case 'grammar':

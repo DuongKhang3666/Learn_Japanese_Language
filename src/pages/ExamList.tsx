@@ -1,16 +1,21 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Card, Header, SectionTitle } from '../components/ui';
+import { Card, CheckDot, Header, LevelTabs, SectionTitle } from '../components/ui';
 import { Icon } from '../components/Icon';
-import { LEVELS } from '../data/content';
+import { LEVELS, type Level } from '../data/content';
 import { db } from '../db';
 import { EXAM_PASS, examPct } from '../features/achievements/achievements';
 import { formatDate } from '../lib/format';
+import { PASS } from '../features/sets/sets';
+import { useLevel, useScores } from '../features/sets/useScores';
+import { KINDS, examScore, kindsOf } from './ExamDrill';
 
 /** Chọn cấp để thi thử và xem các lần thi trước. */
 export default function ExamList() {
   const navigate = useNavigate();
   const exams = useLiveQuery(() => db.exams.orderBy('at').reverse().toArray(), []);
+  const [level, setLevel] = useLevel();
+  const scores = useScores('de:');
   return (
     <div className="space-y-4 px-5 pt-3 pb-10">
       <Header title="Thi thử JLPT" onBack={() => navigate(-1)} />
@@ -26,6 +31,22 @@ export default function ExamList() {
                 <span className={`block text-sm ${pass ? 'text-good' : 'text-muted'}`}>{best < 0 ? 'Chưa thi' : `Cao nhất ${best}%, ${pass ? 'đạt' : 'chưa đạt'}`}</span>
               </span>
               <Icon name="next" className="h-4 w-4 text-muted" />
+            </Link>
+          );
+        })}
+      </Card>
+      <SectionTitle>Luyện từng dạng câu</SectionTitle>
+      <LevelTabs<Level> value={level} options={LEVELS.map((lv) => ({ value: lv, label: lv.toUpperCase() }))} onChange={setLevel} />
+      <Card className="divide-y divide-line overflow-hidden !p-0">
+        {kindsOf(level).map((k) => {
+          const best = scores?.get(examScore(level, k));
+          return (
+            <Link key={k} to={`/exam/${level}/${k}`} className="row-tap flex items-center gap-3 px-4 py-3">
+              <span className="min-w-0 flex-1">
+                <span className="block font-medium">{KINDS[k].label}</span>
+                <span className="block text-sm text-muted">{best === undefined ? KINDS[k].sub : `Cao nhất ${best}%`}</span>
+              </span>
+              <CheckDot done={(best ?? 0) >= PASS} />
             </Link>
           );
         })}

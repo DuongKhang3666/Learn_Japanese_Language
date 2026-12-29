@@ -13,9 +13,11 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { unzipSync, strFromU8 } from 'fflate';
 import kuromoji from 'kuromoji';
 import { annotateNumbers, fixReading } from './readings-fix.mjs';
+import { buildParts, loadConfuse, loadExamBank, loadGenres, loadMistakes, loadModernWords, loadWordExamples, loadRadicals, loadScenes, loadSpeakTests, makeTiler, unihanTables } from './extras.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = join(ROOT, 'scripts/.cache');
@@ -97,11 +99,12 @@ async function loadStrokes() {
   const zip = unzipSync(await cached('kanjivg-20260714-main.zip', SOURCES.kanjivg), {
     filter: (f) => /^kanji\/[0-9a-f]{5}\.svg$/.test(f.name),
   });
-  return (ch) => {
+  return (ch, raw = false) => {
     const hex = ch.codePointAt(0).toString(16).padStart(5, '0');
     const svg = zip[`kanji/${hex}.svg`];
     if (!svg) return null;
     const text = strFromU8(svg);
+    if (raw) return text;
     return [...text.matchAll(/<path[^>]*\sd="([^"]+)"/g)].map((m) => m[1].replace(/\s+/g, ' ').trim());
   };
 }
@@ -201,7 +204,6 @@ function blocks(file) {
 const RUBY = /\{([^|{}]+)\|([^{}]+)\}/g;
 const plain = (t) => t.replace(RUBY, '$1');
 
-const ex = (e, vi) => ({ ja: e.ja, f: e.furigana ?? e.ja, en: e.en ?? '', ...(vi ? { vi } : {}) });
 
 /**
  * Xếp từ theo chủ đề. Chủ đề nhiều từ được cắt thành các chương tối đa 40 từ, học xoay vòng các chủ đề:
@@ -238,6 +240,8 @@ async function main() {
   const topics = readTsv('../topics.tsv');
   const grammarGroups = readTsv('../grammar-groups.tsv');
   const vocabExtra = JSON.parse(readFileSync(join(CONTENT, 'vocab-extra.json'), 'utf8'));
+  const modernWords = loadModernWords(join(CONTENT, 'vocab-modern.tsv'), (s) => 'm' + createHash('sha1').update(s).digest('hex').slice(0, 9));
+  const wordExamples = loadWordExamples(join(CONTENT, 'vocab-examples.tsv'));
   const sentencesVi = readTsv('sentences.tsv');
   /** Câu dịch: ưu tiên bản người dịch ở Tatoeba, rồi tới bản trong content/. */
   const exVi = (e) => tatoeba.get(e.tatoeba_id) ?? sentencesVi.get(e.ja);
@@ -245,6 +249,8 @@ async function main() {
   const tokenizer = await new Promise((res, rej) =>
     kuromoji.builder({ dicPath: join(ROOT, 'node_modules/kuromoji/dict') }).build((err, t) => (err ? rej(err) : res(t))),
   );
+  const tile = makeTiler(tokenizer);
+  const ex = (e, vi) => ({ ja: e.ja, f: e.furigana ?? e.ja, en: e.en ?? '', ...(vi ? { vi } : {}), ...tile(e.ja) });
   const kataToHira = (s) => s.replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
   const HAS_KANJI = /[\u4e00-\u9fff々]/;
   /** Tách từ; chỗ ghi sẵn {漢字|かな} thì giữ nguyên cách đọc đó. */
@@ -287,6 +293,11 @@ async function main() {
       })
       .join('');
 
+  // Số chữ Hán khó hơn cấp đang học, để chọn câu ví dụ dễ hơn.
+  const levelOf = new Map();
+  for (const [i, lv] of LEVELS.entries()) for (const k of json(await cached(`openjlpt/kanji/${lv}.json`, `${SOURCES.openjlpt}/kanji/${lv}.json`))) if (!levelOf.has(k.character)) levelOf.set(k.character, i);
+  const hardKanji = (text, lv) => [...text].filter((c) => HAS_KANJI.test(c) && (levelOf.get(c) ?? 5) > LEVELS.indexOf(lv)).length;
+
   // Kana: lấy nét của từng ký tự đơn (âm ghép = ghép các ký tự).
   const kanaChars = new Set();
   const { ALL_KANA } = await import('../src/data/kana.ts');
@@ -303,6 +314,7 @@ async function main() {
 
   const report = { vocab: {}, kanji: {}, grammar: {}, pitch: 0, pitchTotal: 0, viVocab: 0, viGrammar: 0, viKanji: 0, sent: 0, viSent: 0, hanviet: 0 };
   const allWords = [];
+  const levelData = {};
 
   // Bảng tra kanji gọn cho mọi cấp: chữ → [Hán Việt, nghĩa, cấp, số nét].
   const kanjiIndex = {};
@@ -318,7 +330,12 @@ async function main() {
       vocabVi.set(v.id, v.vi);
       topics.set(v.id, v.topic);
     }
-    const vocabSrc = [...json(await cached(`openjlpt/vocab/${lv}.json`, `${SOURCES.openjlpt}/vocab/${lv}.json`)), ...extra];
+    const modern = modernWords.filter((v) => v.level === lv);
+    for (const v of modern) {
+      vocabVi.set(v.id, v.vi);
+      topics.set(v.id, v.topic);
+    }
+    const vocabSrc = [...json(await cached(`openjlpt/vocab/${lv}.json`, `${SOURCES.openjlpt}/vocab/${lv}.json`)), ...extra, ...modern];
     const kanjiSrc = json(await cached(`openjlpt/kanji/${lv}.json`, `${SOURCES.openjlpt}/kanji/${lv}.json`));
     const grammarSrc = json(await cached(`openjlpt/grammar/${lv}.json`, `${SOURCES.openjlpt}/grammar/${lv}.json`));
 
@@ -330,7 +347,10 @@ async function main() {
         report.pitchTotal++;
         if (pitch) report.pitch++;
         if (vocabVi.has(v.id)) report.viVocab++;
-        const examples = (v.examples ?? []).slice(0, 2).map((e) => ex(e, e.vi ?? exVi(e)));
+        const own = wordExamples.get(v.id) ?? v.own;
+        const examples = own ? [{ ja: plain(own.ja), f: furigana(own.ja), en: '', vi: own.vi, ...tile(plain(own.ja)) }] : (v.examples ?? []).slice(0, 2).map((e) => ex(e, e.vi ?? exVi(e)));
+        // Câu dễ hơn đứng trước: thẻ học và bài tập dùng câu đầu tiên.
+        if (examples.length > 1 && hardKanji(examples[1].ja, lv) < hardKanji(examples[0].ja, lv)) examples.reverse();
         allWords.push(v.word);
         return {
           id: v.id,
@@ -346,8 +366,11 @@ async function main() {
       });
     // Từ bổ sung đặt sau từ cuối cùng cùng chủ đề, để các bài đã học không bị chia lại.
     const extraIds = new Set(extra.map((v) => v.id));
-    const ordered = orderByTopic(vocab.filter((w) => !extraIds.has(w.id)), TOPIC_ORDER);
+    const modernIds = new Set(modern.map((v) => v.id));
+    const ordered = orderByTopic(vocab.filter((w) => !extraIds.has(w.id) && !modernIds.has(w.id)), TOPIC_ORDER);
     for (const w of vocab) if (extraIds.has(w.id)) ordered.splice(ordered.findLastIndex((x) => x.t === w.t) + 1, 0, w);
+    // Từ đời sống ngày nay là các chương riêng ở cuối cấp, cùng lý do.
+    ordered.push(...vocab.filter((w) => modernIds.has(w.id)));
 
     const kanjiStrokes = {};
     const kanji = kanjiSrc.map((k) => {
@@ -399,7 +422,7 @@ async function main() {
         ex: exs.map((l) => {
           const [ja, v] = l.split('|').length > 2 ? [l.slice(0, l.lastIndexOf('|')), l.slice(l.lastIndexOf('|') + 1)] : l.split('|');
           if (!v) throw new Error(`Ví dụ thiếu bản dịch: ${lv} ${id}: ${l}`);
-          return { ja: plain(ja.trim()), f: furigana(ja.trim()), en: '', vi: v.trim() };
+          return { ja: plain(ja.trim()), f: furigana(ja.trim()), en: '', vi: v.trim(), ...tile(plain(ja.trim())) };
         }),
       });
       report.viGrammar++;
@@ -414,12 +437,36 @@ async function main() {
     report.kanji[lv] = kanji.length;
     report.grammar[lv] = grammar.length;
     for (const k of kanji) kanjiIndex[k.c] ??= [k.hv, k.vi ?? k.en, lv, k.s];
-    write(`${lv}.json`, { level: lv.toUpperCase(), vocab: ordered, kanji, grammar });
+    levelData[lv] = { level: lv.toUpperCase(), vocab: ordered, kanji, grammar };
     report.sent += [...vocab, ...grammar].reduce((n, x) => n + x.ex.length, 0);
     report.viSent += [...vocab, ...grammar].reduce((n, x) => n + x.ex.filter((e) => e.vi).length, 0);
     report.viKanji += kanji.filter((k) => k.vi).length;
     write(`strokes/${lv}.json`, kanjiStrokes);
   }
+
+  // Bộ thủ và cấu tạo của mọi kanji JLPT.
+  const unihan = unzipSync(await cached('Unihan.zip', SOURCES.unihan), { filter: (f) => /Readings|IRGSources/.test(f.name) });
+  const radicals = loadRadicals(join(CONTENT, 'radicals.tsv'));
+  if (radicals.length !== 214) throw new Error('Thiếu bộ thủ');
+  write('radicals.json', radicals);
+  write('kanji-parts.json', buildParts(Object.keys(kanjiIndex), (c) => strokesOf(c, true), unihanTables(Object.values(unihan).map((u) => strFromU8(u))), radicals, kanjiIndex, hanviet));
+
+  // Từ dễ nhầm, tìm chỗ sai, thi nói.
+  const grammarIds = new Set(LEVELS.flatMap((lv) => levelData[lv].grammar.map((g) => `${lv}/${g.id}`)));
+  const tokenTiles = (text) => {
+    let at = 0;
+    return tile(text).c.map((n) => text.slice(at, (at += n)));
+  };
+  const helpers = { blocks, plain, furigana, tile, tokenTiles, grammarIds, levels: LEVELS };
+  const confuse = loadConfuse(join(CONTENT, 'confuse.txt'), helpers);
+  const mistakes = loadMistakes(join(CONTENT, 'mistakes.txt'), helpers);
+  const speakTests = loadSpeakTests(join(CONTENT, 'speak.txt'), helpers);
+  write('confuse.json', confuse);
+  write('mistakes.json', mistakes);
+  write('speak.json', speakTests);
+  const examBank = loadExamBank(join(CONTENT, 'exam.txt'));
+  write('exam-bank.json', examBank);
+  console.log(`Câu theo dạng đề: ${Object.values(examBank).reduce((n, b) => n + b.same.length + b.use.length + b.star.length + b.reply.length + b.cloze.reduce((m, c) => m + c.qs.length, 0), 0)}`);
 
   // Từ điển: JMdict đầy đủ. Từ thông dụng để riêng một file cho nhanh, từ ít gặp ở dict-ext-2.json (đổi số khi đổi cấu trúc, vì máy người dùng giữ bản đã tải).
   const jm = unzipSync(await cached('jmdict-eng-20261221.json.zip', SOURCES.jmdict));
@@ -443,6 +490,35 @@ async function main() {
   const dictVi = readTsv('dict.tsv');
   const dict = jmData.words.filter(isCommon).map(entry);
   const dictExt = jmData.words.filter((w) => !isCommon(w)).map(entry);
+  // Chữ có ít từ đi kèm: thêm từ trong danh sách JLPT, rồi tới từ thông dụng ngắn của từ điển.
+  const handWords = readTsv('../kanji-words.tsv');
+  const byKanji = new Map();
+  const note = (word) => {
+    for (const c of new Set(word)) if (levelOf.has(c)) byKanji.set(c, (byKanji.get(c) ?? new Set()).add(word));
+  };
+  for (const lv of LEVELS) for (const w of levelData[lv].vocab) note(w.w);
+  for (const [forms] of dict) if (forms[0] && [...forms[0]].length <= 4) note(forms[0]);
+  // Từ đi kèm ngoài danh sách JLPT ghi luôn cách đọc và nghĩa Việt; từ trong danh sách thì app tự tìm theo chữ.
+  const inList = new Set(LEVELS.flatMap((lv) => levelData[lv].vocab.map((w) => w.w)));
+  const info = new Map();
+  for (const [forms, kana, , , vi] of [...dict, ...dictExt]) for (const w of forms) if (!info.has(w)) info.set(w, [kana[0], vi]);
+  for (const [w, line] of readTsv('../kanji-word-meanings.tsv')) {
+    const [vi, r] = line.split('\t');
+    const reading = r ?? info.get(w)?.[0];
+    if (!reading) throw new Error('Từ đi kèm kanji thiếu cách đọc: ' + w);
+    info.set(w, [reading, vi]);
+  }
+  for (const lv of LEVELS) {
+    for (const k of levelData[lv].kanji) {
+      if (!k.words.length && handWords.has(k.c)) k.words = handWords.get(k.c).split(' ');
+      if (k.words.length < 4) k.words = [...new Set([...k.words, ...(byKanji.get(k.c) ?? [])])].slice(0, 6);
+      const more = (k.words.length ? k.words : [k.c]).filter((w) => !inList.has(w) && info.get(w)?.[1]).map((w) => [w, ...info.get(w)]);
+      if (more.length) k.more = more;
+    }
+    write(`${lv}.json`, levelData[lv]);
+  }
+  const lonely = LEVELS.flatMap((lv) => levelData[lv].kanji.filter((k) => !k.words.length).map((k) => k.c));
+  if (lonely.length) console.log(`Chữ chưa có từ đi kèm: ${lonely.length} (${lonely.join('')})`);
   write('dict.json', dict);
   write('dict-ext-2.json', dictExt);
   write('kanji-index.json', kanjiIndex);
@@ -456,15 +532,25 @@ async function main() {
       if (!id?.startsWith(lv + '-') || !titleVi || !vi || !qs.length || qs.some((q) => !q.startsWith('?'))) throw new Error(`Bài đọc lỗi: ${lv} ${id}`);
       readings.push({ id, level: lv, title, titleVi, text, vi, questions: qs.map((q) => question(q, id)) });
     }
+  // Bài dài và bài tìm thông tin: nhiều đoạn, giữ chỗ xuống dòng.
+  for (const [[id, title, titleVi], lines] of blocks(join(CONTENT, 'readings-long.txt'))) {
+    const of = (c) => lines.filter((l) => l[0] === c).map((l) => l.slice(1).trim());
+    const [ja, vi, qs] = [of('='), of('~'), lines.filter((l) => l[0] === '?')];
+    if (!/^n[1-5]-[tl]\d+$/.test(id) || !titleVi || ja.length !== vi.length || qs.length < 2) throw new Error(`Bài đọc dài lỗi: ${id} (${ja.length} đoạn, ${vi.length} bản dịch)`);
+    readings.push({ id, level: id.slice(0, 2), title, titleVi, k: id[3] === 't' ? 'info' : 'long', text: ja.join('\n'), vi: vi.join('\n'), questions: qs.map((q) => question(q, id)) });
+  }
   if (new Set(readings.map((r) => r.id)).size !== readings.length) throw new Error('Bài đọc trùng id');
   for (const r of readings) {
-    r.tokens = tokenize(r.text);
+    r.tokens = r.text.split('\n').flatMap((p, i) => [...(i ? [{ s: '\n', x: 1 }] : []), ...tokenize(p)]);
     r.text = plain(r.text);
   }
+  const genres = loadGenres(join(CONTENT, 'reading-genres.tsv'));
+  for (const r of readings) if (!genres.of.has(r.id)) throw new Error('Bài đọc chưa có thể loại: ' + r.id);
   for (const lv of LEVELS) write(`readings/${lv}.json`, readings.filter((r) => r.level === lv));
-  write('readings/index.json', LEVELS.flatMap((lv) => readings.filter((r) => r.level === lv)).map((r) => ({ id: r.id, level: r.level, title: r.title, titleVi: r.titleVi, n: r.text.length })));
+  write('readings/index.json', LEVELS.flatMap((lv) => readings.filter((r) => r.level === lv)).map((r) => ({ id: r.id, level: r.level, title: r.title, titleVi: r.titleVi, n: r.text.length, ...(r.k ? { k: r.k } : {}), g: genres.names[genres.of.get(r.id)] })));
 
   // Hội thoại: #id|tiêu đề|tiêu đề tiếng Việt, các dòng "người nói: câu Nhật|câu Việt", rồi các câu hỏi.
+  const scenes = loadScenes(join(CONTENT, 'dialogue-scenes.txt'), helpers);
   const dialogues = blocks(join(CONTENT, 'dialogues.txt')).map(([[id, title, titleVi], lines]) => {
     const level = id.slice(0, 2);
     const qs = lines.filter((l) => l.startsWith('?')).map((q) => question(q, id));
@@ -475,8 +561,8 @@ async function main() {
         if (!m) throw new Error(`Hội thoại lỗi: ${id}: ${l}`);
         return { s: m[1].trim(), ja: plain(m[2].trim()), f: furigana(m[2].trim()), vi: m[3].trim() };
       });
-    if (!LEVELS.includes(level) || !titleVi || !qs.length || talk.length < 4) throw new Error(`Hội thoại lỗi: ${id}`);
-    return { id, level, title, titleVi, lines: talk, questions: qs };
+    if (!LEVELS.includes(level) || !titleVi || !qs.length || talk.length < 4 || !scenes.has(id)) throw new Error(`Hội thoại lỗi: ${id}`);
+    return { id, level, title, titleVi, scene: scenes.get(id), lines: talk, questions: qs };
   });
   if (new Set(dialogues.map((d) => d.id)).size !== dialogues.length) throw new Error('Hội thoại trùng id');
   write('dialogues.json', dialogues);
@@ -485,13 +571,15 @@ async function main() {
   const totalK = Object.values(report.kanji).reduce((a, b) => a + b, 0);
   write('meta.json', {
     builtAt: new Date().toISOString().slice(0, 10),
-    counts: { vocab: report.vocab, kanji: report.kanji, grammar: report.grammar, dict: dict.length + dictExt.length, readings: readings.length, dialogues: dialogues.length, sentences: report.sent },
+    counts: { vocab: report.vocab, kanji: report.kanji, grammar: report.grammar, dict: dict.length + dictExt.length, readings: readings.length, dialogues: dialogues.length, sentences: report.sent, radicals: radicals.length, confuse: confuse.length, mistakes: mistakes.reduce((n, t) => n + t.items.length, 0), speak: speakTests.length },
     sources: { openjlpt: '0.3.0', kanjivg: '20260714', jmdict: jmData.dictDate },
   });
 
   console.log('\nTừ vựng', report.vocab, 'Kanji', report.kanji, 'Ngữ pháp', report.grammar);
   const totalG = Object.values(report.grammar).reduce((a, b) => a + b, 0);
   console.log(`Nghĩa tiếng Việt: từ ${report.viVocab}/${totalV}, kanji ${report.viKanji}/${totalK}, ngữ pháp ${report.viGrammar}/${totalG}, câu ${report.viSent}/${report.sent}`);
+  const bare = LEVELS.flatMap((lv) => levelData[lv].vocab.filter((w) => !w.ex.length).map((w) => w.w));
+  console.log(`Từ chưa có câu ví dụ: ${bare.length} (${bare.join('、')})`);
   console.log(`Bài đọc: ${readings.length}, hội thoại: ${dialogues.length}`);
   console.log(`Hán Việt: ${report.hanviet}/${totalK} kanji`);
   console.log(`Trọng âm: ${report.pitch}/${report.pitchTotal} từ (${((report.pitch / report.pitchTotal) * 100).toFixed(1)}%)`);

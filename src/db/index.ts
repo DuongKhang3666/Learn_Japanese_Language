@@ -4,7 +4,7 @@ import type { Card } from 'ts-fsrs';
 export type CardType = 'kana' | 'word' | 'kanji' | 'grammar' | 'pitch';
 
 /** Tất cả bảng dữ liệu người dùng (sao lưu, xoá). */
-export const userTables = (db: NihongoDB) => [db.cards, db.reviews, db.edits, db.exams, db.speaking, db.achievements, db.lessons, db.flags, db.custom];
+export const userTables = (db: NihongoDB) => [db.cards, db.reviews, db.edits, db.exams, db.speaking, db.achievements, db.lessons, db.flags, db.custom, db.scores];
 
 /**
  * Một thẻ ôn tập. id có tiền tố loại: "kana:h-ka", "word:<id>", "kanji:学", "grammar:<id>", "pitch:<id>".
@@ -42,6 +42,20 @@ export interface LessonRow {
 export interface FlagRow {
   id: string;
   at: number;
+}
+
+/**
+ * Điểm cao nhất của một bài luyện cố định: "<công cụ>:<cấp>-<cách chia><nhóm>-<số bài>" (xem features/sets),
+ * "ln:<id>" nghe đoạn văn, "vai:<id>" nhập vai, "noi:<id>" đề thi nói, "sai:<chủ điểm>-<số>" tìm chỗ sai, "nham:<id>" từ dễ nhầm.
+ */
+export interface ScoreRow {
+  id: string;
+  /** Phần trăm cao nhất. */
+  best: number;
+  /** Lần đầu đạt; chưa đạt thì là lần làm gần nhất. */
+  at: number;
+  /** Số lần đã làm. */
+  n: number;
 }
 
 /** Từ của tôi: từ gặp ngoài đời, tự thêm. */
@@ -92,6 +106,7 @@ export type NihongoDB = Dexie & {
   lessons: EntityTable<LessonRow, 'id'>;
   flags: EntityTable<FlagRow, 'id'>;
   custom: EntityTable<CustomWordRow, 'id'>;
+  scores: EntityTable<ScoreRow, 'id'>;
 };
 
 export function createDb(name = 'nihongo'): NihongoDB {
@@ -119,6 +134,8 @@ export function createDb(name = 'nihongo'): NihongoDB {
   db.version(4).stores({ speaking: '++id, at', achievements: 'id' });
   // v5 (v4.0): lộ trình, cờ đánh dấu, từ của tôi.
   db.version(5).stores({ lessons: 'id, completedAt', flags: 'id, at', custom: '++id, w' });
+  // v6 (v6.0): điểm của các bài luyện cố định.
+  db.version(6).stores({ scores: 'id, at' });
   return db;
 }
 

@@ -2,6 +2,8 @@ import { Capacitor } from '@capacitor/core';
 import { TextToSpeech } from '@capacitor-community/text-to-speech';
 import { isOnline } from './offline';
 import { getSettings } from '../store/settings';
+import { playClip, stopClip } from './audio';
+import { plainSay } from './voice';
 
 // Web/iPhone: Web Speech API. APK Android: plugin TTS (WebView Android không có speechSynthesis ổn định).
 
@@ -63,12 +65,25 @@ let turn = 0;
 
 export function stopSpeaking(): void {
   turn++;
+  stopClip();
   if (native) void TextToSpeech.stop().catch(() => {});
   else if (speechSupported()) window.speechSynthesis.cancel();
 }
 
-export function speak(text: string, rate = getSettings().speechRate): Promise<void> {
-  turn++;
+/** Đọc một từ hoặc một câu. Từ gửi dạng "chữ<TAB>cách đọc" (lib/voice.ts) được phát bằng giọng người nếu có bản thu. */
+export async function speak(text: string, rate = getSettings().speechRate): Promise<void> {
+  const mine = ++turn;
+  stopClip();
+  if (text.includes('\t')) {
+    if (getSettings().humanVoice) {
+      if (native) void TextToSpeech.stop().catch(() => {});
+      else if (speechSupported()) window.speechSynthesis.cancel();
+      // Tốc độ mặc định của máy đọc là 0,8; bản thu của người đã vừa tai ở mức đó.
+      const ok = await playClip(text, Math.min(1.25, Math.max(0.6, rate / 0.8)), () => mine === turn);
+      if (ok || mine !== turn) return;
+    }
+    text = plainSay(text);
+  }
   return utter(text, rate);
 }
 
@@ -107,11 +122,12 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 /** Nghe chậm: đọc chậm hơn, tách câu theo dấu câu và nghỉ giữa các cụm. */
 export async function speakSlow(text: string): Promise<void> {
   const rate = Math.max(0.4, getSettings().speechRate * 0.7);
+  if (text.includes('\t')) return speak(text, rate);
   const parts = text.split(/(?<=[、。！？!?,，])/).map((p) => p.trim()).filter(Boolean);
   await speakParts(parts.map((p) => ({ text: p })), { rate, gap: 350 });
 }
 
-export const splitSentences = (text: string) => text.split(/(?<=[。！？!?]」?)(?!」)/).map((p) => p.trim()).filter(Boolean);
+export const splitSentences = (text: string) => text.split(/\n|(?<=[。！？!?]」?)(?!」)/).map((p) => p.trim()).filter(Boolean);
 
 /**
  * Đọc lần lượt nhiều câu (bài đọc, hội thoại). Mỗi câu một lượt phát nên không bị trình duyệt cắt giữa chừng.
@@ -123,6 +139,7 @@ export async function speakParts(
   { rate = getSettings().speechRate, gap = 250, onPart }: { rate?: number; gap?: number; onPart?: (i: number) => void } = {},
 ): Promise<boolean> {
   const mine = ++turn;
+  stopClip();
   const main = pickVoice();
   const other = japaneseVoices().find((v) => v.name !== main?.name && (v.localService || isOnline()));
   if (main && !main.localService && !isOnline()) {

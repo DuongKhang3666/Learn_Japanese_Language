@@ -1,11 +1,12 @@
 import type { IconName } from '../../components/Icon';
 import { HIRAGANA, KATAKANA } from '../../data/kana';
 import { LEVELS } from '../../data/content';
-import { db as defaultDb, type CardRow, type ExamRow, type FlagRow, type LessonRow, type NihongoDB } from '../../db';
+import { db as defaultDb, type CardRow, type ExamRow, type FlagRow, type LessonRow, type NihongoDB, type ScoreRow } from '../../db';
+import { PASS } from '../sets/sets';
 import { computeStreak, longestStreak, masteryOf, startOfDay } from '../review/srs';
 
 /** Điểm XP: tính từ dữ liệu đã có, không lưu riêng. */
-export const XP = { review: 2, lesson: 20, grammar: 15, reading: 25, dialogue: 25 };
+export const XP = { review: 2, lesson: 20, grammar: 15, reading: 25, dialogue: 25, set: 10 };
 
 /** XP cần để đạt cấp n: 0, 100, 300, 600, 1000… */
 export const xpForLevel = (n: number) => 50 * n * (n - 1);
@@ -28,19 +29,21 @@ export interface XpInfo {
   size: number;
 }
 
-export function xpOf(reviewTimes: number[], lessons: LessonRow[], flags: FlagRow[], now = Date.now()): XpInfo {
+export function xpOf(reviewTimes: number[], lessons: LessonRow[], flags: FlagRow[], scores: ScoreRow[] = [], now = Date.now()): XpInfo {
   const t0 = startOfDay(now);
   const g = flags.filter((f) => f.id.startsWith('g:'));
   const r = flags.filter((f) => f.id.startsWith('r:'));
   const d = flags.filter((f) => f.id.startsWith('d:'));
-  const sum = (rev: number, les: number, gr: number, rd: number, dl: number) => rev * XP.review + les * XP.lesson + gr * XP.grammar + rd * XP.reading + dl * XP.dialogue;
-  const total = sum(reviewTimes.length, lessons.length, g.length, r.length, d.length);
+  const passed = scores.filter((s) => s.best >= PASS);
+  const sum = (rev: number, les: number, gr: number, rd: number, dl: number, st: number) => rev * XP.review + les * XP.lesson + gr * XP.grammar + rd * XP.reading + dl * XP.dialogue + st * XP.set;
+  const total = sum(reviewTimes.length, lessons.length, g.length, r.length, d.length, passed.length);
   const today = sum(
     reviewTimes.filter((t) => t >= t0).length,
     lessons.filter((l) => l.completedAt >= t0).length,
     g.filter((f) => f.at >= t0).length,
     r.filter((f) => f.at >= t0).length,
     d.filter((f) => f.at >= t0).length,
+    passed.filter((s) => s.at >= t0).length,
   );
   const level = levelOfXp(total);
   return { total, today, level, title: titleOfLevel(level), into: total - xpForLevel(level), size: xpForLevel(level + 1) - xpForLevel(level) };

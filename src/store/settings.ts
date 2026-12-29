@@ -32,6 +32,10 @@ export interface Settings {
   typeBeforeFlip: boolean;
   /** Tên giọng đọc (web); rỗng = tự chọn. */
   voice: string;
+  /** Nghe từ bằng giọng người thu sẵn, không có thì mới dùng giọng máy. */
+  humanVoice: boolean;
+  /** Tô mora cao, thấp ngay trên cách đọc. */
+  pitchColor: boolean;
   theme: Theme;
   darkStyle: DarkStyle;
   /** Tắt bớt hiệu ứng chuyển động (máy bật sẵn thì cũng tắt). */
@@ -60,6 +64,8 @@ export const DEFAULT_SETTINGS: Settings = {
   reviewBatch: 30,
   typeBeforeFlip: false,
   voice: '',
+  humanVoice: true,
+  pitchColor: true,
   theme: 'system',
   darkStyle: 'board',
   reduceMotion: false,

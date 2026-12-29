@@ -1,9 +1,13 @@
+import { KanjiMakeup } from '../components/KanjiMakeup';
+import { ConfuseLinks } from './Confuse';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { BackButton, Card, Cells, SpeakButton, secondaryBtn, smallBtn } from '../components/ui';
 import { Furigana } from '../components/Furigana';
+import { Kana, PitchLegend } from '../components/Kana';
+import { TOPIC_CHAR, TOPIC_HUE, TOPIC_LABEL } from '../data/topics';
 import { PitchGraph } from '../components/PitchGraph';
-import { LEVELS, loadLevel, stripFurigana, type Example, type GrammarPoint, type KanjiEntry, type Level, type Word } from '../data/content';
+import { LEVELS, loadLevel, type Example, type GrammarPoint, type KanjiEntry, type Level, type Word } from '../data/content';
 import { ALL_KANA } from '../data/kana';
 import { Editable, useEdits } from '../features/edits/edits';
 import { grammarMeaning, kanjiMeaning, wordMeaning } from '../features/quiz/questions';
@@ -18,6 +22,9 @@ import { db } from '../db';
 import { useMasteryMap } from '../features/review/useProgress';
 import { StrokePractice } from '../features/writing/StrokePractice';
 import { shuffle } from '../features/quiz/quiz';
+import { sameOrder, tilesOf } from '../features/practice/chunks';
+import { WordTiles } from '../components/WordTiles';
+import { sayOf } from '../lib/voice';
 import { relativeTime } from '../lib/format';
 
 export function Back({ title }: { title?: string }) {
@@ -91,13 +98,19 @@ export function WordPage() {
       <Back title={`Từ vựng ${lv!.toUpperCase()}`} />
       <div className="space-y-4 px-5">
         <div className="flex items-end gap-4 pt-2">
-          <div className="min-w-0 flex-1">
-            {word.w !== word.r && <div lang="ja" className="mb-1 font-jp text-xl text-accent">{word.r}</div>}
+          <div className="flex min-w-0 flex-1 flex-col items-start">
+            <Kana w={word.w} r={word.r} p={word.p} className="mt-2 mb-1.5 text-2xl" plain="text-accent" />
             <Cells text={word.w} max={72} room={104} />
           </div>
-          <SpeakButton text={word.r} />
+          <SpeakButton text={sayOf(word)} />
         </div>
         <HanViet word={word.w} />
+        {word.t && TOPIC_LABEL.has(word.t) && (
+          <Link to={`/lookup?tab=vocab&lv=${lv}&t=${word.t}`} data-hue={TOPIC_HUE[word.t]} className="tap inline-flex min-h-11 items-center gap-2 rounded-full bg-tint-soft px-3.5 text-sm font-medium text-tint">
+            <span lang="ja" className="font-jp text-lg" aria-hidden>{TOPIC_CHAR[word.t]}</span>
+            {TOPIC_LABEL.get(word.t)}
+          </Link>
+        )}
         <div className="text-xl font-semibold">
           <Editable editKey={`vi:word:${word.id}`} text={wordMeaning(word)} edits={edits} label="nghĩa" />
         </div>
@@ -110,10 +123,14 @@ export function WordPage() {
           <Card>
             <h2 className="mb-2 text-sm font-semibold text-muted">Trọng âm (Tokyo)</h2>
             <PitchGraph reading={word.r} accents={word.p} />
-            <p className="mt-2 text-xs text-muted">Giọng đọc máy không đảm bảo đúng trọng âm; hình vẽ là chuẩn.</p>
+            <div className="mt-2 space-y-1">
+              <PitchLegend />
+              <p className="text-xs text-muted">Giọng đọc máy có thể sai trọng âm, hãy theo hình này.</p>
+            </div>
           </Card>
         )}
         {word.ex.length > 0 && <ExampleList list={word.ex} />}
+        <ConfuseLinks word={word.w} />
         <ConjugationTable word={word.w} pos={word.pos} />
         <ReviewButton cardId={`word:${word.id}`} make={() => ({ kind: 'word', cardId: `word:${word.id}`, deck: `vocab-${lv}`, level: lv as Level, word })} />
       </div>
@@ -168,11 +185,27 @@ export function KanjiPage() {
             {k.kun.join('、') || '–'}
           </div>
         </Card>
+        <KanjiMakeup char={k.c} />
         {words.length > 0 && (
           <Card className="divide-y divide-line overflow-hidden !p-0">
             <WordLinks words={words} edits={edits} />
           </Card>
         )}
+        {words.length < 6 && k.more && (
+          <Card>
+            <h2 className="mb-2 text-sm font-medium text-muted">Từ khác có chữ này</h2>
+            <ul className="space-y-2">
+              {k.more.map(([w, r, vi]) => (
+                <li key={w} className="flex items-baseline gap-3">
+                  <span className="shrink-0 font-jp text-lg whitespace-nowrap">{w}</span>
+                  <Kana r={r} className="text-xs" />
+                  <span className="ml-auto text-right text-sm">{vi}</span>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        )}
+        {!words.length && !k.more && <p className="text-sm text-muted">Chữ này ngày nay chủ yếu gặp trong tên người, tên đất.</p>}
         <h2 className="pt-2 font-semibold">Luyện viết</h2>
         <StrokePractice char={k.c} />
         <ReviewButton cardId={`kanji:${k.c}`} make={() => ({ kind: 'kanji', cardId: `kanji:${k.c}`, deck: `kanji-${level}`, level, kanji: k })} />
@@ -191,7 +224,7 @@ function WordLinks({ words, edits }: { words: Word[]; edits?: Map<string, string
       {words.map((w) => (
         <Link key={w.id} to={`/word/${levels.get(w.id) ?? 'n5'}/${w.id}`} className="row-tap flex min-h-12 items-baseline gap-3 px-4 py-3">
           <span className="shrink-0 font-jp text-lg whitespace-nowrap">{w.w}</span>
-          <span className="font-jp text-xs text-muted">{w.r}</span>
+          <Kana r={w.r} p={w.p} className="text-xs" />
           <span className="ml-auto truncate text-sm">{wordMeaning(w, edits)}</span>
         </Link>
       ))}
@@ -229,6 +262,7 @@ export function GrammarPage() {
           </Card>
         )}
         <ExampleList list={g.ex} />
+        <ConfuseLinks grammar={`${lv}/${g.id}`} />
         <h2 className="pt-2 font-semibold">Bài tập: sắp xếp câu</h2>
         <Reorder examples={g.ex} />
         <GrammarDone level={lv as Level} g={g} />
@@ -259,71 +293,36 @@ function GrammarDone({ level, g }: { level: Level; g: GrammarPoint }) {
   );
 }
 
-/** Tách câu thành các cụm bằng Intl.Segmenter (có sẵn trong trình duyệt), gộp trợ từ vào từ đứng trước. */
-export function chunkSentence(ja: string): string[] {
-  const text = ja.replace(/[。！？!?]$/, '');
-  const Seg = (Intl as unknown as { Segmenter?: new (l: string, o: object) => { segment: (s: string) => Iterable<{ segment: string; isWordLike?: boolean }> } }).Segmenter;
-  if (!Seg) return text.split(/(?<=[はがをにでとへもの、])/).filter(Boolean);
-  const parts = [...new Seg('ja', { granularity: 'word' }).segment(text)].map((s) => s.segment);
-  const chunks: string[] = [];
-  for (const p of parts) {
-    const attach = /^[はがをにでとへもやかねよのな、てたっ]+$/.test(p) || /^(です|ます|ました|ません|でした|ない|たい)$/.test(p);
-    if (attach && chunks.length) chunks[chunks.length - 1] += p;
-    else chunks.push(p);
-  }
-  // Gộp bớt cho còn 3–6 cụm.
-  while (chunks.length > 6) {
-    let best = 0;
-    for (let i = 1; i < chunks.length - 1; i++) if (chunks[i].length + chunks[i + 1].length < chunks[best].length + chunks[best + 1].length) best = i;
-    chunks.splice(best, 2, chunks[best] + chunks[best + 1]);
-  }
-  return chunks;
+function Reorder({ examples }: { examples: Example[] }) {
+  const list = examples.filter((e) => tilesOf(e).tokens.length >= 3);
+  const [n, setN] = useState(0);
+  if (!list.length) return <p className="text-sm text-muted">Mẫu này chưa có câu phù hợp để luyện.</p>;
+  return <ReorderCard key={n} ex={list[n % list.length]} onNext={() => setN(n + 1)} />;
 }
 
-function Reorder({ examples }: { examples: Example[] }) {
-  const [idx, setIdx] = useState(0);
-  const ex = examples[idx % Math.max(1, examples.length)];
-  const chunks = useMemo(() => (ex ? chunkSentence(ex.ja) : []), [ex]);
-  const [pool, setPool] = useState<number[]>([]);
+function ReorderCard({ ex, onNext }: { ex: Example; onNext: () => void }) {
+  const { tokens, tail } = useMemo(() => tilesOf(ex), [ex]);
+  const [bank] = useState(() => {
+    const b = shuffle(tokens.map((_, i) => i));
+    return b.every((v, i) => v === i) ? b.reverse() : b;
+  });
   const [picked, setPicked] = useState<number[]>([]);
-  useEffect(() => {
-    let order = shuffle(chunks.map((_, i) => i));
-    if (chunks.length > 1 && order.every((v, i) => v === i)) order = order.reverse();
-    setPool(order);
-    setPicked([]);
-  }, [chunks]);
-  if (!ex || chunks.length < 2) return <p className="text-sm text-muted">Mẫu này chưa có câu phù hợp để luyện.</p>;
-  const done = picked.length === chunks.length;
-  const correct = done && picked.map((i) => chunks[i]).join('') === chunks.join('');
+  const full = picked.length === tokens.length;
+  const ok = full && sameOrder(tokens, picked.map((i) => tokens[i]), !!ex.o);
   return (
     <Card className="space-y-3">
       <p className="text-sm text-muted">{ex.vi ?? ex.en}</p>
-      <div className={`font-jp flex min-h-12 flex-wrap gap-1.5 rounded-xl border-2 border-dashed p-2 ${done ? (correct ? 'bump border-good bg-good-soft' : 'shake border-bad bg-bad-soft') : 'border-line'}`}>
-        {picked.map((i, n) => (
-          <button key={n} onClick={() => !done && setPicked(picked.filter((_, k) => k !== n))} className="tap pop-in min-h-11 rounded-xl bg-accent-soft px-3 text-lg text-accent">
-            {chunks[i]}
-          </button>
-        ))}
-      </div>
-      <div className="font-jp flex flex-wrap gap-1.5">
-        {pool
-          .filter((i) => !picked.includes(i))
-          .map((i) => (
-            <button key={i} onClick={() => setPicked([...picked, i])} className="option min-h-11 !rounded-xl px-3 text-lg">
-              {chunks[i]}
-            </button>
-          ))}
-      </div>
-      {done && (
-        <div className={`text-sm ${correct ? 'text-good' : 'text-bad'}`}>
-          {correct ? 'Đúng rồi!' : <>Chưa đúng. Đáp án: <span className="font-jp">{stripFurigana(ex.f)}</span></>}
+      <WordTiles tokens={tokens} bank={bank} tail={tail} picked={picked} onPicked={setPicked} disabled={!!ok} tone={full ? (ok ? 'good' : 'bad') : undefined} hint="Chạm hoặc kéo các ô vào đây" />
+      {full && (
+        <div className={`text-sm ${ok ? 'text-good' : 'text-bad'}`} role="status">
+          {ok === 'exact' ? 'Đúng rồi!' : <>{ok ? 'Đúng! Thứ tự này cũng được, câu mẫu là:' : 'Chưa đúng. Câu mẫu:'} <span lang="ja" className="font-jp text-base">{ex.ja}</span></>}
         </div>
       )}
       <div className="flex gap-2">
         <button onClick={() => setPicked([])} className={`${smallBtn} flex-1`}>
           Làm lại
         </button>
-        <button onClick={() => setIdx((i) => i + 1)} className={`${smallBtn} flex-1`}>
+        <button onClick={onNext} className={`${smallBtn} flex-1`}>
           Câu khác
         </button>
       </div>

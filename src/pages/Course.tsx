@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useNavigationType, useParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Card, CloseButton, Collapse, CountUp, Header, Loading, PageTitle, Progress, Ring, SKILL_CLS, SpeakButton, primaryBtn, secondaryBtn } from '../components/ui';
+import { Card, CloseButton, Collapse, CountUp, Header, Loading, PageTitle, Progress, Ring, SKILL_CLS, SpeakButton, TopicMark, primaryBtn, secondaryBtn } from '../components/ui';
+import { Kana } from '../components/Kana';
 import { Hanamaru } from '../components/Hanamaru';
 import { Icon } from '../components/Icon';
 import { Step as StepView } from '../components/Step';
@@ -30,6 +31,8 @@ const SECTION_INFO: Record<Section, { name: string; desc: string }> = {
 };
 
 interface UnitData {
+  /** Mã chủ đề, để tô màu. */
+  topic?: string;
   key: string;
   no: number;
   title: string;
@@ -44,7 +47,9 @@ function unitsOf(items: PathItem[]): UnitData[] {
       name = p.unit;
       out.push({ key: p.id, no: out.length + 1, title: name.replace(/^Chương \d+ · /, ''), items: [] });
     }
-    out[out.length - 1].items.push(p);
+    const u = out[out.length - 1];
+    u.items.push(p);
+    if (p.kind === 'vocab') u.topic ??= p.topic;
   }
   return out;
 }
@@ -220,11 +225,25 @@ function Unit({ u, done, nextId, isNext, open, onToggle }: { u: UnitData; done: 
   return (
     <div className="border-t border-line">
       <button onClick={onToggle} aria-expanded={open} className="row-tap flex min-h-16 w-full items-center gap-3 px-4 py-2.5 text-left">
-        <span className={`flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-xl text-[15px] font-semibold tabular-nums ${all ? 'bg-good-soft text-good' : isNext ? 'bg-accent text-on-accent' : 'bg-line/60 text-muted'}`}>
-          {all ? <Icon name="check" width={2.6} /> : u.no}
+        <span className="relative shrink-0">
+          {u.topic ? (
+            <TopicMark topic={u.topic} className={`h-11 w-11 rounded-[14px] text-2xl ${isNext ? 'ring-2 ring-tint ring-offset-2 ring-offset-card' : ''}`} />
+          ) : (
+            <span lang="ja" className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-accent-soft font-jp text-2xl text-accent" aria-hidden>
+              {u.title.startsWith('Kata') ? 'ア' : 'あ'}
+            </span>
+          )}
+          {all && (
+            <span className="absolute -right-1 -bottom-1 flex h-5 w-5 items-center justify-center rounded-full bg-good text-card ring-2 ring-card">
+              <Icon name="check" className="h-3 w-3" width={3.4} />
+            </span>
+          )}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block font-semibold">{u.title}</span>
+          <span className="block font-semibold">
+            {u.topic ? `${u.no}. ` : ''}
+            {u.title}
+          </span>
           <span className={`block text-xs ${all ? 'text-good' : 'text-muted'}`}>
             {lessonRange(u)}, {all ? 'đã xong' : `xong ${n}/${u.items.length} mục`}
           </span>
@@ -420,6 +439,7 @@ function Lesson({ id }: { id: string }) {
       <div className={`space-y-4 px-5 pt-3 ${saved ? 'pb-48' : 'pb-32'}`}>
         <Header title={head.where} onBack={() => navigate(-1)} />
         <div>
+          {head.topic && <TopicMark topic={head.topic} className="mb-2 h-14 w-14 rounded-2xl text-3xl" />}
           <h2 className="text-2xl font-bold">{head.title}</h2>
           <p className="font-semibold text-accent">{head.sub.replace(', có kiểm tra cuối bài', '')}</p>
           <p className="mt-1 text-sm text-muted">Xem từng thẻ, nghe phát âm, luyện 5 mục một lần rồi kiểm tra. Kết quả được đưa vào lịch ôn tập.</p>
@@ -432,7 +452,8 @@ function Lesson({ id }: { id: string }) {
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-baseline gap-x-2">
                   <span className="font-jp text-xl">{it.kind === 'kana' ? it.kana.char : it.kind === 'word' ? it.word.w : it.kind === 'kanji' ? it.kanji.c : ''}</span>
-                  <span className={it.kind === 'kanji' ? 'text-sm font-semibold text-accent' : 'font-jp text-sm text-muted'}>{it.kind === 'word' && it.word.r !== it.word.w ? it.word.r : it.kind === 'kanji' ? it.kanji.hv : ''}</span>
+                  {it.kind === 'word' && <Kana w={it.word.w} r={it.word.r} p={it.word.p} className="text-sm" />}
+                  {it.kind === 'kanji' && <span className="text-sm font-semibold text-accent">{it.kanji.hv}</span>}
                 </div>
                 <div className="text-sm">{it.kind === 'kana' ? it.kana.romaji : it.kind === 'word' ? wordMeaning(it.word, edits) : it.kind === 'kanji' ? kanjiMeaning(it.kanji, edits) : ''}</div>
               </div>

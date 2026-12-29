@@ -125,35 +125,58 @@ export class ShadowRecorder {
   }
 }
 
+/** Các chữ của a và b khớp nhau theo đúng thứ tự (dãy con chung dài nhất). */
+function align(a: string[], b: string[]): { a: boolean[]; b: boolean[]; n: number } {
+  const dp = Array.from({ length: a.length + 1 }, () => new Array<number>(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const out = { a: a.map(() => false), b: b.map(() => false), n: dp[0][0] };
+  let i = 0;
+  let j = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) {
+      out.a[i++] = true;
+      out.b[j++] = true;
+    } else if (dp[i + 1][j] >= dp[i][j + 1]) i++;
+    else j++;
+  }
+  return out;
+}
+
 /**
  * Chấm từng chữ: so cách đọc mẫu với câu nghe được (đều đưa về hiragana), đánh dấu chữ nào
  * máy nghe ra (xanh) và chữ nào chưa nghe ra (đỏ). Lấy phương án nhận dạng khớp nhất.
  */
 export function charMarks(targetReading: string, heard: string[]): { ch: string; ok: boolean }[] {
   const t = [...normalizeJa(targetReading)];
-  let best: boolean[] = t.map(() => false);
-  let bestN = -1;
+  let best = { a: t.map(() => false), n: -1 };
   for (const h of heard) {
-    const y = [...normalizeJa(h)];
-    // LCS để căn chữ.
-    const dp = Array.from({ length: t.length + 1 }, () => new Array<number>(y.length + 1).fill(0));
-    for (let i = t.length - 1; i >= 0; i--)
-      for (let j = y.length - 1; j >= 0; j--) dp[i][j] = t[i] === y[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
-    const marks = t.map(() => false);
-    let i = 0;
-    let j = 0;
-    while (i < t.length && j < y.length) {
-      if (t[i] === y[j]) {
-        marks[i] = true;
-        i++;
-        j++;
-      } else if (dp[i + 1][j] >= dp[i][j + 1]) i++;
-      else j++;
-    }
-    if (dp[0][0] > bestN) {
-      bestN = dp[0][0];
-      best = marks;
-    }
+    const m = align(t, [...normalizeJa(h)]);
+    if (m.n > best.n) best = m;
   }
-  return t.map((ch, i) => ({ ch, ok: best[i] }));
+  return t.map((ch, i) => ({ ch, ok: best.a[i] }));
+}
+
+/** Đưa câu trả lời về hiragana để so: romaji → kana, katakana → hiragana, bỏ dấu câu. */
+export function toComparable(input: string): string {
+  return normalizeJa(/[a-z]/i.test(input) ? toHiragana(input.toLowerCase()) : input);
+}
+
+export interface Dictation {
+  /** Câu mẫu: chữ nào người học đã viết ra. */
+  target: { ch: string; ok: boolean }[];
+  /** Câu người học viết: chữ nào thừa hoặc sai. */
+  mine: { ch: string; ok: boolean }[];
+  percent: number;
+}
+/** Chấm nghe chép. Người học có thể viết kanji hoặc toàn kana, nên so với cả hai cách viết rồi lấy bên khớp hơn. */
+export function markDictation(target: { ja: string; kana: string }, input: string): Dictation {
+  const mine = [...toComparable(input)];
+  let best: Dictation | null = null;
+  for (const t of [target.ja, target.kana]) {
+    const want = [...normalizeJa(t)];
+    const m = align(want, mine);
+    const percent = Math.round((m.n / Math.max(1, want.length, mine.length)) * 100);
+    if (!best || percent > best.percent) best = { target: want.map((ch, i) => ({ ch, ok: m.a[i] })), mine: mine.map((ch, i) => ({ ch, ok: m.b[i] })), percent };
+  }
+  return best!;
 }

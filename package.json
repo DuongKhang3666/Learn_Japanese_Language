@@ -1,13 +1,14 @@
 {
   "name": "nihongo",
   "private": true,
-  "version": "5.5.0",
+  "version": "6.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "apk": "node scripts/build-apk.mjs",
     "icons": "pwa-assets-generator --preset minimal-2023 public/icon.svg"
   },
   "dependencies": {

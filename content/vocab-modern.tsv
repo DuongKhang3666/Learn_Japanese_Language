@@ -1,0 +1,133 @@
+# Từ đời sống ngày nay mà danh sách JLPT cũ không có. cấp|chủ đề (src/data/topics.ts)|từ|cách đọc|loại từ (JMdict)|nghĩa Việt|nghĩa Anh|câu Nhật|câu Việt
+n5|h|日本|にほん|n|Nhật Bản|Japan|日本は初めてです。|Đây là lần đầu tôi đến Nhật.
+n5|h|日本人|にほんじん|n|người Nhật|Japanese person|私の先生は日本人です。|Giáo viên của tôi là người Nhật.
+n5|h|日本語|にほんご|n|tiếng Nhật|Japanese language|毎日日本語を勉強します。|Ngày nào tôi cũng học tiếng Nhật.
+n5|h|ベトナム|ベトナム|n|Việt Nam|Vietnam|私はベトナムから来ました。|Tôi đến từ Việt Nam.
+n5|h|ベトナム人|ベトナムじん|n|người Việt Nam|Vietnamese person|このクラスにはベトナム{人|じん}が五人います。|Lớp này có năm người Việt.
+n5|h|ベトナム語|ベトナムご|n|tiếng Việt|Vietnamese language|ベトナム{語|ご}を少し話せます。|Tôi nói được một chút tiếng Việt.
+n5|h|中国|ちゅうごく|n|Trung Quốc|China|友達は中国にいます。|Bạn tôi đang ở Trung Quốc.
+n5|h|韓国|かんこく|n|Hàn Quốc|South Korea|来年、韓国へ行きたいです。|Sang năm tôi muốn đi Hàn Quốc.
+n5|h|東京|とうきょう|n|Tokyo|Tokyo|東京は人が多いです。|Tokyo đông người.
+n5|h|大阪|おおさか|n|Osaka|Osaka|大阪の食べ物はおいしいです。|Đồ ăn ở Osaka ngon.
+n5|h|コンビニ|コンビニ|n|cửa hàng tiện lợi|convenience store|コンビニでおにぎりを買いました。|Tôi mua cơm nắm ở cửa hàng tiện lợi.
+n5|h|スーパー|スーパー|n|siêu thị|supermarket|スーパーで野菜を買います。|Tôi mua rau ở siêu thị.
+n5|h|本屋|ほんや|n|hiệu sách|bookstore|駅の前に本屋があります。|Trước ga có hiệu sách.
+n5|h|花屋|はなや|n|tiệm hoa|flower shop|花屋でバラを三本買いました。|Tôi mua ba bông hồng ở tiệm hoa.
+n5|h|お寺|おてら|n|chùa|Buddhist temple|京都には古いお寺がたくさんあります。|Ở Kyoto có nhiều chùa cổ.
+n5|f|トマト|トマト|n|cà chua|tomato|トマトを切ってサラダに入れます。|Tôi cắt cà chua cho vào salad.
+n5|f|バナナ|バナナ|n|chuối|banana|朝はバナナを一本食べます。|Buổi sáng tôi ăn một quả chuối.
+n5|f|りんご|りんご|n|táo|apple|赤いりんごを二つください。|Cho tôi hai quả táo đỏ.
+n5|f|みかん|みかん|n|quýt|mandarin orange|冬はみかんがおいしいです。|Mùa đông quýt rất ngon.
+n5|f|いちご|いちご|n|dâu tây|strawberry|いちごのケーキが好きです。|Tôi thích bánh dâu tây.
+n5|f|すいか|すいか|n|dưa hấu|watermelon|夏はすいかをよく食べます。|Mùa hè tôi hay ăn dưa hấu.
+n5|f|にんじん|にんじん|n|cà rốt|carrot|弟はにんじんが嫌いです。|Em trai tôi ghét cà rốt.
+n5|f|たまねぎ|たまねぎ|n|hành tây|onion|たまねぎを切ると涙が出ます。|Cắt hành tây thì chảy nước mắt.
+n5|f|じゃがいも|じゃがいも|n|khoai tây|potato|カレーにじゃがいもを入れます。|Tôi cho khoai tây vào cà ri.
+n5|f|キャベツ|キャベツ|n|bắp cải|cabbage|キャベツが一つ百円でした。|Một cái bắp cải giá 100 yên.
+n5|f|おにぎり|おにぎり|n|cơm nắm|rice ball|昼におにぎりを二つ食べました。|Trưa tôi ăn hai nắm cơm.
+n5|f|ラーメン|ラーメン|n|mì ramen|ramen|この店のラーメンは安くておいしいです。|Ramen quán này rẻ mà ngon.
+n5|f|寿司|すし|n|sushi|sushi|家族で寿司を食べに行きました。|Cả nhà tôi đi ăn sushi.
+n5|g|スマホ|スマホ|n|điện thoại thông minh|smartphone|スマホで写真を撮ります。|Tôi chụp ảnh bằng điện thoại.
+n5|g|インターネット|インターネット|n|internet|internet|インターネットで切符を買いました。|Tôi mua vé trên mạng.
+n5|g|メール|メール|n vs|email, tin nhắn|e-mail|友達にメールを送ります。|Tôi gửi email cho bạn.
+n5|g|エアコン|エアコン|n|điều hoà|air conditioner|暑いからエアコンをつけましょう。|Nóng quá, bật điều hoà đi.
+n5|g|リモコン|リモコン|n|điều khiển từ xa|remote control|テレビのリモコンはどこですか。|Điều khiển tivi ở đâu?
+n5|g|ペットボトル|ペットボトル|n|chai nhựa|plastic bottle|ペットボトルのお茶を買いました。|Tôi mua trà đóng chai.
+n5|g|ティッシュ|ティッシュ|n|khăn giấy|tissue|ティッシュを一枚ください。|Cho tôi một tờ khăn giấy.
+n4|v|アプリ|アプリ|n|ứng dụng|app|新しいアプリをスマホに入れた。|Tôi cài ứng dụng mới vào điện thoại.
+n4|v|サイト|サイト|n|trang web|website|このサイトで天気が分かる。|Xem trang web này biết được thời tiết.
+n4|v|パスワード|パスワード|n|mật khẩu|password|パスワードを忘れてしまった。|Tôi quên mất mật khẩu.
+n4|v|充電|じゅうでん|n vs|sạc pin|charging a battery|寝る前にスマホを充電しておく。|Trước khi ngủ tôi sạc sẵn điện thoại.
+n4|v|充電器|じゅうでんき|n|cục sạc|charger|充電器を貸してくれませんか。|Cho tôi mượn cục sạc được không?
+n4|v|動画|どうが|n|video|video|動画を見ながら料理を覚えた。|Tôi học nấu ăn qua video.
+n4|v|画面|がめん|n|màn hình|screen|スマホの画面が割れてしまった。|Màn hình điện thoại bị vỡ mất rồi.
+n4|v|検索|けんさく|n vs|tìm kiếm|search|分からない言葉をネットで検索する。|Tôi tìm từ không biết trên mạng.
+n4|v|ネット|ネット|n|mạng|the net|ネットで安い服を見つけた。|Tôi tìm được quần áo rẻ trên mạng.
+n4|v|返信|へんしん|n vs|trả lời thư, tin nhắn|reply|彼からまだ返信がない。|Vẫn chưa thấy anh ấy trả lời.
+n4|v|送信|そうしん|n vs|gửi đi|sending|送信する前にもう一度読む。|Trước khi gửi tôi đọc lại một lần nữa.
+n4|v|キーボード|キーボード|n|bàn phím|keyboard|キーボードで日本語を打つ。|Tôi gõ tiếng Nhật bằng bàn phím.
+n4|g|電子レンジ|でんしレンジ|n|lò vi sóng|microwave oven|お弁当を電子レンジで温める。|Tôi hâm cơm hộp bằng lò vi sóng.
+n4|g|洗濯機|せんたくき|n|máy giặt|washing machine|洗濯機が壊れてしまった。|Máy giặt hỏng mất rồi.
+n4|g|掃除機|そうじき|n|máy hút bụi|vacuum cleaner|毎週日曜日に掃除機をかける。|Chủ nhật nào tôi cũng hút bụi.
+n4|g|炊飯器|すいはんき|n|nồi cơm điện|rice cooker|炊飯器でご飯を炊く。|Tôi nấu cơm bằng nồi cơm điện.
+n4|g|レシート|レシート|n|hoá đơn mua hàng|receipt|レシートを見せれば取り替えられる。|Đưa hoá đơn ra thì đổi được hàng.
+n4|g|レジ袋|レジぶくろ|n|túi ni lông ở quầy|plastic shopping bag|レジ{袋|ぶくろ}はいりますか。|Anh chị có lấy túi không ạ?
+n4|g|クレジットカード|クレジットカード|n|thẻ tín dụng|credit card|クレジットカードで払えますか。|Tôi trả bằng thẻ tín dụng được không?
+n4|g|燃えるごみ|もえるごみ|exp|rác đốt được|burnable garbage|燃えるごみは火曜日に出してください。|Rác đốt được thì đổ vào thứ Ba.
+n4|g|ドライヤー|ドライヤー|n|máy sấy tóc|hair dryer|ドライヤーで髪を乾かす。|Tôi sấy tóc bằng máy sấy.
+n4|f|居酒屋|いざかや|n|quán nhậu kiểu Nhật|Japanese pub|仕事の後、みんなで居酒屋へ行った。|Sau giờ làm, mọi người cùng đi quán nhậu.
+n4|f|食べ放題|たべほうだい|n|ăn thoả thích (buffet)|all you can eat|二千円で肉が食べ放題です。|2.000 yên là ăn thịt thoả thích.
+n4|f|飲み放題|のみほうだい|n|uống thoả thích|all you can drink|飲み放題は二時間までです。|Gói uống thoả thích tối đa hai tiếng.
+n4|f|割り勘|わりかん|n|chia đều tiền|splitting the bill|今日は割り勘にしましょう。|Hôm nay mình chia đều tiền nhé.
+n4|f|大盛り|おおもり|n|suất lớn|large serving|ご飯を大盛りでお願いします。|Cho tôi suất cơm lớn.
+n4|f|牛丼|ぎゅうどん|n|cơm thịt bò|beef bowl|急いでいるときは{牛丼|ぎゅうどん}を食べる。|Lúc vội tôi ăn cơm thịt bò.
+n4|f|味噌汁|みそしる|n|canh miso|miso soup|朝ご飯には味噌汁がほしい。|Bữa sáng tôi muốn có canh miso.
+n4|f|おかわり|おかわり|n vs|thêm bát nữa|second helping|ご飯のおかわりは無料です。|Thêm cơm miễn phí.
+n4|f|自動販売機|じどうはんばいき|n|máy bán hàng tự động|vending machine|自動販売機で水を買った。|Tôi mua nước ở máy bán hàng tự động.
+n4|n|救急車|きゅうきゅうしゃ|n|xe cứu thương|ambulance|けが人がいるので救急車を呼んだ。|Có người bị thương nên tôi gọi xe cứu thương.
+n4|n|看護師|かんごし|n|y tá, điều dưỡng|nurse|看護師になるために勉強している。|Tôi đang học để làm điều dưỡng.
+n4|n|風邪薬|かぜぐすり|n|thuốc cảm|cold medicine|{風邪薬|かぜぐすり}を飲んで早く寝た。|Tôi uống thuốc cảm rồi ngủ sớm.
+n4|n|アレルギー|アレルギー|n|dị ứng|allergy|卵のアレルギーがあります。|Tôi bị dị ứng trứng.
+n4|n|ドラッグストア|ドラッグストア|n|hiệu thuốc, tạp hoá|drugstore|ドラッグストアで薬と洗剤を買った。|Tôi mua thuốc và nước giặt ở hiệu thuốc.
+n4|n|美容院|びよういん|n|tiệm làm tóc|hair salon|明日、美容院で髪を切ってもらう。|Mai tôi đi cắt tóc ở tiệm.
+n4|n|花粉症|かふんしょう|n|dị ứng phấn hoa|hay fever|春は花粉症で目がかゆい。|Mùa xuân tôi bị dị ứng phấn hoa, ngứa mắt.
+n4|n|熱中症|ねっちゅうしょう|n|say nắng, sốc nhiệt|heatstroke|熱中症にならないように水を飲む。|Uống nước để không bị sốc nhiệt.
+n4|j|終電|しゅうでん|n|chuyến tàu cuối|last train|終電に間に合わなかった。|Tôi không kịp chuyến tàu cuối.
+n4|j|乗り換え|のりかえ|n|đổi tàu, chuyển tuyến|transfer|新宿で乗り換えが必要です。|Cần đổi tàu ở Shinjuku.
+n4|j|満員電車|まんいんでんしゃ|n|tàu chật kín người|packed train|毎朝、満員電車で会社へ行く。|Sáng nào tôi cũng đi làm bằng tàu chật kín.
+n4|j|交通カード|こうつうカード|n|thẻ đi tàu xe|transit card|交通カードに千円入れておいた。|Tôi nạp sẵn 1.000 yên vào thẻ đi tàu.
+n4|j|宅配便|たくはいびん|n|chuyển phát tận nhà|home delivery|宅配便で荷物が届いた。|Hàng đến qua dịch vụ giao tận nhà.
+n4|j|駐輪場|ちゅうりんじょう|n|bãi để xe đạp|bicycle parking|自転車は駐輪場に止めてください。|Hãy để xe đạp ở bãi xe đạp.
+n4|j|再配達|さいはいたつ|n vs|giao lại|redelivery|留守だったので再配達を頼んだ。|Tôi vắng nhà nên nhờ giao lại.
+n3|s|履歴書|りれきしょ|n|sơ yếu lý lịch|resume|アルバイトに応募するため履歴書を書いた。|Tôi viết sơ yếu lý lịch để xin làm thêm.
+n3|s|残業|ざんぎょう|n vs|làm thêm giờ|overtime work|今週は毎日残業している。|Tuần này ngày nào tôi cũng làm thêm giờ.
+n3|s|時給|じきゅう|n|lương theo giờ|hourly wage|この店の時給は千二百円だ。|Lương giờ ở quán này là 1.200 yên.
+n3|s|店長|てんちょう|n|cửa hàng trưởng|store manager|休みたい日は店長に早めに伝える。|Ngày muốn nghỉ thì báo sớm cho cửa hàng trưởng.
+n3|s|シフト|シフト|n|ca làm|work shift|来月のシフトがもう決まった。|Ca làm tháng sau đã xếp xong.
+n3|s|正社員|せいしゃいん|n|nhân viên chính thức|full-time employee|三年働いて正社員になった。|Làm ba năm thì tôi thành nhân viên chính thức.
+n3|s|転職|てんしょく|n vs|chuyển việc|changing jobs|もっと成長したくて転職した。|Tôi chuyển việc vì muốn phát triển hơn.
+n3|s|有給休暇|ゆうきゅうきゅうか|n|nghỉ phép có lương|paid leave|有給休暇を取って国へ帰った。|Tôi lấy phép có lương để về nước.
+n3|s|締め切り|しめきり|n|hạn chót|deadline|レポートの締め切りは金曜日だ。|Hạn nộp báo cáo là thứ Sáu.
+n3|s|説明会|せつめいかい|n|buổi giới thiệu|information session|会社の説明会に参加した。|Tôi dự buổi giới thiệu của công ty.
+n3|s|打ち合わせ|うちあわせ|n vs|họp trao đổi|preliminary meeting|午後から取引先と打ち合わせがある。|Từ chiều tôi có buổi trao đổi với đối tác.
+n3|s|職場|しょくば|n|nơi làm việc|workplace|今の職場は雰囲気がいい。|Chỗ làm hiện tại không khí tốt.
+n3|s|技能実習生|ぎのうじっしゅうせい|n|thực tập sinh kỹ năng|technical intern trainee|{技能実習生|ぎのうじっしゅうせい}として三年間働いた。|Tôi làm thực tập sinh kỹ năng ba năm.
+n3|u|市役所|しやくしょ|n|toà thị chính|city hall|引っ越したら市役所に届けを出す。|Chuyển nhà xong thì khai báo ở toà thị chính.
+n3|u|区役所|くやくしょ|n|uỷ ban quận|ward office|区役所で住民票をもらった。|Tôi lấy giấy cư trú ở uỷ ban quận.
+n3|u|住民票|じゅうみんひょう|n|giấy chứng nhận cư trú|certificate of residence|手続きには住民票が必要だ。|Làm thủ tục cần giấy chứng nhận cư trú.
+n3|u|在留カード|ざいりゅうカード|n|thẻ lưu trú|residence card|{在留|ざいりゅう}カードはいつも持っていてください。|Hãy luôn mang theo thẻ lưu trú.
+n3|u|健康保険|けんこうほけん|n|bảo hiểm y tế|health insurance|健康保険に入っていれば安く診てもらえる。|Có bảo hiểm y tế thì khám rẻ.
+n3|u|年金|ねんきん|n|lương hưu, bảo hiểm hưu trí|pension|給料から年金が引かれている。|Tiền hưu trí được trừ từ lương.
+n3|u|敷金|しききん|n|tiền cọc thuê nhà|security deposit|部屋を出るとき敷金が一部戻ってきた。|Lúc trả phòng tôi được hoàn một phần tiền cọc.
+n3|u|礼金|れいきん|n|tiền lễ cho chủ nhà|key money|このアパートは礼金がいらない。|Căn hộ này không cần tiền lễ.
+n3|u|振り込み|ふりこみ|n|chuyển khoản|bank transfer|家賃は毎月振り込みで払う。|Tiền nhà tôi chuyển khoản hằng tháng.
+n3|u|暗証番号|あんしょうばんごう|n|mã PIN|PIN number|暗証番号を三回間違えるとカードが止まる。|Nhập sai mã PIN ba lần thì thẻ bị khoá.
+n3|u|避難所|ひなんじょ|n|nơi sơ tán|evacuation shelter|大雨のときは近くの{避難所|ひなんじょ}へ行く。|Khi mưa lớn thì đến nơi sơ tán gần nhà.
+n3|v|投稿|とうこう|n vs|đăng bài|posting online|旅行の写真を投稿した。|Tôi đăng ảnh du lịch.
+n3|v|更新|こうしん|n vs|cập nhật; gia hạn|update; renewal|アプリを更新したら速くなった。|Cập nhật ứng dụng xong thì chạy nhanh hơn.
+n3|v|添付|てんぷ|n vs|đính kèm|attachment|資料を添付して送ります。|Tôi gửi kèm tài liệu.
+n3|v|迷惑メール|めいわくメール|n|thư rác|spam mail|知らない人からの迷惑メールは開かない。|Tôi không mở thư rác từ người lạ.
+n3|v|圏外|けんがい|n|ngoài vùng phủ sóng|out of range|山の上はスマホが圏外になる。|Trên núi điện thoại mất sóng.
+n3|v|口コミ|くちコミ|n|đánh giá truyền miệng|word of mouth|{口|くち}コミを読んで店を選ぶ。|Tôi đọc đánh giá rồi chọn quán.
+n2|u|少子化|しょうしか|n|tỉ lệ sinh giảm|declining birthrate|{少子化|しょうしか}で学校の数が減っている。|Tỉ lệ sinh giảm làm số trường ít đi.
+n2|u|高齢化|こうれいか|n|già hoá dân số|population aging|村の高齢化が急速に進んでいる。|Làng này đang già hoá nhanh.
+n2|u|個人情報|こじんじょうほう|n|thông tin cá nhân|personal information|個人情報を簡単に教えてはいけない。|Không được dễ dàng cho biết thông tin cá nhân.
+n2|u|著作権|ちょさくけん|n|bản quyền|copyright|この写真には著作権がある。|Bức ảnh này có bản quyền.
+n2|u|感染症|かんせんしょう|n|bệnh truyền nhiễm|infectious disease|手洗いは感染症を防ぐ基本だ。|Rửa tay là cách cơ bản để phòng bệnh truyền nhiễm.
+n2|u|支援|しえん|n vs|hỗ trợ|support|留学生を支援する団体がある。|Có tổ chức hỗ trợ du học sinh.
+n2|v|人工知能|じんこうちのう|n|trí tuệ nhân tạo|artificial intelligence|人工知能が病気を見つける手伝いをする。|Trí tuệ nhân tạo giúp phát hiện bệnh.
+n2|v|温暖化|おんだんか|n|sự nóng lên|global warming|温暖化で海の水位が上がっている。|Trái đất nóng lên làm mực nước biển dâng.
+n2|v|再利用|さいりよう|n vs|tái sử dụng|reuse|古い布を袋に再利用した。|Tôi dùng lại vải cũ làm túi.
+n2|v|二酸化炭素|にさんかたんそ|n|khí CO₂|carbon dioxide|{二酸化炭素|にさんかたんそ}を減らす努力が続く。|Nỗ lực giảm khí CO₂ vẫn tiếp tục.
+n2|v|省エネ|しょうエネ|n|tiết kiệm năng lượng|energy saving|{省|しょう}エネの家電に買い替えた。|Tôi đổi sang đồ điện tiết kiệm năng lượng.
+n2|v|端末|たんまつ|n|thiết bị đầu cuối|terminal, device|店員は端末で在庫を調べた。|Nhân viên tra hàng tồn bằng thiết bị.
+n2|v|遠隔|えんかく|adj-no n|từ xa|remote|医師が遠隔で診察する。|Bác sĩ khám từ xa.
+n2|v|自動運転|じどううんてん|n|lái xe tự động|automated driving|自動運転のバスが走り始めた。|Xe buýt tự lái đã bắt đầu chạy.
+n1|u|多様性|たようせい|n|tính đa dạng|diversity|多様性を認める社会を目指す。|Hướng tới một xã hội thừa nhận sự đa dạng.
+n1|u|持続可能|じぞくかのう|adj-na|bền vững|sustainable|{持続可能|じぞくかのう}な観光のあり方を探る。|Tìm cách làm du lịch bền vững.
+n1|u|規制緩和|きせいかんわ|n|nới lỏng quy định|deregulation|規制緩和によって新しい企業が参入した。|Nhờ nới lỏng quy định, doanh nghiệp mới đã tham gia.
+n1|u|透明性|とうめいせい|n|tính minh bạch|transparency|政治資金の透明性を高めるべきだ。|Cần nâng cao tính minh bạch của quỹ chính trị.
+n1|u|説明責任|せつめいせきにん|n|trách nhiệm giải trình|accountability|政府は説明責任を果たしていない。|Chính phủ chưa làm tròn trách nhiệm giải trình.
+n1|u|固定観念|こていかんねん|n|định kiến cố hữu|fixed idea|固定観念にとらわれず考えよう。|Hãy suy nghĩ mà không bị định kiến trói buộc.
+n1|u|過労死|かろうし|n vs|chết vì làm việc quá sức|death from overwork|{過労死|かろうし}を防ぐための法律ができた。|Đã có luật để ngăn chết vì làm việc quá sức.
+n1|u|風評被害|ふうひょうひがい|n|thiệt hại do tin đồn|harm from rumors|農家は{風評被害|ふうひょうひがい}に苦しんだ。|Nông dân khốn khổ vì thiệt hại do tin đồn.

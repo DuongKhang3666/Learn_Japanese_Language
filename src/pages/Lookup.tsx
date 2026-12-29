@@ -1,13 +1,16 @@
+import { Kana } from '../components/Kana';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom';
 import { Icon } from '../components/Icon';
 import { KanjiBreakdown } from '../components/KanjiBreakdown';
-import { BackButton, Card, EnTag, LevelBadge, LevelTabs, Loading, PageTitle, SectionTitle, Segmented, secondaryBtn } from '../components/ui';
+import { Fold, Folds } from '../components/Folds';
+import { BackButton, Card, EnTag, LevelBadge, LevelTabs, Loading, PageTitle, SectionTitle, Segmented, secondaryBtn, TopicMark } from '../components/ui';
 import { isKanji, LEVELS, loadLevel, type Level, type LevelData } from '../data/content';
-import { GRAMMAR_GROUPS, TOPIC_LABEL } from '../data/topics';
+import { GRAMMAR_GROUPS, SHELVES, TOPIC_CHAR, TOPIC_LABEL } from '../data/topics';
 import { DictButton } from '../components/Offline';
 import { checkDict, useOffline } from '../lib/offline';
-import { grammarGroups, kanjiGroups, WORD_TYPES, wordGroups, wordType, type Group, type WordType } from '../features/dict/groups';
+import { grammarGroups, kanjiGroups, wordGroups, type Group } from '../features/dict/groups';
+import { WORD_CLASSES, wordClass } from '../features/sets/sets';
 import { deinflect, fits } from '../features/dict/conjugate';
 import { useHistory } from '../features/dict/history';
 import { byScore, formsOf, loadMain, searchDict, searchDictExt, splitSentence, viRank, type DictResult } from '../features/dict/search';
@@ -90,6 +93,8 @@ interface Row {
   to: string;
   jp: string;
   sub: string;
+  /** Trọng âm của cách đọc ở sub. */
+  p?: number[];
   text: string;
   card: string;
   level: Level;
@@ -104,7 +109,7 @@ interface Row {
 
 function rowsOf(tab: Exclude<Tab, 'dict'>, level: Level, data: LevelData, edits: ReturnType<typeof useEdits>): Row[] {
   if (tab === 'vocab')
-    return data.vocab.map((w) => ({ key: w.id, to: `/word/${level}/${w.id}`, jp: w.w, sub: w.w !== w.r ? w.r : '', text: wordMeaning(w, edits), card: `word:${w.id}`, level, ja: [w.w, w.r], pos: w.pos, vi: w.vi ?? '', en: w.en }));
+    return data.vocab.map((w) => ({ key: w.id, to: `/word/${level}/${w.id}`, jp: w.w, sub: w.w !== w.r || w.p ? w.r : '', p: w.p, text: wordMeaning(w, edits), card: `word:${w.id}`, level, ja: [w.w, w.r], pos: w.pos, vi: w.vi ?? '', en: w.en }));
   if (tab === 'kanji')
     return data.kanji.map((k) => ({
       key: k.c, to: `/kanji/${encodeURIComponent(k.c)}`, jp: k.c, sub: k.hv, text: kanjiMeaning(k, edits), card: `kanji:${k.c}`, level,
@@ -131,67 +136,85 @@ const UNIT = { vocab: 'từ', kanji: 'chữ', grammar: 'mẫu' };
 /** Các nhóm của một cấp, mỗi nhóm kèm sẵn dòng để hiện và vài mục làm ví dụ. */
 function groupsOf(tab: Exclude<Tab, 'dict'>, level: Level, data: LevelData, edits: ReturnType<typeof useEdits>) {
   const rows = new Map(rowsOf(tab, level, data, edits).map((r) => [r.key, r]));
-  const pack = <T,>(gs: Group<T>[], keyOf: (x: T) => string, typeOf?: (x: T) => WordType) =>
+  const pack = <T,>(gs: Group<T>[], keyOf: (x: T) => string, typeOf?: (x: T) => string) =>
     gs.map((g) => ({ id: g.id, label: g.label, char: g.char, rows: g.items.map((x) => ({ ...rows.get(keyOf(x))!, type: typeOf?.(x) })) }));
-  if (tab === 'vocab') return pack(wordGroups(data), (w) => w.id, (w) => wordType(w.pos));
+  if (tab === 'vocab') return pack(wordGroups(data), (w) => w.id, (w) => wordClass(w.pos));
   if (tab === 'kanji') return pack(kanjiGroups(data), (k) => k.c);
   return pack(grammarGroups(data), (g) => g.id);
 }
 
 /** Gộp nhóm của nhiều cấp: trong mỗi nhóm, mục N5 đứng trước, N1 đứng sau. */
-function mergeGroups(lists: ReturnType<typeof groupsOf>[]) {
+function mergeGroups(tab: Exclude<Tab, 'dict'>, lists: ReturnType<typeof groupsOf>[]) {
   const by = new Map<string, ReturnType<typeof groupsOf>[number]>();
   for (const g of lists.flat()) {
     const had = by.get(g.id);
     by.set(g.id, had ? { ...had, rows: [...had.rows, ...g.rows] } : g);
   }
-  return [...by.values()].sort((a, b) => a.id.localeCompare(b.id));
+  const order = tab === 'kanji' ? '' : SHELVES[tab].map(([, ids]) => ids).join(''); // cùng thứ tự với trang chọn nhóm
+  return [...by.values()].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id) || a.id.localeCompare(b.id));
 }
 
 /** Chưa gõ gì: xem theo nhóm. Chọn một nhóm rồi mới hiện danh sách. */
 function Browse({ tab, level, group }: { tab: Exclude<Tab, 'dict'>; level: LevelPick; group: string | null }) {
   const data = useLevels(level);
-  const [picked, setPicked] = useState<{ group: string | null; type: WordType | 'all' }>({ group: null, type: 'all' });
+  const [picked, setPicked] = useState<{ group: string | null; type: string }>({ group: null, type: 'all' });
   const type = picked.group === group ? picked.type : 'all'; // sang nhóm khác thì bỏ lọc
   const edits = useEdits();
   const mastery = useMasteryMap();
   const navigate = useNavigate();
   const { state } = useLocation();
-  const groups = useMemo(() => mergeGroups(data?.map((d) => groupsOf(tab, d.level, d.data, edits)) ?? []), [data, tab, edits]);
+  const groups = useMemo(() => mergeGroups(tab, data?.map((d) => groupsOf(tab, d.level, d.data, edits)) ?? []), [data, tab, edits]);
   const url = (t?: string) => `/lookup?tab=${tab}&lv=${level}${t ? `&t=${t}` : ''}`;
 
   if (!data) return <Loading />;
-  if (!group)
+  if (!group) {
+    const row = (g: (typeof groups)[number]) => {
+      const known = g.rows.filter((r) => mastery?.get(r.card)?.mastery === 'known').length;
+      return (
+        <Link key={g.id} to={url(g.id)} state={{ from: `${tab}-${level}` }} className="row-tap flex items-center gap-3 px-4 py-3">
+          {tab === 'vocab' ? (
+            <TopicMark topic={g.id} />
+          ) : (
+            <span lang="ja" className="font-jp flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-accent-soft text-2xl text-accent" aria-hidden>
+              {g.char}
+            </span>
+          )}
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold">{g.label}</span>
+            <span lang="ja" className="font-jp block truncate text-sm text-muted">
+              {g.rows.slice(0, 8).map((r) => r.jp.replace(/（.*?）/g, '')).join('　')}
+            </span>
+          </span>
+          <span className="shrink-0 text-right text-sm text-muted tabular-nums">
+            {g.rows.length} {UNIT[tab]}
+            {known > 0 && <span className="block text-xs text-good">thuộc {known}</span>}
+          </span>
+          <Icon name="next" className="h-4 w-4 shrink-0 text-muted" />
+        </Link>
+      );
+    };
+    if (tab === 'kanji') return <Card className="page-in divide-y divide-line overflow-hidden !p-0">{groups.map(row)}</Card>;
     return (
-      <Card className="page-in divide-y divide-line overflow-hidden !p-0">
-        {groups.map((g) => {
-          const known = g.rows.filter((r) => mastery?.get(r.card)?.mastery === 'known').length;
-          return (
-            <Link key={g.id} to={url(g.id)} state={{ from: `${tab}-${level}` }} className="row-tap flex items-center gap-3 px-4 py-3">
-              <span lang="ja" className="font-jp flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-accent-soft text-2xl text-accent" aria-hidden>
-                {g.char}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block font-semibold">{g.label}</span>
-                <span lang="ja" className="font-jp block truncate text-sm text-muted">
-                  {g.rows.slice(0, 8).map((r) => r.jp.replace(/（.*?）/g, '')).join('　')}
-                </span>
-              </span>
-              <span className="shrink-0 text-right text-sm text-muted tabular-nums">
-                {g.rows.length} {UNIT[tab]}
-                {known > 0 && <span className="block text-xs text-good">thuộc {known}</span>}
-              </span>
-              <Icon name="next" className="h-4 w-4 shrink-0 text-muted" />
-            </Link>
-          );
-        })}
-      </Card>
+      <div className="page-in">
+        <Folds id={`lookup.${tab}`}>
+          {SHELVES[tab].map(([name, ids]) => {
+            const list = [...ids].flatMap((id) => groups.find((g) => g.id === id) ?? []);
+            if (!list.length) return null;
+            return (
+              <Fold key={name} id={ids} title={name} sub={<span className="line-clamp-2">{list.map((g) => g.label).join(' · ')}</span>} right={`${list.reduce((n, g) => n + g.rows.length, 0).toLocaleString('vi-VN')} ${UNIT[tab]}`} flush>
+                {list.map(row)}
+              </Fold>
+            );
+          })}
+        </Folds>
+      </div>
     );
+  }
 
   const at = groups.findIndex((g) => g.id === group);
   const g = groups[at];
   const next = groups[at + 1];
-  const types = g ? WORD_TYPES.filter(([k]) => g.rows.some((r) => r.type === k)) : [];
+  const types = g ? WORD_CLASSES.filter(([k]) => g.rows.some((r) => r.type === k)) : [];
   const rows = g?.rows.filter((r) => type === 'all' || r.type === type) ?? [];
   const label = g?.label ?? (tab === 'vocab' ? TOPIC_LABEL.get(group) : GRAMMAR_GROUPS.find((x) => x[0] === group)?.[1]) ?? 'Nhóm này';
   // Vào từ danh sách nhóm thì quay lại đúng chỗ đang cuộn, mở thẳng hoặc đã đổi cấp thì về danh sách nhóm của cấp đó.
@@ -200,6 +223,7 @@ function Browse({ tab, level, group }: { tab: Exclude<Tab, 'dict'>; level: Level
     <div key={group} className="page-in space-y-3">
       <div className="flex items-center gap-1">
         <BackButton onClick={back} />
+        {tab === 'vocab' && TOPIC_CHAR[group] && <TopicMark topic={group} className="mr-1.5 h-9 w-9 rounded-xl text-xl" />}
         <h2 className="min-w-0 flex-1 text-lg leading-tight font-bold">{label}</h2>
         <span className="shrink-0 text-sm text-muted tabular-nums">
           {rows.length} {UNIT[tab]}
@@ -207,7 +231,7 @@ function Browse({ tab, level, group }: { tab: Exclude<Tab, 'dict'>; level: Level
       </div>
       {types.length > 1 && (
         <div className="flex flex-wrap gap-2" role="group" aria-label="Loại từ">
-          {([['all', 'Tất cả'], ...types] as [WordType | 'all', string][]).map(([k, name]) => (
+          {[['all', 'Tất cả'], ...types].map(([k, name]) => (
             <button key={k} onClick={() => setPicked({ group, type: k })} aria-pressed={k === type} className="chip tap">
               {name}
             </button>
@@ -267,7 +291,7 @@ function Rows({ rows, kanji = false }: { rows: Row[]; kanji?: boolean }) {
           <Link key={r.key} to={r.to} className="row-tap flex items-center gap-3 px-4 py-3">
             <span className={`font-jp shrink-0 ${kanji ? 'w-10 text-center text-3xl' : 'max-w-[55%] text-xl'}`}>{r.jp}</span>
             <span className="min-w-0 flex-1">
-              {r.sub && <span className={`block text-xs ${kanji ? 'font-semibold text-accent' : 'font-jp text-muted'}`}>{r.sub}</span>}
+              {r.sub && (kanji ? <span className="block text-xs font-semibold text-accent">{r.sub}</span> : <Kana w={r.jp} r={r.sub} p={r.p} className="text-sm" />)}
               <span className="line-clamp-2 block text-sm">{r.text}</span>
             </span>
             <LevelBadge level={r.level} />
@@ -338,7 +362,7 @@ function DictRow({ r }: { r: DictResult }) {
     <Link to={to} onClick={() => add({ to, word: r.word, reading: r.reading, meaning: r.meaning, level: r.jlpt?.level })} className="row-tap block px-4 py-3">
       <span className="flex flex-wrap items-baseline gap-x-2">
         <span lang="ja" className="font-jp text-xl">{r.word}</span>
-        {r.word !== r.reading && <span lang="ja" className="font-jp text-sm text-muted">{r.reading}</span>}
+        {r.word !== r.reading && <Kana r={r.reading} p={r.jlpt?.word.r === r.reading ? r.jlpt.word.p : undefined} className="text-sm" />}
         {r.also && <span lang="ja" className="font-jp text-sm text-muted">{r.also}</span>}
         {!r.unsure && <LevelBadge level={r.jlpt?.level} className="ml-auto" />}
       </span>

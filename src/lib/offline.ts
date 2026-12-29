@@ -87,7 +87,7 @@ export async function downloadDict(): Promise<boolean> {
 // ---------- Tải app về máy và cập nhật ----------
 
 /** Màn hình không có gì đang làm dở, nên tải lại trang cũng không mất gì. */
-const IDLE = /^\/(course|lookup|more|stats|exam|readings|dialogues|decks|chart)?$/;
+const IDLE = /^\/(course|lookup|more|stats|exam|readings|dialogues|decks|chart|quiz|sentences|sentence-writing|dictation|grammar-drill|speak|listen|radicals|confuse|conjugate|numbers|mistakes|speak-test|guide)?$/;
 export function isIdlePath(hash: string): boolean {
   return IDLE.test(hash.replace(/^#/, '').split('?')[0] || '/');
 }

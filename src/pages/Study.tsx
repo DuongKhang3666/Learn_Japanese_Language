@@ -5,6 +5,7 @@ import { Card, Cells, CloseButton, DrawnIcon, Progress, SpeakButton, primaryBtn,
 import { Hanamaru } from '../components/Hanamaru';
 import { Furigana } from '../components/Furigana';
 import { Icon } from '../components/Icon';
+import { Kana } from '../components/Kana';
 import { PitchGraph } from '../components/PitchGraph';
 import { Step } from '../components/Step';
 import { HanViet, KanjiBreakdown } from '../components/KanjiBreakdown';
@@ -15,6 +16,7 @@ import { Editable, loadEdits } from '../features/edits/edits';
 import { grammarMeaning, kanjiMeaning, makeGQ, wordMeaning, type Edits, type GQ } from '../features/quiz/questions';
 import { buildSession, recordAnswer, type SessionItem } from '../features/review/srs';
 import { useLeave } from '../lib/leave';
+import { sayOf } from '../lib/voice';
 import { speak } from '../lib/speech';
 import { limitsOf, useSettings } from '../store/settings';
 
@@ -167,7 +169,7 @@ export function speakTextOf(item: StudyItem): string {
       return item.kana.char;
     case 'word':
     case 'pitch':
-      return item.word.r;
+      return sayOf(item.word);
     case 'kanji':
       return item.kanji.kun[0]?.replace(/[.-]/g, '') || item.kanji.on[0] || item.kanji.c;
     case 'grammar':
@@ -249,11 +251,7 @@ export function IntroBody({ item, mn, edits }: { item: StudyItem; mn: Mnemonics 
         <>
           <Cells text={w.w} />
           <div className="mt-3 flex items-center gap-3">
-            {w.w !== w.r && (
-              <span lang="ja" className="font-jp text-2xl text-accent">
-                {w.r}
-              </span>
-            )}
+            <Kana w={w.w} r={w.r} p={w.p} className="text-2xl" plain="text-accent" />
             {say}
           </div>
           <HanViet word={w.w} className="mt-2" />
@@ -443,6 +441,7 @@ function Feedback({ q, correct, onNext }: { q: GQ; correct: boolean; onNext: () 
           <div className="min-w-0 flex-1">
             <div className={`font-semibold ${correct ? 'text-good' : 'text-bad'}`}>{correct ? 'Đúng rồi!' : 'Chưa đúng, sẽ hỏi lại sau'}</div>
             <div lang={q.reveal.jp ? 'ja' : undefined} className={`mt-0.5 ${q.reveal.jp ? 'font-jp text-lg' : ''}`}>{q.reveal.main}</div>
+            {q.reveal.word?.p && <Kana w={q.reveal.word.w} r={q.reveal.word.r} p={q.reveal.word.p} className="text-lg" />}
             {q.reveal.detail && <div className="text-sm text-muted">{q.reveal.detail}</div>}
           </div>
           {q.speak && <SpeakButton text={q.speak} className="!bg-card" />}

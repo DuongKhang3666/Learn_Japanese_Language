@@ -1,0 +1,555 @@
+# id từ<TAB>câu Nhật ({漢字|かな} để ép cách đọc)<TAB>câu Việt. Cho các từ OpenJLPT không có ví dụ.
+6d4596ae46	「疲れましたか。」「いいえ、大丈夫です。」	"Bạn mệt à?" "Không, tôi ổn."
+cb1c02a574	その本は誰のですか。	Quyển sách đó là của ai?
+d0fb41651f	新しい仕事はどうですか。	Công việc mới thế nào?
+b21477c7db	あなたの傘はどれですか。	Cái ô của bạn là cái nào?
+d727a76b22	あれは私の学校です。	Kia là trường của tôi.
+05123676c2	ここで写真を撮ってもいいですか。	Tôi chụp ảnh ở đây được không?
+92b3bb727e	テストの点は零点でした。	Bài kiểm tra được không điểm.
+71e2aefb9d	フォークでケーキを食べます。	Tôi ăn bánh ngọt bằng nĩa.
+2da7034c1e	コップに水を入れてください。	Hãy rót nước vào cốc.
+098e9e7e67	毎朝パンと卵を食べます。	Sáng nào tôi cũng ăn bánh mì và trứng.
+3cd723d544	漢字はこう書きます。	Chữ Hán này viết như thế này.
+776c4df05f	妻は病院で働いています。	Vợ tôi làm việc ở bệnh viện.
+376ccb94c4	寝る前にガスを消してください。	Trước khi ngủ hãy tắt ga nhé.
+1fb9d39cd6	あの高いビルは銀行です。	Toà nhà cao kia là ngân hàng.
+bc25dff617	先生は今、教室にいらっしゃいます。	Thầy hiện đang ở trong lớp.
+88d4196563	週に三回、コンビニでアルバイトをしています。	Tôi làm thêm ở cửa hàng tiện lợi ba buổi một tuần.
+85d0866116	「お茶をもう一杯いかがですか。」「いえ、けっこうです。」	"Anh chị uống thêm trà nhé?" "Không, tôi đủ rồi."
+e8c795d3e8	あっ、財布を忘れた。	A, mình quên ví rồi.
+6556dc10d1	この船は一万トンの荷物を運べる。	Con tàu này chở được mười nghìn tấn hàng.
+0294bdc5ab	ライターは飛行機に預けられません。	Không được gửi bật lửa theo hành lý máy bay.
+14d9875a05	水の{管|くだ}が古くなって、水が漏れている。	Ống nước cũ nên bị rò.
+1151601f8e	城の周りには深い{濠|ほり}がある。	Quanh thành có hào nước sâu.
+cb012edb7f	家族でバンに乗ってキャンプに行った。	Cả nhà đi cắm trại bằng xe van.
+42d999cbab	大きなトラックが道をふさいでいる。	Một chiếc xe tải lớn đang chắn đường.
+8d527d10b8	重い荷物を持って腰が痛くなった。	Tôi bê đồ nặng nên đau lưng.
+e7e5bb3758	兄は父より{背|せい}が高い。	Anh tôi cao hơn bố.
+ee21222664	寒い朝は{吐|は}く息が白い。	Sáng lạnh, hơi thở ra trắng xoá.
+215cb207d4	警察が空に向けて銃を撃った。	Cảnh sát bắn súng lên trời.
+dffd722c2c	自殺を防ぐための相談電話がある。	Có đường dây tư vấn để phòng tự tử.
+cd42c9314f	ロケットが月に向かって飛んでいった。	Tên lửa bay về phía mặt trăng.
+94c462cd78	さて、そろそろ会議を始めましょう。	Nào, chúng ta bắt đầu họp thôi.
+9b26978fc7	駅とは逆の方向に歩いてしまった。	Tôi lỡ đi ngược hướng với nhà ga.
+970f95c9c4	眼鏡をケースに入れてかばんにしまった。	Tôi cho kính vào hộp rồi cất vào cặp.
+3fa9f114f2	夕べは暑くてよく眠れなかった。	Tối qua nóng nên tôi không ngủ ngon.
+c139bcdcb4	支払いはカードでもいいですか。	Tôi trả bằng thẻ được không?
+9c3ddb98b7	パソコンのコードが短くて届かない。	Dây máy tính ngắn quá nên không tới.
+18ce3e646d	地図をピンで壁に留めた。	Tôi ghim bản đồ lên tường.
+2306950c03	包丁の{柄|え}が壊れてしまった。	Cán dao bị hỏng mất rồi.
+9ce542fed7	{上着|うわぎ}を脱いで椅子にかけた。	Tôi cởi áo khoác vắt lên ghế.
+e11ef6d7e3	電車がホームに入ってきた。	Tàu đang vào sân ga.
+2a04aa688d	ここにサインをお願いします。	Xin ký tên vào đây.
+3480dbdcdb	彼はけちで、友達にもおごらない。	Anh ta keo kiệt, đến bạn bè cũng không bao giờ mời.
+97600f5aa8	彼女は留学という大きな夢を{抱|いだ}いている。	Cô ấy ấp ủ giấc mơ lớn là đi du học.
+b440e7ed66	人の{悪口|わるくち}を言うのはよくない。	Nói xấu người khác là không tốt.
+242a0bb0ea	味方に正確なパスを出した。	Anh ấy chuyền bóng chính xác cho đồng đội.
+38dd5eb4a0	子供たちが公園でボールを投げている。	Bọn trẻ đang ném bóng ở công viên.
+41e221bc4d	その説明は{不|ふ}正確だ。	Lời giải thích đó không chính xác.
+4f77e1d360	最後の一分でゴールが決まった。	Bàn thắng được ghi ở phút cuối cùng.
+fa769c0e9b	工事はほぼ終わりました。	Công trình gần như đã xong.
+e73cc9df41	もっと{具体|ぐたい}例を挙げて説明してください。	Hãy giải thích bằng ví dụ cụ thể hơn.
+62682a6308	小さなミスが大きな事故につながることもある。	Lỗi nhỏ cũng có khi dẫn đến tai nạn lớn.
+3db8531d3b	「行ってきます。」「いっていらっしゃい。」	"Con đi đây." "Con đi nhé."
+b36e55026a	では、いってまいります。	Vậy tôi xin phép đi đây.
+a19d9e358c	手紙には{何々|なになに}を買ってこいと書いてある。	Trong thư viết là mua cái này cái nọ về.
+d8abd4b789	費用を差し引きすると、利益は少ない。	Khấu trừ chi phí thì lãi còn ít.
+227cc6a89a	答えは必ず整数で書いてください。	Hãy viết đáp án bằng số nguyên.
+eee75b5abd	さきおとといから雨が降り続いている。	Mưa liên tục từ ba hôm trước.
+593c30194c	{先々月|せんせんげつ}、国から両親が来た。	Hai tháng trước bố mẹ tôi từ quê sang.
+00283ee1a0	{坊|ぼっ}ちゃんはおいくつですか。	Cậu nhà mấy tuổi rồi ạ?
+30f83846c7	このジュースは水で薄めて飲みます。	Nước ép này pha loãng với nước rồi uống.
+1444d9ab35	野菜を十分ほど{蒸|む}すと甘くなる。	Hấp rau khoảng mười phút thì sẽ ngọt.
+181f869fac	{瓶詰|びんづめ}のジャムをお土産にもらった。	Tôi được tặng mứt đóng lọ làm quà.
+f65e7b378c	このボールはゴムでできている。	Quả bóng này làm bằng cao su.
+da902c0820	駅前に新しいビルディングが建った。	Trước ga mới mọc lên một toà nhà.
+1a3e85188c	{堀|ほり}の水に桜が映っている。	Hoa anh đào in bóng xuống mặt nước hào.
+23425c2306	空港まではモノレールが便利です。	Ra sân bay thì đi tàu một ray là tiện.
+eda767b81b	雪の日は冬用のタイアに替える。	Ngày tuyết thì thay lốp mùa đông.
+ef3eb33c32	{漢和|かんわ}辞典で部首から字を調べた。	Tôi tra chữ theo bộ thủ trong từ điển Hán – Nhật.
+aba27902d4	事故で列車のダイヤグラムが乱れた。	Tai nạn làm biểu đồ chạy tàu bị xáo trộn.
+67bcdaaad0	地図の{符号|ふごう}の意味を覚えた。	Tôi đã nhớ ý nghĩa các ký hiệu trên bản đồ.
+5f2087a06a	この写真集は全部カラーです。	Tập ảnh này in màu toàn bộ.
+ba7c821566	自転車に乗るときはレインコートを着る。	Khi đi xe đạp tôi mặc áo mưa.
+6de846a293	母は胸に銀のブローチをつけている。	Mẹ tôi cài ghim bạc trên ngực áo.
+2fac4509a1	札幌はローマとほぼ同じ緯度にある。	Sapporo nằm gần cùng vĩ độ với Rome.
+5820ac925f	台風で広い範囲の山林が被害を受けた。	Bão gây thiệt hại cho rừng núi trên diện rộng.
+f9ea0cc185	植物は根から養分を吸い上げる。	Cây hút chất dinh dưỡng từ rễ.
+8976ba117a	山を開いて{耕地|こうち}を広げた。	Người ta khai phá núi để mở rộng đất canh tác.
+1652de8d6b	同じ種でも個体によって大きさが違う。	Cùng loài nhưng kích thước khác nhau tuỳ cá thể.
+651803575d	新入社員が張り切って働いている。	Nhân viên mới đang hăng hái làm việc.
+720b3135c3	受付の人に用件を{言付|ことづ}けた。	Tôi nhờ người ở quầy lễ tân nhắn lại việc.
+285a01fc78	この本は日本の経済を{論|ろん}ずる。	Cuốn sách này bàn về kinh tế Nhật Bản.
+f70dc7b6aa	予算に{応|おう}ずる旅行プランを用意しました。	Chúng tôi có kế hoạch du lịch tuỳ theo ngân sách.
+5dd6fbaf4b	飛行機は少しずつ下降を始めた。	Máy bay bắt đầu hạ dần độ cao.
+5be78c1183	彼は両手に買い物袋をぶらさげて帰ってきた。	Anh ấy về, hai tay xách lủng lẳng túi đồ.
+40481ab25c	商店街の{洋品店|ようひんてん}でシャツを買った。	Tôi mua áo sơ mi ở tiệm quần áo trong phố buôn bán.
+c596d41666	この町は昔から水産業が盛んだ。	Thị trấn này từ xưa đã mạnh về thuỷ sản.
+91061f3fb6	お客様を応接室にご案内しました。	Tôi đã mời khách vào phòng tiếp khách.
+eedac601c6	彼はホテルでコックとして働いている。	Anh ấy làm đầu bếp ở khách sạn.
+3728cbe0b1	姉は文芸雑誌に小説を書いている。	Chị tôi viết tiểu thuyết cho tạp chí văn nghệ.
+694b07ed0c	芸能ニュースにはあまり興味がない。	Tôi không mấy quan tâm tin giải trí.
+0fa9e7a905	国民は{専制|せんせい}政治に反対して立ち上がった。	Người dân đứng lên phản đối nền chính trị chuyên chế.
+ffd3c9c0d7	侍が刀で敵を{斬|き}る場面が有名だ。	Cảnh samurai chém địch bằng kiếm rất nổi tiếng.
+f2a911f897	領事に会って、ビザの相談をした。	Tôi gặp lãnh sự để hỏi về thị thực.
+a866de7476	{県庁|けんちょう}は駅から歩いて十分です。	Uỷ ban tỉnh cách ga mười phút đi bộ.
+2367d9c063	物が落ちるとき、加速度は一定である。	Khi vật rơi, gia tốc không đổi.
+8dc2573306	{間接|かんせつ}照明のおかげで部屋が落ち着く。	Nhờ ánh sáng gián tiếp mà căn phòng dễ chịu.
+d371cee33f	この缶詰の{正味|しょうみ}は二百グラムです。	Trọng lượng tịnh của hộp này là 200 gam.
+d779d477e9	どの方法にも長短がある。	Cách nào cũng có ưu và nhược điểm.
+944327c467	船は速力を上げて港を出た。	Con tàu tăng tốc rời cảng.
+e76bcb6926	来月の{初旬|しょじゅん}に引っ越す予定だ。	Tôi dự định chuyển nhà đầu tháng sau.
+f84b3f5e35	{先々週|せんせんしゅう}から風邪が治らない。	Từ hai tuần trước tôi bị cảm mãi không khỏi.
+2ea11eaa0e	久しぶりに友と酒を{酌|く}む。	Lâu lắm mới cùng bạn rót rượu uống.
+8d8f0273ec	{襖|ふすま}を開けると、隣の部屋につながる。	Mở cửa trượt ra là thông sang phòng bên.
+b74910080c	祭りの日は頭に{手拭|てぬぐ}いを巻く。	Ngày hội, người ta quấn khăn lên đầu.
+c1a788035c	茶{碗|わん}にご飯をよそってください。	Hãy xới cơm vào bát.
+19130f8b0c	海をバックに記念写真を撮った。	Chúng tôi chụp ảnh kỷ niệm với nền là biển.
+8801b17079	農村では若い人が減っている。	Ở nông thôn, người trẻ đang ít đi.
+ba4823a59d	私鉄に乗り換えると早く着く。	Đổi sang tàu tư nhân thì đến nhanh hơn.
+c73ccb263c	急なカーブではスピードを落としてください。	Đến khúc cua gấp hãy giảm tốc độ.
+930ef80781	船は{針路|しんろ}を北に変えた。	Tàu đổi hướng đi lên phía bắc.
+abd96c78e2	毎日の読書で学力が伸びた。	Nhờ đọc sách mỗi ngày mà học lực tiến bộ.
+b39296190c	{英和|えいわ}辞典で単語の意味を調べる。	Tôi tra nghĩa từ trong từ điển Anh – Nhật.
+584dcec54f	大学でテニスのサークルに入った。	Lên đại học tôi vào câu lạc bộ quần vợt.
+583458bfb7	英語の名詞には単数と複数がある。	Danh từ tiếng Anh có số ít và số nhiều.
+a765e5f8a1	「海」の部首は「さんずい」です。	Bộ thủ của chữ "hải" là bộ "chấm thuỷ".
+de8f13d5c6	作文を書くとき{和英|わえい}辞典を使う。	Khi viết văn tôi dùng từ điển Nhật – Anh.
+77b5555301	湖の水は底まで透き通っている。	Nước hồ trong suốt tới tận đáy.
+60a9dc46c6	けがをしたら、まず傷口を消毒する。	Khi bị thương, trước tiên phải khử trùng vết thương.
+b9dca7d4d5	この地方は{牧畜|ぼくちく}に適している。	Vùng này thích hợp cho chăn nuôi.
+6116be16a9	彼を{恨|うら}む気持ちはもうない。	Tôi không còn oán giận anh ấy nữa.
+887dd59c85	切符の買い方が分からず、まごまごした。	Không biết cách mua vé, tôi cứ loay hoay.
+4a25e28103	会社はそのうわさを打ち消した。	Công ty đã phủ nhận tin đồn đó.
+20c36b34c7	この港町は造船で栄えた。	Thị trấn cảng này phát đạt nhờ đóng tàu.
+f4a811b786	この通りには古い{店屋|みせや}が並んでいる。	Trên phố này có nhiều cửa hàng cũ nối nhau.
+55bcf17097	代金を領収しました。	Chúng tôi đã nhận đủ tiền.
+50a9da1fbd	新聞の{集金|しゅうきん}の人が来た。	Người thu tiền báo đã đến.
+295b2407b4	米は涼しい所に{貯蔵|ちょぞう}する。	Gạo được cất ở nơi mát.
+6d746d9525	社員旅行のレクリェーションを計画する。	Tôi lên kế hoạch hoạt động giải trí cho chuyến đi của công ty.
+7045685b8f	学校の裏にテニスコートがある。	Phía sau trường có sân quần vợt.
+1abb6e796a	武士は主君の敵を{討|う}つために旅に出た。	Võ sĩ lên đường để đánh kẻ thù của chủ quân.
+208685da1d	両国は長い間、友好関係を保っている。	Hai nước giữ quan hệ hữu nghị đã lâu.
+43664d2055	犯罪から身を守るため、{自衛|じえい}の方法を学ぶ。	Tôi học cách tự vệ để tránh tội phạm.
+090f146fb0	この洗剤は{中性|ちゅうせい}で手に優しい。	Nước rửa này trung tính nên dịu với da tay.
+b27701113c	電池から流れる電気は{直流|ちょくりゅう}です。	Điện từ pin là dòng một chiều.
+9300833dab	現に、同じ問題が何度も起きている。	Thực tế là vấn đề này đã xảy ra nhiều lần.
+44e8eb23ad	彼の考え方はとても{合理|ごうり}的だ。	Cách nghĩ của anh ấy rất hợp lý.
+b97482a20a	二つのチームを同格に扱うべきだ。	Nên đối xử ngang hàng với hai đội.
+1782d38488	一日八千歩を{目安|めやす}に歩いている。	Tôi đi bộ với mức chuẩn khoảng 8.000 bước một ngày.
+ff8407332d	強い風で屋根の{瓦|かわら}が飛んだ。	Gió mạnh thổi bay ngói trên mái.
+c11357e446	駅のロッカーに荷物を預けた。	Tôi gửi đồ ở tủ khoá trong ga.
+e2a183a75a	{座敷|ざしき}に上がるときは靴を脱ぐ。	Khi vào phòng chiếu tatami thì cởi giày.
+ba569eb176	先生はチョークで黒板に図をかいた。	Thầy vẽ hình lên bảng bằng phấn.
+9d3f3397da	一年生は経済学{概論|がいろん}を必ず取る。	Sinh viên năm nhất bắt buộc học Nhập môn kinh tế.
+13e82ca9dc	「静かだ」は形容動詞です。	"静かだ" là tính từ đuôi na.
+959f0678ac	日本語では{述語|じゅつご}が文の最後に来る。	Trong tiếng Nhật, vị ngữ đứng cuối câu.
+a6db149a73	来週のゼミで発表することになった。	Tuần sau tôi phải thuyết trình ở lớp chuyên đề.
+44fc3e10df	{寒帯|かんたい}では一年の大半が冬だ。	Ở vùng hàn đới, phần lớn thời gian trong năm là mùa đông.
+52c776a959	京都の{紅葉|こうよう}は十一月が見頃だ。	Lá đỏ ở Kyoto đẹp nhất vào tháng Mười Một.
+0082c76475	この辺りは{地盤|じばん}が弱い。	Nền đất quanh đây yếu.
+a2e9a76dd2	{火口|かこう}から白い煙が上がっている。	Khói trắng bốc lên từ miệng núi lửa.
+2c15eec866	小麦粉を水で{溶|と}いてください。	Hãy hoà bột mì với nước.
+5510e3f22f	封筒に「人事部{御中|おんちゅう}」と書いた。	Tôi ghi "Kính gửi Phòng Nhân sự" lên phong bì.
+f1135a84c1	日本ではチップを払う習慣がない。	Ở Nhật không có thói quen trả tiền boa.
+3741d0a778	映画のあらすじを読んでから見に行く。	Tôi đọc tóm tắt phim rồi mới đi xem.
+a6be7f8124	祖母は古い{歌謡|かよう}曲が好きだ。	Bà tôi thích các ca khúc xưa.
+2a27b7f164	父は毎年マラソンに参加している。	Năm nào bố tôi cũng tham gia chạy marathon.
+d41d1a3e3a	ずうっと前からあなたに会いたかった。	Từ rất lâu rồi tôi đã muốn gặp bạn.
+c59118f03e	二つの学校が{合同|ごうどう}で運動会を開いた。	Hai trường cùng tổ chức hội thao chung.
+8a35b4b03d	この授業はレベルが高くてついていけない。	Lớp này trình độ cao quá, tôi theo không kịp.
+e74bba8aa5	話が{抽象|ちゅうしょう}的で分かりにくい。	Câu chuyện trừu tượng nên khó hiểu.
+259d5a49a9	湿気で木の板が{反|そ}ってしまった。	Tấm gỗ bị vênh vì ẩm.
+209e53b171	赤ちゃんを毛布でくるむ。	Tôi quấn em bé trong chăn.
+28db3e8d3c	矢が弓から{放|はな}れる瞬間を見た。	Tôi thấy khoảnh khắc mũi tên rời cung.
+c55da2ee89	パンを小さくちぎって鳥にやった。	Tôi xé nhỏ bánh mì cho chim ăn.
+f79917ddba	外国人観光客が{激増|げきぞう}している。	Khách du lịch nước ngoài đang tăng vọt.
+299fd7ae70	イエスかノーか、はっきり答えてください。	Hãy trả lời rõ là có hay không.
+62c5b0c54f	手紙の最後に「{敬具|けいぐ}」と書く。	Cuối thư viết "kính thư".
+e7a2cf9e3c	手伝ってくれてサンキュー。	Cảm ơn đã giúp nhé.
+cb2008f46b	改まった手紙は「{拝啓|はいけい}」で始める。	Thư trang trọng bắt đầu bằng "kính gửi".
+326a77ddc9	費用が{云々|うんぬん}と言う前に、まずやってみよう。	Trước khi nói chuyện chi phí này nọ, cứ làm thử đã.
+4ec7fe1166	{何々|どれどれ}、ちょっと見せてごらん。	Nào nào, đưa đây xem thử.
+508ca723f8	この水には{微量|びりょう}の鉄が含まれている。	Nước này có chứa lượng sắt rất nhỏ.
+c0b0e43f57	花瓶にバラが一{輪|りん}さしてある。	Trong bình cắm một bông hồng.
+8d3323ee2e	{分母|ぶんぼ}が同じなら、そのまま足せばよい。	Nếu cùng mẫu số thì cứ thế mà cộng.
+14c9478686	東京は人口{密度|みつど}が高い。	Tokyo có mật độ dân số cao.
+1e2cd74d5d	{卯|う}年は日本では「うさぎ年」だ。	Năm Mão ở Nhật là năm con thỏ.
+096c8b698e	{未|ひつじ}年生まれの人は穏やかだと言われる。	Người ta nói người tuổi Mùi hiền hoà.
+56d8ac0eb8	令和{元年|がんねん}は二〇一九年です。	Năm Lệnh Hoà thứ nhất là năm 2019.
+334a8aa633	そろそろお{暇|いとま}いたします。	Tôi xin phép về ạ.
+05b951102a	駅まで歩いて{十分|じっぷん}かかる。	Đi bộ tới ga mất mười phút.
+11cc069a92	この芝居は江戸時代の{心中|しんじゅう}事件をもとにしている。	Vở kịch này dựa trên một vụ tự tử đôi thời Edo.
+07904649e0	兄弟は三十年ぶりに{対面|たいめん}した。	Hai anh em gặp mặt sau ba mươi năm.
+f6bb133d94	娘の{婿|むこ}は医者をしている。	Con rể tôi làm bác sĩ.
+99966c63b8	若い{衆|しゅう}が祭りのみこしを担ぐ。	Đám thanh niên khiêng kiệu trong lễ hội.
+24b670d6d3	新郎新婦が{杯|さかずき}を交わした。	Cô dâu chú rể trao chén rượu cho nhau.
+e6e8d718b9	この荷物は{冷蔵|れいぞう}で送ってください。	Hãy gửi kiện hàng này bằng dịch vụ giữ lạnh.
+faa5d9f423	面接の結果に試験の点も{加味|かみ}する。	Kết quả phỏng vấn có tính thêm điểm thi.
+dd601f9a30	デザートはアイスクリームにします。	Tôi chọn kem làm món tráng miệng.
+61c572fca7	二階に{空|あ}き{間|ま}があるので、人に貸している。	Trên tầng hai có phòng trống nên tôi cho thuê.
+042950a048	寺には昔の{宝器|ほうき}が残っている。	Trong chùa còn lưu báu vật thời xưa.
+579a1fd344	書類に{印|いん}を押してください。	Hãy đóng dấu vào giấy tờ.
+6f8843433d	ケーキのデコレーションを習っている。	Tôi đang học trang trí bánh.
+1b60cfb2ae	車のシートを倒して少し寝た。	Tôi ngả ghế xe ra ngủ một chút.
+94d6784915	工場に新しい機械を据え付けた。	Nhà máy đã lắp đặt máy mới.
+02e6ac02bf	コートをハンガーにかけてください。	Hãy treo áo khoác lên móc.
+13e5e36fd0	田舎の住所には「{字|あざ}」がつくことがある。	Địa chỉ ở quê đôi khi có chữ "xóm".
+1f3b016d79	荷物の{上下|うえした}を間違えないでください。	Đừng để ngược trên dưới kiện hàng.
+a96bfe80af	会員カードは{域外|いきがい}では使えない。	Thẻ hội viên không dùng được ngoài khu vực.
+1f8754ca0a	笑う{門|かど}には福来る。	Nhà có tiếng cười thì phúc tới.
+aed9fbb1c2	別れ{際|ぎわ}に彼女は小さく手を振った。	Lúc chia tay, cô ấy khẽ vẫy tay.
+9c3026b5c1	木を切ると、{断面|だんめん}に年輪が見える。	Cưa cây ra sẽ thấy vòng tuổi ở mặt cắt.
+67f7a8d49f	{南|なん}米を一か月旅行した。	Tôi đi du lịch Nam Mỹ một tháng.
+981d43a8e1	来場者に記念品を{進呈|しんてい}します。	Chúng tôi xin tặng quà kỷ niệm cho khách đến dự.
+bf831318fb	前髪を少しカットしてもらった。	Tôi nhờ cắt bớt tóc mái.
+1acc5eb731	アクセルとブレーキを踏み間違えた。	Người lái đạp nhầm chân ga với phanh.
+6d4666b784	{運送|うんそう}会社に引っ越しを頼んだ。	Tôi nhờ công ty vận chuyển dọn nhà.
+47771f1706	出張を終えて、明日{帰京|ききょう}します。	Xong chuyến công tác, mai tôi về Tokyo.
+5c66cff518	{擦|す}れ{違|ちが}いが続き、二人は別れた。	Cứ lệch nhau mãi nên hai người chia tay.
+24aad19c86	途中で自転車がパンクした。	Giữa đường xe đạp bị xịt lốp.
+f0e6460115	「寿司」は{当|あ}て{字|じ}だと言われる。	Người ta nói chữ "寿司" là chữ Hán mượn âm.
+268ecc0793	この雑誌は{季刊|きかん}で、年に四回出る。	Tạp chí này ra theo quý, một năm bốn số.
+2fc064a101	私の高校は男女{共学|きょうがく}だった。	Trường cấp ba của tôi là trường nam nữ học chung.
+180a48d1c5	大学で古典の{講読|こうどく}の授業を取った。	Ở đại học tôi học môn đọc giảng văn cổ.
+76255d35db	けがをして{養護|ようご}の先生に手当てしてもらった。	Tôi bị thương và được cô giáo y tế băng bó.
+972ca66946	山の{清|きよ}らかな水で顔を洗った。	Tôi rửa mặt bằng nước núi trong trẻo.
+8996248374	その計画は根拠が{薄弱|はくじゃく}だ。	Kế hoạch đó có căn cứ yếu.
+904529718c	王は{華奢|かしゃ}な暮らしにふけった。	Nhà vua đắm chìm trong lối sống xa hoa.
+f1134267ba	ウイスキーを{生|き}のままで飲む。	Uống whisky nguyên chất.
+3eb60879bf	彼女はいつもシックな服を着ている。	Cô ấy luôn mặc đồ thanh nhã.
+b5fbd85675	夏は{麻|あさ}のシャツが涼しい。	Mùa hè mặc áo sơ mi vải lanh rất mát.
+fc3ea58ad0	{化繊|かせん}の服は乾くのが早い。	Quần áo sợi tổng hợp nhanh khô.
+e7553c2eb8	博物館に古い{軍服|ぐんぷく}が展示されている。	Bảo tàng trưng bày quân phục cũ.
+208f1c892d	{眼鏡|がんきょう}の処方は眼科で受けられる。	Có thể lấy đơn kính ở khoa mắt.
+6a1c8b9047	寒いのでジャンパーを着て出かけた。	Trời lạnh nên tôi mặc áo khoác ngắn ra ngoài.
+a6da3499d8	着物一枚に布が一{反|たん}必要だ。	May một bộ kimono cần một cuộn vải.
+a81b409958	雨が降りそうなので{干|ほ}し{物|もの}を取り込んだ。	Trời sắp mưa nên tôi cất đồ phơi vào.
+35398ed297	{火傷|かしょう}の患者が病院に運ばれた。	Bệnh nhân bị bỏng được đưa vào viện.
+6f65d17ebd	年に二回、{歯科|しか}で検診を受ける。	Mỗi năm tôi đi khám nha khoa hai lần.
+6155351877	学校ではセックスについて正しい知識を教えるべきだ。	Trường học nên dạy kiến thức đúng về tình dục.
+66748989bb	昔、ここは子供が遊ぶ{原|はら}っぱだった。	Ngày xưa chỗ này là bãi cỏ trống cho trẻ con chơi.
+63601d234c	山の多いこの県では{林業|りんぎょう}が盛んだ。	Tỉnh nhiều núi này mạnh về lâm nghiệp.
+6659596f97	{潮|うしお}が満ちて岩が見えなくなった。	Thuỷ triều lên, không còn thấy tảng đá.
+151f614c5f	水をやり忘れて、花が{萎|しな}びた。	Tôi quên tưới nên hoa héo mất.
+28f2878a0d	北海道は{畜産|ちくさん}で有名だ。	Hokkaido nổi tiếng về chăn nuôi.
+c67f56091c	{農耕|のうこう}が始まり、人々は定住した。	Khi canh tác bắt đầu, con người sống định cư.
+922da07980	水族館で大きなえいを見た。	Tôi thấy con cá đuối lớn ở thuỷ cung.
+7444ba3ed5	種は一週間ほどで{発芽|はつが}します。	Hạt sẽ nảy mầm sau khoảng một tuần.
+f045f3fdfe	あの子は{利根|りこん}で、何でもすぐ覚える。	Đứa bé đó lanh lợi, cái gì cũng nhớ ngay.
+c94579f9e8	彼は小さい頃からちやほやされて育った。	Anh ta được nuông chiều từ nhỏ.
+8226962c2b	病室に「面会{謝絶|しゃぜつ}」と書いてある。	Phòng bệnh có ghi "từ chối thăm bệnh".
+93fe84e748	{婉曲|えんきょく}な言い方で誘いを断った。	Tôi từ chối lời mời bằng cách nói khéo.
+7e5a40bce6	クラスによって授業の{進度|しんど}が違う。	Tiến độ bài học khác nhau tuỳ lớp.
+8a15574f02	シャツの袖が{擦|す}れて薄くなった。	Tay áo bị sờn nên mỏng đi.
+70d41d423d	足の筋肉が{突|つ}っ{張|ぱ}って痛い。	Cơ chân căng ra, đau quá.
+6d57e2cc71	授業料は今月末までに{納入|のうにゅう}してください。	Hãy nộp học phí trước cuối tháng này.
+334ba829ae	明治政府は{興業|こうぎょう}に力を入れた。	Chính phủ Minh Trị dốc sức phát triển công nghiệp.
+010d19262d	海外でキャリアを積みたい。	Tôi muốn tích luỹ kinh nghiệm nghề nghiệp ở nước ngoài.
+637ddc23e2	この庭には独特の{雅致|がち}がある。	Khu vườn này có vẻ tao nhã riêng.
+34f200e33e	寺の{釣鐘|つりがね}が夕方に鳴る。	Chuông chùa vang lên vào buổi chiều.
+41eaf268bc	美術館の{観覧|かんらん}時間は五時までです。	Giờ tham quan của bảo tàng là đến 5 giờ.
+6b56c41e59	悪い{業|ごう}は自分に返ると仏教では考える。	Phật giáo cho rằng nghiệp xấu sẽ quay về với mình.
+794dfd94f4	中学では{吹奏|すいそう}楽部に入っていた。	Hồi cấp hai tôi ở đội kèn.
+28430d8ffb	若者たちは夜遅くまでゲームに{興|きょう}じた。	Đám thanh niên vui chơi trò chơi tới khuya.
+d3c0bd8213	この詩集には{佳句|かく}が多い。	Tập thơ này có nhiều câu hay.
+d71e349b66	彼は{宣教|せんきょう}のために日本に渡った。	Ông ấy sang Nhật để truyền giáo.
+5526cb6819	{抽選|ちゅうせん}で旅行券が当たった。	Tôi trúng phiếu du lịch khi bốc thăm.
+b67eebb3d5	消防隊が五十人{動員|どういん}された。	Năm mươi lính cứu hoả được huy động.
+7706bb62ac	人と自然が{共存|きょうぞん}する町を作りたい。	Tôi muốn xây dựng thị trấn nơi người và thiên nhiên cùng tồn tại.
+8645802338	この植物は別の{亜科|あか}に分けられる。	Loài cây này được xếp vào phân họ khác.
+e73b56703b	水の中の泥がコップの底に{沈殿|ちんでん}した。	Bùn trong nước lắng xuống đáy cốc.
+64e8f7eda0	この食品は{熱量|ねつりょう}が低い。	Thực phẩm này có nhiệt lượng thấp.
+f6ece0aafc	日本の家庭の電気は百ボルトです。	Điện gia đình ở Nhật là 100 vôn.
+6cfc869d84	{短波|たんぱ}放送は遠い国でも聞ける。	Sóng ngắn ở nước xa cũng nghe được.
+e298035599	食塩の{溶液|ようえき}を熱する。	Đun nóng dung dịch muối ăn.
+2ee52d40e1	住所{並|なら}びに氏名をご記入ください。	Xin điền địa chỉ và họ tên.
+b09d417ce5	野菜をふんだんに使ったスープです。	Đây là món súp dùng thật nhiều rau.
+0f0d43dcdb	店の前に人がずらっと並んでいる。	Trước cửa hàng, người ta xếp thành hàng dài.
+9c0046c678	光は水に入ると{屈折|くっせつ}する。	Ánh sáng khúc xạ khi đi vào nước.
+47e4de1f65	ペアになって会話の練習をしましょう。	Hãy bắt cặp để luyện hội thoại.
+71ea9ed1fe	日本刀には美しい{反|そ}りがある。	Kiếm Nhật có độ cong đẹp.
+c2b9455981	国の{基|もとい}は教育にある。	Nền tảng của đất nước nằm ở giáo dục.
+96d4a7e009	二人の意見には大きなずれがある。	Ý kiến hai người có độ lệch lớn.
+25821d4f0c	大事なところに赤いマークをつけた。	Tôi đánh dấu đỏ ở chỗ quan trọng.
+e190e9818a	料金は{一律|いちりつ}五百円です。	Phí đồng loạt là 500 yên.
+afd91341e1	六{畳|じょう}の部屋に住んでいる。	Tôi sống trong căn phòng sáu chiếu.
+82d51c348a	{長大|ちょうだい}な小説をようやく読み終えた。	Cuối cùng tôi cũng đọc xong cuốn tiểu thuyết đồ sộ.
+757c62778f	グラフに点の{座標|ざひょう}を書き入れる。	Ghi toạ độ các điểm lên đồ thị.
+17c604c3de	{点線|てんせん}に沿って切り取ってください。	Hãy cắt theo đường chấm chấm.
+16f60442c8	この地図は山が{立体|りったい}的に見える。	Trên bản đồ này núi trông nổi khối.
+7d8114cc2a	雨のため、出発を一時間{遅|おく}らすことにした。	Vì mưa nên chúng tôi lùi giờ đi một tiếng.
+18c78b84a5	申込書に生年{月日|がっぴ}を書いてください。	Hãy ghi ngày tháng năm sinh vào đơn.
+99d671e7c9	「{甲|きのえ}」は十干の一番目である。	"Giáp" là can đứng đầu trong mười can.
+576bcd05c5	老人は村の{旧事|くじ}を語った。	Cụ già kể chuyện cũ của làng.
+40778a5984	百メートルのタイムが一秒縮まった。	Thời gian chạy 100 mét rút được một giây.
+6c4936ba30	{古|いにしえ}の都、奈良を訪れた。	Tôi đến thăm Nara, cố đô thời xưa.
+f29bc600e2	この薬の発見は{画期|かっき}的だった。	Việc tìm ra thuốc này mang tính bước ngoặt.
+36e8d19bfd	月の満ち欠けの{周期|しゅうき}は約三十日だ。	Chu kỳ trăng tròn khuyết khoảng ba mươi ngày.
+d4431c8350	店の{跡継|あとつ}ぎがいなくて困っている。	Tiệm đang khó vì không có người nối nghiệp.
+fbe9c362bd	彼は一人前の{丈夫|じょうふ}に成長した。	Anh ấy đã trưởng thành thành một người đàn ông đáng mặt.
+f3190b2a08	祖父は店を父に譲って{隠居|いんきょ}した。	Ông giao tiệm cho bố rồi về nghỉ.
+c7e4c9b610	レディーに年を聞くのは失礼だ。	Hỏi tuổi quý cô là thất lễ.
+d1ca85869d	ホースで庭に水をまく。	Tưới vườn bằng ống nước mềm.
+9db5fc5943	遠くに町の{灯|ともしび}が見える。	Xa xa thấy ánh đèn của thị trấn.
+0e7b5df019	有田は{磁器|じき}の産地として知られる。	Arita được biết đến là nơi làm đồ sứ.
+c002a107c0	賞状を丸めて{筒|つつ}に入れた。	Tôi cuộn bằng khen cho vào ống.
+d0379ff55e	昔、関東は{東|あずま}と呼ばれていた。	Ngày xưa vùng Kanto được gọi là Azuma.
+deed4a1ac8	{過疎|かそ}の村で学校が閉じられた。	Ngôi trường ở làng thưa dân bị đóng cửa.
+898777096e	道路の排水{溝|こう}に落ち葉が詰まった。	Lá rụng làm tắc rãnh thoát nước của đường.
+115a9cef87	{城下|じょうか}には多くの商人が集まった。	Nhiều thương nhân tụ về khu quanh thành.
+2352843605	コンサートは市民ホールで開かれる。	Buổi hoà nhạc tổ chức ở hội trường thành phố.
+1279de76d3	部長が各セクションに指示を出した。	Trưởng bộ phận chỉ đạo từng bộ phận.
+7c05439ccd	物価が{軒並|のきな}み上がっている。	Giá cả đồng loạt tăng.
+864c7afe67	磁石には{両極|りょうきょく}がある。	Nam châm có hai cực.
+aee9789002	スプーンでスープを{掬|すく}う。	Múc súp bằng thìa.
+d583c8f8e6	村人は神社に米を{奉|たてまつ}った。	Dân làng dâng gạo lên đền.
+e68cf2059a	次のインターチェンジで高速を降りる。	Ra khỏi cao tốc ở nút giao tiếp theo.
+c6ca8a3635	大雪で{幹線|かんせん}道路が通行止めになった。	Tuyết lớn làm đường trục chính bị cấm.
+01f242436f	{運輸|うんゆ}業界では運転手が足りない。	Ngành vận tải đang thiếu tài xế.
+0fd0a500c6	{先着|せんちゃく}百名様にプレゼントを差し上げます。	Chúng tôi tặng quà cho 100 khách đến trước.
+dfce23b181	新入社員のための{手引|てび}きを作った。	Tôi soạn sách hướng dẫn cho nhân viên mới.
+c5eee7f304	彼とは中学で{同級|どうきゅう}だった。	Tôi với anh ấy học cùng lớp hồi cấp hai.
+a988a95058	明治の小説には{文語|ぶんご}で書かれたものもある。	Có tiểu thuyết thời Minh Trị viết bằng văn ngôn.
+d8d1560f90	消防署が避難の{演習|えんしゅう}を行った。	Sở cứu hoả tổ chức diễn tập sơ tán.
+c117100746	火が広がれば{大事|おおごと}になるところだった。	Nếu lửa lan ra thì đã thành chuyện lớn.
+988a31e98d	将来に{漠然|ばくぜん}とした不安を感じる。	Tôi thấy lo lắng mơ hồ về tương lai.
+281570f768	その女優には{艶|えん}な魅力がある。	Nữ diễn viên đó có nét quyến rũ diễm lệ.
+2d4100b55d	温泉で一週間{保養|ほよう}した。	Tôi an dưỡng ở suối nước nóng một tuần.
+4b0b74219f	{桐|きり}のたんすは軽くて丈夫だ。	Tủ gỗ hông nhẹ mà bền.
+d190ba203b	{梢|こずえ}で小鳥が鳴いている。	Chim nhỏ hót trên ngọn cây.
+9c8fe060e5	海に大きな{渦|うず}ができた。	Trên biển xuất hiện xoáy nước lớn.
+e5983c3097	{起伏|きふく}の多い道を自転車で走った。	Tôi đạp xe trên con đường nhấp nhô.
+599056196d	彼らは羊とともに{遊牧|ゆうぼく}の生活を送る。	Họ sống du mục cùng đàn cừu.
+42ee85789e	娘の花嫁姿を見て{感無量|かんむりょう}だった。	Nhìn con gái mặc áo cưới, tôi xúc động không nói nên lời.
+2e2b2bb861	親をなくした子犬が{不憫|ふびん}でならない。	Chú chó con mất mẹ thật đáng thương.
+35b4517046	この会社は信用を{重|おも}んずる。	Công ty này coi trọng chữ tín.
+69b1a0c00c	若者の消費に{着目|ちゃくもく}した商品だ。	Đây là sản phẩm chú ý đến sức mua của giới trẻ.
+b5a566b9f3	それはあなたの{主観|しゅかん}にすぎない。	Đó chỉ là ý chủ quan của bạn.
+64ad3d3360	後ほど{折|お}り{返|かえ}しお電話いたします。	Lát nữa tôi sẽ gọi lại cho anh chị.
+c0a35530c1	彼の言葉に決心が{揺|ゆ}らいだ。	Lời anh ấy làm quyết tâm của tôi lung lay.
+3a27cdfca7	ロープの{弛|たる}みを直してください。	Hãy kéo lại chỗ dây bị chùng.
+11ea9854e2	警備員は朝八時に{下番|かばん}する。	Bảo vệ hết ca trực lúc tám giờ sáng.
+4cfa1859c8	りんごは青森の{特産|とくさん}です。	Táo là đặc sản của Aomori.
+8f96617de5	町の新しいマークを{公募|こうぼ}している。	Thị trấn đang công khai kêu gọi thiết kế biểu tượng mới.
+281d9aa72f	来月、大阪の支店に{赴任|ふにん}する。	Tháng sau tôi đến nhận việc ở chi nhánh Osaka.
+3089867b81	バットを思い切り振った。	Tôi vung gậy hết sức.
+78fbae6020	この地方の{民俗|みんぞく}を研究している。	Tôi nghiên cứu phong tục dân gian vùng này.
+6898b85866	将棋では{歩|ふ}が一番多い。	Trong cờ shogi, quân tốt nhiều nhất.
+e1c5561520	{碁盤|ごばん}の目のように道が並ぶ。	Đường sá thẳng hàng như ô bàn cờ vây.
+3025545197	{茶|ちゃ}の{湯|ゆ}は心を静かにする。	Trà đạo làm lòng người lắng lại.
+9ed26e130c	二人の力士が{土俵|どひょう}に上がった。	Hai lực sĩ bước lên võ đài.
+77aabada2a	自転車のレースに出場する。	Tôi tham gia cuộc đua xe đạp.
+74638a00a2	放課後はサッカークラブで練習する。	Sau giờ học tôi tập ở câu lạc bộ bóng đá.
+46adc4e436	山では経験者が{殿|しんがり}を務める。	Khi leo núi, người có kinh nghiệm đi cuối đoàn.
+9123d7528a	殿様は{家来|けらい}を連れて旅に出た。	Lãnh chúa dẫn gia thần lên đường.
+5dd2205042	新しい委員会が{発足|ほっそく}した。	Uỷ ban mới đã được thành lập.
+630eb88cfd	{司法|しほう}は政治から独立している。	Tư pháp độc lập với chính trị.
+aa35e35b5e	このマイクは{感度|かんど}がいい。	Micro này có độ nhạy tốt.
+36f0eeba9f	二枚の写真を{合成|ごうせい}した。	Tôi ghép hai tấm ảnh lại.
+61c73272dd	この菓子は野菜で{着色|ちゃくしょく}している。	Bánh này được tạo màu bằng rau củ.
+3fa2ddfa8c	エアコンのフィルターを掃除した。	Tôi đã lau bộ lọc điều hoà.
+91965451e5	都市の人口は{飽和|ほうわ}状態だ。	Dân số đô thị đã ở mức bão hoà.
+c88fd01898	なるたけ早く返事をください。	Hãy trả lời càng sớm càng tốt.
+f196c171b6	ぼつぼつ桜が咲き始めた。	Hoa anh đào bắt đầu nở lác đác.
+b2fea90627	行きますか、{其|そ}れ{共|とも}やめますか。	Bạn đi, hay là thôi?
+b680cdac8a	大雪の後、電車は{平常|へいじょう}どおり動いている。	Sau trận tuyết lớn, tàu vẫn chạy như bình thường.
+46f330a564	ノート、ペン{等|とう}を持ってきてください。	Hãy mang vở, bút v.v.
+75012ef36e	けんかの{経緯|いきさつ}を先生に話した。	Tôi kể cho thầy nghe đầu đuôi vụ cãi nhau.
+b1ee5bce69	契約社員の休みも正社員に{準|じゅん}じる。	Ngày nghỉ của nhân viên hợp đồng áp dụng theo nhân viên chính thức.
+fddf3c6da3	和洋{折衷|せっちゅう}の家に住んでいる。	Tôi sống trong ngôi nhà pha trộn kiểu Nhật và Tây.
+4b7e4383b0	ミセス向けの洋服売り場は三階です。	Quầy quần áo cho quý bà ở tầng ba.
+5a16851bd6	{一別|いちべつ}以来、彼とは会っていない。	Từ lần chia tay đó tôi chưa gặp lại anh ấy.
+ce6fddde9b	二人は{旧知|きゅうち}の仲だ。	Hai người là chỗ quen biết đã lâu.
+f3203359ee	{奴|やっこ}さん、今日も遅刻だよ。	Gã đó hôm nay lại đi muộn.
+10c1ffea60	{故|こ}田中氏の功績をたたえる。	Tôn vinh công lao của cố ông Tanaka.
+cc76244cd1	能で老人の役を「{尉|じょう}」という。	Trong kịch Noh, vai ông lão gọi là "jō".
+df4eaa5b9f	テーブルをティッシュペーパーで拭いた。	Tôi lau bàn bằng khăn giấy.
+cdc5cc7f6c	インターフォンが鳴ったので出てください。	Chuông cửa kêu, bạn ra nghe giúp nhé.
+45e3926625	台所の{瓶|かめ}に水をためておく。	Trữ nước trong cái chum ở bếp.
+ac8c6a57b9	ほうきと{塵取|ちりと}りで床を掃除する。	Quét sàn bằng chổi và hót rác.
+26a7133c2f	{縁側|えんがわ}でお茶を飲みながら庭を見る。	Vừa uống trà vừa ngắm vườn ở hiên nhà.
+d0cc8bf9a9	停電でランプに火をつけた。	Mất điện nên tôi thắp đèn.
+4436cfdbab	川の{上手|うわて}に小さな橋がある。	Phía thượng nguồn con sông có cây cầu nhỏ.
+f38adaef87	城は深い{濠|ごう}に囲まれている。	Toà thành được hào sâu bao quanh.
+7911dfc293	日{仏|ふつ}の学生が交流会を開いた。	Sinh viên Nhật và Pháp tổ chức buổi giao lưu.
+59fc835fed	この鉄道の{起点|きてん}は東京駅だ。	Điểm xuất phát của tuyến đường sắt này là ga Tokyo.
+c20ba5147f	全集の第三{巻|まき}を読んでいる。	Tôi đang đọc quyển ba của bộ toàn tập.
+ca1ba3dd2f	秋に学校で{学芸|がくげい}会がある。	Mùa thu ở trường có hội diễn văn nghệ.
+c283e8c6ea	問題点を{箇条書|かじょうが}きにしてください。	Hãy viết các vấn đề theo gạch đầu dòng.
+b55001be10	字が違うと一点{減点|げんてん}される。	Sai chữ thì bị trừ một điểm.
+1adc698333	姉は{短大|たんだい}を出て保育士になった。	Chị tôi học xong cao đẳng rồi làm cô giáo mầm non.
+8616dbfe4e	彼女は{華々|はなばな}しいデビューを飾った。	Cô ấy ra mắt thật rực rỡ.
+eae8d1488f	この町の{主|おも}なる産業は観光だ。	Ngành chính của thị trấn này là du lịch.
+192cd7a066	若い枝は{嫋|しなや}かに曲がる。	Cành non uốn cong mềm mại.
+b24bac20d7	栄養{失調|しっちょう}で倒れる人が増えた。	Số người ngã quỵ vì suy dinh dưỡng tăng lên.
+d43a9fda61	顔に{出来物|できもの}ができて痛い。	Mặt tôi nổi mụn, đau quá.
+432e75bc0b	{生身|なまみ}の人間だから、疲れることもある。	Là người bằng xương bằng thịt nên cũng có lúc mệt.
+52a27aec4f	{発病|はつびょう}してから一週間入院した。	Từ khi phát bệnh, tôi nằm viện một tuần.
+d545dfb4f1	カメラの前でポーズをとった。	Tôi tạo dáng trước máy ảnh.
+e6562f65be	水の{面|おもて}に月が映っている。	Trăng in trên mặt nước.
+2879a950d7	風邪の多くはビールスが原因だ。	Phần lớn cảm lạnh là do vi-rút.
+9215794cc3	神話では{雷|いかずち}は神の怒りとされた。	Trong thần thoại, sấm sét được coi là cơn giận của thần.
+007ce2885e	秋にチューリップの{球根|きゅうこん}を植える。	Mùa thu trồng củ hoa tulip.
+4b3b320d8a	チームの{結束|けっそく}が強まった。	Sự đoàn kết trong đội mạnh hơn.
+305f477ff6	決勝で負けて{無念|むねん}だ。	Thua ở chung kết, thật cay đắng.
+b144d145c3	彼は誰に対しても{謙|へりくだ}った態度をとる。	Với ai anh ấy cũng giữ thái độ khiêm nhường.
+f6f4d393a1	試行{錯誤|さくご}を重ねて完成させた。	Tôi hoàn thành sau nhiều lần thử và sai.
+926d078a4a	電話を部長に{取|と}り{次|つ}いだ。	Tôi chuyển máy cho trưởng bộ phận.
+a6f8ab22ac	この法律の変更は{改悪|かいあく}だという声がある。	Có ý kiến cho rằng sửa luật như vậy là làm tệ đi.
+edbb308319	大小{取|と}り{混|ま}ぜて十個買った。	Tôi mua mười cái, to nhỏ lẫn lộn.
+10b51c7b3d	年を取ると皮膚が{弛|たる}む。	Có tuổi thì da chùng xuống.
+5b19240e41	船はゆっくりと{転回|てんかい}した。	Con tàu từ từ đổi hướng.
+a0a7a8da18	壁にスピーカーを{埋|う}め{込|こ}んだ。	Loa được gắn chìm vào tường.
+c59f528609	洗濯したらセーターが{縮|ちぢ}まった。	Giặt xong áo len bị co lại.
+08d086f265	長い年月を{経|へ}て、橋が完成した。	Trải qua nhiều năm tháng, cây cầu đã hoàn thành.
+4212cea6f0	父は農業と会社員の{兼業|けんぎょう}だ。	Bố tôi vừa làm ruộng vừa đi làm công ty.
+104005ac4b	彼女はレストランでウェートレスをしている。	Cô ấy làm phục vụ bàn ở nhà hàng.
+c5cf46de8e	参加は無料ですが、材料の{実費|じっぴ}をいただきます。	Tham gia miễn phí nhưng thu chi phí thực tế của nguyên liệu.
+4523ccb200	このポスターは{刷|す}りがきれいだ。	Tấm áp phích này in đẹp.
+eabf3cc94c	{回送|かいそう}のバスには乗れません。	Không lên được xe buýt chạy không khách.
+bb8010df59	兄は週三回、柔道の{道場|どうじょう}に通う。	Anh tôi tới võ đường judo tuần ba buổi.
+17b1b51e96	昔の写真のネガが見つかった。	Tôi tìm thấy âm bản của ảnh cũ.
+7444466df7	貴族は庭で{鞠|まり}を蹴って遊んだ。	Quý tộc đá cầu chơi trong sân.
+70b4d1e574	新しい技術の{特許|とっきょ}を取った。	Công ty lấy được bằng sáng chế cho công nghệ mới.
+f1aeb32800	水素と酸素が{化合|かごう}して水になる。	Hydro và oxy hoá hợp thành nước.
+5eec70dba4	オートマチックの車しか運転できない。	Tôi chỉ lái được xe số tự động.
+fb232e065c	この部品は{規格|きかく}に合っていない。	Linh kiện này không đúng quy cách.
+1340293e34	鉄は水より{比重|ひじゅう}が大きい。	Sắt có tỉ trọng lớn hơn nước.
+b46bd7a8fa	問題が{一挙|いっきょ}に解決した。	Vấn đề được giải quyết một lần là xong.
+b5f04f79ca	二つの電池を{並列|へいれつ}につなぐ。	Nối hai cục pin song song.
+19bf853f89	映画の{原|げん}作を読んでみたい。	Tôi muốn đọc thử nguyên tác của phim.
+bb10ea16c1	{新興|しんこう}国の経済が伸びている。	Kinh tế các nước mới nổi đang tăng trưởng.
+115b63e0d0	来年から{正規|せいき}の社員になる。	Từ năm sau tôi là nhân viên chính quy.
+28703048eb	彼の作品には{独創|どくそう}性がある。	Tác phẩm của anh ấy có tính sáng tạo riêng.
+f6810ec488	愛は人類に{普遍|ふへん}のテーマだ。	Tình yêu là chủ đề phổ quát của loài người.
+f89fe48d9d	{課外|かがい}活動でボランティアをした。	Tôi làm tình nguyện trong hoạt động ngoại khoá.
+7dd8b9ee0b	「足が出る」は{慣用|かんよう}句です。	"足が出る" là một thành ngữ.
+0699f319be	{修学|しゅうがく}旅行で京都へ行った。	Tôi đi Kyoto trong chuyến tham quan của trường.
+19d6f3a783	「一つ、二つ」は{数詞|すうし}です。	"一つ, 二つ" là số từ.
+cebfa04858	毎朝{英字|えいじ}新聞を読んでいる。	Sáng nào tôi cũng đọc báo tiếng Anh.
+768e199110	大学を卒業すると{学士|がくし}の学位がもらえる。	Tốt nghiệp đại học thì được bằng cử nhân.
+307287bc5f	自動車{教習|きょうしゅう}所に通っている。	Tôi đang học ở trường dạy lái xe.
+2115059dfe	彼は音楽を{専修|せんしゅう}している。	Anh ấy học chuyên về âm nhạc.
+4c55f42bcc	この看板は{字体|じたい}が読みやすい。	Kiểu chữ trên biển này dễ đọc.
+61b39f2848	今夜は{真|ま}ん{丸|まる}い月が出ている。	Tối nay trăng tròn vành vạnh.
+f73bb800e0	白と黒の{斑|ぶち}の猫を飼っている。	Tôi nuôi con mèo đốm trắng đen.
+67174ad4d8	災害のときは{屎尿|しにょう}の処理が問題になる。	Khi có thiên tai, xử lý chất thải vệ sinh là vấn đề lớn.
+62053b0356	けが人を{担架|たんか}で運んだ。	Người ta khiêng người bị thương bằng cáng.
+339518d459	傷口を少し{切開|せっかい}した。	Bác sĩ rạch một chút ở vết thương.
+2bc12ccbaf	{年輪|ねんりん}を数えると木の年が分かる。	Đếm vòng tuổi sẽ biết cây bao nhiêu năm.
+11bc98c5aa	裏山には{雑木|ざつぼく}が茂っている。	Sau núi cây tạp mọc um tùm.
+22383cfb48	明日の{降水|こうすい}確率は八十パーセントです。	Xác suất mưa ngày mai là 80%.
+d23da22be0	この町には自由な{気風|きふう}がある。	Thị trấn này có nếp sống tự do.
+2c6219aa10	彼は仕事に商{魂|こん}を燃やしている。	Anh ấy dồn hết tinh thần kinh doanh vào công việc.
+46d561c428	発表の後、{質疑|しつぎ}応答の時間がある。	Sau phần trình bày có thời gian hỏi đáp.
+e6a2f28faa	両国の{橋渡|はしわた}しをする仕事がしたい。	Tôi muốn làm công việc bắc cầu giữa hai nước.
+4ff84bb232	一日の終わりに自分の行動を{省|かえり}みる。	Cuối ngày tôi tự xét lại việc mình làm.
+cbbb3f1bb9	重要なことは{合議|ごうぎ}で決める。	Việc quan trọng thì cùng bàn rồi quyết.
+cd8e0693bd	四月に運賃が{改定|かいてい}される。	Giá vé sẽ điều chỉnh vào tháng Tư.
+424c018f3e	頭を仕事モードに{切|き}り{替|か}える。	Chuyển đầu óc sang chế độ làm việc.
+7e5bf1e539	彼女は{庶務|しょむ}課で働いている。	Cô ấy làm ở phòng hành chính.
+2eb5d6529f	記者を海外に{特派|とくは}する。	Cử phóng viên đặc biệt ra nước ngoài.
+cf01dd19c5	料理と掃除を{分業|ぶんぎょう}にしている。	Chúng tôi chia nhau, người nấu ăn, người dọn dẹp.
+71e525cecf	けがを治した選手がカムバックした。	Cầu thủ chữa xong chấn thương đã trở lại.
+31652ca46f	{版画|はんが}で年賀状を作る。	Tôi làm thiệp năm mới bằng tranh khắc gỗ.
+8d67659ba3	校長が{壇|だん}に上がって話を始めた。	Thầy hiệu trưởng bước lên bục và bắt đầu nói.
+a22c4bd92f	{横綱|よこづな}が今日も勝った。	Yokozuna hôm nay lại thắng.
+a509bf3d8a	山奥に{仙|せん}人が住むという伝説がある。	Có truyền thuyết rằng tiên nhân sống trong núi sâu.
+3fdc1ebe22	{慣例|かんれい}に従って、会長があいさつした。	Theo lệ thường, chủ tịch phát biểu.
+a46a045f8b	国会は{立法|りっぽう}の機関である。	Quốc hội là cơ quan lập pháp.
+ca47625fe8	西南の{役|えき}は一八七七年に起きた。	Chiến dịch Seinan nổ ra năm 1877.
+d31295f643	時代劇で{捕吏|ほり}が泥棒を追う。	Trong phim cổ trang, bộ khoái đuổi kẻ trộm.
+f4567b25f5	会社を{乗|の}っ{取|と}る計画が明らかになった。	Kế hoạch chiếm đoạt công ty bị lộ.
+a63d59c119	彼は父の{敵|かたき}を探している。	Anh ta đang tìm kẻ thù của cha.
+d5fbb02fb2	この寺は{戦災|せんさい}を免れた。	Ngôi chùa này thoát khỏi thiệt hại chiến tranh.
+3d2ff7e701	{適宜|てきぎ}休憩を取ってください。	Hãy tuỳ nghi nghỉ giải lao.
+32afdf9540	こうした間違いは{間々|まま}ある。	Những nhầm lẫn thế này đôi khi vẫn có.
+bd3e76856f	{矢鱈|やたら}に水をやると花が枯れる。	Tưới nước bừa bãi thì hoa sẽ chết.
+ef321ac2d3	トマトをベースにしたスープです。	Đây là món súp nền cà chua.
+3384dae78d	彼女には音楽の{下地|したじ}がある。	Cô ấy có nền tảng âm nhạc.
+0556bb5bbe	彼はどのポジションでも守れる。	Anh ấy chơi được mọi vị trí phòng ngự.
+896058a507	台風は{威力|いりょく}を増している。	Cơn bão đang mạnh thêm.
+4c0d39020a	このゴムは{弾力|だんりょく}がある。	Loại cao su này có độ đàn hồi.
+6325479166	最後のページに「{了|りょう}」と書いてある。	Trang cuối có ghi chữ "hết".
+88828cefce	{金|かね}のためにうそをつくとは{浅|あさ}ましい。	Nói dối vì tiền thật đáng khinh.
+9ba2fec541	彼は{洒落|しゃらく}な人柄で、細かいことを気にしない。	Anh ấy phóng khoáng, không để ý chuyện vặt.
+74601e860d	初めての仕事でまごついた。	Lần đầu làm việc nên tôi lúng túng.
+06dc06725b	{悪口|あっこう}を浴びせられても黙っていた。	Bị chửi mắng anh ấy vẫn im lặng.
+ae9df9c93b	とんかつにソースをかけて食べる。	Tôi rưới nước xốt lên thịt chiên rồi ăn.
+e80181aca1	父は給料が安いとぼやいている。	Bố tôi cứ càu nhàu là lương thấp.
+996bce1e41	知っている漢字から読み方を{類推|るいすい}する。	Suy ra cách đọc từ những kanji đã biết.
+685e56a1d4	彼の案に{異見|いけん}を述べた。	Tôi nêu ý kiến khác về phương án của anh ấy.
+003bb60074	物事を{客観|きゃっかん}的に見ることが大切だ。	Nhìn sự việc khách quan là điều quan trọng.
+581e19094b	二人は永遠の愛を{契|ちぎ}った。	Hai người thề nguyền yêu nhau mãi mãi.
+a6b3309e5a	チョコレートが口の中でとろける。	Sô cô la tan chảy trong miệng.
+91af54997d	犬が門の下を{潜|くぐ}って出ていった。	Con chó chui dưới cổng ra ngoài.
+17ba5166b9	海沿いに白い家が{連|つら}なっている。	Những ngôi nhà trắng nối dài ven biển.
+24cccbf181	先生は別の学校に{転任|てんにん}した。	Thầy đã chuyển sang trường khác.
+3356356fb8	この町は{紡績|ぼうせき}工場で栄えた。	Thị trấn này phát đạt nhờ nhà máy sợi.
+a29824a4ad	手紙を身{代|しろ}金の要求と勘違いした。	Tôi tưởng nhầm lá thư là đòi tiền chuộc.
+503535b26b	温泉に入ると{極楽|ごくらく}のようだ。	Ngâm suối nước nóng như lên thiên đường.
+a5af05c18b	優勝の{祝賀|しゅくが}会が開かれた。	Tiệc mừng chức vô địch được tổ chức.
+c83e444029	本日はご{来場|らいじょう}ありがとうございます。	Cảm ơn quý khách đã đến dự hôm nay.
+0c606e7a79	{式場|しきじょう}までバスが出ます。	Có xe buýt đưa đến hội trường làm lễ.
+de7656dc28	この雑誌は百年前に{創刊|そうかん}された。	Tạp chí này ra số đầu cách đây một trăm năm.
+5fa4cbe539	食べ物を粗末にすると{罰|ばち}が当たる。	Phí phạm đồ ăn thì bị trời phạt.
+8cfbd85b71	人の不幸は{見|み}せ{物|もの}ではない。	Nỗi bất hạnh của người khác không phải trò để xem.
+689b74b685	{蔵相|ぞうしょう}が新しい予算案を発表した。	Bộ trưởng Tài chính công bố dự toán ngân sách mới.
+40d2a7c07d	フランスは{共和|きょうわ}国である。	Pháp là nước cộng hoà.
+835a4dfb9c	この山は{国定|こくてい}公園の中にある。	Ngọn núi này nằm trong công viên do nhà nước quy định.
+a8e61e8f39	{些事|さじ}にこだわる必要はない。	Không cần câu nệ chuyện vặt.
+1819ab5ac3	キーボードの文字の{配列|はいれつ}を覚える。	Ghi nhớ cách sắp xếp chữ trên bàn phím.
+4f4b90bb7c	結果はどうあれ、ベストを尽くそう。	Dù kết quả ra sao, hãy làm hết sức.
+af871ac284	塩分の{過多|かた}は体に悪い。	Quá nhiều muối có hại cho cơ thể.
+b37c919059	牛肉は品質によって{等級|とうきゅう}がつけられる。	Thịt bò được xếp hạng theo chất lượng.
+e482d02cda	{本格|ほんかく}的に日本語の勉強を始めた。	Tôi đã bắt đầu học tiếng Nhật bài bản.
+cf40697176	仕事に{区切|くぎ}りをつけて昼食にした。	Tôi dừng công việc ở chỗ hợp lý rồi đi ăn trưa.
+c72bbc5aaa	虹は美しい気{象|しょう}現象だ。	Cầu vồng là hiện tượng khí tượng đẹp.
+708be70d5e	冬の寒さが体に{堪|こた}える。	Cái lạnh mùa đông thấm vào người.
+229675dfd1	母校を訪れて{感慨|かんがい}にふけった。	Về thăm trường cũ, tôi chìm trong cảm khái.
+5468d806d0	専門家を招いて{座談会|ざだんかい}を開いた。	Chúng tôi mời chuyên gia đến toạ đàm.
+308f45926c	煮魚の汁が冷えて{凝|こご}った。	Nước cá kho nguội rồi đông lại.
+3c350abfd3	彼は役所の{下吏|かり}にすぎなかった。	Ông ấy chỉ là viên chức cấp thấp.
+ecec76a53b	兄は{土木|どぼく}会社で橋を造っている。	Anh tôi xây cầu ở công ty công trình.
+66ac33159b	ここは{私有|しゆう}地なので入れません。	Đây là đất tư nên không được vào.
+0ef81c896f	新しい制度には安定した{財源|ざいげん}が必要だ。	Chế độ mới cần nguồn tài chính ổn định.
+b03689d9fa	外国の船が{領海|りょうかい}に入った。	Tàu nước ngoài đi vào lãnh hải.
+5dea6ed2ff	新しい法律が来月{施行|しこう}される。	Luật mới có hiệu lực từ tháng sau.
+2ed570cfb3	この城には{殿様|とのさま}が住んでいた。	Lãnh chúa từng sống trong toà thành này.
+47dee1039f	反対を押し切って工事を{強行|きょうこう}した。	Họ bất chấp phản đối, cố làm công trình cho bằng được.
+8a4aed3134	奨学金を毎月{返還|へんかん}している。	Hằng tháng tôi hoàn trả học bổng vay.
+cdf5e77c1e	お酒の飲みすぎは仕事に{差|さ}し{支|つか}える。	Uống quá nhiều rượu gây trở ngại cho công việc.
+37a8128b31	車の運転では{盲点|もうてん}に注意する。	Khi lái xe phải chú ý điểm mù.
+155a94d80b	被害は一部の地域に{局限|きょくげん}された。	Thiệt hại chỉ giới hạn ở một số vùng.
+d16c7a5e1e	彼が時間どおりに来た{例|ためし}がない。	Chưa từng có lần nào anh ta đến đúng giờ.
+6c9f684168	事故には{複合|ふくごう}的な原因がある。	Tai nạn có nguyên nhân phức hợp.
+fedad22ef0	不正に対して人々は{怒|いか}った。	Người dân nổi giận trước việc gian lận.
+b10eceb833	話し合わないと、関係がもっと{拗|こじ}れる。	Không nói chuyện thì quan hệ càng rắc rối.
+daf445d53b	寝ていて首の筋を{違|ちが}えた。	Tôi ngủ bị trẹo cổ.
+24aea90de3	通りに店が軒を{連|つら}ねている。	Các cửa hàng nối nhau san sát trên phố.
+deb93f291c	春は人事{異動|いどう}の季節だ。	Mùa xuân là mùa thuyên chuyển nhân sự.
+95a0a7e61d	冬は{光熱費|こうねつひ}が高くなる。	Mùa đông tiền điện, ga tăng cao.
+76a17f8fb8	カニはこの町の{名産|めいさん}です。	Cua là đặc sản của thị trấn này.
+aff35fe459	北海道の{酪農|らくのう}家を訪ねた。	Tôi đến thăm hộ nuôi bò sữa ở Hokkaido.
+384a40ef0e	{手回|てまわ}しよく会場を予約しておいた。	Tôi chuẩn bị sẵn, đặt trước hội trường.
+fa1720345c	{戦|いくさ}に勝って{領地|りょうち}を広げた。	Thắng trận nên mở rộng lãnh địa.
+c2199f6b33	各国の{元首|げんしゅ}が会議に集まった。	Nguyên thủ các nước tập trung dự hội nghị.
+f2e6012f18	ベトナム{共産|きょうさん}党は一九三〇年に作られた。	Đảng Cộng sản Việt Nam thành lập năm 1930.
+39fb8eb64c	男女の賃金の差を{是正|ぜせい}する。	Khắc phục chênh lệch tiền lương nam nữ.
+473f338072	市は住民に避難を{勧告|かんこく}した。	Thành phố khuyến cáo người dân sơ tán.
+20cbd33590	この森林は{国有|こくゆう}地だ。	Khu rừng này là đất quốc hữu.
+ba25c582aa	新聞は大臣の辞任を{報|ほう}じた。	Báo đưa tin bộ trưởng từ chức.
+d777353b7e	この映画は彼の最高{傑|けっ}作だ。	Bộ phim này là kiệt tác của ông ấy.
+0c87fb60a6	市場の{動的|どうてき}な変化を分析する。	Phân tích thay đổi năng động của thị trường.
+312c69ed58	参加者は{一様|いちよう}に驚いた顔をした。	Những người tham gia đều tỏ vẻ ngạc nhiên như nhau.
+f922826791	{静的|せいてき}なデータだけでは判断できない。	Chỉ với dữ liệu tĩnh thì không phán đoán được.
+7a85665422	議会は首相を{信任|しんにん}した。	Nghị viện tín nhiệm thủ tướng.
+1dd6d7ea55	村の{長|おさ}が争いを収めた。	Trưởng làng dàn xếp vụ tranh chấp.
+4f31153f7d	賃金の交渉がようやく{妥結|だけつ}した。	Cuối cùng thương lượng tiền lương cũng đạt thoả thuận.
+45cadd9e01	これは協会が{公認|こうにん}した記録だ。	Đây là kỷ lục được hiệp hội công nhận.
+592706bc9c	インターナショナルスクールに子供を通わせる。	Tôi cho con học trường quốc tế.
+2d1c66161d	学生が{自主|じしゅ}的に掃除を始めた。	Học sinh tự giác bắt đầu dọn dẹp.
+f3f52aaa64	{民主|みんしゅ}主義では一人一人の声が大切だ。	Trong chế độ dân chủ, tiếng nói mỗi người đều quan trọng.
+84ab3941cb	若手社員が{主導|しゅどう}して企画を進めた。	Nhân viên trẻ dẫn dắt việc triển khai dự án.
+af46eccd57	気象{庁|ちょう}が大雨の警報を出した。	Cục Khí tượng phát cảnh báo mưa lớn.
